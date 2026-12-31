@@ -245,7 +245,7 @@ function describeMove({
   }
 
   return {
-    transformOrigin: `${originX}px ${move.origin.y}px`,
+    transformOrigin: [originX, move.origin.y, 0],
     transform: [
       { translateX: runFrom(across) },
       { translateY: runFrom(move.down) },

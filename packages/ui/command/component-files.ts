@@ -67,8 +67,9 @@ function listFilesByName(sourceDirectory: string) {
     const [firstFolder] = path.split(sep)
     const [, ...endings] = basename(path).split('.')
 
-    // A test and a version for the web have a second ending.
-    const isCode = ['tsx', 'ts'].includes(endings.join('.'))
+    // A test and a version for the web have a second ending too, but only types
+    // are a file of their own.
+    const isCode = ['tsx', 'ts', 'd.ts'].includes(endings.join('.'))
 
     if (isCode && firstFolder != FOLDER_OF_THE_APP_START) {
       const filePath = join(sourceDirectory, path)
@@ -113,6 +114,8 @@ function listVersions(directory: string, importPath: string) {
     join(directory, `${importPath}.web.tsx`),
     join(directory, `${importPath}.web.ts`),
     join(directory, `${importPath}.native.tsx`),
+    // Only types, such as those that an older React Native lacks.
+    join(directory, `${importPath}.d.ts`),
   ]
 
   return candidates.filter(existsSync)

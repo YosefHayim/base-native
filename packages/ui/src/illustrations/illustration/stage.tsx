@@ -141,7 +141,7 @@ export function Moving({
           ...listTransforms(storyPlan),
           ...listTransforms(answerPlan),
         ],
-        transformOrigin: writePivot(pivot),
+        transformOrigin: placePivot(pivot),
       }
     },
     [answer, hinge, pivot, stage, story],
@@ -162,11 +162,11 @@ function useStage(): Stage {
   return stage
 }
 
-function writePivot(pivot: Point): string {
+function placePivot(pivot: Point): (string | number)[] {
   const across = (pivot.x / SHEET_WIDTH) * 100
   const down = (pivot.y / SHEET_HEIGHT) * 100
 
-  return `${across}% ${down}%`
+  return [`${across}%`, `${down}%`, 0]
 }
 
 function staysVisible() {

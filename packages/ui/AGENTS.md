@@ -38,4 +38,5 @@ A change that people notice, without a new component, is a line under `## Unrele
 - A browser forgives what a phone doesn't, so passing tests don't prove a phone. A newer JavaScript function that Hermes lacks, or a movement by `'50%'` of a size with the native driver, closes the app, and the checks don't see every case. Say in the pull request whether you saw it on a phone or a simulator.
 - Pages are built before anybody visits. A clock, a date or a window size in the first drawing is wrong there: wait with `useIsInBuiltPage`.
 - A `.web.tsx` file replaces the one beside it, so both need the same names and props. Change both.
-- Expo 58 brings an older `react-native-web` than the website uses. Something that works on the website can fail there, so `tests/expo-58-web.test.ts` has to pass too.
+- Expo 55 to 58 bring an older `react-native-web` than the website uses. Something that works on the website can fail there, so `tests/expo-58-web.test.ts` has to pass too.
+- Expo 55 to 57 have React 19.2 and older types of React Native. The website never shows what is missing there. GitHub puts every component into a new app of each version, and names the one that breaks. A name that only their types lack goes into `src/device/older-react-native.d.ts`.

@@ -28,7 +28,6 @@ import { useWords } from '../../hooks/use-words'
 import { Text, TextInput } from '../../words-and-labels/text/text'
 import {
   describeField,
-  readTypedCaret,
   TypedFieldFrame,
   type TypedFieldProps,
   useNumberAlign,
@@ -243,7 +242,7 @@ function useNumberState(settings: NumberFieldProps) {
   const words = useWords('numberField', englishNumberFieldWords, settings.words)
   const locale = useLocale(settings.locale)
   const noteId = useId()
-  const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
+  const { caretPlace, readCaret, placeCaret, letCaretGo } = useTypedCaret()
 
   const [shownValue, setShownValue] = useOwnValue(
     value,
@@ -295,7 +294,7 @@ function useNumberState(settings: NumberFieldProps) {
     const typed = typeNumber(
       {
         text: event.nativeEvent.text,
-        caret: readTypedCaret(event),
+        caret: readCaret(event, shownText),
         previousText: shownText,
       },
       {

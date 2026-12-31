@@ -15,6 +15,39 @@ interface KitDetails {
 // What a new app gets from expo-template-blank-typescript and expo install.
 const NEW_EXPO_APPS: NewExpoApp[] = [
   {
+    // An app that was made when Expo 55 came out.
+    expo: '55, as its first template made it,',
+    versions: {
+      react: '19.2.0',
+      'react-native': '0.83.1',
+      'react-native-svg': '15.15.3',
+    },
+  },
+  {
+    expo: '55',
+    versions: {
+      react: '19.2.0',
+      'react-native': '0.83.10',
+      'react-native-svg': '15.15.3',
+    },
+  },
+  {
+    expo: '56',
+    versions: {
+      react: '19.2.3',
+      'react-native': '0.85.3',
+      'react-native-svg': '15.15.4',
+    },
+  },
+  {
+    expo: '57',
+    versions: {
+      react: '19.2.3',
+      'react-native': '0.86.3',
+      'react-native-svg': '15.15.4',
+    },
+  },
+  {
     expo: '58',
     versions: {
       react: '19.3.0',

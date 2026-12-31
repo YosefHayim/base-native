@@ -65,7 +65,7 @@ type ReceiptLook = Styles['receiptSent'] | Styles['receiptRead']
 interface MessageStatusProps {
   status: MessageStatusName
   label: string
-  style?: StyleProp<ViewStyle>
+  style?: StyleProp<TextStyle>
 }
 
 interface MessageReactionProps {
