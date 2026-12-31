@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
-  Animated,
   type GestureResponderEvent,
   type KeyDownEvent,
   type PointerEvent,
@@ -13,10 +12,7 @@ import {
 import { useVibration } from '../../design/design-provider'
 import { ADJUST_ACTIONS } from '../../device/adjust-actions'
 import { BackSwipeHold } from '../../device/back-swipe-hold'
-import { canUseNativeDriver } from '../../device/native-driver'
 import { scrollsUpAndDown } from '../../device/web-touches'
-import { useAnimatedValue } from '../../hooks/use-animated-value'
-import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
 import {
   keepRatingInRange,
@@ -26,7 +22,7 @@ import {
   readTouchedRating,
   STAR_INDEXES,
 } from './rules'
-import { RatingStar } from './star'
+import { type GivenRating, SwellingStar } from './swelling-star'
 
 interface RatingInputProps {
   rating: number
@@ -35,6 +31,7 @@ interface RatingInputProps {
   label: string
   describeValue: (rating: number) => string
   color: string
+  edgeColor: string
   starSide: number
   starGap: number
   disabled: boolean
@@ -48,14 +45,6 @@ interface RatingSlide {
   hasMoved: boolean
 }
 
-interface SwellingStarProps {
-  color: string
-  fill: number
-  side: number
-  isRightToLeft: boolean
-  isUnderFinger: boolean
-}
-
 // While a finger slides the stars only show where it is. The rating changes
 // when it lets go, so a finger that goes on to scroll the page changes nothing.
 export function RatingInput({
@@ -65,6 +54,7 @@ export function RatingInput({
   label,
   describeValue,
   color,
+  edgeColor,
   starSide,
   starGap,
   disabled,
@@ -75,13 +65,15 @@ export function RatingInput({
   const slide = useRef<RatingSlide | null>(null)
   const [slidRating, setSlidRating] = useState<number | null>(null)
   const [hoveredRating, setHoveredRating] = useState<number | null>(null)
+  const [givenRating, setGivenRating] = useState<GivenRating | null>(null)
 
   const shownRating = slidRating ?? hoveredRating ?? rating
-  const starUnderFinger = pickStarUnderFinger(slidRating)
+  const starUnderFinger = pickStarUnderFinger(slidRating ?? hoveredRating)
 
   function changeRating(nextRating: number) {
     if (disabled == false && nextRating != rating) {
       vibrate('tick')
+      setGivenRating({ rating: nextRating })
       onRate(nextRating)
     }
   }
@@ -222,11 +214,14 @@ export function RatingInput({
             return (
               <SwellingStar
                 color={color}
+                edgeColor={edgeColor}
                 fill={readStarFill(shownRating, starIndex)}
+                givenRating={givenRating}
                 isRightToLeft={isRightToLeft}
                 isUnderFinger={starIndex == starUnderFinger}
                 key={starIndex}
                 side={starSide}
+                starIndex={starIndex}
               />
             )
           })}
@@ -236,58 +231,7 @@ export function RatingInput({
   )
 }
 
-function SwellingStar({
-  color,
-  fill,
-  side,
-  isRightToLeft,
-  isUnderFinger,
-}: SwellingStarProps) {
-  const isMotionReduced = useReducedMotion()
-  const scale = useAnimatedValue(1)
-
-  useEffect(
-    function swellUnderFinger() {
-      if (isMotionReduced) {
-        scale.setValue(1)
-        return
-      }
-
-      const swelling = Animated.spring(scale, {
-        toValue: pickStarScale(isUnderFinger),
-        speed: 40,
-        bounciness: 10,
-        useNativeDriver: canUseNativeDriver(),
-      })
-
-      swelling.start()
-    },
-    [isMotionReduced, isUnderFinger, scale],
-  )
-
-  return (
-    <Animated.View pointerEvents="none" style={{ transform: [{ scale }] }}>
-      <RatingStar
-        color={color}
-        fill={fill}
-        isRightToLeft={isRightToLeft}
-        side={side}
-      />
-    </Animated.View>
-  )
-}
-
 const SHORTEST_SLIDE = 6
-const RESTING_SCALE = 1
-const FINGER_SCALE = 1.25
-
-function pickStarScale(isUnderFinger: boolean) {
-  if (isUnderFinger) {
-    return FINGER_SCALE
-  }
-
-  return RESTING_SCALE
-}
 
 function pickStarUnderFinger(slidRating: number | null): number | null {
   if (slidRating == null) {

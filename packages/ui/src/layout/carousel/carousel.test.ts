@@ -5,6 +5,8 @@ import {
   readLastIndex,
   readSlideAt,
   readSlideOffset,
+  readSnapInterval,
+  readStepLength,
 } from './places'
 
 const fourSlides = { stepLength: 300, lastIndex: 3 }
@@ -31,6 +33,38 @@ function describeCarousel() {
       expect(foundSlides).toEqual([0, 1, 2, 3])
     },
   )
+
+  // Android cuts the step to whole pixels: (step * pixelsPerPoint).toInt()
+  test.each([
+    { name: 'one slide', pageLength: 384, visibleCount: 1 },
+    { name: 'two slides', pageLength: 411.42, visibleCount: 2 },
+    { name: 'three slides', pageLength: 360, visibleCount: 3 },
+  ])(
+    'with $name in view, the twentieth slide on Android rests where it is drawn',
+    function restsInPlace({ pageLength, visibleCount }) {
+      const pixelsPerPoint = 2.8125
+      const stepLength = readStepLength(
+        { pageLength, visibleCount, slideGap: 16 },
+        pixelsPerPoint,
+      )
+      const snapInterval = readSnapInterval(stepLength) ?? 0
+      const snapPixels = Math.fround(Math.fround(snapInterval) * pixelsPerPoint)
+
+      const restsAt = Math.trunc(snapPixels) * 20
+      const isDrawnAt = stepLength * 20 * pixelsPerPoint
+
+      expect(restsAt).toBeCloseTo(isDrawnAt, 3)
+    },
+  )
+
+  test('a slide and its gap fill the place to within half a pixel', function fills() {
+    const stepLength = readStepLength(
+      { pageLength: 302.4, visibleCount: 1, slideGap: 16 },
+      3,
+    )
+
+    expect(Math.abs(stepLength - 16 - 302.4)).toBeLessThanOrEqual(0.5 / 3)
+  })
 
   test('right to left, a browser counts below zero', function countsBelow() {
     const scrollCount = pickScrollCount(true, true)
