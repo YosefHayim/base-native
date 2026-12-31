@@ -138,8 +138,9 @@ function writeScript(heightAroundPhones: number) {
     rules.push(row + '>*{width:' + rowWidth + 'px!important;height:' + roomHeight + 'px!important}')
 
     // The phones stand at the lower end of their row, each in its slot. Zoom
-    // gives them their real size, so nothing moves when the page draws them
-    // again. It also multiplies the numbers in these rules.
+    // gives them their real size, so nothing moves when the app takes over and
+    // draws them itself. Zoom also multiplies the width and the place written
+    // here, so both are divided by it first.
     const roomMiddle = Math.round(roomWidth / 2)
     const slotStart = roomMiddle - slotWidth / 2
     const slot = row + ' [data-testid=stage-phone]'

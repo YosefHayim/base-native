@@ -25,8 +25,8 @@ declare global {
 const SCRIPT_FILES = '**/_expo/static/js/web/*'
 const phone = { width: 412, height: 823 }
 const smallLaptop = { width: 1100, height: 900 }
-// Google calls up to 0.1 good. On a laptop the phones keep their place, but are
-// drawn again in another size of their own, which counts a little.
+// Google calls up to 0.1 good. On a laptop the page still moves a little when it
+// wakes up.
 const MOST_JUMPS_ON_PHONE = 0.02
 const MOST_JUMPS_ON_LAPTOP = 0.05
 // A key of the heading can still make room for the next one.
