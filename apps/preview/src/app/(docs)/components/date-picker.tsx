@@ -18,6 +18,7 @@ export default function DatePickerPage() {
   return (
     <ComponentPage
       answers={copy.answers}
+      askedQuestions={copy.askedQuestions}
       description={copy.description}
       playground={datePickerPlayground}
       reference={{

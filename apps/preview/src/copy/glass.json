@@ -39,6 +39,18 @@
   "installCommand": "npx touchmade add glass",
   "manualImport": "import { Glass } from 'touchmade/glass'",
   "codeSample": "import { BlurView } from 'expo-blur'\nimport { StyleSheet, Text } from 'react-native'\nimport { Glass } from 'touchmade/glass'\n\n// On an iPhone with iOS 26: <GlassView style={StyleSheet.absoluteFill} />\n// from expo-glass-effect, together with variant=\"clear\".\nexport function TripCard() {\n  return (\n    <Glass\n      blur={<BlurView intensity={60} style={StyleSheet.absoluteFill} />}\n    >\n      <Text>Pico Ruivo, 1,862 m</Text>\n    </Glass>\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Why does the glass lose its blur when I fade it in?",
+      "answer": "On the web, the browser drops the blur while the glass or a view around it has an opacity below 1, and it comes back at 1. Move the glass in instead of fading it.",
+      "source": "https://github.com/expo/expo/issues/41024"
+    },
+    {
+      "question": "Do the words on the glass change color with what is behind them?",
+      "answer": "No, words keep their own color. With `variant=\"regular\"`, words in the foreground color of the default design stay readable on any picture, but softer gray words such as `ItemDescription` can become hard to read. With `variant=\"clear\"`, check the words on your own picture.",
+      "source": "https://github.com/callstack/liquid-glass/issues/7"
+    }
+  ],
   "api": [
     {
       "name": "children",

@@ -7,6 +7,7 @@ import type homeWords from '../src/copy/home.json'
 import type withAiWords from '../src/copy/with-ai.json'
 import { githubUrl, siteUrl } from '../src/docs/shell/docs-urls.ts'
 import type englishWords from '../src/en.json'
+import { writeAnswerSection } from './answer-texts.ts'
 import { listPagesForSearch } from './built-pages.ts'
 import { writeComparisonText } from './comparison.ts'
 import { readGuide, writeGuideText } from './guide-texts.ts'
@@ -22,8 +23,6 @@ const COMPARISON_PAGE = '/compare'
 type ListedGroup = ReturnType<typeof readGroups>[number]
 type ListedComponent = ListedGroup['components'][number]
 type ComponentPage = ReturnType<typeof readComponent>
-type Answer = ComponentPage['answers'][number]
-type AnswerPiece = Answer['pieces'][number]
 type Setting = ComponentPage['settings'][number]
 
 // A page that isn't about one component, as the overview lists it.
@@ -91,6 +90,29 @@ function readComponent() {
     return part
   }
 
+  // The plain text of a page has the same answers as the page, read from one of
+  // its two parts: "answers" (when to use it) or "questions".
+  function readAnswers(sectionId: string) {
+    const answers = document.querySelectorAll(
+      `#${sectionId} [data-testid="answer"]`,
+    )
+
+    return [...answers].map(function readAnswer(answer) {
+      const wordsPart = findPart(answer, '[data-testid="answer-words"]')
+
+      return {
+        title: findPart(answer, '[data-testid="answer-title"]').textContent,
+        pieces: [...wordsPart.children].map(function readPiece(piece) {
+          return {
+            words: piece.textContent,
+            address: piece.getAttribute('href') ?? '',
+          }
+        }),
+        code: answer.querySelector('[data-testid="code"]')?.textContent ?? '',
+      }
+    })
+  }
+
   const [installCommand = '', manualImport = '', ...stepCodes] = readAll(
     '#installation [data-testid="code"]',
   )
@@ -107,22 +129,9 @@ function readComponent() {
     stepNote: readAll('#installation [data-testid="install-note"]').join(''),
     stepCodes,
     sample: readAll('#usage [data-testid="code"]').join(''),
-    answers: [...document.querySelectorAll('[data-testid="answer"]')].map(
-      function readAnswer(answer) {
-        const words = findPart(answer, '[data-testid="answer-words"]')
-
-        return {
-          title: findPart(answer, '[data-testid="answer-title"]').textContent,
-          pieces: [...words.children].map(function readPiece(piece) {
-            return {
-              words: piece.textContent,
-              address: piece.getAttribute('href') ?? '',
-            }
-          }),
-          code: answer.querySelector('[data-testid="code"]')?.textContent ?? '',
-        }
-      },
-    ),
+    // The browser gets this function alone, so it can't use the ids of the app.
+    answers: readAnswers('answers'),
+    questions: readAnswers('questions'),
     settings: [...settings].map(function readSetting(element) {
       if (element.getAttribute('data-testid') == 'part') {
         return { partName: element.textContent }
@@ -189,34 +198,6 @@ function writeInstallStep(component: ComponentPage) {
   ]
 }
 
-function writeAnswerPiece({ words, address }: AnswerPiece) {
-  if (address == '') {
-    return words
-  }
-
-  const fullAddress = new URL(address, siteUrl)
-
-  return `[${words}](${fullAddress})`
-}
-
-function writeAnswer({ title, pieces, code }: Answer) {
-  const paragraphs = [`### ${title}`, pieces.map(writeAnswerPiece).join('')]
-
-  if (code != '') {
-    paragraphs.push(writeCode(code, 'tsx'))
-  }
-
-  return paragraphs.join('\n\n')
-}
-
-function writeAnswers({ answers }: ComponentPage) {
-  if (answers.length == 0) {
-    return []
-  }
-
-  return [`## ${en.sectionAnswers}`, ...answers.map(writeAnswer)]
-}
-
 function writeComponentText(component: ComponentPage, fileName: string) {
   const settings = component.settings.map(writeSetting).join('\n')
 
@@ -231,9 +212,10 @@ function writeComponentText(component: ComponentPage, fileName: string) {
     ...writeInstallStep(component),
     `## ${en.referenceCode}`,
     writeCode(component.sample, 'tsx'),
-    ...writeAnswers(component),
+    ...writeAnswerSection(en.sectionAnswers, component.answers),
     `## ${en.referenceApi}`,
     settings.trim(),
+    ...writeAnswerSection(en.sectionQuestions, component.questions),
   ]
 
   return `${paragraphs.join('\n\n')}\n`
