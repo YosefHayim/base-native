@@ -52,6 +52,11 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         <script>{keepPressesEarly}</script>
         {headNodes}
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
+        {/* Browsers hold on to a tab icon for a long time. A new drawing gets a
+            new address, so raise the number or rename the file. */}
+        <link href="/favicon.ico?v=2" rel="icon" sizes="32x32" />
+        <link href="/tab-icon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
         <style id="tm-design">{createPageStyleSheet()}</style>
         <link
           as="font"
