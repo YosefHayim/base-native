@@ -54,7 +54,7 @@
     {
       "question": "How do I save the value only when the finger lets go?",
       "answer": "There is no event for letting go. `onValueChange` runs for every new value during the drag, so show each value at once and save after a short pause.",
-      "code": "export function VolumeSlider({ save }: { save: (volume: number) => void }) {\n  const [thumbs, setThumbs] = useState<readonly number[]>([40])\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)\n\n  function change(next: readonly number[]) {\n    setThumbs(next)\n    clearTimeout(timer.current)\n    timer.current = setTimeout(() => save(next[0] ?? 0), 400)\n  }\n\n  return <Slider label=\"Volume\" onValueChange={change} value={thumbs} />\n}",
+      "code": "import { useRef, useState } from 'react'\nimport { Slider } from 'touchmade/slider'\n\nexport function VolumeSlider({ save }: { save: (volume: number) => void }) {\n  const [thumbs, setThumbs] = useState<readonly number[]>([40])\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)\n\n  function change(next: readonly number[]) {\n    setThumbs(next)\n    clearTimeout(timer.current)\n    timer.current = setTimeout(() => save(next[0] ?? 0), 400)\n  }\n\n  return <Slider label=\"Volume\" onValueChange={change} value={thumbs} />\n}",
       "source": "https://github.com/callstack/react-native-slider/issues/145"
     },
     {

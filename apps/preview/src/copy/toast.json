@@ -94,7 +94,7 @@
   "askedQuestions": [
     {
       "question": "Can I show several toasts at the same time?",
-      "answer": "Yes. Every call to `toast()` adds one, and they lie in a pile with the newest in front and at most three to be seen. To change a toast in place of adding one, call `toast()` again with the same `id`.",
+      "answer": "Yes. Every call to `toast()` adds one more, and the earlier ones stay until their time is up. To change a toast in place of adding one, call `toast()` again with the same `id`.",
       "source": "https://github.com/calintamas/react-native-toast-message/issues/104"
     },
     {

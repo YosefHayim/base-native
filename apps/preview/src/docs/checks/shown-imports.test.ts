@@ -19,17 +19,31 @@ function listImportedNames(text: string) {
   })
 }
 
-// "./icons/*" stands for one file for each icon, so an icon has to have its file.
-function isPublishedIcon(path: string) {
-  if (path.startsWith('./icons/') == false) {
-    return false
-  }
+const kitFolder = '../../packages/ui'
 
-  const iconName = path.replace('./icons/', '')
-  const iconFile = kit.exports['./icons/*'].replace('*', iconName)
+// One line of the package, such as "./moving-icons/*", stands for many files.
+// There "./moving-icons/bell" exists only when the file of the bell does.
+const linesForManyFiles = [
+  { start: './icons/', files: kit.exports['./icons/*'] },
+  { start: './moving-icons/', files: kit.exports['./moving-icons/*'] },
+]
 
-  return ts.sys.fileExists(`../../packages/ui/${iconFile}`)
+function isOneOfManyFiles(path: string) {
+  return linesForManyFiles.some(function hasTheFile({ start, files }) {
+    if (path.startsWith(start) == false) {
+      return false
+    }
+
+    const file = files.replace('*', path.replace(start, ''))
+
+    return ts.sys.fileExists(`${kitFolder}/${file}`)
+  })
 }
+
+test('one line for many files lets through only what is there', function knowsTheIcons() {
+  expect(isOneOfManyFiles('./moving-icons/bell')).toBe(true)
+  expect(isOneOfManyFiles('./moving-icons/unicorn')).toBe(false)
+})
 
 test('every import that a page shows exists in the package', function findsMissingImports() {
   const publishedPaths = Object.keys(kit.exports)
@@ -44,9 +58,7 @@ test('every import that a page shows exists in the package', function findsMissi
   })
 
   const missingImports = shownImports.filter(function isMissing({ path }) {
-    return (
-      publishedPaths.includes(path) == false && isPublishedIcon(path) == false
-    )
+    return publishedPaths.includes(path) == false && !isOneOfManyFiles(path)
   })
 
   expect(shownImports.length).toBeGreaterThan(0)

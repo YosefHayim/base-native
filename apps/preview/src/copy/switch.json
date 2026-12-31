@@ -14,7 +14,7 @@
     {
       "question": "How do I change the on and off colors?",
       "answer": "For every control in the app, set `chosenControl` for on and `emptyControl` for off in `createDesign`, and pass that design to `DesignProvider`. For the switch alone, change `trackOn`, `track` and `thumb` in your copy of switch.tsx, because there is no color prop.",
-      "code": "const design = createDesign({\n  light: { chosenControl: '#2e8b57', emptyControl: '#87878c' },\n  dark: { chosenControl: '#4fbf83', emptyControl: '#74747d' },\n})",
+      "code": "import { createDesign } from 'touchmade/design'\n\nconst design = createDesign({\n  light: { chosenControl: '#2e8b57', emptyControl: '#87878c' },\n  dark: { chosenControl: '#4fbf83', emptyControl: '#74747d' },\n})",
       "source": "https://github.com/react/react-native/issues/23570"
     },
     {

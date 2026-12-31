@@ -79,7 +79,7 @@
     {
       "question": "How do I add a flash or light button?",
       "answer": "There is none built in. Put your own button inside `CameraCapture`, after your camera view, and switch `enableTorch` of `expo-camera` with it. Keep it out of the top right corner, where the grid button always stands.",
-      "code": "export function Camera() {\n  const [isLit, setIsLit] = useState(false)\n\n  return (\n    <CameraCapture holdToFilm={false}>\n      <CameraView enableTorch={isLit} style={StyleSheet.absoluteFill} />\n      <Pressable accessibilityRole=\"button\" onPress={() => setIsLit(!isLit)} style={{ margin: 16 }}>\n        <Text style={{ color: 'white' }}>Light</Text>\n      </Pressable>\n    </CameraCapture>\n  )\n}",
+      "code": "import { CameraView } from 'expo-camera'\nimport { useState } from 'react'\nimport { Pressable, StyleSheet, Text } from 'react-native'\nimport { CameraCapture } from 'touchmade/camera-capture'\n\nexport function Camera() {\n  const [isLit, setIsLit] = useState(false)\n\n  return (\n    <CameraCapture holdToFilm={false}>\n      <CameraView enableTorch={isLit} style={StyleSheet.absoluteFill} />\n      <Pressable accessibilityRole=\"button\" onPress={() => setIsLit(!isLit)} style={{ alignSelf: 'flex-start', margin: 16 }}>\n        <Text style={{ color: 'white' }}>Light</Text>\n      </Pressable>\n    </CameraCapture>\n  )\n}",
       "source": "https://github.com/margelo/react-native-vision-camera/issues/2846"
     }
   ],

@@ -19,9 +19,9 @@ declare global {
   const ScrollView: typeof import('react-native').ScrollView
   const View: typeof import('react-native').View
 
-  const createDesign: typeof import('touchmade').createDesign
-  const createLanguage: typeof import('touchmade').createLanguage
-  const DesignProvider: typeof import('touchmade').DesignProvider
+  const createDesign: typeof import('touchmade/design').createDesign
+  const createLanguage: typeof import('touchmade/language').createLanguage
+  const DesignProvider: typeof import('touchmade/design-provider').DesignProvider
 
   const AlertDialog: typeof import('touchmade/alert-dialog').AlertDialog
   const AlertDialogAction: typeof import('touchmade/alert-dialog').AlertDialogAction
@@ -56,14 +56,11 @@ declare global {
   const toast: typeof import('touchmade/toast').toast
   const Toaster: typeof import('touchmade/toast').Toaster
 
-  // From expo-camera, which the website doesn't install.
-  const CameraView: (props: { enableTorch: boolean; style: object }) => null
-
   // The reader's own values.
   const cards: import('react').ReactElement[]
   const cities: string[]
   const deleteFile: () => Promise<void>
-  const design: ReturnType<typeof import('touchmade').createDesign>
+  const design: ReturnType<typeof import('touchmade/design').createDesign>
   const guests: number
   const isOpen: boolean
   const renderVisit: () => import('react').ReactElement
@@ -81,6 +78,13 @@ declare global {
 }
 
 export {}
+`
+
+// The website doesn't install expo-camera, so its camera is described here.
+const EXPO_CAMERA = `
+declare module 'expo-camera' {
+  export function CameraView(props: { enableTorch: boolean; style: object }): null
+}
 `
 
 const asked = listAskedComponents()
@@ -107,7 +111,12 @@ function writeSampleFile(code: string) {
 
 function everySampleCompiles() {
   const folder = `${appFolder}/src/docs/answers`
-  const files = new Map([[`${folder}/what-an-app-has.d.ts`, WHAT_AN_APP_HAS]])
+  // Not ".d.ts": TypeScript skips those, and a wrong path in the list would pass.
+  const files = new Map([
+    [`${folder}/what-an-app-has.ts`, WHAT_AN_APP_HAS],
+    // ".d.ts", so that TypeScript takes it as the description of a package.
+    [`${folder}/expo-camera.d.ts`, EXPO_CAMERA],
+  ])
 
   for (const { name, questions } of asked) {
     for (const [position, { code }] of questions.entries()) {

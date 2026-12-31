@@ -34,7 +34,7 @@
     {
       "question": "How do I show it in another language, with Monday as the first day?",
       "answer": "Make a language with `createLanguage` and pass it to `DesignProvider`, and the month and day names follow its `locale`. Set `weekStartsOn` too, because without it the week starts on Sunday, also in German. Words such as Today you translate under `words`.",
-      "code": "const german = createLanguage({\n  locale: 'de-DE',\n  weekStartsOn: 'monday',\n  words: { shared: { today: 'Heute' } },\n})\n\nreturn (\n  <DesignProvider design={design} language={german}>\n    <Calendar showToday />\n  </DesignProvider>\n)",
+      "code": "import { Calendar } from 'touchmade/calendar'\nimport { DesignProvider } from 'touchmade/design-provider'\nimport { createLanguage } from 'touchmade/language'\n\nconst german = createLanguage({\n  locale: 'de-DE',\n  weekStartsOn: 'monday',\n  words: { shared: { today: 'Heute' } },\n})\n\nreturn (\n  <DesignProvider design={design} language={german}>\n    <Calendar showToday />\n  </DesignProvider>\n)",
       "source": "https://github.com/wix/react-native-calendars/issues/169"
     },
     {
