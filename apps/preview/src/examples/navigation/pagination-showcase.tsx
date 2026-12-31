@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { PaginationNumbered } from 'touchmade/pagination'
 
 import copy from '@/copy/pagination.json'
 import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
 import { docsColors } from '@/docs/theme/docs-colors'
+import { useWidthOfWindow } from '@/docs/window/width-of-window'
 
 interface Order {
   name: string
@@ -23,11 +24,11 @@ export function PaginationShowcase() {
     firstPosition + ORDERS_PER_PAGE,
   )
 
-  const viewport = useWindowDimensions()
+  const windowWidth = useWidthOfWindow()
   let pagerLook = styles.pager
 
   // Narrow screens show arrows only, which sit less far in than the words.
-  if (viewport.width < 480) {
+  if (windowWidth < 480) {
     pagerLook = styles.pagerNarrow
   }
 

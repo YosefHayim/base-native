@@ -9,10 +9,16 @@ const phone = { width: 390, height: 844 }
 
 // Before each page loaded only its own parts, this was 2,588 KB for all of them.
 const MOST_KILOBYTES_OF_SCRIPTS = 590
+// It was 524 KB while it brought all logos and illustrations before it answered.
+const MOST_KILOBYTES_OF_FRONT_PAGE = 470
 // The phone at the top of a screen page is a small app of up to 12 screens, and
-// it can be used at once. The design page shows a whole studio at work.
+// it can be used at once.
 const MOST_KILOBYTES_WITH_AN_APP = 790
 const SCREEN_PAGE_ENDING = '-screen'
+// The styles of all pages together were 25 KB, in every page.
+const MOST_KILOBYTES_OF_STYLES = 15
+
+const STYLES_START = '<style id="react-native-stylesheet">'
 
 const SCRIPT_START = '<script defer="" src="'
 const SCRIPT_FOLDER = '/_expo/static/js/web/'
@@ -74,6 +80,19 @@ async function measurePage(path: string) {
   return { kilobytes, scriptCount: addresses.length }
 }
 
+async function measureStyles(path: string) {
+  const page = await readFile(`${builtFolder}/${path}.html`, 'utf8')
+  const [, pageFromStyles] = page.split(STYLES_START)
+
+  if (pageFromStyles == undefined) {
+    throw new Error(`The page ${path} has no styles`)
+  }
+
+  const [styles = ''] = pageFromStyles.split('</style>')
+
+  return gzipSync(styles).length / 1024
+}
+
 function pickLimit(componentName: string) {
   if (componentName.endsWith(SCREEN_PAGE_ENDING)) {
     return MOST_KILOBYTES_WITH_AN_APP
@@ -127,6 +146,20 @@ function countAwakeCardPictures() {
   }).length
 }
 
+// Runs in the page. The size and the color of a text come from its styles.
+function listPlacesOfTexts() {
+  const texts = document.querySelectorAll<HTMLElement>(
+    '#docs-scroller #component-page :is(h1, h2, h3)',
+  )
+
+  return [...texts].map(function writePlace(text) {
+    const { x, width, height } = text.getBoundingClientRect()
+    const { color, fontSize } = getComputedStyle(text)
+
+    return [text.textContent, x, width, height, color, fontSize].join(' | ')
+  })
+}
+
 function describePageWeight() {
   beforeAll(openSite)
   afterAll(closeSite)
@@ -151,13 +184,13 @@ function describePageWeight() {
   }, 60000)
 
   test.each([
-    ['index', MOST_KILOBYTES_OF_SCRIPTS],
+    ['index', MOST_KILOBYTES_OF_FRONT_PAGE],
     ['components', MOST_KILOBYTES_OF_SCRIPTS],
     ['why', MOST_KILOBYTES_OF_SCRIPTS],
     ['pricing', MOST_KILOBYTES_OF_SCRIPTS],
     ['compare', MOST_KILOBYTES_OF_SCRIPTS],
     ['getting-started', MOST_KILOBYTES_OF_SCRIPTS],
-    ['design', MOST_KILOBYTES_WITH_AN_APP],
+    ['design', MOST_KILOBYTES_OF_SCRIPTS],
   ])(
     'the page %s stays below its limit of %i KB too',
     async function staysLight(path, limit) {
@@ -167,6 +200,48 @@ function describePageWeight() {
       expect(kilobytes).toBeLessThan(limit)
     },
   )
+
+  test('a page brings the styles of what it shows, not those of all pages', async function bringsOwnStyles() {
+    const heavyPages: string[] = []
+
+    for (const componentName of componentNames) {
+      const kilobytes = await measureStyles(`components/${componentName}`)
+
+      if (kilobytes > MOST_KILOBYTES_OF_STYLES) {
+        heavyPages.push(`${componentName}: ${Math.round(kilobytes)} KB`)
+      }
+    }
+
+    expect(heavyPages).toEqual([])
+  }, 60000)
+
+  // The next page needs styles that the first one came without.
+  test('a page looks the same when somebody opens it from another one', async function looksTheSame() {
+    const { page } = await openPage('/components/slider')
+    const placesOnItsOwn = await page.evaluate(listPlacesOfTexts)
+
+    await page.goto(`${site.address}/components/button`)
+    await page.locator('#touchmade-cursors').waitFor({ state: 'attached' })
+    await page.evaluate(function pressLink() {
+      const link = document.querySelector<HTMLAnchorElement>(
+        'a[href="/components/slider"]',
+      )
+
+      if (link == null) {
+        throw new Error('The page has no link to the slider')
+      }
+
+      link.click()
+    })
+
+    expect(placesOnItsOwn.length).toBeGreaterThan(5)
+    await expect
+      .poll(function listPlaces() {
+        return page.evaluate(listPlacesOfTexts)
+      })
+      .toEqual(placesOnItsOwn)
+    await page.close()
+  }, 30000)
 
   test.each(['button', 'cart-screen', 'theme-toggle', 'data-table'])(
     'the page of %s loads no script of another component',

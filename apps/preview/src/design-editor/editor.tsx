@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
@@ -8,14 +8,15 @@ import { KitView } from '@/app-kit/kit-view'
 import kitCopy from '@/copy/app-kit.json'
 import copy from '@/copy/design-editor.json'
 import { CodeBox } from '@/docs/component-page/code-box'
+import { waitUntilIdle } from '@/docs/window/wait-until-idle'
+import { WakingPart } from '@/docs/window/waking-part'
 
 import { writeDesignCode } from './code'
 import { EveryWord } from './every-word'
+import { lateViews } from './late-views'
 import { type DesignSettings, findAdjustedBrand } from './settings'
-import { SettingsBoard } from './settings-board'
 import { SettingsDock } from './settings-dock'
 import { SettingsPanel } from './settings-panel'
-import { SettingsWall } from './settings-wall'
 import { StickyBox } from './sticky-box'
 import { TextTabs } from './text-tabs'
 
@@ -46,6 +47,14 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
       setBoardOpened(true)
     }
   }
+
+  // Once the page rests, so that a tab usually opens at once.
+  useEffect(function loadOtherViews() {
+    return waitUntilIdle(function loadBoth() {
+      lateViews.loadAhead('board')
+      lateViews.loadAhead('wall')
+    })
+  }, [])
 
   const viewport = useWindowDimensions()
   const hasSidePanel = viewport.width >= narrowestWindowWithSidePanel
@@ -90,11 +99,23 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
 
         {wasBoardOpened && (
           <View style={shownView != 'controls' && styles.hidden}>
-            <SettingsBoard settings={settings} />
+            <WakingPart
+              name="board"
+              partProps={{ settings }}
+              parts={lateViews}
+              placeId="design-board"
+            />
           </View>
         )}
 
-        {shownView == 'wall' && <SettingsWall settings={settings} />}
+        {shownView == 'wall' && (
+          <WakingPart
+            name="wall"
+            partProps={{ settings }}
+            parts={lateViews}
+            placeId="design-wall"
+          />
+        )}
 
         {shownView == 'code' && (
           <View style={styles.code}>

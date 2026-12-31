@@ -1,19 +1,20 @@
-import { lazy, type PointerEvent, Suspense, useState } from 'react'
+import { lazy, type PointerEvent, Suspense, useEffect, useState } from 'react'
 import { Button } from 'touchmade/button'
 import { ConfirmSlider } from 'touchmade/confirm-slider'
 import type { Corners } from 'touchmade/design'
 import { Dial } from 'touchmade/dial'
 import { Liquid } from 'touchmade/press-movements/liquid'
-import { SuccessScreen } from 'touchmade/success-screen'
 import { Switch } from 'touchmade/switch'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import { PhoneStage } from '@/docs/stages/phone-stage'
+import { waitUntilIdle } from '@/docs/window/wait-until-idle'
+import { WakingPart } from '@/docs/window/waking-part'
 
 import { writeHueColor } from './brand-hue'
 import { FeelKeyRules, feelKeys } from './feel-keys'
-import { SignInTry } from './sign-in-try'
+import { firstScreens } from './late-sections'
 import { useFirstSweep } from './use-first-sweep'
 import { usePulse } from './use-pulse'
 import words from './words.json'
@@ -25,6 +26,15 @@ const CallTry = lazy(async function loadCall() {
 
   return { default: part.CallTry }
 })
+
+// Only seen after somebody pays, and it brings every illustration of the kit.
+async function loadSuccessScreen() {
+  const part = await import('touchmade/success-screen')
+
+  return { default: part.SuccessScreen }
+}
+
+const SuccessScreen = lazy(loadSuccessScreen)
 
 // How far the phone turns towards the pointer, in degrees from side to side.
 const TILT_DEGREES = 10
@@ -55,6 +65,13 @@ export function Bench({ look, onLookChange }: BenchProps) {
     restingHue: FIRST_HUE,
     onHueChange: wearHue,
   })
+
+  // Once the page rests, so the phone isn't empty when somebody pays.
+  useEffect(function loadPaidScreen() {
+    return waitUntilIdle(function loadAhead() {
+      loadSuccessScreen().catch(function leaveToTheScreen() {})
+    })
+  }, [])
 
   const chosenFeel = feelKeys.find(function isChosen({ name }) {
     return name == feelName
@@ -207,7 +224,12 @@ export function Bench({ look, onLookChange }: BenchProps) {
             width={240}
           >
             {isPaid == false && screen == 'signIn' && (
-              <SignInTry movement={movement} />
+              <WakingPart
+                name="signIn"
+                partProps={{ movement }}
+                parts={firstScreens}
+                placeId="front-sign-in"
+              />
             )}
             {isPaid == false && screen == 'call' && (
               <Suspense fallback={null}>
@@ -215,11 +237,13 @@ export function Bench({ look, onLookChange }: BenchProps) {
               </Suspense>
             )}
             {isPaid && (
-              <SuccessScreen
-                line={bench.paidLine}
-                onDone={showSignIn}
-                title={bench.paidTitle}
-              />
+              <Suspense fallback={null}>
+                <SuccessScreen
+                  line={bench.paidLine}
+                  onDone={showSignIn}
+                  title={bench.paidTitle}
+                />
+              </Suspense>
             )}
           </PhoneStage>
         </div>
