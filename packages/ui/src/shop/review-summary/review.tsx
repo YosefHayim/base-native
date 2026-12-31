@@ -29,7 +29,7 @@ interface HelpfulReviewProps {
   review: Review
   // The word somebody filters by. It is marked in the text.
   search: string
-  color: string
+  color: string | undefined
   spokenStars: string
   helpfulLine: string | null
   writeDate: (date: string) => string

@@ -6,27 +6,37 @@ import { useDesign } from '../../design/design-provider'
 
 interface StarGlyphProps {
   color: string
+  edgeColor?: string
   side: number
 }
 
-interface RatingStarProps {
+export interface RatingStarProps {
   color: string
+  // 'none' for a star without an edge.
+  edgeColor: string
   // From 0, empty, to 1, full.
   fill: number
   side: number
   isRightToLeft: boolean
 }
 
-function StarGlyph({ color, side }: StarGlyphProps) {
+function StarGlyph({ color, edgeColor = 'none', side }: StarGlyphProps) {
   return (
     <Svg height={side} viewBox={STAR_VIEW_BOX} width={side}>
-      <Path d={STAR_PATH} fill={color} />
+      <Path
+        d={STAR_PATH}
+        fill={color}
+        stroke={edgeColor}
+        strokeLinejoin="round"
+        strokeWidth={EDGE_WIDTH}
+      />
     </Svg>
   )
 }
 
 export function RatingStar({
   color,
+  edgeColor,
   fill,
   side,
   isRightToLeft,
@@ -39,7 +49,7 @@ export function RatingStar({
   }
 
   if (fill == 1) {
-    return <StarGlyph color={color} side={side} />
+    return <StarGlyph color={color} edgeColor={edgeColor} side={side} />
   }
 
   const clipId = `star-${rawClipId}`.replaceAll(':', '')
@@ -65,7 +75,13 @@ export function RatingStar({
             </ClipPath>
           </Defs>
           <G clipPath={`url(#${clipId})`}>
-            <Path d={STAR_PATH} fill={color} />
+            <Path
+              d={STAR_PATH}
+              fill={color}
+              stroke={edgeColor}
+              strokeLinejoin="round"
+              strokeWidth={EDGE_WIDTH}
+            />
           </G>
         </Svg>
       </View>
@@ -74,6 +90,7 @@ export function RatingStar({
 }
 
 const STAR_VIEW_BOX_SIDE = 20
+const EDGE_WIDTH = 1
 const STAR_VIEW_BOX = `0 0 ${STAR_VIEW_BOX_SIDE} ${STAR_VIEW_BOX_SIDE}`
 
 const STAR_PATH =

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { ReviewSummary } from 'touchmade/review-summary'
 
 import copy from '@/copy/review-summary.json'
 import { ReviewSummaryExamples } from '@/examples/shop/review-summary-examples'
@@ -109,6 +110,26 @@ export const ByStars: Story = { play: filterByStars }
 export const ScreenReader: Story = { play: readsWithoutTheColors }
 
 export const EveryState: Story = { render: showPreview, play: staysHonest }
+
+function showWithoutAColor() {
+  return <ReviewSummary counts={copy.fewCounts} />
+}
+
+// In a shop they stand above reviews with stars, and those are gold.
+export const StarsAreGoldInEveryBarToo: Story = {
+  render: showWithoutAColor,
+  async play({ canvasElement }) {
+    const starsBesideBars = canvasElement.querySelectorAll(
+      '[role=button] path[fill="#ffc61a"]',
+    )
+    const averageStars = canvasElement.querySelectorAll(
+      '[role=img] path[fill="#ffc61a"]',
+    )
+
+    await expect(starsBesideBars).toHaveLength(5)
+    await expect(averageStars.length).toBeGreaterThan(0)
+  },
+}
 
 export const NarrowPhone: Story = {
   render: showOnANarrowPhone,

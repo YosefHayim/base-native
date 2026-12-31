@@ -27,7 +27,7 @@ export interface RatingStarsProps {
   label?: string
   words?: SomeWords<RatingStarsWords>
   disabled?: boolean
-  color?: string
+  color?: string | undefined
   size?: RatingSize
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -35,6 +35,7 @@ export interface RatingStarsProps {
 
 interface RatingStarsBoxProps extends Omit<RatingStarsProps, 'size'> {
   color: string
+  edgeColor: string
   starSide: number
   inputGap: number
   rowStyle: StyleProp<ViewStyle>
@@ -50,6 +51,7 @@ export function RatingStarsBox({
   words: passedWords,
   disabled = false,
   color,
+  edgeColor,
   style,
   entrance,
   starSide,
@@ -71,6 +73,7 @@ export function RatingStarsBox({
           color={color}
           describeValue={words.starsGiven}
           disabled={disabled}
+          edgeColor={edgeColor}
           isRightToLeft={isRightToLeft}
           label={words.rating}
           rating={keepRatingInRange(rating)}
@@ -91,6 +94,7 @@ export function RatingStarsBox({
           return (
             <RatingStar
               color={color}
+              edgeColor={edgeColor}
               fill={readStarFill(rating, starIndex)}
               isRightToLeft={isRightToLeft}
               key={starIndex}

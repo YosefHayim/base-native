@@ -9,7 +9,7 @@
   "description": "A one-time code field split into slots.",
   "fieldLabel": "One-time code",
   "codeTitle": "Code",
-  "codeNote": "maxLength sets the slots. Letters and digits both fill a slot. invalid and success recolor every slot border. required marks the field. disabled blocks typing.",
+  "codeNote": "maxLength sets the slots. Letters and digits both fill a slot. success runs a green light through the slots and ends in a check. invalid shakes them once and shows a cross. required marks the field. disabled blocks typing.",
   "defaultName": "Default",
   "defaultApi": "maxLength",
   "disabledName": "Disabled",
