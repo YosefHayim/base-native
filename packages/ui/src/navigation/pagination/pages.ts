@@ -37,6 +37,7 @@ export function usePages({
     currentLabel,
     onPickPage: pickPage,
     pageLabels,
+    // The three dots stand for pages without a button, such as 4 to 9.
     hasHiddenPages: showBreak,
   })
 

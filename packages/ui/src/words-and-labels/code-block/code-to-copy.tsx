@@ -37,12 +37,13 @@ export function useCodeToCopy(): string {
   return useContext(SharedCode).code
 }
 
+// The copy button stands beside the lines, so it can't read them itself.
 export function useRememberedCode(lines: ReactNode) {
   const { rememberCode } = useContext(SharedCode)
   const code = readCodeText(lines)
 
   useEffect(
-    function tellBlock() {
+    function rememberCodeForCopyButton() {
       rememberCode(code)
     },
     [code, rememberCode],

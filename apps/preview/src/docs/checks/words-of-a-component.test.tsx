@@ -24,11 +24,11 @@ const hebrew = createLanguage({
     shared: {
       close: 'סגירה',
       copy: 'העתקה',
-      next: 'הבא',
-      previous: 'הקודם',
       tryAgain: 'לנסות שוב',
     },
     pagination: {
+      next: 'הבא',
+      previous: 'הקודם',
       pageOfPages(page, lastPage) {
         return `עמוד ${page} מתוך ${lastPage}`
       },
