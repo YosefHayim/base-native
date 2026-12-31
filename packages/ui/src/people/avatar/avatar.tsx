@@ -7,6 +7,9 @@ import {
   useDesign,
   useStyles,
 } from '../../design/touchmade'
+import type { AvatarSize } from '../people-look'
+import { markPlans } from '../plan-mark/plan-mark'
+import { AvatarPlan, AvatarPlanBehind, AvatarPresence } from './marks'
 import {
   AvatarCircle,
   type AvatarImageProps,
@@ -14,14 +17,12 @@ import {
   AvatarOverlapped,
   AvatarPerson,
   AvatarPhoto,
-  AvatarPresence,
   type AvatarProps,
   useAvatarSize,
 } from './parts'
-import type { AvatarSize } from './size'
 
 export type { DrawnPerson } from '../people-description'
-export type { PeopleLook } from '../people-look'
+export type { PeopleLook, PlanLook, PlanState } from '../people-look'
 export type { Presence } from '../presence-mark'
 export type { AvatarDrawingFamily } from './drawing'
 
@@ -48,11 +49,19 @@ interface AvatarGroupCountProps {
 export function Avatar({ children, size = 'md', ...settings }: AvatarProps) {
   const styles = useStyles(createStyles)
   const design = useDesign()
+  const avatarSide = pickAvatarSize(size, design)
   const sizeStyles = {
     sm: styles.sizeSmall,
     md: styles.sizeDefault,
     lg: styles.sizeLarge,
     xl: styles.sizeExtraLarge,
+  }
+  const planPlace = {
+    avatarSide,
+    haloWidth: design.switchInset,
+    // For createDesign({ plans }) without a look. If your app uses another
+    // one, import that here, and the small mark leaves your app.
+    usualLook: markPlans,
   }
 
   return (
@@ -61,17 +70,17 @@ export function Avatar({ children, size = 'md', ...settings }: AvatarProps) {
       size={size}
       sizeStyle={[styles.avatar, sizeStyles[size]]}
     >
+      <AvatarPlanBehind {...planPlace} />
       {/* At the bottom, so a photo or letters cover the drawing. */}
-      <AvatarPerson
-        style={styles.drawing}
-        pixels={pickAvatarSize(size, design)}
-      />
+      <AvatarPerson style={styles.drawing} pixels={avatarSide} />
       {children}
       <View style={styles.ring} />
+      <AvatarPlan {...planPlace} />
       <AvatarPresence
+        avatarSide={avatarSide}
         ringWidth={design.switchInset}
         side={readPresenceSide(size)}
-        style={[styles.presence, readPresencePlace(size, design)]}
+        style={styles.presence}
       />
     </AvatarCircle>
   )
@@ -180,17 +189,6 @@ function readPresenceSide(size: AvatarSize): number {
     case 'xl':
       return 16
   }
-}
-
-// The middle of the mark lies on the edge of the circle, halfway between its
-// lowest point and its side.
-function readPresencePlace(size: AvatarSize, design: Design): ViewStyle {
-  const avatarRadius = pickAvatarSize(size, design) / 2
-  const edgeFromCorner = avatarRadius * (1 - Math.SQRT1_2)
-  const markRadius = readPresenceSide(size) / 2 + design.switchInset
-  const place = edgeFromCorner - markRadius
-
-  return { bottom: place, end: place }
 }
 
 const IMAGE_LAYER = 1

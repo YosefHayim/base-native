@@ -1,15 +1,10 @@
 // How an avatar works. How it looks is in avatar.tsx.
-import {
-  Children,
-  createContext,
-  type ReactNode,
-  useContext,
-  useState,
-} from 'react'
+import { Children, type ReactNode, useContext, useState } from 'react'
 import {
   Image,
   type ImageSourcePropType,
   type ImageStyle,
+  Platform,
   type StyleProp,
   type TextStyle,
   View,
@@ -20,12 +15,18 @@ import { useDesign } from '../../design/design-provider'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../../words-and-labels/text/text'
 import type { DrawnPerson } from '../people-description'
-import type { PeopleLook } from '../people-look'
-import { type Presence, PresenceMark, usePresenceWords } from '../presence-mark'
+import type { AvatarSize, PeopleLook } from '../people-look'
+import { type Presence, usePresenceWords } from '../presence-mark'
 import { AvatarDrawing, type AvatarDrawingFamily } from './drawing'
-import { type AvatarSize, SharedAvatarSize } from './size'
+import { SharedAvatarShown } from './shown'
+import {
+  type AvatarPlanSettings,
+  SharedIsInGroup,
+  useShownPlan,
+} from './shown-plan'
+import { SharedAvatarSize } from './size'
 
-export interface AvatarProps {
+export interface AvatarProps extends AvatarPlanSettings {
   name?: string
   drawing?: AvatarDrawingFamily
   // How they look, such as the hair they chose. A name only gives a neutral face.
@@ -60,27 +61,6 @@ interface AvatarCircleProps extends AvatarProps {
   sizeStyle: StyleProp<ViewStyle>
 }
 
-interface AvatarShown {
-  name: string | undefined
-  drawing: AvatarDrawingFamily
-  person: Partial<DrawnPerson> | undefined
-  people: PeopleLook | undefined
-  blinks: boolean
-  presence: Presence | undefined
-  // What the mark says by itself, when there is no name to say it after.
-  markLabel: string | undefined
-}
-
-const SharedAvatarShown = createContext<AvatarShown>({
-  name: undefined,
-  drawing: 'people',
-  person: undefined,
-  people: undefined,
-  blinks: true,
-  presence: undefined,
-  markLabel: undefined,
-})
-
 export function AvatarCircle({
   name,
   drawing = 'people',
@@ -94,8 +74,10 @@ export function AvatarCircle({
   presence,
   presenceLabel,
   entrance,
+  ...planSettings
 }: AvatarCircleProps) {
   const design = useDesign()
+  const shownPlan = useShownPlan(planSettings)
   const presenceWords = usePresenceWords()
   const chosenEntrance = entrance ?? design.motion.entrance
   let avatarRole: 'img' | undefined
@@ -111,8 +93,12 @@ export function AvatarCircle({
     markLabel = presenceLabel ?? presenceWords[presence]
   }
 
+  if (name != null && shownPlan != null) {
+    spokenName = `${name}, ${shownPlan.spokenPlan}`
+  }
+
   if (name != null && markLabel != null) {
-    spokenName = `${name}, ${markLabel}`
+    spokenName = `${spokenName}, ${markLabel}`
     markLabel = undefined
   }
 
@@ -124,13 +110,19 @@ export function AvatarCircle({
     blinks,
     presence,
     markLabel,
+    shownPlan,
   }
+
+  // VoiceOver skips a picture that is no stop of its own. Android finds it by its
+  // name, and as a stop it would be read again in a row that can be pressed.
+  const isOwnStop = Platform.OS == 'ios' && name != null
 
   return (
     <SharedAvatarSize value={size}>
       <SharedAvatarShown value={shown}>
         <Entrance preset={chosenEntrance ?? 'none'} style={sizeStyle}>
           <View
+            accessible={isOwnStop}
             aria-label={spokenName}
             role={avatarRole}
             style={[sizeStyle, style]}
@@ -175,34 +167,6 @@ export function AvatarPerson({
         size={pixels}
       />
     </View>
-  )
-}
-
-interface AvatarPresenceProps {
-  ringWidth: number
-  side: number
-  style: StyleProp<ViewStyle>
-}
-
-export function AvatarPresence({
-  ringWidth,
-  side,
-  style,
-}: AvatarPresenceProps) {
-  const { presence, markLabel } = useContext(SharedAvatarShown)
-
-  if (presence == null) {
-    return null
-  }
-
-  return (
-    <PresenceMark
-      label={markLabel}
-      presence={presence}
-      ringWidth={ringWidth}
-      side={side}
-      style={style}
-    />
   )
 }
 
@@ -272,11 +236,15 @@ export function AvatarOverlapped({
   children: ReactNode
   overlapStyle: StyleProp<ViewStyle>
 }) {
-  return Children.map(children, function shiftLaterAvatar(child, index) {
-    if (index == 0) {
-      return child
-    }
+  return (
+    <SharedIsInGroup value={true}>
+      {Children.map(children, function shiftLaterAvatar(child, index) {
+        if (index == 0) {
+          return child
+        }
 
-    return <View style={overlapStyle}>{child}</View>
-  })
+        return <View style={overlapStyle}>{child}</View>
+      })}
+    </SharedIsInGroup>
+  )
 }

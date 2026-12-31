@@ -3745,11 +3745,6 @@
       "count": 1
     }
   },
-  "packages/ui/src/people/avatar/parts.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
   "packages/ui/src/people/avatar/signals.tsx": {
     "max-lines": {
       "count": 1

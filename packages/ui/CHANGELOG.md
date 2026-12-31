@@ -23,6 +23,8 @@
 - `TooltipTrigger` and `ContextMenuTrigger` take `asChild`, to go around a button or a row without a button of their own.
 - `style` on `Tooltip` now styles the box around the trigger. Style the bubble on `TooltipContent`.
 - `AvatarImage` shows a photo of the app too: `src={require('./maya.webp')}`.
+- `Avatar` shows that a person pays: `plan="Pro"`. Choose the look once, with `createDesign({ plans: { look: eclipsePlans, names: ['Plus', 'Pro'] } })`: a small mark, a ring, a label, `plan-bezel`, `plan-eclipse` or `plan-banknote`. Your app only gets the looks that it imports, and the mark. A trial, a failed payment and an ended plan show only with `ownPicture`. **Add it again:** `npx touchmade add avatar --overwrite`. Without that, an `avatar.tsx` that you copied before no longer runs, also without a plan, because `AvatarPresence` left `touchmade/parts/avatar-parts`. That replaces your changes in the file, so save them first.
+- On an iPhone, VoiceOver stops at an `Avatar` with a `name` and says it, with the plan and the presence. A row that can be pressed is still read once. If the name stands right beside the avatar, put `aria-hidden` on a view around the avatar, so nobody hears it twice.
 - `DirectionProvider` turns the layout on phones too, not only on the web.
 - On Android, hidden measuring texts no longer show as black text.
 - Some files under `touchmade/parts/` have new names, such as `status-button-places` in place of `status-button-pose`, and some no longer export a value that is now shared, such as `PRESS_AREA`. If a copied component no longer finds one, add it again with `--overwrite`. That replaces your changes in that file, so save them first.

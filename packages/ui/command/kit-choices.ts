@@ -595,4 +595,10 @@ export const kitChoices: readonly string[] = [
   'caller-face',
   'call-answer-buttons',
   'quick-replies',
+  'plan-mark',
+  'plan-ring',
+  'plan-label',
+  'plan-bezel',
+  'plan-eclipse',
+  'plan-banknote',
 ]
