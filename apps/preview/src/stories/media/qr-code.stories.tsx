@@ -58,9 +58,14 @@ export const TwoQuickPressesBringTheFirstCodeBack: Story = {
     const movements = holdMovements()
 
     await choosePlace(step, 'Garden')
-    await expect(readDrawings(step).length).toBeGreaterThan(1)
 
+    const squaresOnTheirWay = readDrawings(step)
+
+    await expect(squaresOnTheirWay.length).toBeGreaterThan(1)
+
+    // The same squares turn around, so nothing jumps.
     await choosePlace(step, 'Dining room')
+    await expect(readDrawings(step)).toEqual(squaresOnTheirWay)
     await movements.endMovements()
 
     await expect(readDrawings(step)).toEqual(diningRoom)
