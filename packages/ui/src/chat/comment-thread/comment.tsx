@@ -109,7 +109,7 @@ export function CommentRow({
 
   return (
     <View style={styles.row}>
-      <View style={styles.side}>
+      <View aria-hidden={true} style={styles.side}>
         <CommentFace author={comment.author} isDeleted={isDeleted} />
         {hasNext && <View style={styles.thread} />}
       </View>

@@ -72,6 +72,19 @@
   "presenceApi": "presence=\"online\"",
   "presenceSizesName": "Every size",
   "presenceSizesApi": "presence=\"busy\"\nsize",
+  "planTitle": "Paid plans",
+  "planNote": "Choose the look once for the whole app: createDesign({ plans: { look: eclipsePlans, names: ['Plus', 'Pro', 'Team', 'Business'] } }). After that, plan=\"Pro\" is enough. Each plan in the list gets its own drawing, up to four. A group of avatars shows no plan, and a ring looks like a story that nobody opened yet, so never show both on one screen. A label that is wider than the picture shows as the mark. Eclipse draws no Hebrew or Arabic plan names on its curve: only a screen reader says them.",
+  "eclipseName": "Eclipse: enamel behind the picture",
+  "bezelName": "Bezel: set in worked metal",
+  "banknoteName": "Banknote: woven in fine ink",
+  "markName": "Mark: a small engraved plate",
+  "ringName": "Ring: the plate on a fine line",
+  "labelName": "Label: the plan in words",
+  "planSizesName": "Every size, with presence",
+  "planSizesApi": "plan=\"Pro\"\npresence=\"online\"\nsize",
+  "planStatesName": "Only on your own picture",
+  "planStatesApi": "ownPicture\nplanState=\"trial\"",
+  "plan": "Pro",
   "installCommand": "npx touchmade add avatar",
   "manualImport": "import { Avatar } from 'touchmade/avatar'",
   "codeSample": "import { Avatar, AvatarImage } from 'touchmade/avatar'\n\nexport function MemberPicture() {\n  return (\n    <Avatar name=\"Maya Levin\" size=\"lg\">\n      <AvatarImage src=\"https://example.com/maya.jpg\" />\n    </Avatar>\n  )\n}",
@@ -125,6 +138,31 @@
       "name": "Avatar presenceLabel",
       "kind": "string",
       "notes": "Words a screen reader says after the name, in place of the English word."
+    },
+    {
+      "name": "Avatar plan",
+      "kind": "string",
+      "notes": "The plan the person pays for, such as Pro. A screen reader says it after the name. Leave it out until the app knows it: the plan then fades in and nothing else moves. Touchmade doesn't ask the store or a server."
+    },
+    {
+      "name": "Avatar planLook",
+      "kind": "PlanLook",
+      "notes": "Default: the look in createDesign({ plans }), or else markPlans. The others are ringPlans, labelPlans, bezelPlans, eclipsePlans and banknotePlans, and your app only gets the ones it imports. To leave the mark out too, change its import in your avatar.tsx. plans also takes colors: { Pro: '#6d4fe6' }."
+    },
+    {
+      "name": "Avatar planState",
+      "kind": "active | team | trial | paymentFailed | ended",
+      "notes": "Default active. Other people see an active plan or nothing. That somebody's team pays is heard only on their own picture."
+    },
+    {
+      "name": "Avatar ownPicture",
+      "kind": "boolean",
+      "notes": "Default false. True when the person looks at their own picture. Only then a trial, a failed payment and an ended plan show."
+    },
+    {
+      "name": "Avatar planCorner",
+      "kind": "start | end",
+      "notes": "Default end. The upper corner of the plan. Choose the start when an unread number has the end."
     },
     {
       "name": "Avatar entrance",
