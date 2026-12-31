@@ -56,7 +56,13 @@ function placeAt(stars: HTMLElement, share: number) {
 
   return {
     target: stars,
-    coords: { clientX: across, pageX: across, clientY: down, pageY: down },
+    coords: {
+      clientX: across,
+      offsetX: width * share,
+      pageX: across,
+      clientY: down,
+      pageY: down,
+    },
   }
 }
 
@@ -109,6 +115,41 @@ async function tapTheFirstOnTheRight(step: PlayStep) {
 }
 
 export const Partial: Story = {}
+
+function readStarPaint(stars: HTMLElement) {
+  const firstStar = stars.querySelector('path')
+
+  return {
+    fill: firstStar?.getAttribute('fill'),
+    edge: firstStar?.getAttribute('stroke'),
+  }
+}
+
+const YELLOW_GOLD = '#ffc61a'
+
+export const StarsAreGoldAlsoUnderTheMouse: Story = {
+  render: GivenStars,
+  async play(step) {
+    const stars = findStars(step)
+    const empty = readStarPaint(stars)
+
+    await step.userEvent.pointer([placeAt(stars, 0.56)])
+
+    const gold = readStarPaint(stars)
+
+    await expect(gold.fill).toBe(YELLOW_GOLD)
+    await expect(empty.fill).not.toBe(YELLOW_GOLD)
+    // Gold alone can't be seen well on white, so it needs its edge.
+    await expect(empty.edge).toBe('none')
+    await expect(gold.edge).not.toBe('none')
+    await expect(stars).toHaveAttribute('aria-valuenow', '0')
+
+    await step.userEvent.pointer([
+      { ...placeAt(stars, 0.56), keys: '[MouseLeft]' },
+    ])
+    await expect(readStarPaint(stars)).toEqual(gold)
+  },
+}
 
 export const ATapGivesStarsAndTakesThemBack: Story = {
   play: tapAndTakeBack,

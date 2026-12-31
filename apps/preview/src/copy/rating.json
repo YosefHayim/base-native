@@ -72,7 +72,7 @@
     {
       "name": "RatingStars color",
       "kind": "string",
-      "notes": "Color of the filled stars. Text color by default."
+      "notes": "Color of the filled stars. Gold with a darker edge by default. A color of your own has no edge."
     },
     {
       "name": "RatingStars size",

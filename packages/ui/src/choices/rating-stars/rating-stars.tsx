@@ -1,11 +1,7 @@
 import { StyleSheet } from 'react-native'
 
-import {
-  type Design,
-  prepareStyles,
-  useDesign,
-  useStyles,
-} from '../../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { pickStarColors } from './colors'
 import { type RatingSize, RatingStarsBox, type RatingStarsProps } from './parts'
 
 export type { RatingSize } from './parts'
@@ -15,14 +11,13 @@ export function RatingStars({
   size = 'md',
   ...settings
 }: RatingStarsProps) {
-  const design = useDesign()
   const styles = useStyles(createStyles)
   const side = readStarSide(size)
 
   return (
     <RatingStarsBox
       {...settings}
-      color={color ?? design.foreground}
+      {...pickStarColors(color)}
       starSide={side}
       inputGap={side * INPUT_GAP_SHARE}
       rowStyle={styles.row}

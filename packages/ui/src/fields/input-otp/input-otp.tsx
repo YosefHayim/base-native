@@ -1,10 +1,22 @@
 import type { ReactNode } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import {
+  Animated,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { drawFocusRing } from '../../design/design/design'
-import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import {
+  type Design,
+  prepareStyles,
+  useDesign,
+  useStyles,
+} from '../../design/touchmade'
 import { Text } from '../../words-and-labels/text/text'
 import { CodeField, type InputOTPProps, useCodeSlot } from './parts'
+import { CodeSign } from './sign'
 
 interface InputOTPGroupProps {
   children: ReactNode
@@ -41,6 +53,7 @@ export function InputOTPGroup({ children, style }: InputOTPGroupProps) {
 
 export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
   const styles = useStyles(createStyles)
+  const design = useDesign()
   const slot = useCodeSlot(index)
 
   return (
@@ -48,14 +61,25 @@ export function InputOTPSlot({ index, style }: InputOTPSlotProps) {
       style={[
         styles.slot,
         slot.isActive && styles.slotActive,
-        slot.isSuccess && styles.slotSuccess,
+        slot.isActive && slot.isSuccess && styles.slotActiveSuccess,
         slot.isInvalid && styles.slotInvalid,
         style,
       ]}
     >
+      <Animated.View style={[styles.glow, slot.light.glow]} />
+      <Animated.View style={[styles.successEdge, slot.light.edge]} />
+
       {slot.character != null && (
-        <Text style={styles.character}>{slot.character}</Text>
+        <Animated.View style={slot.light.character}>
+          <Text style={styles.character}>{slot.character}</Text>
+        </Animated.View>
       )}
+
+      <CodeSign
+        index={index}
+        color={design.background}
+        style={[styles.sign, slot.isInvalid && styles.signInvalid]}
+      />
 
       {slot.showsCaret && (
         <View style={styles.caretFrame}>
@@ -75,7 +99,8 @@ export function InputOTPSeparator({ style }: InputOTPSeparatorProps) {
 const CARET_HEIGHT = 16
 const SEPARATOR_WIDTH = 8
 const SLOT_GAP = 4
-const SUCCESS_BORDER_COLOR = '#16a34a'
+const SIGN_SIDE = 20
+const SUCCESS_COLOR = '#16a34a'
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -114,8 +139,35 @@ function createStyles(design: Design) {
     slotInvalid: {
       borderColor: design.destructive,
     },
-    slotSuccess: {
-      borderColor: SUCCESS_BORDER_COLOR,
+    slotActiveSuccess: {
+      boxShadow: drawFocusRing({ ...design, focusRing: SUCCESS_COLOR }),
+    },
+    // The light of a right code, over the border of the slot.
+    glow: {
+      ...StyleSheet.absoluteFill,
+      borderRadius: design.radiusMedium,
+      backgroundColor: SUCCESS_COLOR,
+    },
+    successEdge: {
+      ...StyleSheet.absoluteFill,
+      margin: -1,
+      borderWidth: 1,
+      borderColor: SUCCESS_COLOR,
+      borderRadius: design.radiusMedium,
+    },
+    sign: {
+      position: 'absolute',
+      top: -SIGN_SIDE / 2,
+      end: -SIGN_SIDE / 2,
+      width: SIGN_SIDE,
+      height: SIGN_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: SIGN_SIDE / 2,
+      backgroundColor: SUCCESS_COLOR,
+    },
+    signInvalid: {
+      backgroundColor: design.destructiveInk,
     },
     character: {
       color: design.foreground,

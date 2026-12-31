@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/carousel.json'
 import { CarouselExample } from '@/examples/layout/carousel-examples'
+import { CarouselShowcase } from '@/examples/layout/carousel-showcase'
+import { waitForFirstLayout } from '@/stories/steps/wait'
 
 const meta = {
   title: 'Carousel',
@@ -49,6 +51,45 @@ export const Dots: Story = {
     showsDots: true,
   },
   play: showTheNextSlide,
+}
+
+function readStepFrame(canvas: PlayStep['canvas'], line: string) {
+  const card = canvas.getByText(line).parentElement
+
+  if (card == null) {
+    throw new Error(`The card of "${line}" is missing`)
+  }
+
+  return card.getBoundingClientRect()
+}
+
+export const SlidesDoNotTouchAndStillFillTheirPlace: Story = {
+  render: CarouselShowcase,
+  async play({ canvas, userEvent }) {
+    await waitForFirstLayout()
+
+    const [mix, rest] = copy.showcaseSteps
+
+    if (mix == null || rest == null) {
+      throw new Error('The showcase needs two steps')
+    }
+
+    const firstCard = readStepFrame(canvas, mix.line)
+    const secondCard = readStepFrame(canvas, rest.line)
+    // The title above is as wide as the place for a slide.
+    const title = canvas.getByText(copy.showcaseTitle)
+    const titleFrame = title.getBoundingClientRect()
+
+    await expect(firstCard.width).toBeCloseTo(titleFrame.width, 0)
+    await expect(secondCard.left - firstCard.right).toBeGreaterThanOrEqual(12)
+
+    await userEvent.click(canvas.getByRole('button', { name: copy.next }))
+    await waitFor(function theNextCardStandsWhereTheFirstWas() {
+      const openCard = readStepFrame(canvas, rest.line)
+
+      expect(openCard.left).toBeCloseTo(firstCard.left, 0)
+    })
+  },
 }
 
 export const Peek: Story = {
