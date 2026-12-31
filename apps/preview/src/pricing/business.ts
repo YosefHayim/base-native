@@ -1,5 +1,4 @@
-import words from '@/copy/pricing.json'
-
+import words from './booking-app/words.json'
 import { pickPlace } from './pick-place'
 
 // The client whose app the visitor looks at.

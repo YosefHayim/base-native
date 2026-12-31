@@ -35,6 +35,13 @@ const WELCOME_CRAWLERS = [
   'Applebot-Extended',
 ]
 
+// The brand icon in the browser tab and on a phone's home screen.
+const ICON_ADDRESSES = [
+  '/favicon.ico?v=2',
+  '/tab-icon.svg',
+  '/apple-touch-icon.png',
+]
+
 // A search result cuts off what is longer.
 const LONGEST_TITLE = 65
 const LONGEST_DESCRIPTION = 160
@@ -204,6 +211,23 @@ function describeSearchEngines() {
         LONGEST_DESCRIPTION,
       )
     }
+  })
+
+  test('every page shows the brand icon in the tab and on the home screen', function showsTheIcon() {
+    for (const iconAddress of ICON_ADDRESSES) {
+      const [filePath] = iconAddress.split('?')
+
+      expect(existsSync(`${builtFolder}${filePath}`), iconAddress).toBe(true)
+
+      for (const { address, html } of searchPages) {
+        expect(html, address).toContain(`href="${iconAddress}"`)
+      }
+    }
+  })
+
+  test('emails that are already sent still find the icon', function keepsTheEmailIcon() {
+    // The emails of our server show this address above their text.
+    expect(existsSync(`${builtFolder}/favicon.png`)).toBe(true)
   })
 
   test('every shared page shows its title, its full address and its own picture', function showsAPicture() {
