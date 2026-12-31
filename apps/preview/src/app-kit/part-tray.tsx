@@ -1,16 +1,13 @@
-import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
-import type { KitPiece, KitScreen } from 'touchmade/kit/kit-types'
+import type { KitPiece } from 'touchmade/kit/kit-types'
 import { kitComponents } from 'touchmade-command/kit-list'
 
 import copy from '@/copy/app-kit.json'
 import type { DesignSettings } from '@/design-editor/settings'
-import { SettingsScope } from '@/design-editor/settings-scope'
-import { LateCardPicture } from '@/docs/card-pictures/late-card-picture'
 
 import { pieces, screens } from './every-kit-part'
 import { PartCard } from './part-card'
-import { ShrunkPart } from './shrunk-part'
+import { PiecePicture, ScreenPicture, StillScope } from './part-pictures'
 
 export type KitRole = (typeof kitComponents)[number]['role']
 
@@ -37,18 +34,20 @@ export function ComponentTray({
     })
   })
 
-  function showPiece({ name, Piece }: KitPiece) {
+  function showPiece(piece: KitPiece) {
     return (
       <PartCard
-        isPicked={picks.includes(name)}
-        key={name}
-        name={name}
+        isPicked={picks.includes(piece.name)}
+        key={piece.name}
+        name={piece.name}
         onToggle={onToggle}
       >
         <View style={styles.pieceRoom}>
-          <ShrunkPart scale={PIECE_SCALE} width={PIECE_WIDTH}>
-            <Piece />
-          </ShrunkPart>
+          <PiecePicture
+            language={settings.language}
+            piece={piece}
+            scale={PIECE_SCALE}
+          />
         </View>
       </PartCard>
     )
@@ -80,50 +79,18 @@ export function ScreenTray({ settings, picks, onToggle }: ScreenTrayProps) {
                 name={screen.name}
                 onToggle={onToggle}
               >
-                <SmallScreen screen={screen} />
+                <ScreenPicture
+                  height={SCREEN_HEIGHT}
+                  language={settings.language}
+                  screen={screen}
+                  width={SCREEN_WIDTH}
+                />
               </PartCard>
             </View>
           )
         })}
       </View>
     </StillScope>
-  )
-}
-
-function SmallScreen({ screen }: { screen: KitScreen }) {
-  const { Screen } = screen
-
-  return (
-    <View style={styles.screenRoom}>
-      <LateCardPicture height={SCREEN_ROOM_HEIGHT}>
-        <ShrunkPart scale={SCREEN_SCALE} width={SCREEN_WIDTH}>
-          <View style={styles.screen}>
-            <Screen
-              goBack={goNowhere}
-              goHome={goNowhere}
-              id={undefined}
-              insets={NO_PHONE_AROUND}
-              openScreen={goNowhere}
-            />
-          </View>
-        </ShrunkPart>
-      </LateCardPicture>
-    </View>
-  )
-}
-
-interface StillScopeProps {
-  settings: DesignSettings
-  children: ReactNode
-}
-
-// In the chosen look, but without movement: many moving things at once would
-// take the eye from the phone.
-function StillScope({ settings, children }: StillScopeProps) {
-  return (
-    <SettingsScope settings={{ ...settings, entrance: 'none', speed: 'off' }}>
-      {children}
-    </SettingsScope>
   )
 }
 
@@ -135,15 +102,9 @@ function isInSecondColumn(_piece: KitPiece, place: number) {
   return place % 2 == 1
 }
 
-function goNowhere() {}
-
-const PIECE_WIDTH = 350
 const PIECE_SCALE = 0.41
-const SCREEN_WIDTH = 390
-const SCREEN_HEIGHT = 720
-const SCREEN_SCALE = 0.28
-const SCREEN_ROOM_HEIGHT = SCREEN_HEIGHT * SCREEN_SCALE
-const NO_PHONE_AROUND = { top: 24, bottom: 0 }
+const SCREEN_WIDTH = 109
+const SCREEN_HEIGHT = 202
 
 const styles = StyleSheet.create({
   columns: {
@@ -174,13 +135,5 @@ const styles = StyleSheet.create({
   screenPlace: {
     width: '33.33%',
     paddingHorizontal: 4,
-  },
-  screenRoom: {
-    width: SCREEN_WIDTH * SCREEN_SCALE,
-    height: SCREEN_ROOM_HEIGHT,
-  },
-  screen: {
-    height: SCREEN_HEIGHT,
-    overflow: 'hidden',
   },
 })

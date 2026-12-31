@@ -171,6 +171,8 @@ function createStyles(design: Design) {
       minWidth: 0,
       gap: 10,
       paddingTop: 4,
+      // The field is as wide as the row of pictures below, so it needs air.
+      paddingBottom: 12,
     },
     swatches: {
       maxWidth: SWATCH_SIDE * 6 + SWATCH_GAP * 5,

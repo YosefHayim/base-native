@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/design-editor.json'
 
@@ -42,7 +42,7 @@ export function LookChoices({
   }
 
   return (
-    <View style={{ gap: 6 }}>
+    <View style={styles.choices}>
       <BrandChoice
         adjustedLine={writeAdjustedLine(settings)}
         brand={settings.brand}
@@ -166,3 +166,9 @@ function nameFont(font: EditorFont) {
 
   return { id: font, name: font }
 }
+
+const styles = StyleSheet.create({
+  choices: {
+    gap: 6,
+  },
+})

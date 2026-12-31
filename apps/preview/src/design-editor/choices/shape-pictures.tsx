@@ -1,8 +1,10 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import type { Corners, Density, Design, Shadows } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { docsColors } from '@/docs/theme/docs-colors'
+import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 import type { PaintedPictureProps, PictureMoment } from './choice-tile'
 import { useReplay } from './use-replay'
@@ -87,16 +89,33 @@ export function DensityPicture({
   )
 }
 
-const cardShadow: Record<Shadows, string | undefined> = {
-  none: undefined,
-  soft: '0px 2px 5px rgba(0, 0, 0, 0.18)',
-  deep: '0px 7px 12px rgba(0, 0, 0, 0.38)',
+type CardShadows = Record<Shadows, string | undefined>
+
+const cardShadow: Record<ThemeMode, CardShadows> = {
+  light: {
+    none: undefined,
+    soft: '0px 2px 5px rgba(0, 0, 0, 0.18)',
+    deep: '0px 7px 12px rgba(0, 0, 0, 0.38)',
+  },
+  dark: {
+    none: undefined,
+    soft: '0px 2px 5px rgba(0, 0, 0, 0.5)',
+    deep: '0px 6px 10px rgba(0, 0, 0, 0.95)',
+  },
 }
+
+// On a black page a shadow can't be seen, so everything is lighter there.
+const DARK_PAGE_GROUND = '#33333a'
+const DARK_PAGE_CARD = '#52525b'
+const DARK_PAGE_EDGE = '#6b6b75'
+
 const cardLift: Record<Shadows, number> = { none: 0, soft: -2, deep: -4 }
 
 // A card that lifts off the page as far as its shadow says.
 export function ShadowsPicture({ shadows, playCount }: ShadowsPictureProps) {
   const styles = useStyles(createStyles)
+  const pageTheme = usePageTheme()
+  const isPageDark = pageTheme == 'dark'
   const progress = useReplay(playCount, 700)
   const translateY = progress.interpolate({
     inputRange: [0, 0.5, 1],
@@ -104,12 +123,18 @@ export function ShadowsPicture({ shadows, playCount }: ShadowsPictureProps) {
   })
 
   return (
-    <Animated.View
-      style={[
-        styles.card,
-        { boxShadow: cardShadow[shadows], transform: [{ translateY }] },
-      ]}
-    />
+    <View style={[styles.ground, isPageDark && styles.lighterGround]}>
+      <Animated.View
+        style={[
+          styles.card,
+          isPageDark && styles.lighterCard,
+          {
+            boxShadow: cardShadow[pageTheme][shadows],
+            transform: [{ translateY }],
+          },
+        ]}
+      />
+    </View>
   )
 }
 
@@ -141,6 +166,20 @@ function createStyles(design: Design) {
       height: 2.5,
       borderRadius: 2,
       backgroundColor: design.foreground,
+    },
+    ground: {
+      width: 48,
+      height: 26,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 7,
+    },
+    lighterGround: {
+      backgroundColor: DARK_PAGE_GROUND,
+    },
+    lighterCard: {
+      borderColor: DARK_PAGE_EDGE,
+      backgroundColor: DARK_PAGE_CARD,
     },
     card: {
       width: 34,

@@ -1,5 +1,5 @@
 import { type ReactNode, useMemo, useSyncExternalStore } from 'react'
-import { Platform, Vibration } from 'react-native'
+import { Platform, StyleSheet, Vibration } from 'react-native'
 import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
 import { createLanguage } from 'touchmade/language'
@@ -17,6 +17,8 @@ import { createDesignFromSettings, type DesignSettings } from './settings'
 interface SettingsScopeProps {
   settings: DesignSettings
   children: ReactNode
+  // As high as its room, for an app on a phone. Else as high as its content.
+  fillsRoom?: boolean
   onFeel?: (feeling: Feeling) => void
 }
 
@@ -26,6 +28,7 @@ const SHORT_BUZZ_MILLISECONDS = 12
 export function SettingsScope({
   settings,
   children,
+  fillsRoom = false,
   onFeel,
 }: SettingsScopeProps) {
   const shownMode = useShownMode(settings.colorMode)
@@ -69,6 +72,7 @@ export function SettingsScope({
         <DirectionProvider
           direction={readDirection(settings.language)}
           entrance="none"
+          style={fillsRoom && styles.filling}
         >
           {children}
         </DirectionProvider>
@@ -91,3 +95,9 @@ function useShownMode(chosenMode: DesignSettings['colorMode']) {
 
   return chosenMode
 }
+
+const styles = StyleSheet.create({
+  filling: {
+    flex: 1,
+  },
+})

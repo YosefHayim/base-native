@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
+import { ScrollFade } from 'touchmade/scroll-fade'
 
 import type { AppKit } from '@/app-kit/kit-address'
 import { KitPhone } from '@/app-kit/kit-phone'
@@ -15,11 +16,10 @@ import type { PhoneStart } from '@/app-kit/use-kit-picks'
 import kitCopy from '@/copy/app-kit.json'
 import copy from '@/copy/design-editor.json'
 import { docsColors, readStageColor } from '@/docs/theme/docs-colors'
-import { PHONE_HEIGHT, PHONE_WIDTH } from '@/home/phone-device'
 
-import { CodeView } from './code-view'
-import { SettingsBoard } from './settings-board'
-import { SettingsWall } from './settings-wall'
+import { LatePart } from './late-part'
+import { LateCodeView, LateSettingsBoard, LateSettingsWall } from './late-views'
+import { measurePhoneWidth, STAGE_GAP, TOOLS_WIDTH } from './stage-room'
 import { TextTabs } from './text-tabs'
 
 export type StageView = 'app' | 'controls' | 'wall' | 'code'
@@ -31,10 +31,12 @@ interface StageProps {
   isWide: boolean
   // Random, the sets and the way back.
   start: ReactNode
-  // False where the stage has no room for it.
-  pickedList: ReactNode
+  // Only a wide stage has room for it.
+  pickedShelf: ReactNode
   onChooseView: (view: StageView) => void
 }
+
+const NOT_MEASURED = { width: 0, height: 0 }
 
 // What is being designed. It is always in view, whatever is chosen beside it.
 export function Stage({
@@ -43,11 +45,11 @@ export function Stage({
   shownView,
   isWide,
   start,
-  pickedList,
+  pickedShelf,
   onChooseView,
 }: StageProps) {
   const styles = useStyles(createStyles)
-  const [stageHeight, setStageHeight] = useState(0)
+  const [stageSize, setStageSize] = useState(NOT_MEASURED)
   const [wasBoardOpened, setBoardOpened] = useState(false)
 
   if (shownView == 'controls' && wasBoardOpened == false) {
@@ -55,11 +57,8 @@ export function Stage({
   }
 
   function handleLayout(event: LayoutChangeEvent) {
-    setStageHeight(event.nativeEvent.layout.height)
+    setStageSize(event.nativeEvent.layout)
   }
-
-  const phoneHeight = stageHeight - measureRoomAroundPhone(isWide)
-  const phoneWidth = (phoneHeight / PHONE_HEIGHT) * PHONE_WIDTH
 
   return (
     <View
@@ -79,25 +78,25 @@ export function Stage({
       <View style={[styles.appView, shownView != 'app' && styles.hidden]}>
         <View style={[styles.tools, isWide && styles.wideTools]}>
           {start}
-          {pickedList != false && (
+          {isWide && (
             <View style={styles.pickedRoom}>
               <Text style={styles.pickedTitle}>{kitCopy.pickedTitle}</Text>
-              <ScrollView
-                showsVerticalScrollIndicator={false}
-                style={styles.scroller}
+              <ScrollFade
+                fadeColor={readStageColor('exampleWall')}
+                style={styles.pickedScroller}
               >
-                {pickedList}
-              </ScrollView>
+                {pickedShelf}
+              </ScrollFade>
             </View>
           )}
         </View>
         <View style={styles.phonePlace}>
-          {stageHeight > 0 && (
+          {stageSize.height > 0 && (
             <KitPhone
               kit={kit}
               pickedName={phoneStart.pickedName}
               startCount={phoneStart.count}
-              width={phoneWidth}
+              width={measurePhoneWidth(stageSize, isWide)}
             />
           )}
         </View>
@@ -105,25 +104,27 @@ export function Stage({
 
       {wasBoardOpened && (
         <ScrollView
-          style={[
-            styles.scroller,
-            styles.wholeView,
-            shownView != 'controls' && styles.hidden,
-          ]}
+          style={[styles.wholeView, shownView != 'controls' && styles.hidden]}
         >
-          <SettingsBoard settings={kit.settings} />
+          <LatePart>
+            <LateSettingsBoard settings={kit.settings} />
+          </LatePart>
         </ScrollView>
       )}
 
       {shownView == 'wall' && (
-        <ScrollView style={[styles.scroller, styles.wholeView]}>
-          <SettingsWall settings={kit.settings} />
+        <ScrollView style={styles.wholeView}>
+          <LatePart>
+            <LateSettingsWall settings={kit.settings} />
+          </LatePart>
         </ScrollView>
       )}
 
       {shownView == 'code' && (
-        <ScrollView style={[styles.scroller, styles.wholeView]}>
-          <CodeView settings={kit.settings} />
+        <ScrollView style={styles.wholeView}>
+          <LatePart>
+            <LateCodeView settings={kit.settings} />
+          </LatePart>
         </ScrollView>
       )}
     </View>
@@ -136,18 +137,6 @@ const stageViews: readonly { name: StageView; title: string }[] = [
   { name: 'wall', title: copy.wallTab },
   { name: 'code', title: copy.codeTab },
 ]
-
-const TOP_HEIGHT = 48
-const PHONE_SHADOW_ROOM = 24
-
-// On a wide stage the phone stands beside the tabs and gets the whole height.
-function measureRoomAroundPhone(isWide: boolean) {
-  if (isWide) {
-    return PHONE_SHADOW_ROOM * 2
-  }
-
-  return TOP_HEIGHT + PHONE_SHADOW_ROOM
-}
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
@@ -168,7 +157,7 @@ function createStyles(design: Design) {
       borderBottomColor: docsColors.hairline,
     },
     top: {
-      height: TOP_HEIGHT,
+      height: 48,
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 12,
@@ -177,31 +166,32 @@ function createStyles(design: Design) {
       flex: 1,
       minHeight: 0,
       flexDirection: 'row',
-      gap: 16,
-      paddingHorizontal: 16,
-      paddingBottom: 16,
+      justifyContent: 'center',
+      gap: STAGE_GAP,
+      paddingHorizontal: STAGE_GAP,
     },
     tools: {
       flex: 1,
       minWidth: 0,
+      maxWidth: 260,
     },
     wideTools: {
       flexGrow: 0,
       flexShrink: 0,
-      flexBasis: 216,
+      flexBasis: TOOLS_WIDTH,
       gap: 20,
     },
     pickedRoom: {
       flex: 1,
       minHeight: 0,
-      gap: 6,
+      gap: 10,
     },
     pickedTitle: {
       color: design.foreground,
       fontSize: 13,
       fontWeight: '600',
     },
-    scroller: {
+    pickedScroller: {
       flex: 1,
       minHeight: 0,
     },
@@ -209,9 +199,11 @@ function createStyles(design: Design) {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'flex-end',
-      paddingBottom: 8,
+      paddingBottom: 24,
     },
     wholeView: {
+      flex: 1,
+      minHeight: 0,
       paddingHorizontal: 12,
     },
     hidden: {

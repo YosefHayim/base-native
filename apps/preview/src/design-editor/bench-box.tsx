@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 export interface BenchBoxProps {
   children: ReactNode
 }
 
 export function WideBench({ children }: BenchBoxProps) {
-  return <View style={{ flexDirection: 'row', gap: 16 }}>{children}</View>
+  return <View style={styles.wideBench}>{children}</View>
 }
 
 export function StickyTabs({ children }: BenchBoxProps) {
@@ -16,3 +16,10 @@ export function StickyTabs({ children }: BenchBoxProps) {
 export function StickyStage({ children }: BenchBoxProps) {
   return <View>{children}</View>
 }
+
+const styles = StyleSheet.create({
+  wideBench: {
+    flexDirection: 'row',
+    gap: 16,
+  },
+})

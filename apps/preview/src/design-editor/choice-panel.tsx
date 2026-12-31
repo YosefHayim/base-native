@@ -1,8 +1,7 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareStyles, useDesign, useStyles } from 'touchmade/design-provider'
-import { Spinner } from 'touchmade/spinner'
+import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { kitRoles } from 'touchmade-command/kit-list'
 
 import { type AppKit, writeCode } from '@/app-kit/kit-address'
@@ -12,31 +11,22 @@ import copy from '@/copy/design-editor.json'
 import { CommandLine } from '@/docs/component-page/command-line'
 import { writeInstallCommand } from '@/docs/component-page/install-command'
 import { docsColors } from '@/docs/theme/docs-colors'
-import { usePageTheme } from '@/docs/theme/use-page-theme'
 
 import { StickyTabs } from './bench-box'
 import { LookChoices } from './choices/look-choices'
 import { MovementChoices } from './choices/movement-choices'
+import { LatePart } from './late-part'
+import { LateComponentTray, LateScreenTray } from './late-views'
 import { ResetButton } from './reset-button'
-import { createDesignFromSettings, type DesignSettings } from './settings'
+import type { DesignSettings } from './settings'
 import { TextTabs } from './text-tabs'
-
-// They show the real components, whose script is large and comes with the phone.
-const ComponentTray = lazy(async function loadComponents() {
-  const { ComponentTray: LoadedTray } = await import('@/app-kit/part-tray')
-
-  return { default: LoadedTray }
-})
-const ScreenTray = lazy(async function loadScreens() {
-  const { ScreenTray: LoadedTray } = await import('@/app-kit/part-tray')
-
-  return { default: LoadedTray }
-})
 
 type PanelPart = 'look' | 'movement' | 'components' | 'screens'
 
 interface ChoicePanelProps {
   kit: AppKit
+  // The chosen color as it shows on this page, for the pictures.
+  paint: string
   // Beside the phone it scrolls by itself. Below it, the page scrolls.
   isBesidePhone: boolean
   onSettingsChange: (settings: DesignSettings) => void
@@ -45,6 +35,7 @@ interface ChoicePanelProps {
 
 export function ChoicePanel({
   kit,
+  paint,
   isBesidePhone,
   onSettingsChange,
   onToggle,
@@ -52,7 +43,6 @@ export function ChoicePanel({
   const styles = useStyles(createStyles)
   const [shownPart, setShownPart] = useState<PanelPart>('look')
   const [shownRole, setShownRole] = useState<KitRole>('number')
-  const paint = usePaint(kit.settings)
 
   const { settings, picks } = kit
 
@@ -83,22 +73,26 @@ export function ChoicePanel({
               onChoose={setShownRole}
             />
           </ScrollView>
-          <Suspense fallback={<WaitingTray />}>
-            <ComponentTray
+          <LatePart>
+            <LateComponentTray
               key={shownRole}
               picks={picks}
               role={shownRole}
               settings={settings}
               onToggle={onToggle}
             />
-          </Suspense>
+          </LatePart>
         </>
       )}
 
       {shownPart == 'screens' && (
-        <Suspense fallback={<WaitingTray />}>
-          <ScreenTray picks={picks} settings={settings} onToggle={onToggle} />
-        </Suspense>
+        <LatePart>
+          <LateScreenTray
+            picks={picks}
+            settings={settings}
+            onToggle={onToggle}
+          />
+        </LatePart>
       )}
     </View>
   )
@@ -145,29 +139,6 @@ export function ChoicePanel({
       )}
     </View>
   )
-}
-
-function WaitingTray() {
-  const styles = useStyles(createStyles)
-
-  return (
-    <View style={styles.waiting}>
-      <Spinner />
-    </View>
-  )
-}
-
-// The pictures lie on this page and not on the phone, so they take the color
-// that can be seen here.
-function usePaint(settings: DesignSettings) {
-  const pageTheme = usePageTheme()
-  const { foreground } = useDesign()
-
-  if (settings.brand == null) {
-    return foreground
-  }
-
-  return createDesignFromSettings(settings)[pageTheme].primary
 }
 
 const panelParts: readonly { name: PanelPart; title: string }[] = [
@@ -228,11 +199,6 @@ function createStyles(design: Design) {
       borderTopWidth: 1,
       borderTopColor: docsColors.hairline,
       backgroundColor: design.background,
-    },
-    waiting: {
-      height: 200,
-      alignItems: 'center',
-      justifyContent: 'center',
     },
   })
 
