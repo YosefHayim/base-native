@@ -12,6 +12,40 @@ export interface CarouselTrack {
   scrollCount: ScrollCount
 }
 
+interface SlideRoom {
+  // The room for all slides in view, in the direction they move.
+  pageLength: number
+  visibleCount: number
+  slideGap: number
+}
+
+// A slide and its gap, in whole pixels of the screen. Android stops only at
+// whole pixels, so with 352.5 every slide would rest a little further off.
+export function readStepLength(
+  { pageLength, visibleCount, slideGap }: SlideRoom,
+  pixelsPerPoint: number,
+): number {
+  if (pageLength == 0) {
+    return 0
+  }
+
+  const exactStep = (pageLength + slideGap) / visibleCount
+
+  return Math.round(exactStep * pixelsPerPoint) / pixelsPerPoint
+}
+
+// How far a phone moves with each swipe.
+export function readSnapInterval(stepLength: number): number | undefined {
+  if (stepLength == 0) {
+    return undefined
+  }
+
+  return stepLength + ROUNDING_ROOM
+}
+
+// Android cuts 1124.9999 pixels to 1124. This is too little to be seen.
+const ROUNDING_ROOM = 0.001
+
 export function pickScrollCount(
   isRightToLeft: boolean,
   isBrowser: boolean,
