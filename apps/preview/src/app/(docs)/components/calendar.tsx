@@ -17,6 +17,7 @@ export function generateMetadata() {
 export default function CalendarPage() {
   return (
     <ComponentPage
+      askedQuestions={copy.askedQuestions}
       description={copy.description}
       playground={calendarPlayground}
       reference={{

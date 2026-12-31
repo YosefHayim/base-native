@@ -236,6 +236,7 @@ export function ButtonBox({
       <Movement
         isDisabled={losesItsColor}
         isPressed={isGivingWay(state)}
+        isSeeThrough={isDisabled && isIconOnly}
         nudge={nudge}
         plate={plate}
         touch={touch}

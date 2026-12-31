@@ -45,6 +45,39 @@ export function ComponentAnswers({ answers }: ComponentAnswersProps) {
   )
 }
 
+// A question that people really ask about one component. Names stand between
+// two ` in the answer here too.
+export interface Question {
+  question: string
+  answer: string
+  code?: string
+  links?: AnswerLinks
+  // Where somebody asked it. The page doesn't show it.
+  source: string
+}
+
+interface ComponentQuestionsProps {
+  questions: readonly Question[]
+}
+
+export function ComponentQuestions({ questions }: ComponentQuestionsProps) {
+  return (
+    <View>
+      {questions.map(function showQuestion({ question, answer, code, links }) {
+        return (
+          <Answer
+            key={question}
+            code={code}
+            links={links ?? {}}
+            title={question}
+            words={answer}
+          />
+        )
+      })}
+    </View>
+  )
+}
+
 interface AnswerProps {
   title: string
   words: string

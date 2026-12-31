@@ -5,6 +5,8 @@ import { design } from 'touchmade/design'
 import {
   type Answers,
   ComponentAnswers,
+  ComponentQuestions,
+  type Question,
 } from '@/docs/answers/component-answers'
 import { sourceFolderUrl } from '@/docs/shell/docs-urls'
 import { docsColors } from '@/docs/theme/docs-colors'
@@ -24,12 +26,13 @@ import { CopyCodeButton } from './copy-code-button'
 import { findSourceFile } from './facts'
 import { InstallSection } from './install-section'
 import { PageEnd, SimilarComponents } from './page-end'
-import { ANSWERS_ID } from './page-section-ids'
+import { ANSWERS_ID, QUESTIONS_ID } from './page-section-ids'
 
 export interface PageSectionsProps {
   title: string
   reference: ComponentReference
   answers: Answers | undefined
+  askedQuestions: readonly Question[] | undefined
   // The settings of the list that can be tried on the stage.
   triableNames: string[]
   examples: ReactNode
@@ -41,6 +44,7 @@ export function PageSections({
   title,
   reference,
   answers,
+  askedQuestions,
   triableNames,
   examples,
   onTry,
@@ -89,6 +93,12 @@ export function PageSections({
           onTry={onTry}
         />
       </PageSectionBlock>
+
+      {askedQuestions != null && (
+        <PageSectionBlock id={QUESTIONS_ID} title={en.sectionQuestions}>
+          <ComponentQuestions questions={askedQuestions} />
+        </PageSectionBlock>
+      )}
 
       <PageSectionBlock id="similar" title={en.similarTitle}>
         <SimilarComponents />

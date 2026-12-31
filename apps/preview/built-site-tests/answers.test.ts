@@ -89,14 +89,17 @@ function describeAnswers() {
 
       await page.goto(`${site.address}/components/${name}`)
 
-      const shownWords = await page.getByTestId('answer-words').allInnerTexts()
+      const section = page.locator('#answers')
+      const shownWords = await section
+        .getByTestId('answer-words')
+        .allInnerTexts()
 
       expect(shownWords, name).toEqual(
         [goodFor, betterElsewhere, realData].map(writeAsShown),
       )
 
       if (realDataCode != null) {
-        const code = page.getByTestId('answer').getByTestId('code')
+        const code = section.getByTestId('answer').getByTestId('code')
 
         expect(await code.textContent(), name).toBe(realDataCode)
       }

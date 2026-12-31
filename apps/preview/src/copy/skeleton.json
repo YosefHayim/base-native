@@ -12,6 +12,25 @@
   "installCommand": "npx touchmade add skeleton",
   "manualImport": "import { Skeleton } from 'touchmade/skeleton'",
   "codeSample": "import { Skeleton } from 'touchmade/skeleton'\n\nexport function SkeletonSample() {\n  return <Skeleton style={{ width: 160, height: 12 }} />\n}",
+  "askedQuestions": [
+    {
+      "question": "Do I need a gradient or masked view package for the skeleton?",
+      "answer": "No. `Skeleton` is a plain box that fades in and out, so it needs no gradient, masked view or SVG package. For one light that moves over all boxes, run `npx touchmade add skeleton-group`, which draws with `react-native-svg`.",
+      "source": "https://github.com/chramos/react-native-skeleton-placeholder/issues/75"
+    },
+    {
+      "question": "How do I show skeletons while a FlatList is loading?",
+      "answer": "Don't wrap the list. Pass the skeletons as `ListEmptyComponent` and show them only while your data is null, and the list replaces them by itself when the data arrives.",
+      "code": "<FlatList\n  data={visits ?? []}\n  renderItem={renderVisit}\n  ListEmptyComponent={\n    <View>\n      {visits == null && <Skeleton style={{ height: 64 }} />}\n      {visits != null && <Text>No visits yet</Text>}\n    </View>\n  }\n/>",
+      "source": "https://github.com/nandorojo/moti/issues/250"
+    },
+    {
+      "question": "How do I change its color?",
+      "answer": "Set `backgroundColor` in `style`. Without it the skeleton takes the secondary color of your design, which fits dark mode by itself, while a color you set stays the same in both.",
+      "code": "<Skeleton\n  style={{ height: 16, backgroundColor: '#fca5a5' }}\n/>",
+      "source": "https://github.com/chramos/react-native-skeleton-placeholder/issues/151"
+    }
+  ],
   "api": [
     {
       "name": "children",

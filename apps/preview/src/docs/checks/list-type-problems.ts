@@ -42,7 +42,12 @@ export function listTypeProblems(samples: ReadonlyMap<string, string>) {
   for (const fileName of samples.keys()) {
     const sourceFile = program.getSourceFile(fileName)
 
-    for (const problem of program.getSemanticDiagnostics(sourceFile)) {
+    const foundProblems = [
+      ...program.getSyntacticDiagnostics(sourceFile),
+      ...program.getSemanticDiagnostics(sourceFile),
+    ]
+
+    for (const problem of foundProblems) {
       const words = ts.flattenDiagnosticMessageText(problem.messageText, ' ')
 
       problems.push(`${fileName}: ${words}`)

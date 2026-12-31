@@ -11,6 +11,8 @@ export interface PressMovementProps {
   plate: ButtonPlate
   isPressed: boolean
   isDisabled: boolean
+  // The whole button is faded, so anything under its plate would show through.
+  isSeeThrough: boolean
   // Where the finger is. Null for a press from the keyboard.
   touch: ButtonTouch | null
   nudge: ButtonNudge
