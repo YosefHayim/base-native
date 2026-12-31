@@ -16,6 +16,7 @@ import { CheckSign, MinusSign } from '../icons/signs'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { CheckboxFill } from './checkbox-fill'
+import { ONLY_SHOWN } from './only-shown'
 import { type CheckboxChecked, useCheckboxSign } from './use-checkbox-sign'
 
 export interface CheckboxProps {
@@ -24,6 +25,7 @@ export interface CheckboxProps {
   // Only for a Label outside a Field, which has the same htmlFor.
   id?: string
   checked?: CheckboxChecked
+  // Without it the box only shows its state, and a press goes to the row around it.
   onCheckedChange?: (checked: boolean) => void
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -109,6 +111,7 @@ export function CheckboxBox({
         needsOffscreenAlphaCompositing={disabled}
         style={boxStyle}
         onPress={handlePress}
+        {...(onCheckedChange == null && ONLY_SHOWN)}
       >
         <SharedCheckbox value={{ isFilled: checked != false, sign, isDrawnIn }}>
           {children}

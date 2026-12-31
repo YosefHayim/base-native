@@ -35,6 +35,17 @@ describe('glass', function describeGlass() {
     }
   })
 
+  it('keeps gray words readable when it is solid', function readableGray() {
+    for (const { background, mutedForeground } of [
+      defaultDesign.light,
+      defaultDesign.dark,
+    ]) {
+      const contrast = readContrast(mutedForeground, background)
+
+      expect(contrast).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
   it('is solid when the phone asks for less transparency', function solid() {
     const opacity = pickTintOpacity({
       variant: 'clear',

@@ -15,6 +15,7 @@ import {
   DialogTitle,
   DialogWindow,
 } from './dialog-parts'
+import { WindowWords } from './window-words'
 
 export function Dialog({
   description,
@@ -37,7 +38,9 @@ export function Dialog({
           </DialogCloseButton>
         )}
       </DialogHeading>
-      <Text style={styles.message}>{description}</Text>
+      <WindowWords>
+        <Text style={styles.message}>{description}</Text>
+      </WindowWords>
       <DialogActions style={styles.actions}>{children}</DialogActions>
     </>
   )
@@ -124,6 +127,7 @@ function createStyles(design: Design) {
     },
     actions: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
       justifyContent: 'flex-end',
       gap: design.actionGap,
     },

@@ -15,6 +15,7 @@ import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { WEB_DRAG_LOOK } from './sheet-content'
 import { SharedSheetContext, useSheet, useSheetPanel } from './sheet-shared'
+import { giveWay } from './window-words'
 
 export interface SheetProps {
   open?: boolean
@@ -120,6 +121,7 @@ export function SheetDragArea({
     <View
       {...dragHandlers}
       style={[
+        giveWay,
         style,
         hasCloseButton && besideCrossStyle,
         WEB_DRAG_LOOK,

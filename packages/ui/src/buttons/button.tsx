@@ -44,6 +44,8 @@ export function Button({
   const styles = useStyles(createStyles)
   const plate = useButtonPlate({ variant, size })
   const shownMovement = usePressMovement({ movement, variant })
+  // Only null asks for a still button. undefined is the app's usual movement.
+  const isKeptStill = movement === null
 
   return (
     <ButtonBox
@@ -53,7 +55,7 @@ export function Button({
       movement={shownMovement}
       looks={{
         outside: styles.outside,
-        pressed: styles.pressed,
+        pressed: isKeptStill == false && styles.pressed,
         disabled: styles.disabled,
         drainedLabel: styles.drainedLabel,
         linkLabelPressed: styles.linkLabelPressed,

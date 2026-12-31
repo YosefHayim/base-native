@@ -23,7 +23,7 @@
     {
       "name": "onCheckedChange",
       "kind": "(nextIsOn: boolean) => void",
-      "notes": "Runs with true or false when someone flips it. Required."
+      "notes": "Runs with true or false when someone flips it. Leave it out in a row that you press as a whole: the switch then only shows its state."
     },
     {
       "name": "disabled",

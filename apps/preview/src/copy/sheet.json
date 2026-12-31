@@ -221,7 +221,7 @@
     {
       "name": "SheetDescription children",
       "kind": "ReactNode",
-      "notes": "A line under the title."
+      "notes": "A line under the title. A long text scrolls, and the footer stays on the screen."
     },
     {
       "name": "SheetDescription style",

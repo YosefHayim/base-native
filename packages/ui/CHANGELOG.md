@@ -5,6 +5,10 @@
 - On the web, a component used without `<AppDesign>` has the usual light colors instead of none.
 - On the web, line signs, crossed out text, straight line icons and the skeleton light no longer show the red error "Invalid style property of direction".
 - The space bar ticks a checkbox, turns a switch and picks a choice on the web, also with react-native-web 0.21.
+- A very long text in a dialog, an alert dialog, a sheet, an action sheet or a command window scrolls, and the buttons stay on the screen. This also holds with large text, above the keyboard and on a phone on its side.
+- A `Checkbox` without `onCheckedChange`, and a `RadioGroup` with a `value` and without `onValueChange`, only show their state. A press on them goes to the row around them. `Switch` can do this too: its `onCheckedChange` is now optional.
+- `movement={null}` keeps a button fully still. It no longer gets a little smaller while it is pressed.
+- The page of `Glass` now says which words stay readable on any picture: those in the main text color. Gray words need `variant="solid"`.
 - `TextField` takes `onSubmitEditing` and `autoFocus`.
 - `npx touchmade add moving-number` copies a file that compiles.
 - `TooltipTrigger` and `ContextMenuTrigger` take `asChild`, to go around a button or a row without a button of their own.

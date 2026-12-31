@@ -103,7 +103,7 @@
     {
       "name": "AlertDialogHeader children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The title, the description and what belongs to them. Long words scroll, and the buttons stay on the screen."
     },
     {
       "name": "AlertDialogHeader style",

@@ -19,6 +19,7 @@ import {
   AlertDialogWindow,
   type AlertDialogWordsProps,
 } from './alert-dialog-parts'
+import { WindowWords } from './window-words'
 
 export { AlertDialog } from './alert-dialog-parts'
 
@@ -84,7 +85,11 @@ export function AlertDialogContent({
 export function AlertDialogHeader({ children, style }: AlertDialogBoxProps) {
   const styles = useStyles(createStyles)
 
-  return <View style={[styles.header, style]}>{children}</View>
+  return (
+    <WindowWords>
+      <View style={[styles.header, style]}>{children}</View>
+    </WindowWords>
+  )
 }
 
 export function AlertDialogFooter({ children, style }: AlertDialogBoxProps) {

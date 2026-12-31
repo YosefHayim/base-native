@@ -6,8 +6,9 @@ interface GlassRequest {
   isTransparencyReduced: boolean
 }
 
-// With this much of the page color, words keep a contrast of 4.5 to 1 on any
-// picture, even one that is all black or all white. The tests hold it there.
+// With this much of the page color, words in the main text color keep a contrast
+// of 4.5 to 1 on any picture, even one that is all black or all white. The tests
+// hold it there. For gray words it would take 0.93, which is hardly glass.
 export const READABLE_TINT = 0.66
 const CLEAR_TINT = 0.24
 const TINT_WITHOUT_BLUR = 0.94
