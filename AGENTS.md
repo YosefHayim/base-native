@@ -25,7 +25,7 @@ pnpm --filter preview exec vitest run --project=storybook src/stories/sliders/sl
 ```
 
 - A test that runs out of time in a full run on a busy computer: run it alone before you look for a fault.
-- The commit hook only runs Biome, so run the gate before you push. GitHub also builds the website, tests it, and puts every component into a new Expo app.
+- The commit hook only checks the format, the code rules of the changed files and that no file is in a wrong folder, so run the gate before you push. GitHub also builds the website, tests it, and puts every component into a new Expo app.
 
 ## Written files
 
@@ -46,7 +46,15 @@ pnpm --filter touchmade exports  # what an app can import, in packages/ui/packag
 - Named functions, also for callbacks. No ternaries, regular expressions, bit operators or index loops. No `any`, and no `as` to silence the compiler.
 - `==`, not `===`, unless `null` and `undefined` mean different things there.
 - A comment says why, never what.
-- Older files break some of these rules. New code follows them, but don't clean up what your task doesn't touch.
+- ESLint refuses many of these rules, and a file over 250 lines. Older files break some of them: they are listed in `eslint-suppressions.json`. New code follows the rules, but don't clean up what your task doesn't touch.
+- Never add to that list to get past a rule. ESLint counts, per file and rule, so a listed long file can still grow: don't make it longer.
+- The list changes in two cases, each with its command:
+
+```sh
+pnpm lint:eslint --prune-suppressions  # you fixed or deleted something that is listed
+pnpm lint:eslint:moved                 # you moved files with git mv
+```
+
 - Every script is TypeScript, which Node runs as it is. Only the command in `packages/ui/command` is compiled, when the package is packed, because Node refuses TypeScript inside `node_modules`.
 
 ## Tests

@@ -85,8 +85,66 @@ test('the main file of a component has the name of its folder', function hasMain
     },
   )
 
-  // An "index.tsx" would look like every other one in an editor.
   expect([...new Set(foldersWithoutMainFile)].toSorted()).toEqual(COLLECTIONS)
+})
+
+// An "index.tsx" would look like every other one in an editor.
+test('no file is called "index"', function refusesIndexFiles() {
+  const everyPath = readdirSync(kitFolder, {
+    recursive: true,
+    encoding: 'utf8',
+  })
+  const indexPaths = everyPath.filter(function isIndex(path) {
+    return basename(path).startsWith('index.')
+  })
+
+  expect(indexPaths).toEqual([])
+})
+
+// The groups that components are sorted into, and the folders for what they
+// share. A new one is a decision, so it is added here by hand.
+const MAIN_FOLDERS = [
+  'ai',
+  'buttons',
+  'charts',
+  'chat',
+  'choices',
+  'dates-and-times',
+  'design',
+  'device',
+  'feedback',
+  'fields',
+  'hooks',
+  'icons',
+  'illustrations',
+  'kit',
+  'layout',
+  'lists-and-tables',
+  'maps-and-places',
+  'media',
+  'motion',
+  'navigation',
+  'overlays',
+  'people',
+  'play',
+  'screens',
+  'shop',
+  'sliders',
+  'theme',
+  'words-and-labels',
+]
+
+test('the kit has no main folder but the known ones', function refusesNewFolders() {
+  const entries = readdirSync(kitFolder, { withFileTypes: true })
+  const folderNames = entries
+    .filter(function isFolder(entry) {
+      return entry.isDirectory()
+    })
+    .map(function readName(folder) {
+      return folder.name
+    })
+
+  expect(folderNames.toSorted()).toEqual(MAIN_FOLDERS)
 })
 
 test('every file lies in a folder, and no two files share a name', function isSorted() {

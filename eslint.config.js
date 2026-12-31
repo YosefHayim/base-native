@@ -6,6 +6,17 @@ const globals = require('globals')
 const MISSING_ON_PHONES =
   'Hermes, the engine of iPhone and Android apps, does not have it, so the app crashes.'
 
+const CODE_FILES = '**/*.{js,jsx,mjs,cjs,ts,tsx}'
+
+// A command writes these, so nobody can make them shorter.
+const WRITTEN_LONG_FILES = [
+  'apps/preview/public/english-words.ts',
+  'apps/preview/src/docs/catalogue/card-picture-loaders.ts',
+  'apps/preview/src/docs/catalogue/catalogue-card-pictures.ts',
+  'apps/preview/src/docs/catalogue/catalogue-playgrounds.ts',
+  'apps/preview/src/front-page/wall-loaders.ts',
+]
+
 module.exports = defineConfig([
   globalIgnores([
     '**/dist/*',
@@ -14,6 +25,8 @@ module.exports = defineConfig([
     'android/*',
     'web-build/*',
     '**/.rnstorybook/storybook.requires.*',
+    // Other checkouts of this repository, which have their own checks.
+    '.worktrees/**',
   ]),
   expoConfig,
   {
@@ -70,6 +83,44 @@ module.exports = defineConfig([
         },
         { property: 'formatRange', message: MISSING_ON_PHONES },
       ],
+    },
+  },
+  // Older code that breaks one of the rules below is listed in
+  // eslint-suppressions.json, and only new mistakes fail.
+  {
+    // A junior developer understands every line on the first read.
+    files: [CODE_FILES],
+    ignores: ['**/*.test.*', '**/*.stories.tsx'],
+    rules: {
+      curly: ['error', 'all'],
+      'max-params': ['error', 3],
+      'no-bitwise': 'error',
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'ArrowFunctionExpression',
+          message: 'Write a named function, also for a callback.',
+        },
+        {
+          selector: 'Literal[regex]',
+          message: 'Write the check in words, without a regular expression.',
+        },
+      ],
+      'no-ternary': 'error',
+    },
+  },
+  {
+    // The squares of a QR code are bits, and its standard is written with them.
+    files: ['packages/ui/src/media/qr-code.tsx'],
+    rules: {
+      'no-bitwise': 'off',
+    },
+  },
+  {
+    files: [CODE_FILES],
+    ignores: WRITTEN_LONG_FILES,
+    rules: {
+      'max-lines': ['error', 250],
     },
   },
 ])

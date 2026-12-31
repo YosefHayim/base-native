@@ -1,0 +1,4918 @@
+{
+  "apps/preview/build-steps/assistant-texts.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/build-steps/catalogue-files.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/build-steps/guide-texts.ts": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "apps/preview/build-steps/open-built-site.ts": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/build-steps/readme-art/hero.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/build-steps/readme-art/ui.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/compare.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/front-page.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/late-card-pictures.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/list-liquid.movement.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/list-preview.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/list-signs.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/page-turns.movement.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/page-weight.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/pricing.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/search-engines.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/shared-links.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/slow-phone.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/visitor-counting.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/visitor.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/built-site-tests/waking-parts.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/media-workshop/make-films.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/assistant/assistant-window.tsx": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/design-editor/setting-choice.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/devices/browser-device.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/devices/device-frame.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/assistants/assistant-list.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/catalogue/catalogue-playgrounds.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/catalogue/component-groups.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/checks/agent-skill.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/checks/app-settings.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/checks/dragged-controls.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/api-list.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/api-settings.ts": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/code-pieces.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/component-page.tsx": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/copy-code-button.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/facts.tsx": {
+    "no-ternary": {
+      "count": 3
+    }
+  },
+  "apps/preview/src/docs/component-page/page-actions.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/page-end.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/section-bar.web.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/stage/example-with-settings.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/stage/fitted-piece.tsx": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/stage/page-choices.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/stage/phones.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/stage/settings-drawer.tsx": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/stage/stage-movement.web.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/component-page/stage/stage-object.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 4
+    }
+  },
+  "apps/preview/src/docs/component-page/stage/stage.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 3
+    }
+  },
+  "apps/preview/src/docs/example-apps/example-people.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/example-apps/identity-check-scene.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/example-apps/team-board-example.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/header-menu/use-header-menu.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/list-liquid/follow-list.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/list-preview/own-movements.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/list-preview/play-steps.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/list-preview/preview-room.web.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/page-turn/page-turn.web.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/playground-section/code-sample.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/playground-section/code-sample.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/playground-section/setting-field.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/shell/component-list.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/shell/component-search.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/shell/docs-shell.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/shell/docs-top-bar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/signs/data-and-chat.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/signs/forms-and-play.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/signs/screens-and-layout.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/docs/stages/screen-phone.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/ai/thinking-trail-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/buttons/button-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/buttons/confirm-slider-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/buttons/floating-bubble-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/buttons/floating-toolbar-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/buttons/selection-bar-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/buttons/thumb-menu-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/charts/chart-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/chat/chat-input-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/feedback/empty-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/feedback/flying-progress-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/feedback/live-pill-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/feedback/toast-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/icons/brand-icon-examples.tsx": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/icons/icon-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/layout/carousel-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/layout/masonry-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/layout/scroll-fade-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/layout/split-view-plants.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/lists-and-tables/data-table-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/maps-and-places/location-picker-town.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/maps-and-places/map-stops-town.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/media/code-scanner-scene.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/media/document-viewer-logbook.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/media/mini-player-covers.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/media/photo-grid-scenes.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/media/story-viewer-scenes.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/navigation/tabs-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/overlays/command-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/overlays/expanding-card-pictures.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/overlays/share-sheet-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/overlays/sheet-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/play/card-wallet-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/play/passport-stamps-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/examples/play/sticker-peel-art.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/front-page/app-phone-screens.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/front-page/ask-assistant.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/front-page/bench.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/front-page/coin-workshop.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/home/component-wall.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/home/phone-device.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/offer/popup.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/offer/shown-offer.tsx": {
+    "no-ternary": {
+      "count": 2
+    }
+  },
+  "apps/preview/src/pages/site/link-picture-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/pricing/booking-app/booking-screens.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/sale/switch-wall.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/ai/approval-card.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/ai/memory-shelf.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/ai/source-peek.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/buttons/button-question.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/buttons/button.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/buttons/confirm-slider.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/buttons/social-button.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/buttons/thumb-menu.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/charts/chart.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/charts/missing-numbers.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/chat/comment-thread.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/chat/message-scroller-list.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/chat/voice-note.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/choices/gliding-choices.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/dates-and-times/calendar-months.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/dates-and-times/date-picker.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/dates-and-times/repeat-picker.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/dates-and-times/task-to-hour.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/feedback/toast.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/fields/text-editors.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/illustrations/illustrations.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/layout/resizable.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/lists-and-tables/data-table.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/lists-and-tables/drop-to-add.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/lists-and-tables/reorder-list.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/lists-and-tables/signed-in-devices.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/lists-and-tables/swipe-action.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/lists-and-tables/table-on-phones.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/lists-and-tables/table.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/maps-and-places/dot-globe.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/maps-and-places/places-map.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/media/audio-player.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/media/document-viewer.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/motion/travelling-marker.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/navigation/header-navigation.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/navigation/menu-button.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/navigation/pagination.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/navigation/sidebar.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/navigation/tabs.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/overlays/long-words.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/overlays/open-panels.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/overlays/sheet-on-android.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/overlays/sheet.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/people/account-switcher.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/play/developing-photo.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/play/shredder.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/play/tear-ticket.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/play/toss-bin.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/call-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/cart-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/checkout-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/conversation-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/identity-check-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/inbox-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/search-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/sign-in-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/screens/two-factor-screen.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/shop/bill-splitter.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/shop/saved-cards.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/sliders/radio-tuner.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/steps/focus-marks.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/steps/moments-of-screens.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/theme/theme-scene-pixels.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/theme/theme-toggle-in-apps.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/walks/account-walk.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/walks/messages-walk-files.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/walks/messages-walk-speech.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/walks/messages-walk-voice.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/walks/messages-walk.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/walks/shop-walk.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/website/design-editor.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/website/offer.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/website/stage-changes.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/website/voice-drawing.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/bars-on-android.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/basic-controls.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/first-frame.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/own-value.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/room-in-a-row.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/screen-moments.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/spoken-names.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/visible-lines.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/stories/whole-kit/window-focus.stories.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/support/invitation-styles.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/theme-effects/scene-picture.web.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/account-screens.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/account-walk.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/chat-recorder.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/chat-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/file-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/messages-walk.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/person-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/screen-movements.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/screen-stack.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/sent-files.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/settings-screens.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/settings-walk.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/shop-data.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/shop-front.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/shop-orders.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/shop-photos.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/shop-product.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/shop-walk.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/use-attachments.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/use-chats.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/preview/src/walks/use-dictation.web.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/add-component.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/add-component.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/add-kit.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/add-kit.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/commands.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/component-copies.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/component-copies.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/components-place.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/kit-choices.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/kit-code.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/kit-files.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/command/line-differences.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/approval-card/approval-card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/approval-card/change-row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/approval-card/hold-button.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/compass-field/needles.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/confidence-text/confidence-text.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/confidence-text/threads.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/eclipse/corona.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/flock/birds.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/folded-paper/forms.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/folded-paper/layers.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/folded-paper/motion.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/folded-paper/sheet.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/listener/mind.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/listener/picture.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/memory-shelf/editor.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/memory-shelf/note.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/memory-shelf/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/mercury/drops.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/mercury/metal.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/mercury/outline.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/model-selector/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/model-selector/thinking.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/one-line/hand.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/one-line/pen.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/prompt-suggestions/button.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/prompt-suggestions/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/reply-actions/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/sand-plate/grains.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/source-peek/card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/source-peek/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/thinking-trail/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/thinking-trail/sign.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/thinking-trail/step.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/trace.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/voice-drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/voice-orb/motion.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/ai/voice-orb/voice-orb.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/confirm-button/answers.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/confirm-button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/confirm-button/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/confirm-slider/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/copy-button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/floating-bubble/floating-bubble.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/floating-bubble/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/floating-button.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/floating-toolbar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/floating-toolbar/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/morph-button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/morph-button/window.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/press-movements/liquid/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/selection-bar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/social-button/answer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/social-button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/speed-dial/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/status-button/liquid.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/status-button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/status-button/sign.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/thumb-menu/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/undo-button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/buttons/utility-buttons.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/activity-gauge/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/bars-with-line/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/bars-with-line/plot.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/candlestick-chart/candles.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/candlestick-chart/candlestick-chart.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/candlestick-chart/candlestick-chart.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/candlestick-chart/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/chart/axis.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/chart/chart.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/chart/chart.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/chart/frame.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/chart/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/chart/reading.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/chart/shape.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/funnel-chart/funnel-chart.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/funnel-chart/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/gauge/dial.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/gauge/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/gauge/gauge.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/gauge/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/goal-bar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/grouped-bars/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/grouped-bars/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/grouped-bars/strip.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/heat-map/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/hundred-squares/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/live-chart/line.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/live-chart/live-chart.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/live-chart/live-chart.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/live-chart/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/money-flow/bands.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/money-flow/money-flow.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/money-flow/money-flow.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/money-flow/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/pie-chart/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/radar-chart/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/ranked-list/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/scatter-chart/marks.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/scatter-chart/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/scatter-chart/points.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/scatter-chart/scatter-chart.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/stacked-meter/bar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/streak-map/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/streak-map/streak-map.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/tide-chart/heights.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/tide-chart/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/tide-chart/scene.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/tide-chart/tide-chart.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/treemap/areas.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/treemap/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/treemap/treemap.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/trend-line/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/charts/waterfall-chart/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/attachment/attachment.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/bubble/bubble.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/chat-input/chat-input.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/chat-input/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/comment-thread/comment-thread.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/comment-thread/comment.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/comment-thread/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/dictation-button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/flying-comments/flying-comments.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/link-preview/link-preview.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/mention-input/mention-input.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/mention-input/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/message-scroller/list-parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/message-scroller/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/message/message.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/reaction-picker/reaction-picker.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/chat/reaction-picker/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/swipe-reply/swipe-reply.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/voice-note/voice-note.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/chat/voice-note/wave.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/body-map/areas.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/body-map/body-map.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/body-map/drawing.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/bubble-choice/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/cascade-picker/cascade-picker.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/cascade-picker/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/chip-group/chip.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/chip-group/layouts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/choice-card/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/color-picker/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/combobox/combobox.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/combobox/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/emoji-picker/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/filter-bar/filter-bar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/gradient-picker/beads.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/gradient-picker/gradient-picker.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/gradient-picker/thread.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/language-picker/list.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/multi-select/chips.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/multi-select/list.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/multi-select/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/native-select/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/poll/answer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/questionnaire/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/questionnaire/questionnaire.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/rating-stars/input.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/select/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/switch/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/toggle-group/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/choices/toggle/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/calendar/calendar.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/calendar/calendar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/calendar/day-grid.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/calendar/page-stack.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/calendar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/calendar/periods.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/candle-timer/candle-timer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/candle-timer/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/candle-timer/picture.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/countdown/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/date-picker/date-picker.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/date-picker/span.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/day-agenda/block.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/day-agenda/day-agenda.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/day-agenda/drag.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/day-agenda/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/day-agenda/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/day-ring/day-ring.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/day-ring/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/event-calendar/bars.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/event-calendar/block.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/event-calendar/event-calendar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/event-calendar/hours.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/event-calendar/month.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/event-calendar/places.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/event-carry.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/interval-timer/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/month-picker/pages.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/month-picker/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/moon-dial/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/moon-dial/moon-dial.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/moon-dial/sky.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/project-timeline/bar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/project-timeline/grid.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/project-timeline/project-timeline.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/project-timeline/project-timeline.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/project-timeline/tasks.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/repeat-picker/repeat-picker.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/repeat-picker/repeat-picker.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/repeat-picker/rrule.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/repeat-picker/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/repeat-picker/weeks.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/repeat-picker/words.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/dates-and-times/shutter-wheel/shutter-wheel.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/task-to-hour/list.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/task-to-hour/slip.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/task-to-hour/task-to-hour.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-picker/input.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-picker/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-picker/wheels.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-slots/days.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-slots/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-slots/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-slots/time-slots.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-zone-ribbon/hours.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/time-zone-ribbon/time-zone-ribbon.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/week-strip/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/weekly-hours/day.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/dates-and-times/weekly-hours/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/design/design-provider.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/design/design/design.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/alert/alert.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/confetti/confetti.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/download-list/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/download-list/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/download-list/words.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/flying-progress/flight.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/flying-progress/flying-progress.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/flying-progress/target.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/live-pill/frame.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/notice-bar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/notification-stack/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/offline-outbox/line.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/offline-outbox/offline-outbox.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/offline-outbox/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/permission-preview-picture.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/permission-preview/permission-preview.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/pull-to-refresh/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/rate-app/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/toast/flight-plan.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/toast/flight.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/toast/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/toast/shelf.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/toast/toast.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/toast/toast.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/toast/window.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/use-swipe-away.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/feedback/wave-progress/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/editable-text/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/field/field.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/input-group/input-group.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/input-group/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/keyboard-form/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/money-field/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/number-field/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/number-field/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/number-keypad/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/password-field/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/phone-field/countries.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/phone-field/country-list.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/phone-field/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/phone-field/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/phone-field/shapes.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/search-bar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/signature-pad/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/tags-input/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/text-editors/changes.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/text-editors/field.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/text-editors/letters-writer.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/text-editors/letters.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/text-editors/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/text-editors/reading.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/text-editors/text-editors.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/fields/text-editors/text-editors.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/hooks/use-conversation-place.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/hooks/use-marker-choices.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/hooks/use-place-on-page.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/hooks/use-visible-frames.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/icons/brand-icon/brand-icon.tsx": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/icons/brand-icon/registry.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/icons/brand-icon/registry.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/icons/brand-icon/svgs.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/icons/flag.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/icons/icon/drawings-interface.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/icons/icon/drawings-world.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-battery/illustration-battery.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-camera/illustration-camera.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-cart/illustration-cart.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-coffee/illustration-coffee.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-favorites/illustration-favorites.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-gift/illustration-gift.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-hourglass/illustration-hourglass.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-music/illustration-music.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-phone-update/illustration-phone-update.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-plant/illustration-plant.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-receipt/illustration-receipt.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-shop/illustration-shop.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-target/illustration-target.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-trophy/illustration-trophy.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration-wallet/illustration-wallet.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration/cloud.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustration/credit-card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/illustrations/illustrations.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/accordion/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/carousel/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/deep-carousel/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/inline-cta/inline-cta.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/inline-cta/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/masonry/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/profile-header/profile-header.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/resizable/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/resizable/shares.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/scroll-fade/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/section-footer/section-footer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/section-header/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/section-header/section-header.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/separator/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/sortable-grid/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/sortable-grid/tile.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/split-view/divider.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/layout/split-view/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/activity-feed/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/category-tree/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/column-filter.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/data-table.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/grid.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/heading.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/state.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/states.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/data-table/toolbar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/drop-to-add/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/file-browser/bars.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/file-browser/entry.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/file-browser/file-browser.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/file-browser/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/item.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/kanban-board/card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/kanban-board/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/kanban-board/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/reorder-list/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/reorder-list/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/section-list/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/signed-in-devices/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/signed-in-devices/signed-in-devices.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/swipe-action/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/table/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/lists-and-tables/timeline.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/address-book/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/address-book/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/address-search/box.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/dot-globe/dot-globe.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/dot-globe/stage.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/floor-plan/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/floor-plan/floor-plan.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/floor-plan/geometry.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/journey-line/journey-line.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/location-picker/location-picker.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/location-picker/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/map-stops/map-stops.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/map-stops/sheet.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/places-map/layer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/places-map/list.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/places-map/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/places-map/places-map.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/run-splits/route.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/run-splits/run-splits.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/seat-map/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/seat-map/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/seat-map/seat-map.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/sun-path/day.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/sun-path/sky.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/sun-path/sun-path.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/maps-and-places/use-places-map-touch.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/audio-player/audio-player.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/audio-player/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/audio-player/wave.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/camera-capture/camera-capture.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/camera-capture/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/camera-capture/shutter.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/camera-capture/zoom-bar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/code-scanner/code-scanner.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/code-scanner/corners.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/code-scanner/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/document-viewer/bars.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/document-viewer/document-viewer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/document-viewer/rail.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/document-viewer/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/document-viewer/small-pages.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/double-tap-like/double-tap-like.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/file-upload/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/flying-picture/flying-picture.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/flying-picture/measure.ts": {
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/media/image-comparison/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/image-cropper/crop.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/image-cropper/image-cropper.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/image-cropper/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/image-cropper/tools.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/image-picker/image-picker.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/image-picker/strip.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/image-viewer/gestures.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/media/image-viewer/image-viewer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/image-viewer/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/lyrics/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/lyrics/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/mini-player/mini-player.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/photo-grid/cell.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/photo-grid/layer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/photo-grid/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/photo-grid/pinch.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/picture/layer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/qr-code.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 3
+    }
+  },
+  "packages/ui/src/media/story-viewer/face.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/story-viewer/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/story-viewer/story-viewer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/teleprompter/pace.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/teleprompter/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/teleprompter/teleprompter.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/teleprompter/wheel.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-feed/clip.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-feed/line.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-feed/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-player/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-player/video-player.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-surface.web.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-trimmer/handle.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-trimmer/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/media/video-trimmer/video-trimmer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/departure-board/cell.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/departure-board/departure-board.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/entrance/entrance.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/flip-card/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/liquid-body.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/marquee/marquee.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/moving-background/moving-background.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/moving-marker-shape.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/moving-number/moving-number.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/moving-number/piece.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/moving-number/text.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/parallax-header/parallax-header.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/rotating-words/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/tilt-card/movement.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/motion/travelling-mark/travelling-mark.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/breadcrumb/earlier.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/header-navigation/header-navigation.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/header-navigation/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/index-bar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/index-bar/rail.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/menu-button/menu-button.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/menu-button/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/menu-button/rows.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/menu-button/thread.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/menu-button/window.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/menubar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/nav-bar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/navigation-menu/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/page-header/bar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/page-header/page-header.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/pagination/pagination.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/pagination/pagination.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/pagination/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/progress-steps/progress-steps.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/scroll-progress/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/scroll-progress/track.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/sidebar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/sidebar/sidebar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/stepper/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/tab-bar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/tabs/pages.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/navigation/tabs/tabs.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/action-sheet/action-sheet.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/action-sheet/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/alert-dialog/alert-dialog.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/alert-dialog/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/command/command.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/command/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/dialog/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/expanding-card/page.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/expanding-card/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/feature-tour/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/floating-panel/floating-panel.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/floating-panel/page.web.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/floating-panel/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/hint/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/panel-menu.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/peek/lens.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/peek/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/share-sheet/share-sheet.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/sheet/body.tsx": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/sheet/content.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/sheet/movement.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/sheet/rules.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/sheet/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/sheet/sheet.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/step-tray/card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/step-tray/window.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/overlays/tooltip/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/account-switcher/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/avatar/animals-parts.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/avatar/animals.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/avatar/avatar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/avatar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/avatar/signals.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-blink.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-cut/face.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-cut/hair.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-cut/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-ink/call.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-ink/clothes.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-ink/face.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-ink/hair.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-ink/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-ink/pen.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-soft/call.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-soft/face.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-soft/hair.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-soft/paints.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/people/people-soft/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/breath-pacer/breath-pacer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/card-wallet/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/developing-photo/developing-photo.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/envelope/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/envelope/envelope.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/flashcards/card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/flashcards/deck.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/flashcards/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/frozen-card/frozen-card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/habit-garden/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/habit-garden/growth.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/habit-garden/habit-garden.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/habit-garden/plants.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/leaderboard/leaderboard.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/leaderboard/podium.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/lesson-path/stop.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/match-score/lines.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/match-score/match-score.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/match-score/match-score.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/match-score/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/match-score/words.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/passport-stamps/ink.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/passport-stamps/page.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/passport-stamps/passport-stamps.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/photo-pile/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/photo-pile/print.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/pill-pack/blister.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/pill-pack/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/pill-pack/pill-pack.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/punch-card/hole.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/punch-card/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/receipt-printer/receipt-printer.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/savings-jar/glass.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/savings-jar/liquid.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/scratch-card/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/shredder/shredder.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/sort-deck/card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/sort-deck/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/sticker-peel/figure.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/sticker-peel/sticker-peel.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/sticker-peel/sticker.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/tear-ticket/paper.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/tear-ticket/tear-ticket.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/toss-bin/toss-bin.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/tournament-bracket/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/tournament-bracket/tournament-bracket.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/tournament-bracket/tournament-bracket.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/turning-medal/metal.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/turning-medal/turning-medal.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/waiting-shutter/waiting-shutter.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/weighing-scale/block.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/play/weighing-scale/weighing-scale.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/call-floating-tile.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/call-screen/call-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/call-screen/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/cart-screen/cart-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/cart-screen/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/check-email-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/checkout-screen/checkout-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/conversation-lines.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/conversation-screen/conversation-screen.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/conversation-screen/message.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/dashboard-screen/dashboard-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/dashboard-screen/lines.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/dashboard-screen/parts.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/dashboard-screen/tasks.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/help-question.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/identity-check-capture.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/identity-check-frame.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/identity-check-pages.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/identity-check-piece.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/identity-check-rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/identity-check-screen/identity-check-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/inbox-screen/inbox-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/inbox-screen/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/inbox-screen/swipe.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/incoming-call-screen/incoming-call-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/message-list/message-list.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/message-list/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/notifications-screen/notifications-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/notifications-screen/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/order-tracking-screen/order-tracking-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/paywall-screen/paywall-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/privacy-choices-screen/privacy-choices-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/profile-form/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/profile-screen/bar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/questions-screen/choices.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/questions-screen/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/questions-screen/typed.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/recent-searches/recent-searches.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/screen-frame.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/screen-new-password-field.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/screen-row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/search-screen/field.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/search-screen/results.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/search-screen/search-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/two-factor-screen/pages.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/two-factor-screen/two-factor-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/unlock-screen/unlock-screen.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/screens/use-reading-place.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/shop/bill-splitter/bill-splitter.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/buy-bar/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/coupon-wallet/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/coupon-wallet/ticket.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/gift-card/gift-card.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/gift-card/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/order-summary/order-summary.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/order-summary/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/pay-in-parts/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/pay-in-parts/pay-in-parts.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/pay-in-parts/payment.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/pay-in-parts/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/plan-comparison/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/plan-comparison/plan-comparison.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/product-options/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/product-options/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/product-options/values.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/return-items/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/review-summary/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/saved-cards/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/saved-cards/row.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/size-guide/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/size-guide/size-guide.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/shop/size-guide/table.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/dial/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/dial/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/mood-slider/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/price-range/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/price-range/rules.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/price-tug/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/price-tug/rope.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/radio-tuner/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/radio-tuner/window.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/slider/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/slider/values.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/sliders/tape-measure/drawing.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/tape-measure/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/sliders/wheel-picker/lane.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/air-cushion-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/archer-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/archer-story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/astronaut-story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/ball-plate.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/ball-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/cat-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/cat-story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/clap-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/clap-sound.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/clap-story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/falling-parts.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/fishing-scene.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/fishing-story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/letter-paper.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/letter-scene.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 3
+    }
+  },
+  "packages/ui/src/theme/ninja-to-dark.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/ninja-to-light.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/octopus-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/page-painting/page-painting.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/paper-bird-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/penguin-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/pixels-button.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/pixels-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/record-deck.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/record-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/record-story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/samurai-cuts.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/samurai-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/samurai-story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/screw-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/sign-scene.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/theme/skater-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/skater-story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/skeleton-kid.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/skeleton-scene.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/skeleton-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/skeleton-story.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/theme/swallow-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/tablecloth-scene.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "packages/ui/src/theme/tablecloth/story.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scene-pages.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scene/art.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scene/looks.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scene/player.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scene/player.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scene/stage.web.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scene/stage.web.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scene/theme-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-scenes.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-spreads.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/theme-spreads.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/turning-flaps.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/use-theme-spread.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/zip-parts.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/zip-scene.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/theme/zip-scene.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/code-block/code-block.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/code-block/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/compare-changes/compare-changes.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/markdown/blocks.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/markdown/markdown.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/markdown/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/markdown/words.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/rating-badge/rating-badge.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/ripple-code/ripple-code.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/show-more/parts.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/src/words-and-labels/text/changes.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/tests/setting-names.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "packages/ui/tests/words-of-controls.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  }
+}

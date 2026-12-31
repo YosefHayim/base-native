@@ -11,6 +11,7 @@
 - Before you write a helper, look in `src/hooks`, `src/device`, `src/motion` and `src/design`.
 - The package and an app know `slider/parts.tsx` as `slider-parts`, the folder and the name. No two files in `src` may give the same one, because the command finds a file by it.
 - Rules that hold for every component are tests in `tests/`. The command is in `command/`, with its tests.
+- The main folders of `src` are listed in `tests/folders.test.ts`, and a test refuses any other.
 
 ## A new component
 
