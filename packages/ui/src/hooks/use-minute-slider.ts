@@ -38,7 +38,7 @@ const SHORTEST_DRAG = 4
 const SPOKEN_STEP = 30
 
 // A picture of one day that a finger, the keys and a screen reader can slide
-// through. The day is laid out as in sun-path-day. frameTouches go on the view
+// through. The day is laid out as in sun-path/day. frameTouches go on the view
 // around the picture.
 export function useMinuteSlider({
   minute,

@@ -1,8 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import { expect, test } from 'vitest'
 
+import {
+  findPlaceInGroup,
+  listPublishedNames,
+} from '../../../../../packages/ui/command/component-copies.ts'
 import {
   findComponentFile,
   pickComponentFile,
@@ -159,7 +164,20 @@ test('the skill is written for the main version of today', function isUpToDate()
   expect(mainText).toContain(`written for version ${mainVersion}.`)
 })
 
-test('every copied file the skill names is in the same folder of the kit', function areInKit() {
+// "buttons/button", the place of the button in an app from version 4.
+function findPlaceInOldApp(name: string) {
+  const kitFile = pickComponentFile(name, kitFolder)
+
+  if (kitFile == null) {
+    return null
+  }
+
+  const [placeWithoutEnding] = findPlaceInGroup(kitFile).split('.tsx')
+
+  return placeWithoutEnding?.replace(kitFolder, '')
+}
+
+test('every copied file the skill names is in the same group of the kit', function areInKit() {
   const copiedPaths = [
     ...listAfter(COPIES_FOLDER, ["'", '`', '\n', ' ']),
     ...listAfter(ORIGINALS_FOLDER, ['\n', ' ']),
@@ -170,14 +188,15 @@ test('every copied file the skill names is in the same folder of the kit', funct
   // An import leaves out the ending, and a command doesn't. An app has a copied
   // file without its folder, and app-design.tsx is written by init.
   const missingPaths = copiedPaths.filter(function isMissing(path) {
-    const isInItsFolder = ['', '.ts', '.tsx'].some(function isFile(ending) {
-      return existsSync(`${kitFolder}${path}${ending}`)
-    })
-    const [name = ''] = path.split('.')
+    const [place = ''] = path.split('.')
+    const name = basename(place)
+    const isInAGroup = place != name
 
-    return (
-      isInItsFolder == false && name != 'app-design' && isMissingInKit(name)
-    )
+    if (isInAGroup) {
+      return findPlaceInOldApp(name) != place
+    }
+
+    return name != 'app-design' && isMissingInKit(name)
   })
 
   expect(copiedPaths).toContain('button')
@@ -235,14 +254,13 @@ function listCodeFiles() {
   )
 }
 
-function listKitFolders() {
-  return readdirSync(kitFolder, { withFileTypes: true })
-    .filter(function isFolder(entry) {
-      return entry.isDirectory()
-    })
-    .map(function writePattern(entry) {
-      return `${kitFolder}${entry.name}/*`
-    })
+// An app has every copied file in one folder, the kit in many.
+function listCopiedPlaces() {
+  const places = listPublishedNames().map(function findCopy(name) {
+    return [`@/components/ui/${name}`, [findComponentFile(name, kitFolder)]]
+  })
+
+  return Object.fromEntries(places)
 }
 
 function findTypeMistakes(codeFiles: Map<string, string>) {
@@ -251,8 +269,7 @@ function findTypeMistakes(codeFiles: Map<string, string>) {
       extends: 'expo/tsconfig.base',
       compilerOptions: {
         strict: true,
-        // An app has every copied file in one folder, the kit in many.
-        paths: { '@/components/ui/*': listKitFolders() },
+        paths: listCopiedPlaces(),
       },
       files: [],
     },

@@ -89,7 +89,7 @@ function writeIconFile(name: IconName) {
 
   return [
     '// Written from the drawings by single-icons.test.ts. Do not change it here.',
-    `import { type DrawnIconProps, ${helpers.join(', ')} } from '../icon-shapes'`,
+    `import { type DrawnIconProps, ${helpers.join(', ')} } from '../icon/shapes'`,
     `import { ${drawer} } from '${drawerFile}'`,
     '',
     `export const ${camelName}Shapes = [`,

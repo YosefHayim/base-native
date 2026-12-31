@@ -1,4 +1,4 @@
-// How a dial works. How it looks is in dial.tsx and dial-drawing.tsx.
+// How a dial works. How it looks is in dial.tsx and drawing.tsx.
 import {
   createContext,
   type ReactNode,

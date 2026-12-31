@@ -1,5 +1,5 @@
 // How a download list works. How it looks is in download-list.tsx, and a row and
-// the space bar are drawn in download-list-row.tsx and download-list-space.tsx.
+// the space bar are drawn in row.tsx and space.tsx.
 import { useRef, useState } from 'react'
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 

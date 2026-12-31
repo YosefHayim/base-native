@@ -2,10 +2,14 @@
 // the whole kit. The folder of a file plays no part in them. The start of a whole
 // app in src/kit is no component: its pieces only show the ones of the kit.
 import { readdirSync, readFileSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
+import { writeWholeFileName } from '../command/component-files.ts'
+
 export interface KitFile {
+  // With the name of its component: "copy-button/parts.tsx" is
+  // "copy-button-parts.tsx" here, because many components have a parts.tsx.
   fileName: string
   path: string
   source: string
@@ -28,10 +32,12 @@ function readKitFiles() {
       )
     })
     .map(function readFile(path) {
+      const filePath = join(kitFolder, path)
+
       return {
-        fileName: basename(path),
+        fileName: writeWholeFileName(filePath),
         path,
-        source: readFileSync(join(kitFolder, path), 'utf8'),
+        source: readFileSync(filePath, 'utf8'),
       }
     })
 

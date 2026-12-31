@@ -67,7 +67,7 @@ export const PLAIN_RADIUS = 5
 const SMALLEST_BUBBLE = 5
 const LARGEST_BUBBLE = 22
 const BUBBLE_ROOM = 0.12
-// The same room at the edges as the lines of chart-axis have.
+// The same room at the edges as the lines of chart/axis have.
 export const SCATTER_PAD = 8
 const FARTHEST_TOUCH = 56
 

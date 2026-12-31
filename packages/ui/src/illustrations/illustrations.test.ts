@@ -30,7 +30,9 @@ async function loadEveryScene() {
   for (const publishedPath of Object.keys(packageDetails.exports)) {
     if (publishedPath.startsWith('./illustration-')) {
       const [, name = ''] = publishedPath.split('./illustration-')
-      const sceneFile = await import(`./illustration-${name}.tsx`)
+      const sceneFile = await import(
+        `./illustration-${name}/illustration-${name}.tsx`
+      )
 
       loadedScenes[name] = sceneFile[nameSceneExport(name)]
     }

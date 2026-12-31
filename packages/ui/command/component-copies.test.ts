@@ -21,11 +21,7 @@ import {
   listPublishedNames,
   planComponentCopies,
 } from './component-copies.ts'
-import {
-  findComponentFile,
-  listKnownComponentFiles,
-  listVersions,
-} from './component-files.ts'
+import { listKnownComponentFiles, listOwnFiles } from './component-files.ts'
 
 const sourceDirectory = fileURLToPath(new URL('../src', import.meta.url))
 const commandFile = fileURLToPath(
@@ -87,11 +83,11 @@ function runTouchmade(...words: string[]) {
 
 // A component and its versions for one platform.
 function listOwnFileNames(name: string) {
-  const folder = dirname(findComponentFile(name, sourceDirectory))
-
-  return listVersions(folder, name).map(function readFileName(filePath) {
-    return basename(filePath)
-  })
+  return listOwnFiles(sourceDirectory, name).map(
+    function readFileName(filePath) {
+      return basename(filePath)
+    },
+  )
 }
 
 function listImportsOfPackage(code: string) {

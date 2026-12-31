@@ -10,16 +10,18 @@ import {
   readFileSync,
   writeFileSync,
 } from 'node:fs'
-import { basename, dirname, join, relative } from 'node:path'
+import { basename, dirname, join, relative, sep } from 'node:path'
 import { URL } from 'node:url'
 
 import {
-  findComponentFile,
+  isFolderOfComponent,
   listKnownComponentFiles,
-  listVersions,
+  listOwnFiles,
   needsSvg,
   readComponentName,
   readRelativeImport,
+  readWholeName,
+  writeWholeFileName,
 } from './component-files.ts'
 
 export interface CopyRequest {
@@ -60,18 +62,33 @@ export function listDestinations({
   const destinations = names.flatMap(function listForName(name) {
     if (copiesEveryPart) {
       return listKnownComponentFiles(sourceDirectory, name).map(
-        function keepFolder(original) {
-          return join(destinationDirectory, relative(sourceDirectory, original))
+        function keepGroup(original) {
+          const path = relative(sourceDirectory, findPlaceInGroup(original))
+
+          return join(destinationDirectory, path)
         },
       )
     }
 
     return listOwnFiles(sourceDirectory, name).map(function dropFolder(file) {
-      return join(destinationDirectory, basename(file))
+      return join(destinationDirectory, writeWholeFileName(file))
     })
   })
 
   return [...new Set(destinations)]
+}
+
+// An app from version 4 has a folder for each group, and none for a component:
+// "buttons/copy-button/parts.tsx" is its "buttons/copy-button-parts.tsx".
+export function findPlaceInGroup(kitFile: string) {
+  const folder = dirname(kitFile)
+  const wholeFileName = writeWholeFileName(kitFile)
+
+  if (isFolderOfComponent(folder)) {
+    return join(dirname(folder), wholeFileName)
+  }
+
+  return join(folder, wholeFileName)
 }
 
 // Every file that these components bring, with its code, its place in the app and
@@ -94,9 +111,9 @@ function planEveryPart({
   })
 
   return [...new Set(originals)].map(function planCopy(original) {
-    const path = relative(sourceDirectory, original)
+    const path = relative(sourceDirectory, findPlaceInGroup(original))
     const destination = join(destinationDirectory, path)
-    const content = readFileSync(original, 'utf8')
+    const content = connectToGroups(original)
 
     return {
       path,
@@ -105,6 +122,44 @@ function planEveryPart({
       copyState: readCopyState(destination, content),
     }
   })
+}
+
+// The code of a file, with imports that fit an app from version 4.
+function connectToGroups(original: string) {
+  const folderInApp = dirname(findPlaceInGroup(original))
+
+  return connectImports(original, function writeWay(importedFile) {
+    const way = relative(folderInApp, findPlaceInGroup(importedFile))
+    const wayWithSlashes = way.split(sep).join('/')
+
+    if (wayWithSlashes.startsWith('.')) {
+      return wayWithSlashes
+    }
+
+    return `./${wayWithSlashes}`
+  })
+}
+
+// Every line that imports a file of the kit gets the import that fits the app.
+function connectImports(
+  original: string,
+  writeImport: (importedFile: string) => string,
+) {
+  const lines = readFileSync(original, 'utf8')
+    .split('\n')
+    .map(function connectLine(line) {
+      const importPath = readRelativeImport(line)
+
+      if (importPath == null) {
+        return line
+      }
+
+      const importedFile = join(dirname(original), importPath)
+
+      return line.replace(`'${importPath}'`, `'${writeImport(importedFile)}'`)
+    })
+
+  return lines.join('\n')
 }
 
 export function planOneFileEach({
@@ -127,9 +182,9 @@ export function planOneFileEach({
   })
 
   return [...new Set(originals)].map(function planCopy(original) {
-    const path = basename(original)
+    const path = writeWholeFileName(original)
     const destination = join(destinationDirectory, path)
-    const code = connectToPackage(readFileSync(original, 'utf8'), isInApp)
+    const code = connectToPackage(original, isInApp)
     const content = `${writeFirstLine(original)}\n${code}`
 
     return {
@@ -144,44 +199,32 @@ export function planOneFileEach({
 // Says to people whose file it is. The command also knows its own copies by it,
 // because some of them import nothing from the package.
 function writeFirstLine(original: string) {
-  const name = readComponentName(original)
+  const name = readWholeName(original)
 
   return `// From '${PACKAGE}/${name}'. This file is yours to change.`
 }
 
-// One file, and its version for the web in the rare case that it has one.
-function listOwnFiles(sourceDirectory: string, name: string) {
-  const folder = dirname(findComponentFile(name, sourceDirectory))
-
-  return listVersions(folder, name)
-}
-
 // An app that has its own button sees that button everywhere, also inside the
 // other components it added.
-function connectToPackage(code: string, isInApp: (name: string) => boolean) {
-  const lines = code.split('\n').map(function connectLine(line) {
-    const importPath = readRelativeImport(line)
-
-    if (importPath == null) {
-      return line
-    }
-
-    const name = basename(importPath)
+function connectToPackage(
+  original: string,
+  isInApp: (name: string) => boolean,
+) {
+  return connectImports(original, function writeImport(importedFile) {
+    const name = readWholeName(importedFile)
 
     if (isInApp(name)) {
-      return line.replace(`'${importPath}'`, `'./${name}'`)
+      return `./${name}`
     }
 
-    return line.replace(`'${importPath}'`, `'${writePackagePath(importPath)}'`)
+    return writePackagePath(importedFile)
   })
-
-  return lines.join('\n')
 }
 
 // Every icon is a file of its own, so an app only gets the ones it shows.
 const FOLDERS_OF_ICONS = [
-  { folder: '/single/', ending: '-glyph', published: 'icons' },
-  { folder: '/moving/', ending: '-moving', published: 'moving-icons' },
+  { folder: 'single', ending: '-glyph', published: 'icons' },
+  { folder: 'moving', ending: '-moving', published: 'moving-icons' },
 ]
 
 // How a button moves when it is pressed. People pick one by its name.
@@ -190,18 +233,16 @@ export const PRESS_MOVEMENTS = ['liquid', 'jelly', 'key', 'ink', 'magnet']
 // What people use by name is touchmade/button, and a single icon is
 // touchmade/icons/bell. What only belongs to a component is
 // touchmade/parts/button-pose.
-export function writePackagePath(importPath: string) {
-  const name = basename(importPath)
+export function writePackagePath(kitFile: string) {
+  const name = readWholeName(kitFile)
 
-  if (
-    importPath.includes('/press-movements/') &&
-    PRESS_MOVEMENTS.includes(name)
-  ) {
+  if (PRESS_MOVEMENTS.includes(name)) {
     return `${PACKAGE}/press-movements/${name}`
   }
 
+  const folderName = basename(dirname(kitFile))
   const iconFolder = FOLDERS_OF_ICONS.find(function holdsIcon(icons) {
-    return importPath.includes(icons.folder) && name.endsWith(icons.ending)
+    return icons.folder == folderName && name.endsWith(icons.ending)
   })
 
   if (iconFolder != null) {

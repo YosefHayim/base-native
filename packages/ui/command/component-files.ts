@@ -1,56 +1,90 @@
 // Which files belong to a component, and where they lie in the kit.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { basename, dirname, join, sep } from 'node:path'
 
 // Here lies the start of a whole app, not single components. The pieces of a kit
 // even have the names of the components they show.
 const FOLDER_OF_THE_APP_START = 'kit'
 
-// Also the folders inside others, such as buttons/press-movements.
-export function listComponentFolders(sourceDirectory: string) {
-  return listFolders(sourceDirectory)
-    .filter(function hasComponents(folder) {
-      return folder != FOLDER_OF_THE_APP_START
-    })
-    .flatMap(function addInnerFolders(folder) {
-      const innerFolders = listFolders(join(sourceDirectory, folder)).map(
-        function addOuterFolder(innerFolder) {
-          return join(folder, innerFolder)
-        },
-      )
+// It holds buttons, charts and every other group.
+const FOLDER_OF_THE_GROUPS = 'src'
 
-      return [folder, ...innerFolders]
-    })
-}
+// A component with several files has a folder. Its main file has the name of that
+// folder, and the others leave it out: "copy-button/copy-button.tsx" and
+// "copy-button/parts.tsx".
+export function isFolderOfComponent(folder: string) {
+  // A group can have a file with its own name: "src/illustrations/illustrations.tsx".
+  const isGroup = basename(dirname(folder)) == FOLDER_OF_THE_GROUPS
 
-function listFolders(directory: string) {
-  return readdirSync(directory, { withFileTypes: true })
-    .filter(function isFolder(entry) {
-      return entry.isDirectory()
-    })
-    .map(function readName(entry) {
-      return entry.name
-    })
-}
-
-// No two components share a name, so the name finds the folder.
-export function pickComponentFile(name: string, sourceDirectory: string) {
-  // A dot is only in the names of tests, web versions and paths. A Mac would
-  // find "Button" too, and other computers would not.
-  if (name.includes('.') || name != name.toLowerCase()) {
-    return null
+  if (isGroup) {
+    return false
   }
 
-  const candidates = listComponentFolders(sourceDirectory).flatMap(
-    function listPlaces(folder) {
-      return [
-        join(sourceDirectory, folder, `${name}.tsx`),
-        join(sourceDirectory, folder, `${name}.ts`),
-      ]
-    },
-  )
+  const mainFile = join(folder, basename(folder))
 
-  return candidates.find(existsSync) ?? null
+  return existsSync(`${mainFile}.tsx`) || existsSync(`${mainFile}.ts`)
+}
+
+// The name by which the package and an app know a file, also without its ending.
+// "copy-button/parts" is "copy-button-parts", because "parts" alone says nothing.
+export function readWholeName(filePath: string) {
+  const folder = dirname(filePath)
+  const folderName = basename(folder)
+  const name = readComponentName(filePath)
+
+  if (name == folderName || isFolderOfComponent(folder) == false) {
+    return name
+  }
+
+  return `${folderName}-${name}`
+}
+
+// "copy-button/parts.web.tsx" is "copy-button-parts.web.tsx".
+export function writeWholeFileName(filePath: string) {
+  return basename(filePath).replace(
+    readComponentName(filePath),
+    readWholeName(filePath),
+  )
+}
+
+// The kit stays the same while a command runs, so its files are listed once.
+const filesOfEachKit = new Map<string, Map<string, string>>()
+
+function listFilesByName(sourceDirectory: string) {
+  const knownFiles = filesOfEachKit.get(sourceDirectory)
+
+  if (knownFiles != null) {
+    return knownFiles
+  }
+
+  const filesByName = new Map<string, string>()
+  const paths = readdirSync(sourceDirectory, {
+    recursive: true,
+    encoding: 'utf8',
+  })
+
+  for (const path of paths) {
+    const [firstFolder] = path.split(sep)
+    const [, ...endings] = basename(path).split('.')
+
+    // A test and a version for the web have a second ending.
+    const isCode = ['tsx', 'ts'].includes(endings.join('.'))
+
+    if (isCode && firstFolder != FOLDER_OF_THE_APP_START) {
+      const filePath = join(sourceDirectory, path)
+
+      filesByName.set(readWholeName(filePath), filePath)
+    }
+  }
+
+  filesOfEachKit.set(sourceDirectory, filesByName)
+
+  return filesByName
+}
+
+// No two files share a whole name, so the name finds the file.
+export function pickComponentFile(name: string, sourceDirectory: string) {
+  return listFilesByName(sourceDirectory).get(name) ?? null
 }
 
 // For a name that has to be a component, such as one that was checked before.
@@ -64,8 +98,15 @@ export function findComponentFile(name: string, sourceDirectory: string) {
   return componentFile
 }
 
+// One file, and its version for the web in the rare case that it has one.
+export function listOwnFiles(sourceDirectory: string, name: string) {
+  const file = findComponentFile(name, sourceDirectory)
+
+  return listVersions(dirname(file), readComponentName(file))
+}
+
 // A file and its versions for one platform.
-export function listVersions(directory: string, importPath: string) {
+function listVersions(directory: string, importPath: string) {
   const candidates = [
     join(directory, `${importPath}.tsx`),
     join(directory, `${importPath}.ts`),
@@ -80,7 +121,7 @@ export function listVersions(directory: string, importPath: string) {
 // A component adds its words to the language with: declare module '…/language'
 const WORDS_BEFORE_A_PATH = ["from '", "declare module '"]
 
-// "import { Button } from '../buttons/button'" gives "../buttons/button", and a
+// "import { Button } from '../button/button'" gives "../button/button", and a
 // line that names no other file of the kit gives null.
 export function readRelativeImport(line: string) {
   const wordsBefore = WORDS_BEFORE_A_PATH.find(function isInLine(words) {

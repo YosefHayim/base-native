@@ -47,6 +47,8 @@ Update **all** components of the app together. They share files, and a mix of ol
    cp node_modules/touchmade/src/buttons/button.tsx button.old.tsx
    ```
 
+   Is the installed package newer than version 5.0.0? Then each component has its own folder there. `npx touchmade info` lists the changed files, not step 2, and the original is `buttons/button/button.tsx`. Its imports are written in another way, so keep the ones of the app in step 7.
+
 4. Install the new version. Go on only when `npm ls touchmade` shows it:
 
    ```sh

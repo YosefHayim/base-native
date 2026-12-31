@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, posix } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
-import { writePackagePath } from './component-copies.ts'
+import { findPlaceInGroup, writePackagePath } from './component-copies.ts'
 import { findComponentFile } from './component-files.ts'
 import { readFirstSettings, writeDesignFile } from './design-file.ts'
 import type { Kit } from './kit-code.ts'
@@ -76,7 +76,7 @@ export function planKitFiles({
   if (copiesEveryPart) {
     for (const { content } of everyFile) {
       for (const importName of listImports(content).filter(isKitComponent)) {
-        componentNames.add(importName.replace('touchmade/', ''))
+        componentNames.add(readImportedName(importName))
       }
     }
   }
@@ -208,22 +208,28 @@ interface ImportedComponent {
 }
 
 function findPlaceOfComponent({ path, importName, copies }: ImportedComponent) {
-  const name = importName.replace('touchmade/', '')
+  const name = readImportedName(importName)
+  const componentFile = findComponentFile(name, sourceDirectory)
   const wayToComponents = writeWay(path, copies.componentsFolder)
 
-  // The button lies in components/ui/buttons, like in the kit.
+  // The button lies in components/ui/buttons, the group it has in the kit.
   if (copies.copiesEveryPart) {
-    const componentFile = findComponentFile(name, sourceDirectory)
-    const folder = basename(dirname(componentFile))
+    const group = basename(dirname(findPlaceInGroup(componentFile)))
 
-    return `${wayToComponents}/${folder}/${name}`
+    return `${wayToComponents}/${group}/${name}`
   }
 
   if (copies.copiedNames.includes(name)) {
     return `${wayToComponents}/${name}`
   }
 
-  return writePackagePath(name)
+  return writePackagePath(componentFile)
+}
+
+// "touchmade/button" is "button", and "touchmade/parts/screen-insets" is
+// "screen-insets".
+function readImportedName(importName: string) {
+  return posix.basename(importName)
 }
 
 // Whether a design file is still what the command wrote, for whatever code.
@@ -255,7 +261,7 @@ function writeWay(path: string, folder: string) {
   return `./${way}`
 }
 
-const MY_KIT_FILE = `import type { ScreenInsets } from 'touchmade/screen-insets'
+const MY_KIT_FILE = `import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 
 import { AppDesign } from './app-design'
 import { KitApp } from './kit-app'
