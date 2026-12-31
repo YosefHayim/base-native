@@ -2,10 +2,18 @@ import { Button } from 'touchmade/button'
 
 import copy from '@/copy/design-editor.json'
 
-import type { SettingsControl } from './setting-choice'
-import { defaultSettings, isDefaultDesign } from './settings'
+import {
+  type DesignSettings,
+  defaultSettings,
+  isDefaultDesign,
+} from './settings'
 
-export function ResetButton({ settings, onSettingsChange }: SettingsControl) {
+interface ResetButtonProps {
+  settings: DesignSettings
+  onSettingsChange: (settings: DesignSettings) => void
+}
+
+export function ResetButton({ settings, onSettingsChange }: ResetButtonProps) {
   function handlePress() {
     onSettingsChange(defaultSettings)
   }
@@ -16,7 +24,7 @@ export function ResetButton({ settings, onSettingsChange }: SettingsControl) {
       disabled={isDefaultDesign(settings)}
       label={copy.reset}
       size="sm"
-      variant="outline"
+      variant="ghost"
       onPress={handlePress}
     />
   )

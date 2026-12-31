@@ -114,11 +114,6 @@
       "count": 1
     }
   },
-  "apps/preview/src/design-editor/setting-choice.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
   "apps/preview/src/devices/browser-device.tsx": {
     "max-lines": {
       "count": 1
@@ -945,11 +940,6 @@
       "count": 1
     }
   },
-  "apps/preview/src/stories/website/design-editor.stories.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
   "apps/preview/src/stories/website/offer.stories.tsx": {
     "max-lines": {
       "count": 1
@@ -1369,11 +1359,6 @@
     }
   },
   "packages/ui/src/ai/voice-orb/voice-orb.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "packages/ui/src/buttons/button/parts.tsx": {
     "max-lines": {
       "count": 1
     }

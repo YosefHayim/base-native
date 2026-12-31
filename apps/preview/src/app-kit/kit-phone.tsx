@@ -1,10 +1,11 @@
-import { lazy, Suspense } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { lazy, Suspense, useMemo, useState } from 'react'
+import { Animated, StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Spinner } from 'touchmade/spinner'
 
 import copy from '@/copy/app-kit.json'
+import { useReplay } from '@/design-editor/choices/use-replay'
 import { defaultSettings } from '@/design-editor/settings'
 import { SettingsScope } from '@/design-editor/settings-scope'
 import { PhoneStage } from '@/docs/stages/phone-stage'
@@ -20,37 +21,64 @@ const KitPhoneApp = lazy(async function loadApp() {
 
 interface KitPhoneProps {
   kit: AppKit
-  firstScreen: string | null
+  width: number
+  // What was just picked, and the phone goes to it.
+  pickedName: string | null
   // Another count starts the app on the phone again.
   startCount: number
 }
 
-const PHONE_WIDTH_ON_PAGE = 292
+export function KitPhone({
+  kit,
+  width,
+  pickedName,
+  startCount,
+}: KitPhoneProps) {
+  const [feelCount, setFeelCount] = useState(0)
+  const progress = useReplay(feelCount, 360)
+  const translateX = progress.interpolate({
+    inputRange: [0, 0.15, 0.35, 0.55, 0.75, 1],
+    outputRange: [0, -4, 4, -3, 2, 0],
+  })
 
-export function KitPhone({ kit, firstScreen, startCount }: KitPhoneProps) {
-  // The phone around the app wears its colors too. It reads from left to right
-  // like the page, whatever language the app speaks.
-  const phoneSettings = {
-    ...kit.settings,
-    language: defaultSettings.language,
+  // A computer has no motor, so the phone shakes where a real one would.
+  function handleFeel() {
+    setFeelCount(feelCount + 1)
   }
 
+  // The phone around the app wears its colors too. It reads from left to right
+  // like the page, whatever language the app speaks.
+  const phoneSettings = useMemo(
+    function createPhoneSettings() {
+      return { ...kit.settings, language: defaultSettings.language }
+    },
+    [kit.settings],
+  )
+
   return (
-    <View aria-label={copy.phone} role="region">
+    <Animated.View
+      aria-label={copy.phone}
+      role="region"
+      style={{ transform: [{ translateX }] }}
+    >
       <SettingsScope settings={phoneSettings}>
-        <PhoneStage device="iphone" isFull={true} width={PHONE_WIDTH_ON_PAGE}>
-          <SettingsScope settings={kit.settings}>
+        <PhoneStage device="iphone" isFull={true} width={width}>
+          <SettingsScope
+            fillsRoom={true}
+            settings={kit.settings}
+            onFeel={handleFeel}
+          >
             <Suspense fallback={<WaitingGlass />}>
               <KitPhoneApp
-                firstScreen={firstScreen}
-                key={startCount}
+                key={`${startCount} ${kit.settings.entrance} ${kit.settings.speed}`}
+                pickedName={pickedName}
                 picks={kit.picks}
               />
             </Suspense>
           </SettingsScope>
         </PhoneStage>
       </SettingsScope>
-    </View>
+    </Animated.View>
   )
 }
 

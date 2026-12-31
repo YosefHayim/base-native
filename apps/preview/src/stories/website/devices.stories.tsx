@@ -107,7 +107,7 @@ export const ScreenIsWholeFromRightToLeft: Story = {
 function showDarkKit() {
   const { kit } = readKitAddress({ mode: 'dark' })
 
-  return <KitPhone firstScreen={null} kit={kit} startCount={0} />
+  return <KitPhone kit={kit} pickedName={null} startCount={0} width={292} />
 }
 
 // The clock and the ground behind the home line belong to the app on the phone,

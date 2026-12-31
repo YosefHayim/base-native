@@ -21,6 +21,10 @@ import {
   writeComponentList,
 } from '../../../build-steps/component-list.ts'
 import {
+  signInLogosFile,
+  writeSignInLogos,
+} from '../../../build-steps/sign-in-logos.ts'
+import {
   marksFile,
   writeWebsiteMarks,
 } from '../../../build-steps/website-marks.ts'
@@ -96,6 +100,11 @@ function describeFacts() {
   // Failed? Run `pnpm --filter preview facts` to write them again.
   test('the brands on every page are drawn as the kit draws them', function isDrawnTheSame() {
     expect(readFileSync(marksFile, 'utf8')).toBe(writeWebsiteMarks())
+  })
+
+  // Failed? Run `pnpm --filter preview facts` to write them again.
+  test('the companies on a sign in screen are drawn as the kit draws them', function isDrawnTheSame() {
+    expect(readFileSync(signInLogosFile, 'utf8')).toBe(writeSignInLogos())
   })
 }
 
