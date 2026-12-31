@@ -5,21 +5,15 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { Platform } from '../../react-native-stub'
 import { BackSwipeHold } from './back-swipe-hold'
 
-// The width of the row once it has been measured.
-const MEASURED_WIDTH = 300
-
 vi.mock('react', async function keepStateStill(readReact) {
   const react = await readReact<typeof import('react')>()
 
-  function useMeasured(first: unknown) {
-    if (first == null) {
-      return [MEASURED_WIDTH, function keep() {}]
-    }
-
-    return [{}, function keep() {}]
+  return {
+    ...react,
+    useState: function keepNothing() {
+      return [0, function keep() {}]
+    },
   }
-
-  return { ...react, useState: useMeasured }
 })
 
 vi.mock('react-native', async function addScrollEvents(readReactNative) {
@@ -33,9 +27,6 @@ vi.mock('react-native', async function addScrollEvents(readReactNative) {
       View: reactNative['View'],
       event() {
         return function followRow() {}
-      },
-      subtract() {
-        return 0
       },
     },
   }
@@ -55,20 +46,40 @@ function renderHold(disabled: boolean) {
   >
 }
 
+function readStyle(row: ReactElement<Record<string, unknown>>, name: string) {
+  return StyleSheet.flatten(row.props[name] as object) as Record<
+    string,
+    unknown
+  >
+}
+
 test('on an iPhone a control stands in a row that the back swipe waits for', function holds() {
   Platform.OS = 'ios'
 
   const row = renderHold(false)
-  const content = StyleSheet.flatten(
-    row.props['contentContainerStyle'] as object,
-  )
 
-  // Only a row wider than itself, with room behind it, gets the finger first.
+  // Only a row wider inside than outside, with room behind it, gets the finger.
   expect(row.type).toBe(ScrollView)
   expect(row.props['horizontal']).toBe(true)
   expect(row.props['scrollEnabled']).toBe(true)
-  expect(row.props['contentOffset']).toEqual({ x: 50_000, y: 0 })
-  expect(content).toMatchObject({ width: 100_300, paddingStart: 50_000 })
+  expect(row.props['contentInset']).toEqual({ left: 50_000, right: 50_000 })
+  expect(readStyle(row, 'contentContainerStyle')['paddingEnd']).toBe(1)
+})
+
+test('the row takes no more and no less room than its control', function keepsLayout() {
+  Platform.OS = 'ios'
+
+  const row = renderHold(false)
+  const content = readStyle(row, 'contentContainerStyle')
+  const holder = readStyle(row, 'style')
+
+  // The extra point inside is given back outside, and no width is fixed, so a
+  // centered parent still shrinks the row to the control.
+  expect(content['marginEnd']).toBe(-1)
+  expect(content['width']).toBeUndefined()
+  expect(content['paddingStart']).toBeUndefined()
+  expect(holder['width']).toBeUndefined()
+  expect(holder['flexGrow']).toBe(0)
 })
 
 test('a disabled control lets an iPhone go back', function letsGo() {

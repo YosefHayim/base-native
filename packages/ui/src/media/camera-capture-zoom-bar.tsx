@@ -233,6 +233,9 @@ function createStyles(design: Design) {
   const styles = StyleSheet.create({
     bar: {
       outlineColor: design.viewerInk,
+      // As wide as its steps. The row that holds off the iPhone's back swipe
+      // would be as wide as the screen around a bar that stretches.
+      alignSelf: 'center',
       flexDirection: 'row',
       padding: BAR_PADDING,
       borderRadius: STEP_HEIGHT / 2 + BAR_PADDING,
