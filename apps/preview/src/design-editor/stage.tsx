@@ -18,7 +18,7 @@ import copy from '@/copy/design-editor.json'
 import { docsColors, readStageColor } from '@/docs/theme/docs-colors'
 
 import { LatePart } from './late-part'
-import { LateCodeView, LateSettingsBoard, LateSettingsWall } from './late-views'
+import { lateViews } from './late-views'
 import { measurePhoneWidth, STAGE_GAP, TOOLS_WIDTH } from './stage-room'
 import { TextTabs } from './text-tabs'
 
@@ -51,6 +51,7 @@ export function Stage({
   const styles = useStyles(createStyles)
   const [stageSize, setStageSize] = useState(NOT_MEASURED)
   const [wasBoardOpened, setBoardOpened] = useState(false)
+  const { settings } = kit
 
   if (shownView == 'controls' && wasBoardOpened == false) {
     setBoardOpened(true)
@@ -106,25 +107,19 @@ export function Stage({
         <ScrollView
           style={[styles.wholeView, shownView != 'controls' && styles.hidden]}
         >
-          <LatePart>
-            <LateSettingsBoard settings={kit.settings} />
-          </LatePart>
+          <LatePart view={lateViews.board} viewProps={{ settings }} />
         </ScrollView>
       )}
 
       {shownView == 'wall' && (
         <ScrollView style={styles.wholeView}>
-          <LatePart>
-            <LateSettingsWall settings={kit.settings} />
-          </LatePart>
+          <LatePart view={lateViews.wall} viewProps={{ settings }} />
         </ScrollView>
       )}
 
       {shownView == 'code' && (
         <ScrollView style={styles.wholeView}>
-          <LatePart>
-            <LateCodeView settings={kit.settings} />
-          </LatePart>
+          <LatePart view={lateViews.code} viewProps={{ settings }} />
         </ScrollView>
       )}
     </View>

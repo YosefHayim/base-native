@@ -16,7 +16,7 @@ import { StickyTabs } from './bench-box'
 import { LookChoices } from './choices/look-choices'
 import { MovementChoices } from './choices/movement-choices'
 import { LatePart } from './late-part'
-import { LateComponentTray, LateScreenTray } from './late-views'
+import { lateViews } from './late-views'
 import { ResetButton } from './reset-button'
 import type { DesignSettings } from './settings'
 import { TextTabs } from './text-tabs'
@@ -73,26 +73,19 @@ export function ChoicePanel({
               onChoose={setShownRole}
             />
           </ScrollView>
-          <LatePart>
-            <LateComponentTray
-              key={shownRole}
-              picks={picks}
-              role={shownRole}
-              settings={settings}
-              onToggle={onToggle}
-            />
-          </LatePart>
+          <LatePart
+            key={shownRole}
+            view={lateViews.componentTray}
+            viewProps={{ role: shownRole, settings, picks, onToggle }}
+          />
         </>
       )}
 
       {shownPart == 'screens' && (
-        <LatePart>
-          <LateScreenTray
-            picks={picks}
-            settings={settings}
-            onToggle={onToggle}
-          />
-        </LatePart>
+        <LatePart
+          view={lateViews.screenTray}
+          viewProps={{ settings, picks, onToggle }}
+        />
       )}
     </View>
   )

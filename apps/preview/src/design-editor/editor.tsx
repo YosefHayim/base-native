@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 
 import { type AppKit, writeCode } from '@/app-kit/kit-address'
@@ -7,11 +7,12 @@ import { KitSection } from '@/app-kit/kit-section'
 import { StartChoices } from '@/app-kit/start-choices'
 import { useKitPicks } from '@/app-kit/use-kit-picks'
 import kitCopy from '@/copy/app-kit.json'
+import { waitUntilIdle } from '@/docs/window/wait-until-idle'
 
 import { StickyStage, WideBench } from './bench-box'
 import { ChoicePanel } from './choice-panel'
 import { LatePart } from './late-part'
-import { LatePickedShelf } from './late-views'
+import { lateViews, loadOtherTabs } from './late-views'
 import type { DesignSettings } from './settings'
 import { Stage, type StageView } from './stage'
 import { usePaint } from './use-paint'
@@ -30,6 +31,10 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
   const [editorWidth, setEditorWidth] = useState(0)
   const kitPicks = useKitPicks({ kit, onKitChange })
   const paint = usePaint(kit.settings)
+
+  useEffect(function loadOtherTabsLater() {
+    return waitUntilIdle(loadOtherTabs)
+  }, [])
 
   const { picks } = kit
   const isMeasured = editorWidth > 0
@@ -55,19 +60,20 @@ export function DesignEditor({ kit, onKitChange }: DesignEditorProps) {
   }
 
   const pickedShelf = (
-    <LatePart>
-      <LatePickedShelf
-        isColorMixLocked={kitPicks.isColorMixLocked}
-        lockedNames={kitPicks.lockedNames}
-        paint={paint}
-        picks={picks}
-        settings={kit.settings}
-        onRemove={kitPicks.toggle}
-        onShow={handleShow}
-        onToggleColorMixLock={kitPicks.toggleColorMixLock}
-        onToggleLock={kitPicks.toggleLock}
-      />
-    </LatePart>
+    <LatePart
+      view={lateViews.pickedShelf}
+      viewProps={{
+        isColorMixLocked: kitPicks.isColorMixLocked,
+        lockedNames: kitPicks.lockedNames,
+        paint,
+        picks,
+        settings: kit.settings,
+        onRemove: kitPicks.toggle,
+        onShow: handleShow,
+        onToggleColorMixLock: kitPicks.toggleColorMixLock,
+        onToggleLock: kitPicks.toggleLock,
+      }}
+    />
   )
 
   const stage = (

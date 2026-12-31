@@ -12,6 +12,7 @@ declare global {
 
 const PHONE = '[role=region][aria-label="Your app on a phone"]'
 const LONGER_THAN_A_SHAKE = 700
+const LATE_TAB_SCRIPT = '**/part-tray-*.js'
 
 let site: BuiltSite
 
@@ -101,6 +102,24 @@ describe('the Design page', function describeDesignPage() {
     expect(await readChoice(page, 'Speed')).toBe('Calm')
     expect(await readChoice(page, 'Selection')).toBe('Classic')
     expect(await readChoice(page, 'Vibration')).toBe('On')
+    await page.close()
+  }, 60000)
+
+  test('a tab says that it loads, and a lost script comes with the next press', async function waitsForTab() {
+    const page = await site.browser.newPage({
+      viewport: { width: 1440, height: 900 },
+    })
+
+    await page.route(LATE_TAB_SCRIPT, function loseScript(route) {
+      return route.abort()
+    })
+    await page.goto(`${site.address}/design`)
+    await page.getByRole('tab', { name: 'Screens' }).click()
+    await page.getByRole('status', { name: 'Loading' }).waitFor()
+
+    await page.unroute(LATE_TAB_SCRIPT)
+    await page.getByRole('tab', { name: 'Screens' }).click()
+    await page.getByRole('button', { name: 'Cart', exact: true }).waitFor()
     await page.close()
   }, 60000)
 

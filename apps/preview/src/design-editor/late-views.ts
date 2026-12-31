@@ -1,40 +1,57 @@
-import { lazy } from 'react'
+import type { ComponentType } from 'react'
 
-// Each of these is a whole page of controls with a large script. The page opens
-// with the phone, so the script comes when somebody opens the tab.
-export const LateSettingsBoard = lazy(async function loadBoard() {
-  const { SettingsBoard } = await import('./settings-board')
+import { createLateParts } from '@/docs/window/late-parts'
 
-  return { default: SettingsBoard }
-})
+// Together these show most components of the kit. The page opens with the phone,
+// so their scripts don't hold it up.
+export const lateViews = {
+  board: createLateView(async function loadBoard() {
+    const { SettingsBoard } = await import('./settings-board')
 
-export const LateSettingsWall = lazy(async function loadWall() {
-  const { SettingsWall } = await import('./settings-wall')
+    return SettingsBoard
+  }),
 
-  return { default: SettingsWall }
-})
+  wall: createLateView(async function loadWall() {
+    const { SettingsWall } = await import('./settings-wall')
 
-export const LateCodeView = lazy(async function loadCode() {
-  const { CodeView } = await import('./code-view')
+    return SettingsWall
+  }),
 
-  return { default: CodeView }
-})
+  code: createLateView(async function loadCode() {
+    const { CodeView } = await import('./code-view')
 
-// These three show the real components, whose script comes with the phone.
-export const LateComponentTray = lazy(async function loadComponents() {
-  const { ComponentTray } = await import('@/app-kit/part-tray')
+    return CodeView
+  }),
 
-  return { default: ComponentTray }
-})
+  componentTray: createLateView(async function loadComponents() {
+    const { ComponentTray } = await import('@/app-kit/part-tray')
 
-export const LateScreenTray = lazy(async function loadScreens() {
-  const { ScreenTray } = await import('@/app-kit/part-tray')
+    return ComponentTray
+  }),
 
-  return { default: ScreenTray }
-})
+  screenTray: createLateView(async function loadScreens() {
+    const { ScreenTray } = await import('@/app-kit/part-tray')
 
-export const LatePickedShelf = lazy(async function loadShelf() {
-  const { PickedShelf } = await import('@/app-kit/picked-shelf')
+    return ScreenTray
+  }),
 
-  return { default: PickedShelf }
-})
+  pickedShelf: createLateView(async function loadShelf() {
+    const { PickedShelf } = await import('@/app-kit/picked-shelf')
+
+    return PickedShelf
+  }),
+}
+
+// Most of them stand behind a tab that nobody has opened yet. The page asks for
+// them once it rests, so that a tab usually opens at once.
+export function loadOtherTabs() {
+  for (const lateView of Object.values(lateViews)) {
+    lateView.loadAhead('view')
+  }
+}
+
+function createLateView<Props extends object>(
+  loadView: () => Promise<ComponentType<Props>>,
+) {
+  return createLateParts<'view', Props>(loadView)
+}
