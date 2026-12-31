@@ -10,11 +10,8 @@ const helpersFolder = join(__dirname, 'metro-helpers')
 const headingTagFile = join(helpersFolder, 'heading-tag.js')
 const siteFontLookFile = join(helpersFolder, 'site-font-look.js')
 
-config.resolver.resolveRequest = function findFile(
-  context,
-  moduleName,
-  platform,
-) {
+/** @type {NonNullable<typeof config.resolver.resolveRequest>} */
+function findFile(context, moduleName, platform) {
   const picksTag = moduleName.endsWith('/propsToAccessibilityComponent.js')
 
   if (picksTag && context.originModulePath != headingTagFile) {
@@ -42,6 +39,11 @@ config.resolver.resolveRequest = function findFile(
   return context.resolveRequest(context, smallerPart, platform)
 }
 
-module.exports = withStorybook(config, {
+const websiteConfig = {
+  ...config,
+  resolver: { ...config.resolver, resolveRequest: findFile },
+}
+
+module.exports = withStorybook(websiteConfig, {
   liteMode: true,
 })

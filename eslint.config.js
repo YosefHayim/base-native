@@ -17,6 +17,14 @@ module.exports = defineConfig([
   ]),
   expoConfig,
   {
+    // The tests of the npx command import JSON "with { type: 'json' }", which is
+    // newer than the version of JavaScript that the Expo settings read.
+    files: ['packages/ui/command/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+    },
+  },
+  {
     files: ['babel.config.js', 'metro.config.js', 'eslint.config.js'],
     languageOptions: {
       globals: globals.node,

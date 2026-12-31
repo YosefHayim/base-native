@@ -52,5 +52,6 @@
       ]
     }
   },
-  "include": ["src", "public", ".rnstorybook", ".storybook"]
+  "include": ["src", "public", ".rnstorybook", ".storybook"],
+  "exclude": ["node_modules", "src/**/*.test.ts", "src/**/*.test.tsx"]
 }

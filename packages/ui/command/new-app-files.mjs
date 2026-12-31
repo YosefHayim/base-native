@@ -30,12 +30,25 @@ const DEV_DEPENDENCIES = {
   typescript: '~6.0.3',
 }
 
+/**
+ * @import { KitSettings } from './kit-code.mjs'
+ */
+
+/** @type {{ version: string }} */
 const kitPackage = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 )
 
+/**
+ * @param {object} newApp
+ * @param {string} newApp.appName
+ * @param {string} newApp.code
+ * @param {KitSettings} newApp.settings
+ * @param {string} newApp.packageManager
+ */
 export function listNewAppFiles({ appName, code, settings, packageManager }) {
   const slug = writeSlug(appName)
+  /** @type {{ [packageName: string]: string }} */
   const dependencies = {
     ...DEPENDENCIES,
     touchmade: `^${kitPackage.version}`,
@@ -102,6 +115,7 @@ export function listNewAppFiles({ appName, code, settings, packageManager }) {
 const SLUG_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789'
 
 // "My Shop" becomes my-shop. A name without one of these letters gets my-app.
+/** @param {string} appName */
 export function writeSlug(appName) {
   const letters = [...appName.toLowerCase()].map(function keepLetter(letter) {
     if (SLUG_LETTERS.includes(letter)) {
@@ -117,18 +131,21 @@ export function writeSlug(appName) {
       return word != ''
     })
 
-  if (words.length == 0) {
+  const [firstWord] = words
+
+  if (firstWord == null) {
     return 'my-app'
   }
 
   // The address of an app on the phone can't start with a number.
-  if ('0123456789'.includes(words[0].slice(0, 1))) {
+  if ('0123456789'.includes(firstWord.slice(0, 1))) {
     words.unshift('app')
   }
 
   return words.join('-')
 }
 
+/** @param {{ [field: string]: unknown }} details */
 function writeJson(details) {
   return `${JSON.stringify(details, null, 2)}\n`
 }
@@ -143,6 +160,10 @@ expo-env.d.ts
 .DS_Store
 `
 
+/**
+ * @param {string} appName
+ * @param {string} code
+ */
 function writeReadme(appName, code) {
   return `# ${appName}
 

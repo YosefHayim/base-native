@@ -1,7 +1,7 @@
 import { SvgXml } from 'react-native-svg'
 import { useDesign } from 'touchmade/design-provider'
 
-// Written by build-steps/website-marks.mjs, never typed in.
+// Written by build-steps/website-marks.ts, never typed in.
 import marks from './website-marks.json'
 
 interface WebsiteMarkProps {

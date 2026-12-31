@@ -1812,12 +1812,13 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "exports": "node scripts/package-exports.mjs",
+    "exports": "node scripts/package-exports.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc --noEmit --exactOptionalPropertyTypes false"
+    "typecheck": "tsc --noEmit && tsc --noEmit --exactOptionalPropertyTypes false && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.command.json"
   },
   "devDependencies": {
     "@types/react": "19.3.4",
+    "@types/semver": "7.8.0",
     "react": "19.3.1",
     "react-native": "0.89.1",
     "react-native-svg": "15.16.2",

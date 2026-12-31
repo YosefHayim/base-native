@@ -8,16 +8,21 @@ const SIGNS_AFTER_ANY_SPACE = [')', ']', '}', '>', '']
 
 // Whether two files only differ in what a formatter changes. When in doubt they
 // are different, because a person could lose a change that nobody shows them.
+/**
+ * @param {string} firstContent
+ * @param {string} secondContent
+ */
 export function isSameCode(firstContent, secondContent) {
   return writeOneWay(firstContent) == writeOneWay(secondContent)
 }
 
+/** @param {string} content */
 function writeOneWay(content) {
   let written = ''
   let position = 0
 
   while (position < content.length) {
-    const sign = content[position]
+    const sign = content.charAt(position)
     const endOfText = findEndOfText(content, position)
 
     if (endOfText != null) {
@@ -51,6 +56,7 @@ function writeOneWay(content) {
   return written
 }
 
+/** @param {string} quote */
 function writeQuote(quote) {
   if (quote == '"') {
     return "'"
@@ -61,8 +67,12 @@ function writeQuote(quote) {
 
 // Null when no text starts here. The apostrophe of "don't" has no second one in
 // its line, and only a text between backticks can have several lines.
+/**
+ * @param {string} content
+ * @param {number} start
+ */
 function findEndOfText(content, start) {
-  const quote = content[start]
+  const quote = content.charAt(start)
 
   if (QUOTES.includes(quote) == false) {
     return null
@@ -90,6 +100,10 @@ function findEndOfText(content, start) {
   return null
 }
 
+/**
+ * @param {string} content
+ * @param {number} start
+ */
 function findEndOfLine(content, start) {
   const endOfLine = content.indexOf('\n', start)
 
@@ -100,16 +114,26 @@ function findEndOfLine(content, start) {
   return endOfLine
 }
 
+/**
+ * @param {string} content
+ * @param {number} start
+ */
 function findEndOfSpace(content, start) {
   let position = start
 
-  while (SPACES.includes(content[position])) {
+  while (SPACES.includes(content.charAt(position))) {
     position += 1
   }
 
   return position
 }
 
+/**
+ * @param {object} gap
+ * @param {string} gap.signBefore
+ * @param {string} gap.space
+ * @param {string} gap.signAfter
+ */
 function writeSpace({ signBefore, space, signAfter }) {
   if (
     SIGNS_BEFORE_ANY_SPACE.includes(signBefore) ||
@@ -131,6 +155,10 @@ function writeSpace({ signBefore, space, signAfter }) {
 }
 
 // A comma before a closing bracket, and a semicolon at the end of a line.
+/**
+ * @param {string} content
+ * @param {number} position
+ */
 function isLeftOutByFormatters(content, position) {
   const endOfSpace = findEndOfSpace(content, position + 1)
   const signAfter = content[endOfSpace] ?? ''

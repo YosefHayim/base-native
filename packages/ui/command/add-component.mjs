@@ -22,7 +22,7 @@ import {
   writeInstallCommand,
 } from './app-packages.mjs'
 import { printReport, reportOnApp } from './app-report.mjs'
-import { OPTIONS_OF_COMMANDS, readCommandOptions } from './command-options.mjs'
+import { isCommandName, readCommandOptions } from './command-options.mjs'
 import {
   copyComponents,
   hasEveryPart,
@@ -43,6 +43,20 @@ import {
   writeSettingsFile,
 } from './components-place.mjs'
 import { printCode, printDifferences, printPlan } from './print-copies.mjs'
+
+/**
+ * @import { KeptDesign } from './add-kit.mjs'
+ * @import { CommandName, CommandOptions } from './command-options.mjs'
+ * @import { ComponentCopy, CopyRequest } from './component-copies.mjs'
+ */
+
+/**
+ * A command as it was typed, after its name.
+ *
+ * @typedef {object} CommandInput
+ * @property {string[]} names
+ * @property {CommandOptions} options
+ */
 
 // Names below it only share a few letters by chance.
 const LOWEST_LIKENESS_TO_SUGGEST = 0.45
@@ -81,12 +95,15 @@ function readSourceDirectory() {
 
 function readPackageDetails() {
   const packageFile = join(readSourceDirectory(), '..', 'package.json')
+  /** @type {{ name: string, version: string }} */
+  const packageDetails = JSON.parse(readFileSync(packageFile, 'utf8'))
 
-  return JSON.parse(readFileSync(packageFile, 'utf8'))
+  return packageDetails
 }
 
 // "card" becomes "c", "a", "r", "d", "ca", "ar" and "rd". The single letters
 // find "crad", the pairs keep names apart that only use the same letters.
+/** @param {string} name */
 function listLettersAndPairs(name) {
   const letters = [...name.toLowerCase()]
   const pairs = letters
@@ -99,6 +116,10 @@ function listLettersAndPairs(name) {
 }
 
 // About 1 for the same name, 0 for a name without one letter in common.
+/**
+ * @param {string} typedName
+ * @param {string} publishedName
+ */
 function measureLikeness(typedName, publishedName) {
   const typedParts = listLettersAndPairs(typedName)
   const publishedParts = listLettersAndPairs(publishedName)
@@ -109,6 +130,7 @@ function measureLikeness(typedName, publishedName) {
   return (2 * sharedParts.length) / (typedParts.length + publishedParts.length)
 }
 
+/** @param {string} typedName */
 function listClosestNames(typedName) {
   const alikeNames = listPublishedNames()
     .map(function addLikeness(name) {
@@ -127,6 +149,7 @@ function listClosestNames(typedName) {
   return alikeNames.slice(0, 3)
 }
 
+/** @param {string} name */
 function printUnknownName(name) {
   const closestNames = listClosestNames(name)
 
@@ -137,11 +160,13 @@ function printUnknownName(name) {
   }
 }
 
+/** @param {string} filePath */
 function printFile(filePath) {
   console.log(filePath)
 }
 
 // The copies an app has already get the new ones too, wherever they lie.
+/** @param {string} [typedPath] */
 function chooseDestinationDirectory(typedPath) {
   const { place, problem } = findComponentsPlace({
     folder: process.cwd(),
@@ -155,6 +180,10 @@ function chooseDestinationDirectory(typedPath) {
   return place
 }
 
+/**
+ * @param {string} sameCommand
+ * @param {readonly string[]} kept
+ */
 function printKept(sameCommand, kept) {
   if (kept.length == 0) {
     return
@@ -166,6 +195,7 @@ function printKept(sameCommand, kept) {
   console.log(`To take the new ones: ${sameCommand} --overwrite`)
 }
 
+/** @param {readonly string[]} files */
 function printKeptData(files) {
   if (files.length == 0) {
     return
@@ -175,6 +205,12 @@ function printKeptData(files) {
   files.forEach(printFile)
 }
 
+/**
+ * @param {object} design
+ * @param {KeptDesign} design.keptDesign
+ * @param {string} design.designFile
+ * @param {string} design.sameCommand
+ */
 function printKeptDesign({ keptDesign, designFile, sameCommand }) {
   if (keptDesign == 'untouched') {
     console.log('\nYour app keeps its colors, corners and other design.')
@@ -189,6 +225,10 @@ function printKeptDesign({ keptDesign, designFile, sameCommand }) {
   }
 }
 
+/**
+ * @param {string} pickedFile
+ * @param {readonly string[]} lines
+ */
 function printMissingLines(pickedFile, lines) {
   if (lines.length == 0) {
     return
@@ -199,6 +239,7 @@ function printMissingLines(pickedFile, lines) {
   console.log(lines.join('\n'))
 }
 
+/** @param {readonly string[]} files */
 function countFiles(files) {
   if (files.length == 1) {
     return '1 file that is'
@@ -207,11 +248,16 @@ function countFiles(files) {
   return `${files.length} files that are`
 }
 
+/** @returns {never} */
 function stopWithUsage() {
   printUsage()
   process.exit(2)
 }
 
+/**
+ * @param {string} problem
+ * @returns {never}
+ */
 function stopWithProblem(problem) {
   console.error(problem)
   console.error('\nNothing was written.')
@@ -219,6 +265,7 @@ function stopWithProblem(problem) {
 }
 
 // Before the first file is written, so an app never gets half of a component.
+/** @param {CopyRequest} copyRequest */
 function stopAtWriteProblem(copyRequest) {
   const destinations = listDestinations(copyRequest)
   const problem = findWriteProblem(process.cwd(), destinations)
@@ -228,6 +275,7 @@ function stopAtWriteProblem(copyRequest) {
   }
 }
 
+/** @param {readonly string[]} names */
 function stopAtUnknownNames(names) {
   const unknownNames = names.filter(function isUnknown(name) {
     return pickComponentFile(name, readSourceDirectory()) == null
@@ -242,10 +290,15 @@ function stopAtUnknownNames(names) {
 }
 
 // --diff and --view take a file too, such as buttons/button.tsx.
+/** @param {string} word */
 function isFilePath(word) {
   return word.endsWith('.ts') || word.endsWith('.tsx')
 }
 
+/**
+ * @param {ComponentCopy[]} copies
+ * @param {readonly string[]} filePaths
+ */
 function pickNamedCopies(copies, filePaths) {
   if (filePaths.length == 0) {
     return copies
@@ -268,6 +321,11 @@ function pickNamedCopies(copies, filePaths) {
   return namedCopies
 }
 
+/**
+ * @param {object} typed
+ * @param {readonly string[]} typed.words
+ * @param {CommandOptions} typed.options
+ */
 function listNamesToAdd({ words, options }) {
   if (options.all) {
     return readComponentList().map(function readName({ name }) {
@@ -280,6 +338,11 @@ function listNamesToAdd({ words, options }) {
   })
 }
 
+/**
+ * @param {object} typed
+ * @param {readonly string[]} typed.words
+ * @param {CommandOptions} typed.options
+ */
 function writeSameCommand({ words, options }) {
   const parts = ['npx touchmade add', ...words]
 
@@ -311,6 +374,7 @@ function chooseAppFolder() {
   return findAppRoot(process.cwd())
 }
 
+/** @param {CommandInput} input */
 function addComponents({ names: words, options }) {
   const names = listNamesToAdd({ words, options })
   const filePaths = words.filter(isFilePath)
@@ -367,6 +431,7 @@ function addComponents({ names: words, options }) {
   })
 }
 
+/** @param {readonly string[]} files */
 function printConnected(files) {
   if (files.length == 0) {
     return
@@ -377,6 +442,11 @@ function printConnected(files) {
 }
 
 // An app without them can't start, so they come along, as with shadcn.
+/**
+ * @param {object} needed
+ * @param {readonly string[]} needed.neededPackages
+ * @param {boolean | undefined} needed.skipsInstall
+ */
 function addPackages({ neededPackages, skipsInstall }) {
   const appRoot = findAppRoot(process.cwd())
   const packages = readPackagesOfApp(appRoot)
@@ -422,6 +492,7 @@ function addPackages({ neededPackages, skipsInstall }) {
   }
 }
 
+/** @param {readonly string[]} names */
 function printComponentCode(names) {
   if (names.length == 0) {
     stopWithUsage()
@@ -438,6 +509,10 @@ function printComponentCode(names) {
   printCode(copies)
 }
 
+/**
+ * @param {string | undefined} typedNumber
+ * @param {number} usualNumber
+ */
 function readWholeNumber(typedNumber, usualNumber) {
   if (typedNumber == null) {
     return usualNumber
@@ -452,6 +527,7 @@ function readWholeNumber(typedNumber, usualNumber) {
   return wholeNumber
 }
 
+/** @param {CommandInput} input */
 function printSearch({ names, options }) {
   const query = [...names, options.query ?? ''].join(' ')
   const found = searchComponents(query)
@@ -479,6 +555,7 @@ function printSearch({ names, options }) {
   }
 }
 
+/** @param {CommandInput} input */
 function printPages({ names, options }) {
   if (names.length == 0) {
     stopWithUsage()
@@ -515,6 +592,7 @@ function printPages({ names, options }) {
   }
 }
 
+/** @param {CommandOptions} options */
 function printInfo(options) {
   const report = reportOnApp({
     folder: process.cwd(),
@@ -532,6 +610,7 @@ function printInfo(options) {
 }
 
 // Saves where the components go, and brings the design they all share.
+/** @param {CommandInput} input */
 function initApp({ names, options }) {
   if (names.length > 0) {
     stopWithUsage()
@@ -584,6 +663,7 @@ function initApp({ names, options }) {
 }
 
 // The one file in which an app chooses its colors, corners and font.
+/** @param {string} place */
 function startDesign(place) {
   const designFile = join(place, 'app-design.tsx')
 
@@ -615,6 +695,11 @@ export function AppDesign({ children }: { children: ReactNode }) {
 }
 `
 
+/**
+ * @param {object} saved
+ * @param {string} saved.appRoot
+ * @param {string | undefined} saved.typedPath
+ */
 function choosePlaceToSave({ appRoot, typedPath }) {
   if (typedPath != null) {
     return chooseDestinationDirectory(typedPath)
@@ -638,14 +723,15 @@ function choosePlaceToSave({ appRoot, typedPath }) {
   return places[0] ?? pickPlaceForNewApp(appRoot)
 }
 
+/** @param {CommandInput} input */
 function addKit({ names, options }) {
   const isOnlyLooking = options.diff || options.view || options['dry-run']
+  const code = options.kit
 
-  if (names.length > 0 || options.all || isOnlyLooking) {
+  if (names.length > 0 || options.all || isOnlyLooking || code == null) {
     stopWithUsage()
   }
 
-  const code = options.kit
   const sameCommand = writeSameCommand({ words: [], options })
   const added = addKitToApp({
     code,
@@ -690,6 +776,7 @@ function addKit({ names, options }) {
   console.log("import { MyKit } from './kit/my-kit'")
 }
 
+/** @param {CommandInput} input */
 function createApp({ names, options }) {
   const [folderName, ...moreNames] = names
 
@@ -735,6 +822,10 @@ function createApp({ names, options }) {
   process.exit(1)
 }
 
+/**
+ * @param {string} folderName
+ * @param {string | null} installCommand
+ */
 function printWayToStart(folderName, installCommand) {
   console.log('\nStart it:')
   console.log(`cd "${folderName}"`)
@@ -746,12 +837,14 @@ function printWayToStart(folderName, installCommand) {
   console.log('npx expo start')
 }
 
+/** @param {readonly string[]} names */
 function printPicksWithoutExample(names) {
   if (names.length > 0) {
     console.log(`\nIn components/ui, without an example: ${names.join(', ')}`)
   }
 }
 
+/** @param {string} folder */
 function goToFolder(folder) {
   if (existsSync(folder) == false) {
     stopWithProblem(`There is no folder ${resolve(folder)}.`)
@@ -760,6 +853,10 @@ function goToFolder(folder) {
   process.chdir(folder)
 }
 
+/**
+ * @param {CommandName} command
+ * @param {string[]} words
+ */
 function runCommand(command, words) {
   const { names, options, problem } = readCommandOptions(command, words)
 
@@ -797,6 +894,7 @@ function runCommand(command, words) {
   }
 }
 
+/** @param {string | undefined} typedCommand */
 function readCommandName(typedCommand) {
   if (typedCommand == 'list') {
     return 'search'
@@ -819,7 +917,7 @@ function runCli() {
     return
   }
 
-  if (Object.hasOwn(OPTIONS_OF_COMMANDS, command) == false) {
+  if (isCommandName(command) == false) {
     stopWithUsage()
   }
 

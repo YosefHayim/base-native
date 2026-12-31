@@ -1,5 +1,10 @@
 // The routes of an app with Expo Router. A new app gets them at its start, and
 // an app you already have gets them under /kit, beside its own.
+/**
+ * @param {object} routes
+ * @param {string} routes.routesFolder
+ * @param {boolean} routes.isNewApp
+ */
 export function listRouteFiles({ routesFolder, isNewApp }) {
   let folder = `${routesFolder}/kit`
   let address = '/kit'
@@ -28,6 +33,7 @@ export default function KitLayout() {
 }
 `
 
+/** @param {string} address */
 function writeHomeRoute(address) {
   return `import { useRouter } from 'expo-router'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -54,6 +60,7 @@ export default function HomeRoute() {
 `
 }
 
+/** @param {string} address */
 function writeScreenRoute(address) {
   let home = address
 

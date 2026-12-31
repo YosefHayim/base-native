@@ -6,7 +6,12 @@ const PHONE_FONTS =
 // react-native-web writes the font of the phone into every text without a font.
 // On the website that is the font of the website. metro.config.js puts this
 // file in the place of the one it calls.
+/**
+ * @param {Record<string, unknown>} style
+ * @param {boolean} [isInline]
+ */
 export default function writeLookInSiteFont(style, isInline) {
+  /** @type {{ font?: unknown }} */
   const look = writeLook(style, isInline)
 
   if (typeof look.font == 'string') {
