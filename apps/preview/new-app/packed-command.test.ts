@@ -120,6 +120,14 @@ function suggestsTheRightName() {
   expect(existsSync(componentsFolder)).toBe(false)
 }
 
+function findsAComponent() {
+  const { status, stdout } = runTouchmade('search', 'button', '--json')
+  const { components } = JSON.parse(stdout)
+
+  expect(status).toBe(0)
+  expect(components).toContainEqual(expect.objectContaining({ name: 'button' }))
+}
+
 function namesTheCommands() {
   const { status, stdout } = runTouchmade('--help')
 
@@ -140,5 +148,6 @@ describe('the npx command of the packed kit', function describePackedCommand() {
     'a wrong name copies nothing and suggests the right one',
     suggestsTheRightName,
   )
+  test('search finds a component', findsAComponent)
   test('help shows how to use it', namesTheCommands)
 })
