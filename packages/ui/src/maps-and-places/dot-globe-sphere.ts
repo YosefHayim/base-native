@@ -1,4 +1,5 @@
 import { keepBetween } from '../device/keep-between'
+import { RADIANS_IN_DEGREE } from '../motion/angles'
 import { findLandSpans } from './land-spans'
 import type { MapPoint } from './location-picker-points'
 
@@ -25,8 +26,6 @@ export interface GlobePush {
   north: number
 }
 
-const DEGREE = Math.PI / 180
-
 // Tipped further, the globe would stand on its head.
 const LARGEST_TILT = 70
 
@@ -44,8 +43,8 @@ const landDots = { points: [] as BallPoint[] }
 
 // On a globe that has not been turned.
 export function placeOnBall({ latitude, longitude }: MapPoint): BallPoint {
-  const height = latitude * DEGREE
-  const angle = longitude * DEGREE
+  const height = latitude * RADIANS_IN_DEGREE
+  const angle = longitude * RADIANS_IN_DEGREE
 
   return {
     right: Math.cos(height) * Math.sin(angle),
@@ -55,8 +54,8 @@ export function placeOnBall({ latitude, longitude }: MapPoint): BallPoint {
 }
 
 export function turnBall(point: BallPoint, turn: GlobeTurn): BallPoint {
-  const angle = turn.longitude * DEGREE
-  const tilt = turn.latitude * DEGREE
+  const angle = turn.longitude * RADIANS_IN_DEGREE
+  const tilt = turn.latitude * RADIANS_IN_DEGREE
   const right = point.right * Math.cos(angle) - point.near * Math.sin(angle)
   const near = point.right * Math.sin(angle) + point.near * Math.cos(angle)
 
@@ -81,7 +80,9 @@ export function listLandDots(): readonly BallPoint[] {
     const spans = findLandSpans(latitude)
     const dotsAround = Math.max(
       1,
-      Math.round((360 * Math.cos(latitude * DEGREE)) / DOT_STEP_DEGREES),
+      Math.round(
+        (360 * Math.cos(latitude * RADIANS_IN_DEGREE)) / DOT_STEP_DEGREES,
+      ),
     )
 
     for (const column of Array(dotsAround).keys()) {

@@ -22,6 +22,7 @@ import {
 
 import { useVibration } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -737,7 +738,6 @@ function Tuner({
 }
 
 const NO_STATIONS: readonly TunerStation[] = []
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const STATIONS_PER_PAGE = 3
 const SHORTEST_PULL = 4
 // A flick carries the strip this far, in milliseconds of its last speed.

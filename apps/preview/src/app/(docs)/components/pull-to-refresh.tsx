@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/pull-to-refresh.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { pullToRefreshPlayground } from '@/docs/playgrounds/feedback/pull-to-refresh'
@@ -16,7 +17,6 @@ export function generateMetadata() {
 export default function PullToRefreshPage() {
   return (
     <ComponentPage
-      showcase={<PullToRefreshShowcase />}
       description={copy.description}
       playground={pullToRefreshPlayground}
       reference={{
@@ -25,6 +25,7 @@ export default function PullToRefreshPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<PullToRefreshShowcase />}
       title={copy.title}
     >
       <PullToRefreshExamples />

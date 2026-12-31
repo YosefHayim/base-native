@@ -1,4 +1,5 @@
 import { keepBetween } from '../device/keep-between'
+import { FULL_TURN } from '../motion/angles'
 import { mix, mixPoints, smoothen, writePoint } from './scene-motion'
 import type { Point } from './spread-outlines'
 import type { PageCut, SceneScreen, SceneShape } from './theme-scene'
@@ -29,7 +30,6 @@ const FOLD_HEIGHT = 0.18
 // Compared with the way across the screen.
 const BUNDLE_RADIUS = 0.24
 
-const FULL_TURN = Math.PI * 2
 const LINE = 1.5
 const CREASE = '#101012'
 

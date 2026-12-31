@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/section-footer.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { sectionFooterPlayground } from '@/docs/playgrounds/layout/section-footer'

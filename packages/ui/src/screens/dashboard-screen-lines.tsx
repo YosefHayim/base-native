@@ -8,6 +8,7 @@ import {
 import { Chart } from '../charts/chart'
 import { MetricDrawing } from '../charts/metric-drawing'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { Icon, type IconName } from '../icons/icon'
 import { Entrance } from '../motion/entrance'
@@ -313,8 +314,6 @@ export function PartHeading({ children }: PartHeadingProps) {
     </Text>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

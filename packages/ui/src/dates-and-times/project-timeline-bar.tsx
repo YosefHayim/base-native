@@ -10,6 +10,7 @@ import {
   type ViewProps,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { usePointedAt } from '../hooks/use-pointed-at'
@@ -61,7 +62,6 @@ const DIAMOND_SIZE = 16
 const TAG_HEIGHT = 24
 const SETTLE_MILLISECONDS = 240
 const HELD_MILLISECONDS = 80
-const LEAST_TOUCH_HEIGHT = 44
 
 const RESIZE_CURSOR: object = Platform.select({
   web: { cursor: 'ew-resize' },
@@ -336,12 +336,12 @@ function createStyles(design: Design) {
     },
     // The bar is lower than a finger, so the place to touch is higher.
     touchPlace: {
-      height: LEAST_TOUCH_HEIGHT,
-      marginVertical: (BAR_HEIGHT - LEAST_TOUCH_HEIGHT) / 2,
+      height: TOUCH_SIDE,
+      marginVertical: (BAR_HEIGHT - TOUCH_SIDE) / 2,
       justifyContent: 'center',
     },
     milestoneTouchPlace: {
-      width: LEAST_TOUCH_HEIGHT,
+      width: TOUCH_SIDE,
       alignSelf: 'center',
       alignItems: 'center',
       flexShrink: 0,

@@ -27,7 +27,7 @@ import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { TravellingMarkRoom, useMarkStop } from '../motion/travelling-mark'
-import { pickBarsLook, useModalRoom } from '../overlays/modal-room'
+import { pickBarsLook, useModalRoom } from '../overlays/use-modal-room'
 import { WindowTop } from '../overlays/window-top'
 import { englishSidebarWords } from './sidebar-words'
 

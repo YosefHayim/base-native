@@ -6,7 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -92,8 +92,6 @@ function RetryButton({ label, onPress, style }: RetryButtonProps) {
     </Pressable>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-
+import { MILLISECONDS_IN_SECOND } from '../dates-and-times/time-units'
 import { useLocale } from '../design/locale'
 import { useIsInBuiltPage } from '../hooks/use-is-in-built-page'
 import { countMinutesLeft, isSameDay } from './problem-screen-waits'
-
-const ONE_SECOND = 1000
 
 interface BackAtClockOptions {
   backAt: Date
@@ -46,7 +44,7 @@ export function useBackAtClock({ backAt, onTimeReached }: BackAtClockOptions) {
         if (nextMinutesLeft == 0) {
           latestOnTimeReached.current?.()
         }
-      }, ONE_SECOND)
+      }, MILLISECONDS_IN_SECOND)
 
       return function stopLooking() {
         clearInterval(timer)

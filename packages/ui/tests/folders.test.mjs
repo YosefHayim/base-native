@@ -29,6 +29,47 @@ test('every file lies in a folder, and no two files share a name', function isSo
   expect(repeatedNames).toEqual([])
 })
 
+// The last word of a file name says what is inside, such as "toast-places".
+// Each of these would be a second word for "places".
+const OTHER_WORDS_FOR_PLACES = [
+  'place',
+  'position',
+  'positions',
+  'shape',
+  'layout',
+  'room',
+  'edges',
+  'pose',
+]
+
+// Here such a word belongs to the name of a component, or of what people add.
+const NAMES_WITH_SUCH_A_WORD = [
+  'chart-shape',
+  'finger-room',
+  'growing-shape',
+  'moving-marker-shape',
+  'scroll-fade-edges',
+]
+
+test('a file that says where things go ends in "places"', function refusesOtherEndings() {
+  const misnamedFiles = kitFiles.filter(function isMisnamed({ fileName }) {
+    const [name] = fileName.split('.')
+    const lastWord = name.split('-').at(-1)
+
+    // A hook is named after what it does.
+    return (
+      OTHER_WORDS_FOR_PLACES.includes(lastWord) &&
+      name.startsWith('use-') == false &&
+      NAMES_WITH_SUCH_A_WORD.includes(name) == false
+    )
+  })
+  const misnamedPaths = misnamedFiles.map(function readPath({ path }) {
+    return path
+  })
+
+  expect(misnamedPaths).toEqual([])
+})
+
 test('every published name leads to a file', function leadsToAFile() {
   // Some names have one file for each platform.
   const publishedPaths = Object.values(packageDetails.exports).flatMap(

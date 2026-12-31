@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/breadcrumb.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { breadcrumbPlayground } from '@/docs/playgrounds/navigation/breadcrumb'

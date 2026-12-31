@@ -284,6 +284,10 @@ const fixedSizes = {
   viewerControlPressed: '#3f3f46',
 }
 
+// The smallest side of a place that a finger hits easily, in points. It is the
+// same in every design.
+export const TOUCH_SIDE = 44
+
 // Written so that it can stand next to another shadow. The word none can't.
 const NO_SHADOW = '0 0 0 rgba(0, 0, 0, 0)'
 
@@ -563,7 +567,9 @@ function nameWebColors(): DesignColors {
   const webColors = { ...lightColors }
 
   for (const token of COLOR_TOKENS) {
-    webColors[token] = `var(--tm-${token})`
+    // Without a DesignProvider there is no style sheet, and the second value
+    // shows, the same light color a phone shows then.
+    webColors[token] = `var(--tm-${token}, ${lightColors[token]})`
   }
 
   return webColors

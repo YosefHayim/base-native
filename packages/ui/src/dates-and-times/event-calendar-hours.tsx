@@ -33,13 +33,13 @@ import {
   countDaysBetween,
   type EventMove,
   isDayLong,
-  MINUTES_IN_DAY,
   moveEvent,
   readMinuteOfDay,
   readTimeOnDay,
   snapToStep,
 } from './event-calendar-times'
 import { type Carry, type CarryScroller, useCarry } from './event-carry'
+import { MINUTES_IN_DAY } from './time-units'
 
 interface EventHoursProps {
   days: readonly Date[]

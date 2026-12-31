@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/task-to-hour.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { taskToHourPlayground } from '@/docs/playgrounds/dates-and-times/task-to-hour'

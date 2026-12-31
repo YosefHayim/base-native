@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import { Icon } from '../icons/icon'
@@ -216,7 +217,6 @@ function FoundTitle({ title, text }: FoundTitleProps) {
 }
 
 const PICTURE_SIDE = 48
-const TOUCH_SIDE = 44
 
 const RING_ROOM = 12
 

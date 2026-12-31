@@ -33,7 +33,7 @@ import {
   placeOpenCard,
   readPull,
   TOP_ROOM,
-} from './card-wallet-layout'
+} from './card-wallet-places'
 import { CardWalletPocket, type CardWalletVariant } from './card-wallet-pocket'
 import { type CardWalletWords, englishWords } from './card-wallet-words'
 

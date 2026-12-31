@@ -4,7 +4,7 @@ import { cameraScene } from 'touchmade/illustration-camera'
 import { cartScene } from 'touchmade/illustration-cart'
 import { trophyScene } from 'touchmade/illustration-trophy'
 
-export function IllustrationCardPicture() {
+export function IllustrationsCardPicture() {
   return (
     <View style={styles.scenes}>
       <Illustration animated={false} entrance="none" size="sm" subject="box" />

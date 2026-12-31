@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT } from '../design/light-and-shade'
 import {
   growingSand,
   growingTurnedSand,
@@ -31,7 +32,7 @@ import {
   UPPER_SAND_TOP,
   UPPER_SHINE,
 } from './illustration-hourglass-outlines'
-import { Glow, GroundShadow, LIGHT, Surface } from './illustration-light'
+import { Glow, GroundShadow, Surface } from './illustration-light'
 import type { Moves } from './illustration-motion'
 import {
   Drawing,

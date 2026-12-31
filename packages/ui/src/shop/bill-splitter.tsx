@@ -24,6 +24,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { useDirection } from '../design/direction'
 import type { SomeWords } from '../design/language'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { scrollsUpAndDown } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -672,7 +673,6 @@ const STRONGEST_TINT = 0.24
 const FAINTEST_TINT = 0.08
 
 const NO_WORDS: ShownWords = { name: null, amount: null, flag: null }
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function createStyles(design: Design) {
   const innerRadius = Math.min(design.radiusMedium, 6)

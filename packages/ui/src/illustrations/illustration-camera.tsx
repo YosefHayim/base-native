@@ -1,5 +1,6 @@
 import { Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   BARREL,
   BARREL_HOLLOW,
@@ -24,7 +25,7 @@ import {
   WHEEL,
   WHEEL_SIDE,
 } from './illustration-camera-outlines'
-import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
+import { Glow, GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readJump,

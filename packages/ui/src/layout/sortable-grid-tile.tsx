@@ -20,6 +20,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { canUseNativeDriver } from '../device/native-driver'
 import { isKeyboardFocus } from '../device/undo-focus'
@@ -353,7 +354,6 @@ const LIFT_MILLISECONDS = 160
 const PRESENCE_MILLISECONDS = 200
 const LIFTED_GROWTH = 1.05
 const SMALLEST_GROWTH = 0.82
-const REMOVE_TOUCH_SIDE = 44
 
 function readSpot(box: GridBox, held: GridPoint): GridPoint {
   return {
@@ -437,8 +437,8 @@ function createStyles(design: Design) {
       position: 'absolute',
       top: 0,
       end: 0,
-      width: REMOVE_TOUCH_SIDE,
-      height: REMOVE_TOUCH_SIDE,
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
       alignItems: 'flex-end',
       padding: 6,
     },

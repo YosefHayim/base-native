@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/toast.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { toastPlayground } from '@/docs/playgrounds/feedback/toast'
@@ -12,7 +13,6 @@ export function generateMetadata() {
 export default function ToastPage() {
   return (
     <ComponentPage
-      showcase={<ToastShowcase />}
       description={copy.description}
       playground={toastPlayground}
       reference={{
@@ -21,6 +21,7 @@ export default function ToastPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<ToastShowcase />}
       title={copy.title}
     >
       <ToastExamples />

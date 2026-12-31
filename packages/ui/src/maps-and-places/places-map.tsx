@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Announcement } from '../device/announcement'
 import { scrollsUpAndDown } from '../device/web-touches'
@@ -103,7 +103,6 @@ export function PlacesMap(settings: PlacesMapProps) {
 
 const DEFAULT_HEIGHT = 440
 const EDGE = 10
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

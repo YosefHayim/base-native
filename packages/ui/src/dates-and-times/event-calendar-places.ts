@@ -3,11 +3,11 @@ import {
   type CalendarEvent,
   countDaysBetween,
   isDayLong,
-  MINUTES_IN_DAY,
   readLastDay,
   readLength,
   readMinuteOfDay,
 } from './event-calendar-times'
+import { MINUTES_IN_DAY } from './time-units'
 
 // The part of an event that lies in one day. One over midnight has two.
 export interface EventPiece {

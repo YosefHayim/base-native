@@ -72,6 +72,24 @@ describe('thanking a buyer', () => {
     30_000,
   )
 
+  test('one press sends the checkout id to our server, in no address', async () => {
+    const { context, page } = await openPage(THANK_YOU, [PAID])
+    const button = page.getByRole('button', { name: OPEN_LIBRARY })
+    await button.waitFor()
+
+    const [press] = await Promise.all([
+      page.waitForRequest(function isPress(request) {
+        return request.method() == 'POST'
+      }),
+      button.click(),
+    ])
+
+    expect(press.url()).toBe('https://api.touchmade.dev/purchases/library')
+    expect(press.postData()).toBe(`checkoutId=${CHECKOUT_ID}`)
+    expect(press.headers().origin).toBe(site.address)
+    await context.close()
+  }, 30_000)
+
   test('a confirmation that arrives late turns waiting into thanks, also after a reload', async () => {
     const { context, page, asked } = await openPage(THANK_YOU, [
       { status: 'confirming' },
@@ -80,12 +98,12 @@ describe('thanking a buyer', () => {
 
     await page.getByRole('heading', { name: 'One moment' }).waitFor()
     expect(await page.getByText(OPEN_LIBRARY).count()).toBe(0)
-    await page.getByRole('link', { name: OPEN_LIBRARY }).waitFor()
+    await page.getByRole('button', { name: OPEN_LIBRARY }).waitFor()
     expect(asked[0]).toContain(`/purchases/checkouts/${CHECKOUT_ID}`)
     expect(page.url()).toBe(`${site.address}/thank-you`)
 
     await page.reload()
-    await page.getByRole('link', { name: OPEN_LIBRARY }).waitFor()
+    await page.getByRole('button', { name: OPEN_LIBRARY }).waitFor()
     await context.close()
   }, 30_000)
 

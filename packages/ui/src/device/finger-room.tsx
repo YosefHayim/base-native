@@ -1,8 +1,6 @@
 import { Platform, StyleSheet, View } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { useIsFinger } from '../hooks/use-is-finger'
-
-const COMFORTABLE_TOUCH_SIDE = 44
 
 interface FingerRoomProps {
   // How far it reaches past each side of the control.
@@ -11,7 +9,7 @@ interface FingerRoomProps {
 
 // How much is missing on each side until a finger hits the control easily.
 export function readFingerMargin(controlSize: number): number {
-  return Math.max((COMFORTABLE_TOUCH_SIDE - controlSize) / 2, 0)
+  return Math.max((TOUCH_SIDE - controlSize) / 2, 0)
 }
 
 // A browser ignores hitSlop, so on its touch screens a larger unseen square in

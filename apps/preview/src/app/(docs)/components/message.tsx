@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/message.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { messagePlayground } from '@/docs/playgrounds/chat/message'

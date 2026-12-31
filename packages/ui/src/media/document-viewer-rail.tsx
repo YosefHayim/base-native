@@ -9,7 +9,9 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { neverScrolls } from '../device/web-touches'
 import { useRightToLeft } from '../hooks/use-right-to-left'
@@ -57,7 +59,7 @@ export function DocumentRail({
   const [isHeld, setIsHeld] = useState(false)
   const gripStart = useRef<GripStart>({ pageY: 0, progress: 0 })
   const lastProgress = useRef(0)
-  const gripRoom = Math.max(railHeight - GRIP_TOUCH_SIDE, 1)
+  const gripRoom = Math.max(railHeight - TOUCH_SIDE, 1)
 
   function measureRail(event: LayoutChangeEvent) {
     setRailHeight(event.nativeEvent.layout.height)
@@ -139,7 +141,7 @@ export function DocumentRail({
       {railHeight > 0 &&
         marks.map(function showMark({ id, share }) {
           const markPlace = {
-            top: GRIP_TOUCH_SIDE / 2 + share * gripRoom - 1,
+            top: TOUCH_SIDE / 2 + share * gripRoom - 1,
           }
 
           return (
@@ -152,7 +154,7 @@ export function DocumentRail({
         })}
 
       <Animated.View
-        accessibilityActions={SPOKEN_STEPS}
+        accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={words.page}
         accessibilityRole="adjustable"
         accessible={true}
@@ -212,8 +214,6 @@ function readKeyedPage(
   }
 }
 
-const GRIP_TOUCH_SIDE = 44
-const SPOKEN_STEPS = [{ name: 'increment' }, { name: 'decrement' }] as const
 const MARK_ORANGE = '#f0a020'
 
 function createStyles(design: Design) {
@@ -223,7 +223,7 @@ function createStyles(design: Design) {
       top: 4,
       bottom: 4,
       end: 0,
-      width: GRIP_TOUCH_SIDE,
+      width: TOUCH_SIDE,
     },
     mark: {
       position: 'absolute',
@@ -237,8 +237,8 @@ function createStyles(design: Design) {
       position: 'absolute',
       top: 0,
       start: 0,
-      width: GRIP_TOUCH_SIDE,
-      height: GRIP_TOUCH_SIDE,
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
       alignItems: 'flex-end',
       justifyContent: 'center',
       paddingEnd: 4,

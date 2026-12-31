@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/empty.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { emptyPlayground } from '@/docs/playgrounds/feedback/empty'
@@ -12,7 +13,6 @@ export function generateMetadata() {
 export default function EmptyPage() {
   return (
     <ComponentPage
-      showcase={<EmptyShowcase />}
       description={copy.description}
       playground={emptyPlayground}
       reference={{
@@ -21,6 +21,7 @@ export default function EmptyPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<EmptyShowcase />}
       title={copy.title}
     >
       <EmptyExamples />

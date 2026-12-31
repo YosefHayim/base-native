@@ -11,6 +11,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 
 interface ScaleDrawingProps {
@@ -192,10 +193,6 @@ export const PAN_HEIGHT = DRAWING_HEIGHT - PAN_DOWN
 
 const BODY = 'M14 70 C14 30 30 2 56 2 C82 2 98 30 98 70 Z'
 const MARK_TURNS = [-52, -26, 0, 26, 52]
-
-// Light and shade on metal stay white and black in both themes.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 const styles = StyleSheet.create({
   drawing: {

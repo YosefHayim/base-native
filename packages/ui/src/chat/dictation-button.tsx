@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import { TOUCH_SIDE } from '../design/design'
 import {
   type Design,
   prepareStyles,
@@ -81,7 +81,6 @@ export function DictationButton(settings: DictationButtonProps) {
 const LARGEST_WAVE = 1.55
 const WAVES_OPACITY = 0.14
 const ICON_SIZE = 22
-const SMALLEST_TOUCH_AREA = 44
 
 // The head of the microphone, in the measures of the drawing around it.
 const DRAWING_SCALE = ICON_SIZE / 24
@@ -92,7 +91,7 @@ const CAPSULE_HEIGHT = 12.5 * DRAWING_SCALE
 const SNUG_RIM = 7
 
 function readTouchArea(design: Design): number {
-  return Math.max(SMALLEST_TOUCH_AREA, design.controlHeight)
+  return Math.max(TOUCH_SIDE, design.controlHeight)
 }
 
 function readSnugWidth(design: Design): number {

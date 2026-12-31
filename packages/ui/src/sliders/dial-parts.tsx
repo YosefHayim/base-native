@@ -19,6 +19,7 @@ import {
 } from 'react-native'
 
 import { useVibration } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useSprungNumber } from '../hooks/use-sprung-number'
@@ -393,8 +394,6 @@ export function DialUnit({ share, style, signStyle }: DialUnitProps) {
 
 const STILL_RADIUS = 12
 const RESTING_SWELL = 0.6
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 // A sign such as ° stays on the number, a word such as min stands apart.
 function joinSpokenWords(words: string, unit: string): string {

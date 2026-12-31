@@ -1,3 +1,4 @@
+// Written by `pnpm --filter preview facts`. Take this line out to change the page by hand.
 import copy from '@/copy/notice-bar.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { noticeBarPlayground } from '@/docs/playgrounds/feedback/notice-bar'
@@ -16,7 +17,6 @@ export function generateMetadata() {
 export default function NoticeBarPage() {
   return (
     <ComponentPage
-      showcase={<NoticeBarShowcase />}
       description={copy.description}
       playground={noticeBarPlayground}
       reference={{
@@ -25,6 +25,7 @@ export default function NoticeBarPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
+      showcase={<NoticeBarShowcase />}
       title={copy.title}
     >
       <NoticeBarExamples />

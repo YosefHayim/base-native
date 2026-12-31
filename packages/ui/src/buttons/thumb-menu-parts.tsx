@@ -49,7 +49,7 @@ import {
   readPageScroll,
   readStyleLeft,
   watchHeldClicks,
-} from './thumb-menu-page'
+} from './thumb-menu-page-events'
 import { englishThumbMenuWords, type ThumbMenuWords } from './thumb-menu-words'
 
 interface Place {

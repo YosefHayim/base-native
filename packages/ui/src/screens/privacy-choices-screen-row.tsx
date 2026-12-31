@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { LockIcon } from '../icons/single/lock-glyph'
 import { Entrance } from '../motion/entrance'
@@ -151,7 +152,6 @@ function PurposeFact({ label, value }: PurposeFactProps) {
   )
 }
 
-const TOUCH_SIDE = 44
 const SWITCH_WIDTH = 48
 
 function createStyles(design: Design) {

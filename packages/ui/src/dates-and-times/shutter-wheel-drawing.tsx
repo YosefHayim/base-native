@@ -9,6 +9,7 @@ import Svg, {
 } from 'react-native-svg'
 
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 
 interface WheelDrawingProps {
   side: number
@@ -182,11 +183,6 @@ const GRIP_LINE_COUNT = 90
 
 export const BUTTON_SHARE = (BUTTON_RADIUS * 2) / VIEW_SIDE
 export const MARK_SHARE = MARK_RADIUS / VIEW_SIDE
-
-// Light and shade are the same in every design: they only make its colors
-// lighter or darker.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 // Stands still above the chosen value, on the rim that turns below it.
 const POINTER = `M${CENTER - 6} 3h12l-4.600 11.400a1.500 1.500 0 0 1-2.800 0z`

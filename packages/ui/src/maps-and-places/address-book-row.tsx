@@ -5,6 +5,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
 import type { useRadioKeys } from '../hooks/use-radio-keys'
@@ -212,7 +213,6 @@ function AddressAction({
 
 const RING_SIDE = 20
 const DOT_SIDE = 10
-const TOUCH_SIDE = 44
 const ROW_PADDING = 12
 const RING_GAP = 12
 // As high as the label beside the name, so a row looks the same without it.

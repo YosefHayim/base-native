@@ -8,7 +8,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { useDesign } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { Announcement } from '../device/announcement'
@@ -352,7 +352,7 @@ function nameButton(name: string, statusWords: string): string {
 }
 
 function readTouchMargin(side: number): number {
-  const missingSide = COMFORTABLE_TOUCH_SIDE - side
+  const missingSide = TOUCH_SIDE - side
 
   return Math.max(missingSide / 2, 0)
 }
@@ -360,7 +360,6 @@ function readTouchMargin(side: number): number {
 // Names nothing, so every loading effect keeps its own.
 const USUAL_GLOW: AskedGlow = {}
 
-const COMFORTABLE_TOUCH_SIDE = 44
 const UNMEASURED_WIDTHS: WordsWidths = {
   label: 0,
   loading: 0,

@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { CHANGE_MILLISECONDS, useGlide } from '../hooks/use-glide'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { CrossFade } from '../motion/cross-fade'
@@ -214,7 +215,7 @@ export function ChartFrame({
 
   return (
     <View
-      accessibilityActions={READING_ACTIONS}
+      accessibilityActions={ADJUST_ACTIONS}
       accessibilityLabel={writeSummary(series, formatValue)}
       {...describeForScreenReader()}
       accessible={true}
@@ -277,8 +278,6 @@ export function ChartFrame({
     </View>
   )
 }
-
-const READING_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function readLength(list: readonly unknown[]): number {
   return list.length
