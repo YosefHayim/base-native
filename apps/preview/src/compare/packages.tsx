@@ -14,7 +14,7 @@ export function Packages() {
   return (
     <section>
       <h2>{writeWithNumbers(words.packages.title)}</h2>
-      <p className="compare-line">{words.packages.line}</p>
+      <p className="compare-line">{writeWithNumbers(words.packages.line)}</p>
 
       <div id="compare-stacks">
         {comparison.stacks.map(function showStack(library) {

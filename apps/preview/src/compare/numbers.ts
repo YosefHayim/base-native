@@ -8,9 +8,13 @@ export interface ComparedLibrary {
   name: string
   website: string
   note?: string
+  // What the library says about its own future, in its own words.
+  notice?: { text: string; source: string }
   components: number
   componentsSource: string
   packages: number
+  // Where we read what copied code needs. A library from npm names it itself.
+  packagesSource?: string
   packageNames?: string[]
   code: string
   codeSource: string
@@ -88,8 +92,8 @@ export function readComparison(
       // With ours.
       allLibraries: otherLibraries.length + 1,
       appExpo: facts.newApp.expo,
-      appPackages: facts.newApp.packages,
       checkedOn: writeDay(facts.checkedOn),
+      countedIn: writeMonth(facts.checkedOn),
       smallerSets: smallerSets.join(', '),
     },
   }
@@ -111,6 +115,15 @@ export function fillNumbers(text: string, numbers: ComparisonNumbers) {
 function writeDay(day: string) {
   return new Date(day).toLocaleDateString('en-GB', {
     day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
+// "2026-12-31" becomes "December 2026".
+function writeMonth(day: string) {
+  return new Date(day).toLocaleDateString('en-GB', {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',

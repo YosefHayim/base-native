@@ -100,6 +100,11 @@ function LibraryRow({ library, isOurs, isHidden }: LibraryRowProps) {
         {library.note != null && (
           <small>{writeWithNumbers(library.note)}</small>
         )}
+        {library.notice != null && (
+          <small>
+            <a href={library.notice.source}>{library.notice.text}</a>
+          </small>
+        )}
       </th>
       <td className="compare-number">
         <a href={library.componentsSource}>{library.components}</a>

@@ -47,7 +47,7 @@ Touchmade is free under the MIT license, for personal and commercial work.
 {comparePicture}
 
 - **{parts} components and {screens} whole screens**, from a button to a live chart, a signature field and a checkout. All free.
-- **{packages} packages in a new Expo app**, counted with everything they bring, for the whole set.
+- **{packages} packages in a new Expo app**, for the whole set, counted in {countedIn} with everything they bring.
 - **The code is yours**, as files in your project. They run on iPhone, Android and the web, from left to right and from right to left.
 
 For Expo {expoVersions}. [See Touchmade beside {otherLibraries} other libraries](https://touchmade.dev/compare)

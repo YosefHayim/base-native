@@ -120,6 +120,42 @@ function describeComparison() {
     }
 
     expect(comparison.numbers.checkedOn).toBe('31 December 2026')
+    expect(comparison.numbers.countedIn).toBe('December 2026')
+  })
+
+  // A guide often names only the first packages. The rest is imported by the
+  // copied files, so those have to be read too.
+  test('a library that copies code says where we read what its files need', function namesWhatFilesNeed() {
+    const copyingLibraries = facts.otherLibraries.filter(function copiesCode({
+      code,
+    }) {
+      return code.startsWith('Copied code')
+    })
+
+    expect(copyingLibraries.length).toBeGreaterThan(1)
+
+    for (const { name, packagesSource } of copyingLibraries) {
+      expect(packagesSource?.startsWith('https://'), name).toBe(true)
+    }
+  })
+
+  test('a library that ends or rests says so in its own words', function showsNotices() {
+    const text = writeComparisonText('https://touchmade.dev/compare')
+    const noticedLibraries = comparison.libraries.filter(function hasNotice({
+      notice,
+    }) {
+      return notice != null
+    })
+    const names = noticedLibraries.map(function readName({ name }) {
+      return name
+    })
+
+    expect(names).toEqual(['NativeBase', 'React Native Material'])
+
+    for (const { name, notice } of noticedLibraries) {
+      expect(notice?.source.startsWith('https://'), name).toBe(true)
+      expect(text).toContain(`([${notice?.text}](${notice?.source}))`)
+    }
   })
 
   test('a stack has as many parcels as its library adds packages', function drawsEveryPackage() {

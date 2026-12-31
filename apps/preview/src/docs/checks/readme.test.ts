@@ -47,6 +47,28 @@ function describeReadme() {
     )
   })
 
+  test('the numbers of other libraries say in which month they were counted', function namesTheMonth() {
+    const { countedIn } = comparison.numbers
+    const month = `Counted in ${countedIn}`
+
+    expect(readme).toContain(`added to a new Expo app in ${countedIn}: `)
+    expect(readme).toContain(`for the whole set, counted in ${countedIn}`)
+
+    const comparePictures = drawReadmePictures().filter(
+      function showsLibraries({ file }) {
+        return file.startsWith('compare-')
+      },
+    )
+
+    expect(comparePictures).toHaveLength(2)
+
+    for (const { file, svg } of comparePictures) {
+      expect(svg, file).toContain(
+        `<title>Packages added to a new Expo app. ${month}</title>`,
+      )
+    }
+  })
+
   test('its pictures and files are in the repository', function hasItsFiles() {
     const pictures = readAddressesAfter('touchmade/touchmade/raw/main/')
     const files = readAddressesAfter('touchmade/touchmade/blob/main/')

@@ -9,8 +9,8 @@ const PARCEL = { width: 21, height: 16, gap: 2 }
 
 const WIDE = {
   width: 1200,
-  height: 560,
-  floor: 430,
+  height: 620,
+  floor: 490,
   side: 32,
   parcelsInRow: 6,
 }
@@ -18,11 +18,15 @@ const WIDE = {
 const PHONE = {
   width: 600,
   side: 36,
+  titleHeight: 84,
   parcelsInRow: 23,
   // The name above its parcels, and the room below them.
   nameHeight: 46,
   gapBelow: 30,
 }
+
+const TITLE = 'Packages added to a new Expo app'
+const COUNTED_IN = `Counted in ${comparison.numbers.countedIn}`
 
 interface StackPlace {
   x: number
@@ -57,6 +61,24 @@ function drawParcels(library: LibraryStack, place: StackPlace) {
   })
 
   return parcels.join('')
+}
+
+function drawTitle(lettering: Lettering, side: number) {
+  const title = lettering.write(TITLE, {
+    x: side,
+    y: side + 22,
+    size: 24,
+    weight: 'bold',
+    fill: `fill="${INK}"`,
+  })
+  const countedIn = lettering.write(COUNTED_IN, {
+    x: side,
+    y: side + 48,
+    size: 18,
+    fill: `fill="${SOFT}"`,
+  })
+
+  return title + countedIn
 }
 
 // "React Native Paper" takes two lines, so the names stand beside each other.
@@ -115,7 +137,7 @@ function drawWide(lettering: Lettering) {
     return parcels + packages + components + nameLines.join('')
   })
 
-  return stacks.join('')
+  return drawTitle(lettering, side) + stacks.join('')
 }
 
 // How far below a library the next one starts.
@@ -127,9 +149,9 @@ function measurePhoneStack(library: LibraryStack) {
 }
 
 function drawPhone(lettering: Lettering) {
-  const { width, side, parcelsInRow, nameHeight } = PHONE
-  const stacks = []
-  let top = side
+  const { width, side, titleHeight, parcelsInRow, nameHeight } = PHONE
+  const stacks = [drawTitle(lettering, side)]
+  let top = side + titleHeight
 
   for (const library of comparison.stacks) {
     const name = lettering.write(library.name, {
@@ -192,7 +214,7 @@ export function drawCompare({ layoutName }: { layoutName: LayoutName }) {
   return writePicture({
     width,
     height,
-    title: 'The packages that each library adds to a new Expo app',
+    title: `${TITLE}. ${COUNTED_IN}`,
     styles: '',
     movements: '',
     shapes: shapes.join(''),

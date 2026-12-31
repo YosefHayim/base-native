@@ -44,6 +44,10 @@ function writeRow(library: ComparedLibrary) {
     name = `${name} (${library.note})`
   }
 
+  if (library.notice != null) {
+    name = `${name} (${writeLink(library.notice.text, library.notice.source)})`
+  }
+
   const cells = [
     name,
     writeLink(library.components, library.componentsSource),

@@ -119,7 +119,7 @@ function writeStacks() {
     return `${library.name} ${library.packages}`
   })
 
-  return `Packages that each library adds to a new Expo app: ${stacks.join(', ')}`
+  return `Packages that each library added to a new Expo app in ${comparison.numbers.countedIn}: ${stacks.join(', ')}`
 }
 
 export function writeReadme() {
@@ -162,6 +162,7 @@ export function writeReadme() {
     parts: numbers.components,
     screens: numbers.screens,
     packages: numbers.packages,
+    countedIn: numbers.countedIn,
     expoVersions: numbers.expoVersions,
     otherLibraries: numbers.otherLibraries,
   }

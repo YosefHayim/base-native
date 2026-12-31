@@ -90,12 +90,12 @@ Touchmade is free under the MIT license, for personal and commercial work.
 <p><a href="https://touchmade.dev/compare">
   <picture>
     <source media="(max-width: 600px)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/compare-phone.svg">
-    <img alt="Packages that each library adds to a new Expo app: Touchmade 13, React Native Paper 9, React Native Elements 10, HeroUI Native 30, gluestack-ui 101, Tamagui 122, React Native Reusables 129" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/compare-wide.svg">
+    <img alt="Packages that each library added to a new Expo app in December 2026: Touchmade 13, React Native Paper 9, React Native Elements 10, HeroUI Native 30, Tamagui 122, React Native Reusables 142, gluestack-ui 150" width="100%" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/compare-wide.svg">
   </picture>
 </a></p>
 
 - **335 components and 36 whole screens**, from a button to a live chart, a signature field and a checkout. All free.
-- **13 packages in a new Expo app**, counted with everything they bring, for the whole set.
+- **13 packages in a new Expo app**, for the whole set, counted in December 2026 with everything they bring.
 - **The code is yours**, as files in your project. They run on iPhone, Android and the web, from left to right and from right to left.
 
 For Expo 58 and 59. [See Touchmade beside 37 other libraries](https://touchmade.dev/compare)

@@ -38,7 +38,7 @@
   },
   "packages": {
     "title": "{components} components for {packages} packages",
-    "line": "Every parcel is a package that npm adds to a new Expo app. Press a stack to see what is inside",
+    "line": "Every parcel is a package that npm added to a new Expo app in {countedIn}. Press a stack to see what is inside",
     "packages": "{count} packages",
     "components": "{count} components",
     "brings": "{library} brings {count}"
@@ -76,11 +76,11 @@
     "answers": [
       {
         "name": "Packages",
-        "text": "are what a new Expo {appExpo} app has more of afterwards: the library, everything its own guide installs, and everything those bring. We compared the lockfile before and after, the same way for all, and counted what npm installs on a Mac. The app is the one that create-expo-app makes. It has {appPackages} packages, among them Reanimated, Gesture Handler and Expo UI. Tools for linting and tests aren't counted."
+        "text": "are what a new Expo {appExpo} app has more of afterwards: the library, everything its own guide installs, everything the files of its free components import, and everything those bring. One rule for all, ours too. We compared the lockfile before and after, and counted each name and version that npm installs on a Mac once. The app is the one that create-expo-app makes, so Reanimated, Gesture Handler and Expo UI are already in it. Tools that only help a developer, such as lint and tests, aren't counted."
       },
       {
         "name": "Components",
-        "text": "are free ones with a page or a file of their own. Hooks, icons and whole screens aren't counted. A dash means that the library's own pages don't name the web, or name it as not supported."
+        "text": "are free ones with a page or a file of their own. Where a library publishes its own exact number, we show that one. Hooks, icons and whole screens aren't counted. Partly means that only some of it runs on the web, or that only its repository has a web version. A dash means that the library's own pages don't name the web, or name it as not supported."
       },
       {
         "name": "The twelve libraries",
