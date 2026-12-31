@@ -34,6 +34,35 @@
   "installCommand": "npx touchmade add alert-dialog",
   "manualImport": "import { AlertDialog } from 'touchmade/alert-dialog'",
   "codeSample": "import { Text } from 'react-native'\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogFooter,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from 'touchmade/alert-dialog'\n\nexport function AlertDialogSample() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger>\n        <Text>Delete file</Text>\n      </AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogTitle>Delete this file?</AlertDialogTitle>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Keep it</AlertDialogCancel>\n          <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Alert.alert does nothing on the web. Does this work there?",
+      "answer": "Yes, it is the same window on the web, iPhone and Android. It is a component and not a function, so you place `AlertDialog` in your screen and open it with its trigger or the `open` setting.",
+      "source": "https://github.com/necolas/react-native-web/issues/1026"
+    },
+    {
+      "question": "Can people close it without choosing an answer?",
+      "answer": "No. A press outside, Escape and the Android back button do nothing, so it stays until someone presses `AlertDialogCancel` or `AlertDialogAction`. Always give it one of them, and take the answer from its `onPress`.",
+      "source": "https://github.com/react/react-native/issues/4928"
+    },
+    {
+      "question": "How do I keep it open while the delete request runs?",
+      "answer": "Hold the open state yourself and don't pass `onOpenChange`, because each button asks the dialog to close as soon as it is pressed. Open it with your own button, and close it once your request is done.",
+      "code": "const [isOpen, setIsOpen] = useState(false)\nconst [isDeleting, setIsDeleting] = useState(false)\n\nasync function confirm() {\n  if (isDeleting) {\n    return\n  }\n\n  setIsDeleting(true)\n  await deleteFile()\n  setIsDeleting(false)\n  setIsOpen(false)\n}\n\nreturn (\n  <View>\n    <Button label=\"Delete file\" onPress={() => setIsOpen(true)} />\n    <AlertDialog open={isOpen}>\n      <AlertDialogContent>\n        <AlertDialogTitle>Delete this file?</AlertDialogTitle>\n        <AlertDialogFooter>\n          <AlertDialogCancel onPress={() => setIsOpen(false)}>Keep it</AlertDialogCancel>\n          <AlertDialogAction onPress={confirm}>Delete</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  </View>\n)",
+      "source": "https://github.com/radix-ui/primitives/discussions/991"
+    },
+    {
+      "question": "Can I have more than three buttons on Android?",
+      "answer": "Yes, there is no limit. Put as many `AlertDialogAction` and `AlertDialogCancel` buttons in `AlertDialogFooter` as you need, and they go to the next line when a row is full. For a long list of choices, `Action sheet` fits better.",
+      "links": { "Action sheet": "/components/action-sheet" },
+      "source": "https://github.com/react/react-native/issues/30253"
+    },
+    {
+      "question": "Can I change the button colors, and can I read it in dark mode?",
+      "answer": "Yes. The card, words and buttons use the colors of your design, which has a light and a dark set. Set `variant=\"destructive\"` for a red button, pass `style` to one button, or change the look for all of them in your copy of alert-dialog.tsx.",
+      "source": "https://github.com/react/react-native/issues/31345"
+    }
+  ],
   "api": [
     {
       "name": "AlertDialog open",

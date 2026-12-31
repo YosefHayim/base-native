@@ -28,6 +28,32 @@
   "installCommand": "npx touchmade add carousel",
   "manualImport": "import { Carousel } from 'touchmade/carousel'",
   "codeSample": "import { StyleSheet, Text } from 'react-native'\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n} from 'touchmade/carousel'\n\nexport function CarouselSample() {\n  return (\n    <Carousel>\n      <CarouselContent style={looks.track}>\n        <CarouselItem>\n          <Text>Harbor</Text>\n        </CarouselItem>\n        <CarouselItem>\n          <Text>Market</Text>\n        </CarouselItem>\n      </CarouselContent>\n    </Carousel>\n  )\n}\n\nconst looks = StyleSheet.create({\n  track: { height: 160 },\n})",
+  "askedQuestions": [
+    {
+      "question": "Can the carousel loop or play by itself?",
+      "answer": "No. It stops at the first and the last slide, where `CarouselPrevious` and `CarouselNext` turn off. There is no setting for looping or autoplay.",
+      "source": "https://github.com/meliorence/react-native-snap-carousel/issues/12"
+    },
+    {
+      "question": "How do I start at a certain slide, or jump to one from code?",
+      "answer": "`Carousel` can't: it always starts at the first slide and doesn't tell your app which one is open. `Deep carousel` can, with `defaultValue`, `value` and `onValueChange` counted from zero. It shows a stack of `DeepCarouselCard`, so it looks different.",
+      "links": { "Deep carousel": "/components/deep-carousel" },
+      "code": "const [place, setPlace] = useState(2)\n\nreturn (\n  <DeepCarousel label=\"Rooms\" value={place} onValueChange={setPlace}>\n    {cards}\n  </DeepCarousel>\n)",
+      "source": "https://github.com/meliorence/react-native-snap-carousel/issues/538"
+    },
+    {
+      "question": "Do I have to set a height for the carousel?",
+      "answer": "It is safer. Without one, a horizontal carousel takes the height of its slides when it is first drawn and keeps it, so a picture that arrives later is cut off. Set a height in the style of `CarouselContent`, which a vertical carousel always needs.",
+      "code": "<CarouselContent style={{ height: 160 }}>{slides}</CarouselContent>",
+      "source": "https://github.com/dohooo/react-native-reanimated-carousel/issues/668"
+    },
+    {
+      "question": "Can I show several slides at once?",
+      "answer": "Yes, with `visibleCount` on `Carousel`, for example 2 to show two slides.",
+      "code": "<Carousel visibleCount={2}>{slidesAndButtons}</Carousel>",
+      "source": "https://github.com/meliorence/react-native-snap-carousel/issues/102"
+    }
+  ],
   "api": [
     {
       "name": "Carousel children",

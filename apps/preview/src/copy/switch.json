@@ -4,6 +4,30 @@
   "installCommand": "npx touchmade add switch",
   "manualImport": "import { Switch } from 'touchmade/switch'",
   "codeSample": "import { Switch } from 'touchmade/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return (\n    <Switch\n      label=\"Airplane mode\"\n      checked={true}\n      onCheckedChange={handleToggle}\n    />\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Why does my switch jump back or not move when I press it?",
+      "answer": "It only shows what you pass in `checked`. `onCheckedChange` gives you the new value, and you save it in state. If the server has to answer first, save the new value at once and put the old one back if it fails.",
+      "code": "import { useState } from 'react'\nimport { Switch } from 'touchmade/switch'\n\nexport function WifiSwitch() {\n  const [isOn, setIsOn] = useState(false)\n\n  return <Switch checked={isOn} label=\"Wi-Fi\" onCheckedChange={setIsOn} />\n}",
+      "source": "https://github.com/callstack/react-native-paper/issues/4789"
+    },
+    {
+      "question": "How do I change the on and off colors?",
+      "answer": "For every control in the app, set `chosenControl` for on and `emptyControl` for off in `createDesign`, and pass that design to `DesignProvider`. For the switch alone, change `trackOn`, `track` and `thumb` in your copy of switch.tsx, because there is no color prop.",
+      "code": "import { createDesign } from 'touchmade/design'\n\nconst design = createDesign({\n  light: { chosenControl: '#2e8b57', emptyControl: '#87878c' },\n  dark: { chosenControl: '#4fbf83', emptyControl: '#74747d' },\n})",
+      "source": "https://github.com/react/react-native/issues/23570"
+    },
+    {
+      "question": "Can I make it bigger, like the Material 3 switch on Android?",
+      "answer": "Yes for the size, no for the icon. `size` only offers sm and md, but in your copy of switch.tsx you can set `TRACK_WIDTH` to 52, `TRACK_HEIGHT` to 32 and `THUMB_SIDE` to 24. There is no icon inside the thumb, and the thumb is the same size on and off.",
+      "source": "https://github.com/callstack/react-native-paper/issues/3797"
+    },
+    {
+      "question": "Can I put a ref on the switch?",
+      "answer": "No, `Switch` has no ref and no `testID`, so change it through the value you pass in `checked`. In a test, find it by its role switch and its label.",
+      "source": "https://github.com/callstack/react-native-paper/issues/2408"
+    }
+  ],
   "api": [
     {
       "name": "label",

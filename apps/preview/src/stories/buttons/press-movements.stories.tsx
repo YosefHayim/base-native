@@ -138,6 +138,15 @@ export const KeySinks: Story = {
     const label = canvas.getByText(en.buttonPrimary)
     const restingTop = label.getBoundingClientRect().top
     const restingHeight = button.getBoundingClientRect().height
+    const buttonBottom = button.getBoundingClientRect().bottom
+    const partsHangingBelow = [...button.querySelectorAll('*')].filter(
+      function hangsBelowTheButton(part) {
+        return part.getBoundingClientRect().bottom > buttonBottom + 1
+      },
+    )
+
+    // The edge it sinks onto.
+    await expect(partsHangingBelow.length).toBeGreaterThan(0)
 
     await userEvent.pointer({ keys: '[MouseLeft>]', target: button })
 
@@ -147,5 +156,32 @@ export const KeySinks: Story = {
 
     expect(button.getBoundingClientRect().height).toBe(restingHeight)
     await userEvent.pointer({ keys: '[/MouseLeft]', target: button })
+  },
+}
+
+// The whole button is see-through, so an edge would show through its plate.
+export const DisabledIconKeyHasNoEdge: Story = {
+  render: function showDisabledIconKey() {
+    return (
+      <Button
+        disabled
+        entrance="none"
+        icon={<View />}
+        label={en.buttonPrimary}
+        movement={Key}
+        size="icon"
+      />
+    )
+  },
+  play: async function looksUnderTheButton({ canvas }) {
+    const button = canvas.getByRole('button', { name: en.buttonPrimary })
+    const buttonBottom = button.getBoundingClientRect().bottom
+    const partsHangingBelow = [...button.querySelectorAll('*')].filter(
+      function hangsBelowTheButton(part) {
+        return part.getBoundingClientRect().bottom > buttonBottom + 1
+      },
+    )
+
+    await expect(partsHangingBelow).toHaveLength(0)
   },
 }

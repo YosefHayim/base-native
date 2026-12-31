@@ -24,6 +24,19 @@
   "installCommand": "npx touchmade add dialog",
   "manualImport": "import { Dialog } from 'touchmade/dialog'",
   "codeSample": "import { useState } from 'react'\nimport { Button } from 'touchmade/button'\nimport { Dialog } from 'touchmade/dialog'\n\nexport function DialogSample() {\n  const [isOpen, setIsOpen] = useState(false)\n\n  function handleOpenPress() {\n    setIsOpen(true)\n  }\n\n  function handleDonePress() {\n    setIsOpen(false)\n  }\n\n  return (\n    <>\n      <Button label=\"Publish\" onPress={handleOpenPress} />\n\n      <Dialog\n        open={isOpen}\n        title=\"Publish the menu?\"\n        description=\"Guests will see the new dishes.\"\n        closeLabel=\"Close\"\n        onOpenChange={setIsOpen}\n      >\n        <Button label=\"Publish\" onPress={handleDonePress} />\n      </Dialog>\n    </>\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Does a press outside close the dialog, and can I stop that?",
+      "answer": "Yes, a press outside, Escape and the Android back button all close it by calling `onOpenChange` with false, so ignore that call to keep it open. The Close button uses the same call, so hide it with `showCloseButton={false}` and close from your own button.",
+      "code": "<Dialog\n  open={isOpen}\n  title=\"Terms\"\n  description=\"Read this first.\"\n  closeLabel=\"Close\"\n  showCloseButton={false}\n  onOpenChange={() => {}}\n>\n  <Button label=\"Done\" onPress={() => setIsOpen(false)} />\n</Dialog>",
+      "source": "https://github.com/react-native-modal/react-native-modal/issues/11"
+    },
+    {
+      "question": "How do I change the width or height of the dialog?",
+      "answer": "Pass `style` to `Dialog`. It is the style of the card and wins over the look in your copy of dialog.tsx, for example `style={{ maxWidth: 260 }}`. With height 100% and `maxWidth` 100% the card fills the screen, except for the space around it.",
+      "source": "https://github.com/react-native-modal/react-native-modal/issues/518"
+    }
+  ],
   "api": [
     {
       "name": "open",

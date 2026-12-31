@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 import { componentGroups } from '../src/docs/catalogue/component-groups.ts'
+import { writeAnswerProps } from './answer-props.ts'
 import {
   cardPictures,
   examples,
@@ -173,16 +174,6 @@ function writeWallLoaders(componentNames: readonly string[]) {
   ].join('\n')
 }
 
-// Only some components have something real to say about when to use them. The
-// words of the prompt suggestions have other "answers", those of an assistant.
-function hasAnswers(componentName: string) {
-  const copyFile = `${websiteFolder}/copy/${componentName}.json`
-  const copyText = readFileSync(copyFile, 'utf8')
-  const copy: { answers?: { goodFor?: unknown } } = JSON.parse(copyText)
-
-  return copy.answers?.goodFor != null
-}
-
 // On one line when it fits, as Biome wants it.
 function writeMetadata(componentName: string) {
   const href = `/components/${componentName}`
@@ -205,11 +196,7 @@ function writePage(componentName: string) {
   const example = findNeededPart(examples, componentName)
   const pageName = example.exportName.replace(examples.exportEnding, 'Page')
 
-  let answers = ''
-
-  if (hasAnswers(componentName)) {
-    answers = '\n      answers={copy.answers}'
-  }
+  const answerProps = writeAnswerProps(componentName)
 
   return `${PAGE_MARK}
 import copy from '@/copy/${componentName}.json'
@@ -225,7 +212,7 @@ ${writeMetadata(componentName)}
 
 export default function ${pageName}() {
   return (
-    <ComponentPage${answers}
+    <ComponentPage${answerProps}
       description={copy.description}
       playground={${playground.exportName}}
       reference={{
