@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { Button, type ButtonProps } from 'touchmade/button'
 import { ConfirmButton } from 'touchmade/confirm-button'
 import { CountButton } from 'touchmade/count-button'
@@ -43,6 +43,8 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 // A browser tells the button about a press only after a moment.
 const PRESS_MILLISECONDS = 150
 
+const RING_OF_THE_APP = 'rgb(255, 0, 0)'
+
 function holdForAMoment() {
   return new Promise(function holdOn(resolve) {
     setTimeout(resolve, PRESS_MILLISECONDS)
@@ -68,4 +70,35 @@ async function keepsItsSizeWhilePressed({ canvas, userEvent }: PlayStep) {
 
 export const StaysStillWhilePressed: Story = {
   play: keepsItsSizeWhilePressed,
+}
+
+async function underlinesAPressedLink({ canvas, userEvent }: PlayStep) {
+  const words = canvas.getByText('Terms')
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: words })
+  await waitFor(function seeTheLine() {
+    expect(getComputedStyle(words).textDecorationLine).toBe('underline')
+  })
+
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: words })
+  await waitFor(function seeNoLine() {
+    expect(getComputedStyle(words).textDecorationLine).toBe('none')
+  })
+}
+
+export const WordsOfALinkAreUnderlinedWhilePressed: Story = {
+  play: underlinesAPressedLink,
+}
+
+async function wearsTheRingColorOfTheApp({ canvas }: PlayStep) {
+  await expect(canvas.getByRole('button', { name: 'Save' })).toHaveStyle({
+    outlineColor: RING_OF_THE_APP,
+  })
+}
+
+export const FocusRingHasTheColorTheAppGives: Story = {
+  render: function showOneButton() {
+    return <Button {...still} style={{ outlineColor: RING_OF_THE_APP }} />
+  },
+  play: wearsTheRingColorOfTheApp,
 }

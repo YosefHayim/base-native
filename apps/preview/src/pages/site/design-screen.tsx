@@ -73,23 +73,30 @@ function createStyles(design: Design) {
     page: {
       width: '100%',
       maxWidth: 1480,
-      gap: 36,
+      // The stage is what people come for, so little stands above it.
+      marginTop: -24,
+      gap: 16,
     },
     heading: {
-      gap: 12,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: 24,
+      rowGap: 4,
     },
     title: {
       color: design.foreground,
-      fontSize: 40,
+      fontSize: 30,
       fontWeight: '600',
-      letterSpacing: -1.2,
-      lineHeight: 46,
+      letterSpacing: -0.9,
+      lineHeight: 40,
     },
     line: {
+      flexShrink: 1,
       maxWidth: 620,
       color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 26,
+      fontSize: 14,
+      lineHeight: 20,
     },
     problem: {
       maxWidth: 620,
