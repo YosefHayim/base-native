@@ -13,7 +13,9 @@ import {
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
+  StyleSheet,
   type TextStyle,
+  View,
   type ViewStyle,
 } from 'react-native'
 
@@ -32,6 +34,7 @@ import { useModalRoom } from './use-modal-room'
 import { WindowBackdrop } from './window-backdrop'
 import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
+import { giveWay } from './window-words'
 
 export type ActionSheetPress = 'cancel' | 'enabled' | 'disabled'
 
@@ -211,12 +214,18 @@ export function ActionSheetDock({
       style={[style, ownStyle, { opacity: fade }]}
     >
       <WindowBackdrop onPress={closeSheet} style={maskStyle} />
-      <Animated.View
-        pointerEvents="box-none"
-        style={[panelStyle, { transform: [{ translateY: panelTravel }] }]}
-      >
-        {children}
-      </Animated.View>
+      <View pointerEvents="box-none" style={styles.room}>
+        <Animated.View
+          pointerEvents="box-none"
+          style={[
+            giveWay,
+            panelStyle,
+            { transform: [{ translateY: panelTravel }] },
+          ]}
+        >
+          {children}
+        </Animated.View>
+      </View>
     </Animated.View>
   )
 }
@@ -263,23 +272,29 @@ export function ActionSheetOverlay({
     >
       <Animated.View style={[style, { opacity: fade }]}>
         <WindowBackdrop onPress={closeSheet} style={maskStyle} />
-        <Animated.View
-          accessibilityViewIsModal
-          onAccessibilityEscape={closeSheet}
+        <View
           pointerEvents="box-none"
-          ref={focusWindow}
-          tabIndex={-1}
           style={[
-            panelStyle,
-            {
-              bottom: room.bottom + room.keyboard,
-              transform: [{ translateY: panelTravel }],
-            },
-            ownStyle,
+            styles.room,
+            { top: room.top, bottom: room.bottom + room.keyboard },
           ]}
         >
-          <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
-        </Animated.View>
+          <Animated.View
+            accessibilityViewIsModal
+            onAccessibilityEscape={closeSheet}
+            pointerEvents="box-none"
+            ref={focusWindow}
+            tabIndex={-1}
+            style={[
+              giveWay,
+              panelStyle,
+              { transform: [{ translateY: panelTravel }] },
+              ownStyle,
+            ]}
+          >
+            <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
+          </Animated.View>
+        </View>
       </Animated.View>
     </Modal>
   )
@@ -496,3 +511,11 @@ function useActionSheetOpen(): ActionSheetOpen {
 
   return openFlags
 }
+
+const styles = StyleSheet.create({
+  // The panel stands at the bottom of it, and is never taller.
+  room: {
+    ...StyleSheet.absoluteFill,
+    justifyContent: 'flex-end',
+  },
+})

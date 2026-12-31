@@ -12,6 +12,7 @@ import {
   ActionSheetRow,
   type ActionSheetVariant,
 } from './action-sheet-parts'
+import { giveWay, WindowWords } from './window-words'
 
 export type {
   ActionSheetPress,
@@ -89,19 +90,21 @@ export function ActionSheetGroup({
   const hasHeading = title != null || description != null
 
   return (
-    <View style={[styles.group, style]}>
-      {hasHeading && (
-        <View style={styles.heading}>
-          <ActionSheetHeadingTitle
-            title={title ?? null}
-            style={styles.headingTitle}
-          />
-          {description != null && (
-            <Text style={styles.headingDescription}>{description}</Text>
-          )}
-        </View>
-      )}
-      {children}
+    <View style={[giveWay, styles.group, style]}>
+      <WindowWords>
+        {hasHeading && (
+          <View style={styles.heading}>
+            <ActionSheetHeadingTitle
+              title={title ?? null}
+              style={styles.headingTitle}
+            />
+            {description != null && (
+              <Text style={styles.headingDescription}>{description}</Text>
+            )}
+          </View>
+        )}
+        {children}
+      </WindowWords>
     </View>
   )
 }
@@ -176,12 +179,8 @@ function createStyles(design: Design) {
       backgroundColor: design.scrim,
     },
     panel: {
-      zIndex: 1,
-      position: 'absolute',
-      bottom: 0,
-      start: 0,
-      end: 0,
       gap: design.actionGap,
+      paddingTop: design.dialogGap,
       paddingHorizontal: design.dialogGap,
       paddingBottom: design.dialogGap,
       outlineWidth: 0,

@@ -53,7 +53,7 @@
     {
       "name": "RadioGroup onValueChange",
       "kind": "(selected: string) => void",
-      "notes": "Runs with the choice's value when someone picks it."
+      "notes": "Runs with the choice's value when someone picks it. With a value and without this, the group only shows it, and a press goes to the row around it."
     },
     {
       "name": "RadioGroup disabled",

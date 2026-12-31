@@ -26,6 +26,7 @@ import {
   type SheetTriggerProps,
   type SheetWordsProps,
 } from './sheet-parts'
+import { giveWayFirst, WindowWords } from './window-words'
 
 export { Sheet } from './sheet-parts'
 
@@ -111,7 +112,11 @@ export function SheetTitle({ children, style }: SheetWordsProps) {
 export function SheetDescription({ children, style }: SheetWordsProps) {
   const styles = useStyles(createStyles)
 
-  return <Text style={[styles.description, style]}>{children}</Text>
+  return (
+    <WindowWords>
+      <Text style={[styles.description, style]}>{children}</Text>
+    </WindowWords>
+  )
 }
 
 // The part between the header and the footer. It takes the room that is left.
@@ -272,8 +277,8 @@ function createStyles(design: Design) {
     },
     // As wide as the sheet, so a list runs from edge to edge.
     body: {
+      ...giveWayFirst,
       flexGrow: 1,
-      flexShrink: 1,
       marginHorizontal: -design.dialogPadding,
     },
     scrolledContent: {

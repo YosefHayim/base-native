@@ -1792,6 +1792,7 @@
     "./parts/wheel-picker-parts": "./src/sliders/wheel-picker-parts.tsx",
     "./parts/wheel-picker-roll": "./src/sliders/wheel-picker-roll.ts",
     "./parts/wheel-picker-words": "./src/sliders/wheel-picker-words.ts",
+    "./parts/window-words": "./src/overlays/window-words.tsx",
     "./parts/zip-cloth": "./src/theme/zip-cloth.ts",
     "./parts/zip-parts": "./src/theme/zip-parts.ts",
     "./press-movements/liquid": "./src/buttons/press-movements/liquid.tsx",

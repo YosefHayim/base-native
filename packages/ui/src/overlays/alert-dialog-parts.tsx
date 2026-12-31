@@ -35,6 +35,7 @@ import { describeButton, silenceWindow } from './floating-panel-page'
 import { useModalRoom } from './use-modal-room'
 import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
+import { giveWay, WindowWords } from './window-words'
 
 export type AlertDialogChoiceVariant =
   'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
@@ -227,7 +228,7 @@ export function AlertDialogWindow({
               aria-modal
               ref={questionRef}
               role="alertdialog"
-              style={cardStyle}
+              style={[giveWay, cardStyle]}
               tabIndex={-1}
               onLayout={measureCard}
             >
@@ -244,9 +245,11 @@ export function AlertDialogHeading({ children, style }: AlertDialogWordsProps) {
   const { titleId } = useAlertDialogOpen()
 
   return (
-    <Text accessibilityRole="header" nativeID={titleId} style={style}>
-      {children}
-    </Text>
+    <WindowWords style={giveWay}>
+      <Text accessibilityRole="header" nativeID={titleId} style={style}>
+        {children}
+      </Text>
+    </WindowWords>
   )
 }
 
@@ -266,9 +269,11 @@ export function AlertDialogExplanation({
   )
 
   return (
-    <Text nativeID={descriptionId} ref={descriptionRef} style={style}>
-      {children}
-    </Text>
+    <WindowWords>
+      <Text nativeID={descriptionId} ref={descriptionRef} style={style}>
+        {children}
+      </Text>
+    </WindowWords>
   )
 }
 

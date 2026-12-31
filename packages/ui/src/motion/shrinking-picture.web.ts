@@ -68,6 +68,7 @@ export function shrinkPicture({ panel, isGrown, from, to, pose }: ClosedPanel) {
   const plate = createPlate(plateLook)
   const words = copyWords(panel, to)
 
+  removeTabStops(words)
   plate.append(words)
   document.body.append(plate)
   copyScrollPlaces(panel, words)
@@ -178,6 +179,17 @@ function copyWords(panel: PageElement, { width, height }: ShapeFrame) {
   })
 
   return words
+}
+
+// Older browsers don't know inert, and Tab would stop at the copied rows.
+function removeTabStops(words: PageElement) {
+  const tabStops = words.querySelectorAll(
+    'a, button, input, textarea, [tabindex]',
+  )
+
+  for (const tabStop of tabStops) {
+    tabStop.setAttribute('tabindex', '-1')
+  }
 }
 
 // A copy starts at the top of its lists.

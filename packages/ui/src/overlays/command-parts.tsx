@@ -44,6 +44,7 @@ import { useModalRoom } from './use-modal-room'
 import { WindowBackdrop } from './window-backdrop'
 import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
+import { giveWay } from './window-words'
 
 interface CommandWriters {
   forgetCommand: (commandId: string) => void
@@ -221,7 +222,7 @@ export function CommandWindow({
           <View
             accessibilityViewIsModal
             ref={focusWindow}
-            style={[styles.noRing, cardStyle]}
+            style={[styles.noRing, giveWay, cardStyle]}
             tabIndex={-1}
             onLayout={measureCard}
           >

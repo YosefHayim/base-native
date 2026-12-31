@@ -62,6 +62,19 @@ async function switchToStudio(step: PlayStep) {
   })
 }
 
+// The closed list shrinks into its button for a moment, as a picture.
+async function skipTheClosingPicture(step: PlayStep) {
+  await openList(step, PERSONAL_IS_OPEN)
+  await step.userEvent.click(await findRow(/Hanabi Studio/))
+
+  const partsOfPicture =
+    document.querySelectorAll<HTMLElement>('body > [inert] *')
+
+  for (const part of partsOfPicture) {
+    await expect(part.tabIndex).toBe(-1)
+  }
+}
+
 async function moveWithTheKeys(step: PlayStep) {
   const { userEvent, args } = step
 
@@ -209,6 +222,8 @@ async function guessNobody({ canvas }: PlayStep) {
 }
 
 export const Switch: Story = { play: switchToStudio }
+
+export const TabSkipsTheClosingPicture: Story = { play: skipTheClosingPicture }
 
 export const Keyboard: Story = { play: moveWithTheKeys }
 

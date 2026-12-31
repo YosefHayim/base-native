@@ -57,7 +57,7 @@
     },
     "npx touchmade add alert-dialog": {
       "files": 1,
-      "kilobytes": 8,
+      "kilobytes": 9,
       "needsSvg": false,
       "sourceFile": "overlays/alert-dialog.tsx"
     },
