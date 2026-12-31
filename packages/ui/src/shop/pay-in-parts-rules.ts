@@ -1,3 +1,8 @@
+import {
+  DAYS_IN_WEEK,
+  MILLISECONDS_IN_DAY,
+} from '../dates-and-times/time-units'
+
 export type PaymentStatus =
   'open' | 'processing' | 'failed' | 'paid' | 'refunded'
 
@@ -267,13 +272,11 @@ function isLate({ dueOn }: PlanPayment, today: Date | null): boolean {
 
 // Days of the calendar, so a night with 23 or 25 hours is still one day.
 function countDays(from: Date, to: Date): number {
-  return (readCalendarDay(to) - readCalendarDay(from)) / DAY_MILLISECONDS
+  return (readCalendarDay(to) - readCalendarDay(from)) / MILLISECONDS_IN_DAY
 }
 
 function readCalendarDay(day: Date): number {
   return Date.UTC(day.getFullYear(), day.getMonth(), day.getDate())
 }
 
-const DAYS_IN_WEEK = 7
-const DAY_MILLISECONDS = 24 * 60 * 60 * 1000
 const MOST_FIRST_PAYMENTS = 6

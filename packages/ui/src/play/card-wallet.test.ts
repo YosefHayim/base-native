@@ -7,7 +7,7 @@ import {
   placeOpenCard,
   readPull,
   TOP_ROOM,
-} from './card-wallet-layout'
+} from './card-wallet-places'
 
 const CARD_HEIGHT = 176
 const NO_CARD = -1

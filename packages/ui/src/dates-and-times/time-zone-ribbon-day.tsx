@@ -3,9 +3,9 @@ import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import type { Direction } from '../design/direction'
 import { Text } from '../words-and-labels/text'
+import { MINUTES_IN_DAY } from './time-units'
 import {
   type HourCycle,
-  MINUTES_IN_DAY,
   readWorkingHours,
   type TimeZoneCity,
   writeHourMark,

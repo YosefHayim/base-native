@@ -1,3 +1,4 @@
+import { FULL_TURN } from '../motion/angles'
 import {
   type ArchedRay,
   MIDDLE,
@@ -56,7 +57,6 @@ interface Ray {
   stiffness: number
 }
 
-const FULL_TURN = Math.PI * 2
 const BELOW = Math.PI / 2
 const DIAMOND_ANGLE = -0.82
 

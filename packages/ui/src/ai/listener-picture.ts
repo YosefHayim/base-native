@@ -1,4 +1,5 @@
 import { keepBetween } from '../device/keep-between'
+import { FULL_TURN } from '../motion/angles'
 import { writeLine } from '../words-and-labels/path-text'
 import { type Mind, measureBlink, type Place } from './listener-mind'
 
@@ -50,7 +51,6 @@ const BODY_SIZE = LISTENER_SHEET_SIDE * BODY_SHARE
 const FLOOR = LISTENER_SHEET_SIDE * 0.89
 const MIDDLE = LISTENER_SHEET_SIDE * EYES_CENTER.x
 const FOOT_HEIGHT = 0.12
-const FULL_TURN = Math.PI * 2
 
 const FIRST_RING = 0.92
 const RING_STEP = 0.105

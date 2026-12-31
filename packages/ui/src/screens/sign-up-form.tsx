@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import { type Design, prepareStyles, useStyles } from '../design/touchmade'
 import { Text } from '../words-and-labels/text'
 import { AgreementLine } from './agreement-line'
@@ -52,8 +52,6 @@ export function SignUpForm(settings: SignUpFormProps) {
     </View>
   )
 }
-
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

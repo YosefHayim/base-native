@@ -10,6 +10,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   findDarkSide,
   type Hemisphere,
@@ -293,10 +294,6 @@ const SHADOW_LAYERS = [
   { degrees: 7, strength: 0.44 },
 ]
 const RING_MARKS = writeRingMarks()
-
-// Light and shade are the same in every design.
-const LIGHT = '#ffffff'
-const SHADE = '#000000'
 
 const STARS = [
   { x: -72, y: -38, size: 0.9 },

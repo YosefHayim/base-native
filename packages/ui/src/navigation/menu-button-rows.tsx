@@ -17,7 +17,7 @@ import {
   ROWS_PADDING,
   readEdgeFades,
   readRowLight,
-} from './menu-button-place'
+} from './menu-button-places'
 import { glide, MENU_CORNER, type ThreadPicture } from './menu-button-thread'
 
 export type RowHeights = Readonly<Record<number, number>>

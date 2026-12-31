@@ -32,10 +32,10 @@ import { useWords } from '../hooks/use-words'
 import { ChevronLeftIcon } from '../icons/single/chevron-left-glyph'
 import { ChevronRightIcon } from '../icons/single/chevron-right-glyph'
 import { Text } from '../words-and-labels/text'
+import { DAYS_IN_WEEK } from './time-units'
 import type { createStyles } from './week-strip'
 import {
   addDays,
-  DAYS_IN_WEEK,
   hasAllowedDay,
   isDayAllowed,
   listWeekDays,

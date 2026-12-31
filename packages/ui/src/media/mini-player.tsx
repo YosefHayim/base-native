@@ -45,7 +45,7 @@ import {
   readGrowth,
   type StageSize,
   shouldBeOpen,
-} from './mini-player-shape'
+} from './mini-player-places'
 
 interface MiniPlayerWords {
   lyrics: string

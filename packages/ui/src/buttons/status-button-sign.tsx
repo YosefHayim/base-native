@@ -4,7 +4,7 @@ import Svg, { Circle, Path } from 'react-native-svg'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
-import type { ButtonStatus } from './status-button-pose'
+import type { ButtonStatus } from './status-button-places'
 
 type ActiveStatus = Exclude<ButtonStatus, 'idle'>
 

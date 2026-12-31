@@ -1,5 +1,6 @@
 import { G, Path } from 'react-native-svg'
 import { useDesign } from '../design/design-provider'
+import { LIGHT, SHADE } from '../design/light-and-shade'
 import {
   BOARD_DIP,
   BOARD_FRONT,
@@ -16,7 +17,7 @@ import {
   PEG_SHINE,
   SHADOW,
 } from './illustration-key-outlines'
-import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
+import { GroundShadow, Surface } from './illustration-light'
 import {
   type Moves,
   readJump,

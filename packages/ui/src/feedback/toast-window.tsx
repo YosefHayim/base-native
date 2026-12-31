@@ -12,13 +12,13 @@ import {
 } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 import { useKeyboardTop } from '../hooks/use-keyboard-top'
-import { useModalRoom } from '../overlays/modal-room'
+import { useModalRoom } from '../overlays/use-modal-room'
 import {
   openToastWindows,
   type ToastWindowHost,
   type WindowToaster,
 } from './open-toast-windows'
-import type { DialogPlaces } from './toast-place'
+import type { DialogPlaces } from './toast-places'
 
 type CardPlaces = Pick<
   DialogPlaces,

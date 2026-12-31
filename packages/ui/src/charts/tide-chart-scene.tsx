@@ -11,10 +11,8 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-import {
-  MINUTES_IN_DAY,
-  measureSunHeight,
-} from '../maps-and-places/sun-path-day'
+import { MINUTES_IN_DAY } from '../dates-and-times/time-units'
+import { measureSunHeight } from '../maps-and-places/sun-path-day'
 import {
   NIGHT_INK,
   pickSkyLight,

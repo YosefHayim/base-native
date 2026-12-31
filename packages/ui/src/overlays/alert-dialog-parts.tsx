@@ -32,7 +32,7 @@ import { useControlledOpen } from '../hooks/use-controlled-open'
 import { Entrance, type EntrancePreset } from '../motion/entrance'
 import { Text } from '../words-and-labels/text'
 import { describeButton, silenceWindow } from './floating-panel-page'
-import { useModalRoom } from './modal-room'
+import { useModalRoom } from './use-modal-room'
 import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
 

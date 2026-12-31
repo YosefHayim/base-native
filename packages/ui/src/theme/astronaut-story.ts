@@ -1,4 +1,5 @@
 import { keepBetween } from '../device/keep-between'
+import { RADIANS_IN_DEGREE } from '../motion/angles'
 import { findDrawingSize } from './figure-parts'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import {
@@ -127,7 +128,6 @@ const LETTING_GO: FloatingPose = {
 
 const KID_SCALE = 1.9
 export const MOON_RADIUS = 23
-const TO_RADIANS = Math.PI / 180
 
 // Where the middle of the moon is while both hands are on it, from the pelvis.
 const MOON_IN_HANDS = { x: 45.6, y: -13.5 }
@@ -618,7 +618,7 @@ function addPoints(first: Point, second: Point): Point {
 }
 
 function turnAround({ x, y }: Point, degrees: number): Point {
-  const angle = degrees * TO_RADIANS
+  const angle = degrees * RADIANS_IN_DEGREE
 
   return {
     x: x * Math.cos(angle) - y * Math.sin(angle),

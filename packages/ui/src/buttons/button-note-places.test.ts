@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import { placeButtonNote } from './button-note-place'
-import { type MeasuredView, readRoomEdges } from './button-note-room'
+import { placeButtonNote } from './button-note-places'
+import { type MeasuredView, readRoomEdges } from './button-note-room-places'
 
 const shortNote = { noteWidth: 100, noteHeight: 24 }
 const openPage = { roomAbove: 400, roomBelow: 400 }

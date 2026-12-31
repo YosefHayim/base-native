@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import type { SharedWords, SomeWords } from '../design/language'
 import { useDesign } from '../design/touchmade'
 import { useControlledOpen } from '../hooks/use-controlled-open'
@@ -277,7 +278,5 @@ function readHitSlop(size: MorphButtonSize, design: Design): number {
     lg: design.controlHeightLarge,
   }
 
-  return Math.max((LEAST_TOUCH - heights[size]) / 2, 0)
+  return Math.max((TOUCH_SIDE - heights[size]) / 2, 0)
 }
-
-const LEAST_TOUCH = 44

@@ -14,7 +14,7 @@ import {
   MORE_ROW_HEIGHT,
   PILL_PADDING,
   TOOL_SIDE,
-} from './floating-toolbar-shape'
+} from './floating-toolbar-places'
 
 export interface FloatingTool {
   id: string

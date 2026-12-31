@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import type { WeekStart } from '../design/language'
 import { useLocale } from '../design/locale'
@@ -179,7 +180,6 @@ function describeState(disabled: boolean, isChosen: boolean) {
 export const SIDE_WIDTH = 52
 const SHOWN_WEEKS = 5
 const WAIT_PER_WEEK = 30
-const TOUCH_HEIGHT = 44
 const DAY_HEIGHT = 22
 const DOT_SIDE = 12
 const FREE_DOT_SIDE = 4
@@ -193,7 +193,7 @@ function createStyles(design: Design) {
       alignItems: 'center',
     },
     weekdays: {
-      minHeight: TOUCH_HEIGHT,
+      minHeight: TOUCH_SIDE,
     },
     side: {
       width: SIDE_WIDTH,
@@ -212,7 +212,7 @@ function createStyles(design: Design) {
       flexGrow: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: TOUCH_HEIGHT,
+      minHeight: TOUCH_SIDE,
     },
     letter: {
       color: design.mutedForeground,

@@ -1,3 +1,5 @@
+import { DIGITS } from '../words-and-labels/characters'
+
 export interface NumberSigns {
   decimal: string
   group: string
@@ -55,7 +57,6 @@ interface TypedChange {
 const MOST_DIGITS = 15
 const MOST_DECIMALS = 12
 
-const DIGITS = '0123456789'
 const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹'
 const DECIMAL_SIGNS = ['.', ',', '٫']

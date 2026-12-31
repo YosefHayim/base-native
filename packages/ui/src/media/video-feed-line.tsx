@@ -11,6 +11,7 @@ import {
 import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { drawInsideRing } from '../design/inside-ring'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { KEEP_FINGER } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
 import { neverScrolls } from '../device/web-touches'
@@ -218,7 +219,7 @@ export function FilmLine({
       </Animated.View>
 
       <View
-        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+        accessibilityActions={ADJUST_ACTIONS}
         accessibilityLabel={label}
         accessibilityRole="adjustable"
         aria-valuemin={0}

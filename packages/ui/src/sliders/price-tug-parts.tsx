@@ -22,6 +22,7 @@ import {
 import type { Direction } from '../design/direction'
 import type { SomeWords } from '../design/language'
 import { useLocale } from '../design/locale'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { useOwnValue } from '../hooks/use-own-value'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
@@ -560,8 +561,6 @@ function GapLabel({
 }
 
 const WIDTH_BEFORE_MEASURING = 320
-
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
 function isLikelyPrice({ price, likelyFrom, likelyTo }: PriceTugState) {
   if (likelyFrom == null || likelyTo == null) {

@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import {
   prepareStyles,
   useDesign,
@@ -250,7 +251,6 @@ function PauseButton({ isPaused, words, onPress }: PauseButtonProps) {
 
 const DEFAULT_HEIGHT = 440
 const EDGE = 10
-const TOUCH_SIDE = 44
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

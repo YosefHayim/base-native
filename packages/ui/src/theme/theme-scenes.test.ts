@@ -10,7 +10,7 @@ import {
   type SceneShape,
   type ThemeScene,
 } from './theme-scene'
-import { placePiece } from './theme-scene-page-place'
+import { placePiece } from './theme-scene-page-places'
 import { THEME_SCENES } from './theme-scenes'
 import { THEME_SPREADS } from './theme-spreads'
 

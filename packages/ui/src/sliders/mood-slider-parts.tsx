@@ -22,6 +22,7 @@ import {
 } from 'react-native'
 
 import { useVibration } from '../design/design-provider'
+import { ADJUST_ACTIONS } from '../device/adjust-actions'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useOwnValue } from '../hooks/use-own-value'
@@ -601,7 +602,6 @@ function useFaceMotion(chosenMood: number, isDragging: boolean) {
   return { shownMood, turn: readTurn(), follow }
 }
 
-const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const WORD_MILLISECONDS = 260
 const SHORTEST_DRAG = 4
 

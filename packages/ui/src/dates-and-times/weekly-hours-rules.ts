@@ -1,4 +1,5 @@
 import { readClockTime, writeClockTime } from './time-picker-rules'
+import { MINUTES_IN_DAY } from './time-units'
 
 export type WeekDay =
   | 'sunday'
@@ -40,7 +41,6 @@ export type OpenStatus =
   | { kind: 'open'; closes: WeekMoment; isWithinOneDay: boolean }
   | { kind: 'closed'; opens: WeekMoment; isToday: boolean }
 
-export const MINUTES_IN_DAY = 24 * 60
 const MINUTES_IN_WEEK = 7 * MINUTES_IN_DAY
 
 export const WEEK_DAYS: readonly WeekDay[] = [

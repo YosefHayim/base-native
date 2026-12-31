@@ -20,7 +20,7 @@ import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 import { CheckIcon } from '../icons/single/check-glyph'
-import type { PhotoGridPhoto } from './photo-grid-layout'
+import type { PhotoGridPhoto } from './photo-grid-places'
 
 interface PhotoCellProps<Photo extends PhotoGridPhoto> {
   photo: Photo

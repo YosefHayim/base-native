@@ -12,6 +12,7 @@ import {
   type CountdownWords,
   englishWords,
 } from './countdown-words'
+import { MILLISECONDS_IN_SECOND } from './time-units'
 
 export type CountdownVariant = 'boxes' | 'line'
 export type CountdownSize = 'sm' | 'md' | 'lg'
@@ -157,8 +158,6 @@ function useMillisecondsLeft(
   return millisecondsLeft
 }
 
-const SECOND = 1000
-
 const UNITS_FROM_LARGEST: readonly CountdownUnit[] = [
   'days',
   'hours',
@@ -167,10 +166,10 @@ const UNITS_FROM_LARGEST: readonly CountdownUnit[] = [
 ]
 
 const MILLISECONDS_IN_UNIT: Record<CountdownUnit, number> = {
-  days: 24 * 60 * 60 * SECOND,
-  hours: 60 * 60 * SECOND,
-  minutes: 60 * SECOND,
-  seconds: SECOND,
+  days: 24 * 60 * 60 * MILLISECONDS_IN_SECOND,
+  hours: 60 * 60 * MILLISECONDS_IN_SECOND,
+  minutes: 60 * MILLISECONDS_IN_SECOND,
+  seconds: MILLISECONDS_IN_SECOND,
 }
 
 function pickLabels(
@@ -197,10 +196,10 @@ export function readTimeLeft(endsAt: number, now: number): number {
 
 // Wakes up exactly when the shown second changes.
 export function readTickDelay(millisecondsLeft: number): number {
-  const partOfSecond = millisecondsLeft % SECOND
+  const partOfSecond = millisecondsLeft % MILLISECONDS_IN_SECOND
 
   if (partOfSecond == 0) {
-    return SECOND
+    return MILLISECONDS_IN_SECOND
   }
 
   return partOfSecond

@@ -8,6 +8,7 @@ import {
 import { Button } from '../buttons/button'
 import { UndoButton } from '../buttons/undo-button'
 import type { Design } from '../design/design'
+import { TOUCH_SIDE } from '../design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
 import { focusFirstButton } from '../device/undo-focus'
 import { useUndoHold, useUndoSeconds } from '../hooks/use-undo-hold'
@@ -294,7 +295,6 @@ export function QuietButton({ label, onPress }: QuietButtonProps) {
 }
 
 const UNDO_SECONDS = 5
-const TOUCH_SIDE = 44
 const LINE_HEIGHT = 18
 // The button is as high as a finger, but takes only a little room.
 const BUTTON_OVERLAP = -10

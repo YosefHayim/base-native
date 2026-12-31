@@ -14,13 +14,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { TOUCH_SIDE } from '../design/design'
 import { useDesign } from '../design/design-provider'
 import type { SomeWords } from '../design/language'
 import { ToastFloor } from '../feedback/toast-window'
 import { useWindowBackButton } from '../hooks/use-back-button'
 import { useRightToLeft } from '../hooks/use-right-to-left'
 import { useWords } from '../hooks/use-words'
-import { useModalRoom } from './modal-room'
 import { SheetHandle, SheetHandleBar } from './sheet-handle'
 import { useSheetMovement } from './sheet-movement'
 import {
@@ -34,6 +34,7 @@ import {
 } from './sheet-rules'
 import { SharedSheetPanelContext, useSheet } from './sheet-shared'
 import { englishSheetWords, type SheetWords } from './sheet-words'
+import { useModalRoom } from './use-modal-room'
 import { WindowBackdrop } from './window-backdrop'
 import { WindowTop } from './window-top'
 
@@ -419,7 +420,6 @@ function writePercent(share: number): `${number}%` {
   return `${share * 100}%`
 }
 
-const TOUCH_SIDE = 44
 // The dim area needs a way to fade before the size of the sheet is known.
 const SMALLEST_SHARE = 0.01
 

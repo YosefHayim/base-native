@@ -3,7 +3,7 @@ import type { Design } from '../design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { useLocale } from '../design/locale'
 import { Text } from '../words-and-labels/text'
-import { MONTHS_IN_YEAR } from './calendar-periods'
+
 import { writeShortMonth, writeYear } from './calendar-words'
 import { RepeatMark } from './repeat-picker-mark'
 import {
@@ -12,6 +12,7 @@ import {
   type RepeatRule,
 } from './repeat-picker-rules'
 import { writeDate } from './repeat-picker-words'
+import { MONTHS_IN_YEAR } from './time-units'
 
 interface RepeatPeriodsProps {
   rule: RepeatRule

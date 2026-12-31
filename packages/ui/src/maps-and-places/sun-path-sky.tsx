@@ -11,9 +11,8 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-
+import { MINUTES_IN_DAY } from '../dates-and-times/time-units'
 import {
-  MINUTES_IN_DAY,
   measureMoonOpacity,
   measureSpotOpacity,
   measureSunHeight,

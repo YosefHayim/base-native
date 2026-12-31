@@ -9,7 +9,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
+import { TOUCH_SIDE } from '../design/design'
 import type { SomeWords } from '../design/language'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
@@ -228,7 +228,7 @@ export function OpenTurn({
 }
 
 function readTouchSlop(height: number) {
-  const touchMargin = Math.max((COMFORTABLE_TOUCH_HEIGHT - height) / 2, 0)
+  const touchMargin = Math.max((TOUCH_SIDE - height) / 2, 0)
 
   return { top: touchMargin, bottom: touchMargin }
 }
@@ -247,5 +247,3 @@ function describeLean(lean: Animated.Value) {
 
   return { transform: [{ perspective: 700 }, { rotateY }, { scale }] }
 }
-
-const COMFORTABLE_TOUCH_HEIGHT = 44
