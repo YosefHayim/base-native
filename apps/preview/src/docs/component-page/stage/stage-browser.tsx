@@ -1,12 +1,17 @@
+import { usePathname } from 'expo-router'
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { BROWSER_BARS_HEIGHT, BrowserDevice } from '@/devices/browser-device'
 import type { WalkNoteWords } from '@/docs/stages/walk-note'
 
-import { TALLEST_SCREEN } from './screen-height'
+import { SHORTEST_SCREEN } from './screen-height'
+import screenHeights from './screen-heights.json'
 import { ScreenGroundContext } from './stage-state'
-import { useScreenHeight } from './use-screen-height'
+
+// Measured ahead, so that each window is drawn at its height at once.
+const writtenHeights: Readonly<Partial<Record<string, number>>> =
+  screenHeights.heights
 
 interface StageBrowserProps {
   title: string
@@ -26,7 +31,10 @@ export function StageBrowser({
   const [way, setWay] = useState<{ goBack: (() => void) | null }>({
     goBack: null,
   })
-  const { screenHeight, screenRef } = useScreenHeight()
+  // The page of a screen is named after it: /components/sign-in-screen.
+  const pageName = usePathname().split('/').at(-1) ?? ''
+  // A new screen has no number yet. The script that writes it needs the page.
+  const screenHeight = writtenHeights[pageName] ?? SHORTEST_SCREEN
 
   return (
     <ScreenGroundContext
@@ -45,14 +53,7 @@ export function StageBrowser({
         width={width}
         onBack={way.goBack}
       >
-        {/* A screen longer than the tallest window scrolls, as in a browser. */}
-        <View
-          ref={screenRef}
-          style={[
-            styles.screen,
-            screenHeight == TALLEST_SCREEN && styles.screenThatScrolls,
-          ]}
-        >
+        <View nativeID="stage-window-screen" style={styles.screen}>
           {children}
         </View>
       </BrowserDevice>
@@ -64,9 +65,5 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     minHeight: 0,
-    overflow: 'hidden',
-  },
-  screenThatScrolls: {
-    overflow: 'scroll',
   },
 })

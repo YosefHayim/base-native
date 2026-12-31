@@ -1,22 +1,25 @@
-import { readdirSync } from 'node:fs'
-
 import type { Browser, Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { openBuiltSite } from '../build-steps/open-built-site.ts'
-import { TALLEST_SCREEN } from '../src/docs/component-page/stage/screen-height.ts'
+import {
+  DESKTOP_WINDOW,
+  measureWindowHeight,
+  screenNames,
+  WRITE_COMMAND,
+  waitForScreen,
+} from '../scripts/screen-window.ts'
+import screenHeights from '../src/docs/component-page/stage/screen-heights.json'
 
 const PAGE_MILLISECONDS = 60_000
+// A desktop window in which the lines of a screen wrap sooner.
+const NARROW_DESKTOP_WINDOW = { width: 1000, height: 770 }
+// Another computer draws letters a little differently, by less than one line.
+const OTHER_COMPUTER_PIXELS = 24
 
-// Every page of a whole screen. The guide to a first screen isn't one.
-const screenNames = readdirSync(new URL('../src/copy', import.meta.url))
-  .filter(function isScreenWords(fileName) {
-    return fileName.endsWith('-screen.json') && fileName != 'first-screen.json'
-  })
-  .map(function readName(fileName) {
-    return fileName.replace('.json', '')
-  })
+const writtenHeights: Readonly<Partial<Record<string, number>>> =
+  screenHeights.heights
 
 let site: BuiltSite
 
@@ -26,73 +29,6 @@ async function openSite() {
 
 async function closeSite() {
   await site.close()
-}
-
-// The size of the screen in the window, and of what it has to show.
-function measureScreen(page: Page) {
-  return page.evaluate(function readScreen() {
-    const screen = document.querySelector('[data-testid=app-screen]')
-
-    if (screen == null) {
-      throw new Error('There is no window with a screen')
-    }
-
-    const parts = [...screen.querySelectorAll('*')]
-    const mainScrollers = parts.filter(function isMainScroller(part) {
-      const { overflowY } = getComputedStyle(part)
-      const canScroll = overflowY == 'auto' || overflowY == 'scroll'
-
-      // A walk keeps the screens underneath, and marks them as out of reach.
-      const isCovered = part.closest('[inert]') != null
-
-      return (
-        canScroll && !isCovered && part.clientHeight > screen.clientHeight / 2
-      )
-    })
-
-    const hiddenInScrollers = mainScrollers.map(function readHiddenWords(part) {
-      // The box of the words, so that a ring that swells around a caller for
-      // a moment doesn't count.
-      const content = part.firstElementChild
-
-      if (content == null) {
-        return 0
-      }
-
-      return content.clientHeight - part.clientHeight
-    })
-    const hiddenOfScreen = [screen, ...screen.children].map(
-      function readHiddenHeight(part) {
-        return part.scrollHeight - part.clientHeight
-      },
-    )
-
-    return {
-      screenHeight: screen.clientHeight,
-      partCount: parts.length,
-      hiddenHeight: Math.max(...hiddenOfScreen, ...hiddenInScrollers),
-    }
-  })
-}
-
-// A screen brings its parts, and the window grows, after the first drawing.
-async function waitUntilSettled(page: Page) {
-  let earlierSize = ''
-
-  await expect
-    .poll(
-      async function hasStoppedChanging() {
-        const size = await measureScreen(page)
-        const currentSize = JSON.stringify(size)
-        const isSame = currentSize == earlierSize
-
-        earlierSize = currentSize
-
-        return isSame
-      },
-      { interval: 700, timeout: 20_000 },
-    )
-    .toBe(true)
 }
 
 // Scrolls as far down as a person can, then names each word and control that
@@ -170,36 +106,38 @@ function readHeights(page: Page) {
   return page.evaluate<number[]>('window.drawnHeights')
 }
 
-async function expectEverythingInReach(browser: Browser, name: string) {
-  const page = await browser.newPage({
-    viewport: { width: 1190, height: 770 },
-  })
+async function expectWrittenWindow(browser: Browser, name: string) {
+  const writtenHeight = writtenHeights[name]
+
+  expect(
+    writtenHeight,
+    `${name} has no height yet. Run: ${WRITE_COMMAND}`,
+  ).toBeDefined()
+
+  const page = await browser.newPage({ viewport: DESKTOP_WINDOW })
 
   await page.addInitScript(noteHeights)
   await page.goto(`${site.address}/components/${name}?device=web`)
-  await page.locator('[data-testid=app-screen] *').first().waitFor()
-  await waitUntilSettled(page)
-  // Some screens ask or show something by themselves a few seconds in.
-  await page.waitForTimeout(3000)
+  await waitForScreen(page)
 
-  const settledHeights = await readHeights(page)
+  // Drawn at its height at once, and never another.
+  expect(await readHeights(page)).toEqual([writtenHeight])
+  expect(await readUnreachableWords(page)).toEqual([])
 
-  await page.waitForTimeout(2000)
+  await page.setViewportSize(NARROW_DESKTOP_WINDOW)
+  await page.waitForTimeout(500)
 
-  const laterHeights = await readHeights(page)
+  expect(await readUnreachableWords(page)).toEqual([])
 
-  // The first drawing, and at most one step from it. Then it keeps still.
-  expect(laterHeights.length).toBeLessThanOrEqual(2)
-  expect(laterHeights).toEqual(settledHeights)
+  await page.setViewportSize(DESKTOP_WINDOW)
 
-  const { screenHeight, hiddenHeight } = await measureScreen(page)
+  const neededHeight = await measureWindowHeight(page)
+  const outOfDatePixels = Math.abs(neededHeight - Number(writtenHeight))
 
-  // Only a screen longer than the tallest window has to be scrolled.
-  expect(hiddenHeight <= 1 || screenHeight >= TALLEST_SCREEN - 1).toBe(true)
-
-  const unreachableWords = await readUnreachableWords(page)
-
-  expect(unreachableWords).toEqual([])
+  expect(
+    outOfDatePixels,
+    `${name} needs ${neededHeight} pixels, but ${writtenHeight} is written. Run: ${WRITE_COMMAND}`,
+  ).toBeLessThanOrEqual(OTHER_COMPUTER_PIXELS)
 
   await page.close()
 }
@@ -209,10 +147,10 @@ function describeScreenWindows() {
   afterAll(closeSite)
 
   test.each(screenNames)(
-    '%s takes its height in one step and can be read to its end',
+    '%s has its height from the first drawing and can be read to its end',
     { timeout: PAGE_MILLISECONDS },
     async function showsWholeScreen(name) {
-      await expectEverythingInReach(site.browser, name)
+      await expectWrittenWindow(site.browser, name)
     },
   )
 }
