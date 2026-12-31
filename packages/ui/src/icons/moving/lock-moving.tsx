@@ -28,11 +28,11 @@ export function MovingLock({ isLocked, size = 24, ...look }: MovingLockProps) {
 
   return (
     <IconLayers size={size}>
-      <IconLayer motion={{ transform: [{ translateY: jump }] }}>
-        <DrawnIcon {...look} shapes={shackle} width={size} />
-      </IconLayer>
       <IconLayer>
         <DrawnIcon {...look} shapes={lockBody} width={size} />
+      </IconLayer>
+      <IconLayer motion={{ transform: [{ translateY: jump }] }}>
+        <DrawnIcon {...look} shapes={shackle} width={size} />
       </IconLayer>
     </IconLayers>
   )

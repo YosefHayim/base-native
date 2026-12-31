@@ -1,5 +1,6 @@
 import { DrawnIcon } from '../drawn-icon'
-import { IconLayer, IconLayers, type MovingIconLook } from './icon-layers'
+import { downloadShapes } from '../single/download-glyph'
+import { IconLayer, type MovingIconLook, SplitIconLayers } from './icon-layers'
 import { downloadArrowShapes, downloadTrayShapes } from './split-shapes'
 import { useIconMove } from './use-icon-move'
 
@@ -25,13 +26,17 @@ export function MovingDownload({
   })
 
   return (
-    <IconLayers size={size}>
+    <SplitIconLayers
+      progress={progress}
+      size={size}
+      stillIcon={<DrawnIcon {...look} shapes={downloadShapes} width={size} />}
+    >
       <IconLayer motion={{ transform: [{ translateY: arrowFall }] }}>
         <DrawnIcon {...look} shapes={downloadArrowShapes} width={size} />
       </IconLayer>
       <IconLayer motion={{ transform: [{ translateY: trayGive }] }}>
         <DrawnIcon {...look} shapes={downloadTrayShapes} width={size} />
       </IconLayer>
-    </IconLayers>
+    </SplitIconLayers>
   )
 }

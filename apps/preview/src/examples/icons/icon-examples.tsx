@@ -8,6 +8,7 @@ import {
   ExampleCase,
   ExampleGroup,
 } from '@/docs/component-page/example-case'
+import { MovingIconBoard } from './moving-icon-board'
 
 interface SizeCase {
   api: string
@@ -60,6 +61,17 @@ function showTone({ api, color, name }: ToneCase) {
 export function IconExamples() {
   return (
     <ExampleBoard>
+      <ExampleGroup note={copy.movingNote} title={copy.movingTitle}>
+        <ExampleCase
+          codeToCopy={copy.movingSample}
+          line={copy.movingLine}
+          name={copy.movingName}
+          span="full"
+        >
+          <MovingIconBoard />
+        </ExampleCase>
+      </ExampleGroup>
+
       <ExampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
         {SIZE_CASES.map(showSize)}
       </ExampleGroup>
