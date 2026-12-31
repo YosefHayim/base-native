@@ -128,7 +128,6 @@ export function PlanLayer({
       <View
         style={[
           styles.labelRoom,
-          plan.corner == 'start' && styles.labelRoomAtStart,
           {
             top: labelMiddle - outerHeight / 2,
             [plan.corner]: edgeFromCorner - outerHeight * LABEL_SHARE_OUTSIDE,
@@ -186,6 +185,7 @@ function PlanLabel({ plan, height, fontSize, haloWidth }: PlanLabelProps) {
     <View
       style={[
         styles.labelHalo,
+        plan.corner == 'start' && styles.labelHaloAtStart,
         {
           backgroundColor: design.background,
           borderRadius: height,
@@ -271,13 +271,16 @@ const styles = StyleSheet.create({
   },
   labelRoom: {
     position: 'absolute',
-    alignItems: 'flex-end',
   },
-  labelRoomAtStart: {
-    alignItems: 'flex-start',
-  },
+  // A free margin keeps it at the corner of the mark. On a web page that only
+  // says dir="rtl", alignItems would send it to the other side.
   labelHalo: {
     maxWidth: '100%',
+    marginStart: 'auto',
+  },
+  labelHaloAtStart: {
+    marginStart: 0,
+    marginEnd: 'auto',
   },
   label: {
     alignItems: 'center',

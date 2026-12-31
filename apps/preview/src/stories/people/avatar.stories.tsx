@@ -319,6 +319,74 @@ export const PaidAndOnlineRightToLeft: Story = {
   play: findBothMarks,
 }
 
+function showLabels() {
+  return (
+    <View style={styles.everySize}>
+      <Avatar entrance="none" name="At the end" plan="Pro" planForm="label" />
+      <Avatar
+        entrance="none"
+        name="At the start"
+        plan="Pro"
+        planCorner="start"
+        planForm="label"
+      />
+    </View>
+  )
+}
+
+function showLabelsRightToLeft() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      {showLabels()}
+    </DirectionProvider>
+  )
+}
+
+function measureMiddle(element: HTMLElement) {
+  const { left, width } = element.getBoundingClientRect()
+
+  return left + width / 2
+}
+
+function measureLabelsFromTheMiddle(canvas: PlayStep['canvas']) {
+  const avatars = canvas.getAllByRole('img')
+  const labels = canvas.getAllByText('Pro')
+
+  return labels.map(function measureOne(label, place) {
+    const avatar = avatars[place]
+
+    if (avatar == null) {
+      throw new Error('A label has no avatar.')
+    }
+
+    return measureMiddle(label) - measureMiddle(avatar)
+  })
+}
+
+async function findLabelsLeftToRight({ canvas }: PlayStep) {
+  const [atTheEnd, atTheStart] = measureLabelsFromTheMiddle(canvas)
+
+  await expect(atTheEnd).toBeGreaterThan(0)
+  await expect(atTheStart).toBeLessThan(0)
+}
+
+async function findLabelsRightToLeft({ canvas }: PlayStep) {
+  const [atTheEnd, atTheStart] = measureLabelsFromTheMiddle(canvas)
+
+  await expect(atTheEnd).toBeLessThan(0)
+  await expect(atTheStart).toBeGreaterThan(0)
+}
+
+export const LabelLiesInItsCorner: Story = {
+  render: showLabels,
+  play: findLabelsLeftToRight,
+}
+
+export const LabelLiesInItsCornerRightToLeft: Story = {
+  render: showLabelsRightToLeft,
+  play: findLabelsRightToLeft,
+}
+
 function showUnreadNumber() {
   return (
     <Avatar
