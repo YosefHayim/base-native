@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <title>Touchmade</title>
+  <!-- The brand icon drawn for a browser tab: flat, the mark larger, and its
+       straight edges on whole pixels at 16, 32 and 48. -->
+  <rect width="16" height="16" rx="3.5" fill="#2a41b4"/>
+  <path fill="#fff" d="M5 2H6Q7.1 2 6.42 3A5 5 0 0 0 13 9.58Q14 9 14 10V11A3 3 0 0 1 11 14H5A3 3 0 0 1 2 11V5A3 3 0 0 1 5 2Z"/>
+  <circle cx="11" cy="5" r="3" fill="#fff"/>
+</svg>
