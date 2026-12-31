@@ -75,8 +75,14 @@ const stageRules = [
   // every page.
   '@media (width < 960px){#stage-description{min-height:3lh}}',
   // A slow page is drawn while the rest of it still arrives. The phones are only
-  // seen once EarlyFit has given them their size, or they would jump into it.
-  '@media (scripting:enabled){:has(>[data-testid=waiting-phones]),[data-testid=waiting-piece]{visibility:hidden}}',
+  // seen once EarlyFit has given them their size, or they would jump into it. The
+  // same goes for the box around them.
+  '@media (scripting:enabled){#stage-object:has([data-testid=waiting-phones]),[data-testid=waiting-piece]{visibility:hidden}}',
+  // The facts take one more line when their last words arrive, which also moves
+  // the lower edge of the stage. So both are seen once what follows is there.
+  // Until then the stage itself fades out, because that moves nothing.
+  '#preview:not(:has(#stage-dock)){mask-image:linear-gradient(180deg,#000 calc(100% - 110px),transparent)}',
+  '#stage-words:not(:has(~#stage-actions)) #facts-in-heading,#preview:not(:has(#stage-dock)) :is(#stage-floor,#stage-end){visibility:hidden}',
   // The picture of all the stage, which fades when the theme changes.
   '#stage-pictures:has(#preview){z-index:4}',
   // Until the page knows what was chosen: see early-choices.web.tsx. On a slow
