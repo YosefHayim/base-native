@@ -15,19 +15,22 @@ import { describe, expect, test } from 'vitest'
 import {
   factsFile,
   writeComponentFacts,
-} from '../../../built-site/component-facts.mjs'
+} from '../../../build-steps/component-facts.mjs'
 import {
   componentListFile,
   writeComponentList,
-} from '../../../built-site/component-list.mjs'
+} from '../../../build-steps/component-list.mjs'
 import {
   marksFile,
   writeWebsiteMarks,
-} from '../../../built-site/website-marks.mjs'
+} from '../../../build-steps/website-marks.mjs'
 import facts from './component-facts.json'
 
 const addCommand = fileURLToPath(
-  new URL('../../../../../packages/ui/src/add-component.mjs', import.meta.url),
+  new URL(
+    '../../../../../packages/ui/command/add-component.mjs',
+    import.meta.url,
+  ),
 )
 
 // Copies the component into an empty app, as a person would.

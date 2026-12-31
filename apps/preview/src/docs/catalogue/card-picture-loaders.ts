@@ -1,4 +1,4 @@
-// Written by built-site/catalogue-files.mjs, never by hand.
+// Written by `pnpm --filter preview facts`, never by hand.
 import type { ComponentType } from 'react'
 import type { CatalogueHref } from './component-groups'
 

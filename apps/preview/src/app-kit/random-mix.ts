@@ -3,7 +3,7 @@ import {
   kitComponents,
   kitRoles,
   kitTopics,
-} from 'touchmade/kit-command/kit-list.mjs'
+} from 'touchmade-command/kit-list.mjs'
 
 import type { DesignSettings } from '@/design-editor/settings'
 

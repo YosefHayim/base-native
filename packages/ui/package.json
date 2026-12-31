@@ -1801,16 +1801,18 @@
     "./moving-icons/*": "./src/icons/moving/*-moving.tsx"
   },
   "bin": {
-    "touchmade": "src/add-component.mjs"
+    "touchmade": "command/add-component.mjs"
   },
   "files": [
     "src",
+    "command",
     "!src/**/*.test.*",
+    "!command/**/*.test.*",
     "licenses",
     "CHANGELOG.md"
   ],
   "scripts": {
-    "exports": "node package-exports.mjs",
+    "exports": "node scripts/package-exports.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit --exactOptionalPropertyTypes false"
   },

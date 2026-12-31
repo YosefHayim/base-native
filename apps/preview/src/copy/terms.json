@@ -2,7 +2,7 @@
   "title": "Terms",
   "searchDescription": "What you may expect from touchmade.dev: free components without an account, and lifetime access to the paid ones, which isn’t for sale yet.",
   "description": "The website and the components are free, and you need no account. Lifetime access to our paid templates and components isn’t for sale yet. When it is, you pay once and have {refundDays} days to change your mind.",
-  "changed": "Last changed on 30 December 2026",
+  "changed": "Last changed on 31 December 2026",
   "seller": {
     "title": "Who is behind Touchmade",
     "line": "One person runs Touchmade and answers for it. Write to us about anything on this page."
@@ -39,7 +39,15 @@
     "points": [
       {
         "name": "What it is",
-        "text": "Access to our paid templates and paid components, which you get as code. You change them and make your own apps. The first template is Booking, a booking app that we are still making."
+        "text": "Access to our paid templates and paid components, which you get as code. You change them and make your own apps. The first template is Booking, a finished booking app."
+      },
+      {
+        "name": "Who it covers",
+        "text": "One purchase covers one person. Each developer who works with the paid code buys their own access. You may make as many apps as you like, and work for clients is allowed."
+      },
+      {
+        "name": "Apps for clients",
+        "text": "A client who receives your finished app may keep and run that app with its code. They may not take our parts out to use in other apps."
       },
       {
         "name": "The price",

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, within } from 'storybook/test'
+import { expect } from 'storybook/test'
 
-import words from '@/copy/pricing.json'
 import waitingListWords from '@/copy/waiting-list.json'
 import { PricingScreen } from '@/pages/site/pricing-screen'
 import { WaitingListScreen } from '@/pages/site/waiting-list-screen'
@@ -17,20 +16,14 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function chosenColorShowsTheKeyboard({ canvas, userEvent }: PlayStep) {
-  const nameField = await canvas.findByRole('textbox', {
-    name: words.nameLabel,
+async function pressedNameIsTheShownPart({ canvas, userEvent }: PlayStep) {
+  const billing = await canvas.findByRole('button', {
+    name: 'Billing and usage',
   })
-  const colors = within(
-    canvas.getByRole('radiogroup', { name: words.colorsLabel }),
-  )
-  const chosenColor = colors.getByRole('radio', { checked: true })
 
-  await userEvent.click(nameField)
-  await userEvent.tab()
+  await userEvent.click(billing)
 
-  await expect(chosenColor).toHaveFocus()
-  expect(getComputedStyle(chosenColor).outlineStyle).toBe('solid')
+  await expect(billing).toHaveAttribute('aria-pressed', 'true')
 }
 
 async function asksBeforeItChangesTheList({ canvas }: PlayStep) {
@@ -39,8 +32,8 @@ async function asksBeforeItChangesTheList({ canvas }: PlayStep) {
   ).toBeVisible()
 }
 
-export const ChosenColorShowsTheKeyboard: Story = {
-  play: chosenColorShowsTheKeyboard,
+export const PressedNameIsShown: Story = {
+  play: pressedNameIsTheShownPart,
 }
 
 export const WaitingListAsksFirst: Story = {

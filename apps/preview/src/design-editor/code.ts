@@ -1,7 +1,7 @@
 import {
   HAPTICS_IMPORTS,
   VIBRATE_FUNCTION,
-} from 'touchmade/kit-command/design-file.mjs'
+} from 'touchmade-command/design-file.mjs'
 
 import { readDirection, readLanguageChoices } from './languages'
 import {

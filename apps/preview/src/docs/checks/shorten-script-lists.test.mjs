@@ -10,7 +10,7 @@ import { join } from 'node:path'
 
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { shortenScriptLists } from '../../../built-site/shorten-script-lists.mjs'
+import { shortenScriptLists } from '../../../build-steps/shorten-script-lists.mjs'
 
 const FOLDER = '/_expo/static/js/web/'
 const SHARED = '__shared-e8690babbe90b770-7ceabe217204d144cec83a5c189b590f.js'

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import { expect, test } from 'vitest'
 
-import { pickComponentFile } from '../../../../../packages/ui/src/component-files.mjs'
+import { pickComponentFile } from '../../../../../packages/ui/command/component-files.mjs'
 import copy from '../../copy/with-ai.json'
 import { catalogueEntries } from '../catalogue/catalogue'
 import { componentGroups } from '../catalogue/component-groups'

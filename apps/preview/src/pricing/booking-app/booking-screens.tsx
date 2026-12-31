@@ -1,22 +1,18 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
-import { Calendar } from 'touchmade/calendar'
-import { ChoiceCardGroup } from 'touchmade/choice-card'
 import { ConfirmSlider } from 'touchmade/confirm-slider'
 import { design } from 'touchmade/design'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { SuccessScreen } from 'touchmade/success-screen'
 import { TimeSlots } from 'touchmade/time-slots'
-import words from '@/copy/pricing.json'
+
 import { IconPattern } from './app-icon'
-import { listOfferedSlots, salonZone, staff } from './salon'
+import { firstServices, listOfferedSlots, salonZone, staffName } from './salon'
 import {
   AppPage,
-  calendarLook,
   FactLine,
   PAGE_WIDTH,
-  PersonSign,
   phoneInsets,
   RowSign,
   Sheet,
@@ -25,15 +21,13 @@ import {
 import { ChosenService, ServicePicture } from './service-picture'
 import {
   type AppScreenProps,
-  findPerson,
   pickVisitService,
-  readCalendarDay,
   writePrice,
   writePriceLater,
   writeStory,
   writeVisitDate,
-  writeWeekday,
 } from './story'
+import words from './words.json'
 
 const copy = words.client
 
@@ -59,7 +53,7 @@ export function ChooseService({
       <View style={styles.services}>
         <Text style={styles.question}>{copy.chooseService}</Text>
 
-        {story.services.map(function showService(service, place) {
+        {firstServices.map(function showService(service, place) {
           return (
             <Pressable
               key={service.name}
@@ -94,44 +88,6 @@ export function ChooseService({
   )
 }
 
-export function ChooseStaff({ story, onStep, onNext, onBack }: AppScreenProps) {
-  const choices = [
-    ...staff.map(function readPerson({ id, name, firstFree }) {
-      const weekday = writeWeekday(firstFree)
-
-      return {
-        id,
-        title: name,
-        description: copy.staffFree.replace('{weekday}', weekday),
-        media: <PersonSign name={name} />,
-      }
-    }),
-    {
-      id: 'any',
-      title: copy.anyStaff,
-      description: copy.anyStaffLine,
-    },
-  ]
-
-  return (
-    <AppPage
-      footer={<Button entrance="none" label={copy.continue} onPress={onNext} />}
-      title={copy.staffTitle}
-      onBack={onBack}
-    >
-      <ChosenService service={pickVisitService(story)} story={story} />
-      <ChoiceCardGroup
-        choices={choices}
-        label={copy.staffTitle}
-        value={story.staffId}
-        onValueChange={function choosePerson(staffId: string) {
-          onStep({ kind: 'person chosen', staffId })
-        }}
-      />
-    </AppPage>
-  )
-}
-
 export function ChooseTime({ story, onStep, onNext, onBack }: AppScreenProps) {
   const service = pickVisitService(story)
 
@@ -145,7 +101,7 @@ export function ChooseTime({ story, onStep, onNext, onBack }: AppScreenProps) {
       <TimeSlots
         clock={24}
         entrance="none"
-        slots={listOfferedSlots(service, story.services, null)}
+        slots={listOfferedSlots(service)}
         timeZone={salonZone}
         value={story.start}
         onValueChange={function chooseTime(start) {
@@ -194,7 +150,7 @@ export function ConfirmAndPay({ story, onNext, onBack }: AppScreenProps) {
       />
       <Sheet>
         <FactLine label={copy.service} text={service.name} />
-        <FactLine label={copy.with} text={findPerson(story.staffId).name} />
+        <FactLine label={copy.with} text={staffName} />
         <FactLine label={copy.when} text={writeVisitDate(story.start)} />
         <SheetLine />
         <FactLine label={copy.price} text={writePrice(service.price)} />
@@ -243,35 +199,6 @@ export function Booked({ story, onNext }: AppScreenProps) {
       onDone={onNext}
       onMore={onNext}
     />
-  )
-}
-
-export function AddToCalendar({ story, onNext, onBack }: AppScreenProps) {
-  const visitDay = readCalendarDay(story.start)
-
-  return (
-    <AppPage
-      footer={
-        <Button entrance="none" label={copy.calendarAdd} onPress={onNext} />
-      }
-      title={copy.calendarTitle}
-      onBack={onBack}
-    >
-      <Calendar
-        defaultMonth={visitDay}
-        entrance="none"
-        showToday={false}
-        style={calendarLook}
-        value={visitDay}
-      />
-      <ScreenRowGroup>
-        <ScreenRow
-          sign={<RowSign icon="bell" />}
-          title={copy.calendarAlert}
-          value={copy.calendarAlertTime}
-        />
-      </ScreenRowGroup>
-    </AppPage>
   )
 }
 

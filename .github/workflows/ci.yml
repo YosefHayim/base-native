@@ -211,7 +211,7 @@ jobs:
         run: tar --zstd -xf website.tar.zst -C apps/preview
 
       - name: The built site follows its rules
-        run: pnpm --filter preview exec vitest run --config built-site/vitest.config.mts --project rules --shard=${{ matrix.part }}/8
+        run: pnpm --filter preview exec vitest run --config built-site-tests/vitest.config.mts --project rules --shard=${{ matrix.part }}/8
 
   # The pictures of shared links and the texts for assistants are taken from the
   # finished pages. No other test needs them, so nothing waits for them.
@@ -245,10 +245,10 @@ jobs:
         run: tar --zstd -xf website.tar.zst -C apps/preview
 
       - name: Add the pictures and the texts
-        run: pnpm --filter preview exec node built-site/add-pictures-and-texts.mjs
+        run: pnpm --filter preview exec node build-steps/add-pictures-and-texts.mjs
 
       - name: The pictures and the texts follow their rules
-        run: pnpm --filter preview exec vitest run --config built-site/vitest.config.mts --project pictures-and-texts
+        run: pnpm --filter preview exec vitest run --config built-site-tests/vitest.config.mts --project pictures-and-texts
 
   new-app:
     name: New app
