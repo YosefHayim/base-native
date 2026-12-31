@@ -21,7 +21,7 @@ export function MovingVolume({
   ...look
 }: MovingVolumeProps) {
   const progress = useIconMove(isMuted)
-  const comes = {
+  const appearing = {
     opacity: progress.interpolate({
       inputRange: [0, 0.4, 0.7, 1],
       outputRange: [0, 0, 1, 1],
@@ -35,7 +35,7 @@ export function MovingVolume({
       },
     ],
   }
-  const goes = {
+  const disappearing = {
     opacity: progress.interpolate({
       inputRange: [0, 0.4, 1],
       outputRange: [1, 0, 0],
@@ -49,12 +49,12 @@ export function MovingVolume({
       },
     ],
   }
-  let waveMotion = comes
-  let crossMotion = goes
+  let waveMotion = appearing
+  let crossMotion = disappearing
 
   if (isMuted) {
-    waveMotion = goes
-    crossMotion = comes
+    waveMotion = disappearing
+    crossMotion = appearing
   }
 
   return (

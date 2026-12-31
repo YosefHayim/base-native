@@ -20,21 +20,21 @@ export function MovingEye({ isShown, size = 24, ...look }: MovingEyeProps) {
     inputRange: [0, 0.45, 0.55, 1],
     outputRange: [1, 0.12, 0.12, 1],
   })
-  // They change places while the eye is closed.
-  const comes = progress.interpolate({
+  // The pupil and the crossing line change places while the eye is closed.
+  const appearing = progress.interpolate({
     inputRange: [0, 0.45, 0.55, 1],
     outputRange: [0, 0, 1, 1],
   })
-  const goes = progress.interpolate({
+  const disappearing = progress.interpolate({
     inputRange: [0, 0.45, 0.55, 1],
     outputRange: [1, 1, 0, 0],
   })
-  let pupilOpacity = comes
-  let crossingOpacity = goes
+  let pupilOpacity = appearing
+  let crossingOpacity = disappearing
 
   if (isShown == false) {
-    pupilOpacity = goes
-    crossingOpacity = comes
+    pupilOpacity = disappearing
+    crossingOpacity = appearing
   }
 
   const eyelids = { transform: [{ scaleY: blink }] }

@@ -15,6 +15,7 @@ export function MovingSend({ moveOn, size = 24, ...look }: MovingSendProps) {
   const upward = (-10 * size) / 24
   let forward = (10 * size) / 24
 
+  // The drawing turns around by itself, but its flight doesn't.
   if (isRightToLeft) {
     forward = -forward
   }

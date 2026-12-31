@@ -9,7 +9,8 @@ interface MovingMenuProps extends MovingIconLook {
   moveOn: unknown
 }
 
-// The still icon has its three lines from top to bottom.
+// The still icon is one path of three lines, from top to bottom. Here each line
+// is a drawing of its own, so it can move alone.
 const menuLines = menuShapes.flatMap(function readLines(shape) {
   return shape.lines
 })

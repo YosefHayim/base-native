@@ -31,6 +31,7 @@ export function IconLayer({ children, motion }: IconLayerProps) {
 }
 
 interface SplitIconLayersProps extends IconLayersProps {
+  // From useIconMove: it runs from 0 to 1, and is 1 at rest.
   progress: Animated.Value
   // The still icon in one piece.
   stillIcon: ReactNode
