@@ -31,6 +31,13 @@ import { useEmptySearchCount } from '@/statistics/use-empty-search-count'
 import { type DocsGroup, docsGroups } from './docs-groups'
 import { DocsNavLink, scrollListToCurrentPage } from './docs-nav-link'
 import { createFilterWait } from './filter-wait'
+import {
+  CLOSE_LIST_ID,
+  closeList,
+  hasListColumn,
+  isListClosed,
+  openList,
+} from './list-choice'
 import { listVisitor } from './list-visitor'
 import {
   closeGroup,
@@ -163,6 +170,20 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
             <Text style={styles.keyLabel}>{en.listFilterKey}</Text>
           </View>
         )}
+        <Pressable
+          accessibilityLabel={en.listClose}
+          id={CLOSE_LIST_ID}
+          role="button"
+          style={styles.close}
+          onPress={closeList}
+        >
+          <Icon
+            color="mutedForeground"
+            height={16}
+            name="chevron-left"
+            width={16}
+          />
+        </Pressable>
         {typedText != '' && (
           <Pressable
             accessibilityLabel={en.listClearFilter}
@@ -327,6 +348,12 @@ function filterWithSlash() {
   function handleKey(event: KeyboardEvent) {
     if (event.key == '/' && isForThePage(event)) {
       event.preventDefault()
+
+      // A closed list comes back, or there would be no field to type in.
+      if (isListClosed() && hasListColumn()) {
+        openList()
+      }
+
       focusFilter()
     }
   }
@@ -468,6 +495,15 @@ const styles = StyleSheet.create({
     color: design.mutedForeground,
     fontSize: 11,
     fontWeight: '500',
+  },
+  // Shown by a style rule, and only where the list stands beside the page.
+  close: {
+    display: 'none',
+    width: 28,
+    height: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
   },
   clear: {
     width: 28,

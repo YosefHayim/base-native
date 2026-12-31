@@ -5,6 +5,7 @@ import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { Spinner } from 'touchmade/spinner'
 
 import copy from '@/copy/app-kit.json'
+import { defaultSettings } from '@/design-editor/settings'
 import { SettingsScope } from '@/design-editor/settings-scope'
 import { PhoneStage } from '@/docs/stages/phone-stage'
 
@@ -27,19 +28,28 @@ interface KitPhoneProps {
 const PHONE_WIDTH_ON_PAGE = 292
 
 export function KitPhone({ kit, firstScreen, startCount }: KitPhoneProps) {
+  // The phone around the app wears its colors too. It reads from left to right
+  // like the page, whatever language the app speaks.
+  const phoneSettings = {
+    ...kit.settings,
+    language: defaultSettings.language,
+  }
+
   return (
     <View aria-label={copy.phone} role="region">
-      <PhoneStage device="iphone" isFull={true} width={PHONE_WIDTH_ON_PAGE}>
-        <SettingsScope settings={kit.settings}>
-          <Suspense fallback={<WaitingGlass />}>
-            <KitPhoneApp
-              firstScreen={firstScreen}
-              key={startCount}
-              picks={kit.picks}
-            />
-          </Suspense>
-        </SettingsScope>
-      </PhoneStage>
+      <SettingsScope settings={phoneSettings}>
+        <PhoneStage device="iphone" isFull={true} width={PHONE_WIDTH_ON_PAGE}>
+          <SettingsScope settings={kit.settings}>
+            <Suspense fallback={<WaitingGlass />}>
+              <KitPhoneApp
+                firstScreen={firstScreen}
+                key={startCount}
+                picks={kit.picks}
+              />
+            </Suspense>
+          </SettingsScope>
+        </PhoneStage>
+      </SettingsScope>
     </View>
   )
 }

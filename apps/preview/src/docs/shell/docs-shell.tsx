@@ -23,6 +23,7 @@ import type { DocsFooterProps } from './docs-footer'
 import { componentLinks, docsGroups } from './docs-groups'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
 import { docsFooters, websiteLists } from './late-shell-parts'
+import { ListOpenButton } from './list-open-button'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PagePreparationContext, usePreparePage } from './page-preparation'
 import { PageWait } from './page-wait'
@@ -194,6 +195,8 @@ function WebsiteFrame({ children }: DocsShellProps) {
                 placeId="docs-list"
               />
             </View>
+
+            {isWidePage == false && <ListOpenButton />}
 
             <View style={styles.overPage}>
               <PageWait

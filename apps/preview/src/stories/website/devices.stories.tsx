@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
-import { design } from 'touchmade/design'
+import { defaultDesign, design } from 'touchmade/design'
 
+import { readKitAddress } from '@/app-kit/kit-address'
+import { KitPhone } from '@/app-kit/kit-phone'
+import home from '@/copy/home.json'
 import { BrowserDevice } from '@/devices/browser-device'
 import { TabletDevice } from '@/devices/tablet-device'
 import { PhoneStage } from '@/docs/stages/phone-stage'
@@ -99,6 +102,29 @@ async function showsTheWholeScreen({ canvas }: PlayStep) {
 export const ScreenIsWholeFromRightToLeft: Story = {
   render: showIphoneFromRightToLeft,
   play: showsTheWholeScreen,
+}
+
+function showDarkKit() {
+  const { kit } = readKitAddress({ mode: 'dark' })
+
+  return <KitPhone firstScreen={null} kit={kit} startCount={0} />
+}
+
+// The clock and the ground behind the home line belong to the app on the phone,
+// also when the page around it is light.
+async function wearsTheDarkApp({ canvas }: PlayStep) {
+  const clock = await canvas.findByText(home.deviceTime)
+  const ground = canvas.getByTestId('phone-ground')
+
+  await expect(clock).toHaveStyle({ color: defaultDesign.dark.foreground })
+  await expect(ground).toHaveStyle({
+    backgroundColor: defaultDesign.dark.background,
+  })
+}
+
+export const DarkAppOnTheDesignPage: Story = {
+  render: showDarkKit,
+  play: wearsTheDarkApp,
 }
 
 const styles = StyleSheet.create({

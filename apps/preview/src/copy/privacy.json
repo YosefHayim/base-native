@@ -115,6 +115,10 @@
         "text": "Which groups are open and how far you scrolled, until you close the tab."
       },
       {
+        "name": "A closed list of components",
+        "text": "That you closed the list, so it stays closed, until you remove it."
+      },
+      {
         "name": "Closed news",
         "text": "Which messages of the bar at the top you closed, so they stay closed, until you remove it."
       },
