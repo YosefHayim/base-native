@@ -46,11 +46,12 @@ export function usePersonFraming(frame: PersonFrame) {
     setRoom({ width, height })
   }
 
-  function placeOrigin(sheetLeft: number, sheetTop: number): string {
+  // Numbers, not a text: React Native before Expo 58 reads "45.2px" as 2 points.
+  function placeOrigin(sheetLeft: number, sheetTop: number): number[] {
     const originLeft = place.left + (sheetLeft - frame.left) * place.unit
     const originTop = place.top + (sheetTop - frame.top) * place.unit
 
-    return `${originLeft}px ${originTop}px`
+    return [originLeft, originTop, 0]
   }
 
   return { unit: place.unit, placeOrigin, measureRoom }

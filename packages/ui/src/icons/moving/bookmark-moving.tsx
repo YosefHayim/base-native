@@ -24,7 +24,7 @@ export function MovingBookmark({
       <IconLayer
         motion={{
           transform: [{ scaleY: unroll }],
-          transformOrigin: '50% 16.7%',
+          transformOrigin: ['50%', '16.7%', 0],
         }}
       >
         <DrawnIcon

@@ -116,7 +116,7 @@ function findBrokenImports(appFolder: string) {
 
         const target = resolve(dirname(filePath), importName)
 
-        return ['.ts', '.tsx', '.native.tsx', '.web.tsx'].every(
+        return ['.ts', '.tsx', '.native.tsx', '.web.tsx', '.d.ts'].every(
           function isMissing(ending) {
             return existsSync(`${target}${ending}`) == false
           },

@@ -6,7 +6,7 @@ export const signInLogosFile = fileURLToPath(
   new URL('../../../packages/ui/src/screens/sign-in-logos.ts', import.meta.url),
 )
 
-// The companies in screen-other-ways.tsx. The kit keeps the drawings of 44 brands
+// The companies in screen-other-ways.tsx. The kit keeps the drawings of all brands
 // in one file, and somebody who signs in shouldn't wait for all of them.
 const COMPANIES_TO_SIGN_IN_WITH: (keyof typeof BRAND_ICON_SVGS)[] = [
   'apple',

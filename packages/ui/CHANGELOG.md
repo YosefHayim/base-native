@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Works in apps on Expo 55, 56 and 57 too, not only on 58 and 59. One thing is different in Expo 55: on Android, components don't hear the keys of a connected keyboard, because React Native sends them only since Expo 56.
 - A disabled icon button with the `Key` movement has no edge any more, as other disabled keys. On Android the edge showed through the faded button.
 - A page with very many buttons stays quicker. When the words, the icon or the `onPress` of a button change, only these are drawn again. With 200 buttons that all get new words, an iPhone 17 Pro needs about half the JavaScript time. Android phones are not measured yet. An app with its own `button.tsx` needs the new `useButtonPlate` in it: add the button again with `--overwrite`.
 - The sign in and sign up screens bring only the 13 company logos they can show, not every logo of `BrandIcon`. A page with one loads about 22 KB less.

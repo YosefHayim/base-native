@@ -1,4 +1,4 @@
-import { type ReactNode, type Ref, useState } from 'react'
+import { type ReactNode, type Ref, useRef, useState } from 'react'
 import {
   I18nManager,
   type StyleProp,
@@ -14,6 +14,7 @@ import { prepareStyles, useStyles } from '../../design/design-provider'
 import { useDirection } from '../../design/direction'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../../words-and-labels/text/text'
+import { type FieldBeforeTyping, findTypedCaret } from './typed-caret'
 
 // What the fields for numbers, money and phone numbers have in common.
 export interface TypedFieldProps {
@@ -135,13 +136,25 @@ function FieldNote({ description, error, noteId }: FieldNoteProps) {
 // them. This puts it back, and then lets the person move it again.
 export function useTypedCaret() {
   const [caretPlace, setCaretPlace] = useState<CaretPlace | undefined>()
+  // Where it stands before the next letter is typed.
+  const latestCaret = useRef(0)
+
+  function readCaret(event: TextInputChangeEvent, previousText: string) {
+    return readTypedCaret(event, {
+      text: previousText,
+      caret: latestCaret.current,
+    })
+  }
 
   function placeCaret(caret: number) {
+    latestCaret.current = caret
     setCaretPlace({ start: caret, end: caret })
   }
 
   function letCaretGo(event: TextInputSelectionChangeEvent) {
     const { start, end } = event.nativeEvent.selection
+
+    latestCaret.current = end
 
     if (caretPlace == null) {
       return
@@ -152,11 +165,14 @@ export function useTypedCaret() {
     }
   }
 
-  return { caretPlace, placeCaret, letCaretGo }
+  return { caretPlace, readCaret, placeCaret, letCaretGo }
 }
 
 // A phone sends the caret with the text. A browser keeps it on the field.
-export function readTypedCaret(event: TextInputChangeEvent): number {
+export function readTypedCaret(
+  event: TextInputChangeEvent,
+  before: FieldBeforeTyping,
+): number {
   const { selection, text } = event.nativeEvent
   const field: unknown = event.nativeEvent.target
 
@@ -165,14 +181,14 @@ export function readTypedCaret(event: TextInputChangeEvent): number {
   }
 
   if (typeof field != 'object' || field == null) {
-    return text.length
+    return findTypedCaret(text, before)
   }
 
   if ('selectionEnd' in field && typeof field.selectionEnd == 'number') {
     return field.selectionEnd
   }
 
-  return text.length
+  return findTypedCaret(text, before)
 }
 
 // Numbers run from left to right everywhere, but start at the field's own side.
