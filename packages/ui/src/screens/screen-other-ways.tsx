@@ -1,14 +1,15 @@
 // The ways to sign in, each with its words and its logo. How they look is in
-// other-ways-to-sign-in.tsx. A new way gets one line in each of the two lists.
+// other-ways-to-sign-in.tsx. A new way gets one line in each of the two lists, and
+// a new company one in apps/preview/build-steps/sign-in-logos.ts too.
 import type { StyleProp, ViewStyle } from 'react-native'
+import { SvgXml } from 'react-native-svg'
 
 import { useDesign } from '../design/design-provider'
 import { useWords } from '../hooks/use-words'
-import { BrandIcon } from '../icons/brand-icon/brand-icon'
-import type { BrandIconName } from '../icons/brand-icon/registry'
 import { FingerprintIcon } from '../icons/single/fingerprint-glyph'
 import { MailIcon } from '../icons/single/mail-glyph'
 import { PhoneIcon } from '../icons/single/phone-glyph'
+import { SIGN_IN_LOGOS } from './sign-in-logos'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module '../design/language' {
@@ -45,7 +46,7 @@ export interface OtherWaysWords extends Record<WayToSignIn, string> {
 
 const LOGOS: Record<
   WayToSignIn,
-  BrandIconName | 'fingerprint' | 'mail' | 'telephone'
+  keyof typeof SIGN_IN_LOGOS | 'fingerprint' | 'mail' | 'telephone'
 > = {
   apple: 'apple',
   google: 'google',
@@ -98,10 +99,16 @@ export function WayLogo({ way }: { way: WayToSignIn }) {
     return <PhoneIcon color={design.foreground} height={20} width={20} />
   }
 
+  const drawing = SIGN_IN_LOGOS[logo]
+
   // Google's G fills its box, so it is drawn a little smaller.
   if (logo == 'google') {
-    return <BrandIcon height={18} name={logo} width={18} />
+    return (
+      <SvgXml fill={design.foreground} height={18} width={18} xml={drawing} />
+    )
   }
 
-  return <BrandIcon height={20} name={logo} width={20} />
+  return (
+    <SvgXml fill={design.foreground} height={20} width={20} xml={drawing} />
+  )
 }
