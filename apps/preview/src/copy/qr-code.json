@@ -1,11 +1,12 @@
 {
   "title": "QR code",
+  "showcaseGroupLabel": "Place",
   "showcaseLine": "Scan to join the guest Wi-Fi",
   "showcaseNetworks": [
     {
       "place": "Dining room",
       "networkName": "Fig and Oak",
-      "password": "olive-tree-27"
+      "password": "olive-tree-2027"
     },
     {
       "place": "Garden",

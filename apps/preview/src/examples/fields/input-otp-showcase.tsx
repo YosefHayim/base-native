@@ -8,6 +8,7 @@ import {
   InputOTPSeparator,
   InputOTPSlot,
 } from 'touchmade/input-otp'
+import { Announcement } from 'touchmade/parts/announcement'
 
 import copy from '@/copy/input-otp.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
@@ -52,13 +53,16 @@ export function InputOTPShowcase() {
         </InputOTP>
       </View>
 
-      {isCorrect && <Text style={styles.sent}>{copy.showcaseSent}</Text>}
+      <Announcement words={readAnswer(isCorrect, isWrong)} />
+      <View style={styles.answer}>
+        {isCorrect && <Text style={styles.sent}>{copy.showcaseSent}</Text>}
 
-      {isWrong && <Text style={styles.error}>{copy.showcaseWrong}</Text>}
+        {isWrong && <Text style={styles.error}>{copy.showcaseWrong}</Text>}
 
-      {isComplete == false && (
-        <Text style={styles.line}>{copy.showcaseWaiting}</Text>
-      )}
+        {isComplete == false && (
+          <Text style={styles.line}>{copy.showcaseWaiting}</Text>
+        )}
+      </View>
 
       <Button
         entrance="none"
@@ -69,6 +73,18 @@ export function InputOTPShowcase() {
       />
     </ShowcaseSheet>
   )
+}
+
+function readAnswer(isCorrect: boolean, isWrong: boolean) {
+  if (isCorrect) {
+    return copy.showcaseSent
+  }
+
+  if (isWrong) {
+    return copy.showcaseWrong
+  }
+
+  return ''
 }
 
 const styles = StyleSheet.create({
@@ -87,6 +103,11 @@ const styles = StyleSheet.create({
   },
   code: {
     alignSelf: 'center',
+  },
+  // Every answer takes the same room, so the button under it stays in place.
+  answer: {
+    minHeight: 20,
+    justifyContent: 'center',
   },
   sent: {
     color: design.foreground,

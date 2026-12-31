@@ -237,7 +237,7 @@
     },
     "npx touchmade add carousel": {
       "files": 1,
-      "kilobytes": 5,
+      "kilobytes": 4,
       "needsSvg": false,
       "sourceFile": "layout/carousel/carousel.tsx"
     },
@@ -909,7 +909,7 @@
     },
     "npx touchmade add input-otp": {
       "files": 1,
-      "kilobytes": 4,
+      "kilobytes": 5,
       "needsSvg": false,
       "sourceFile": "fields/input-otp/input-otp.tsx"
     },
@@ -1473,7 +1473,7 @@
     },
     "npx touchmade add qr-code": {
       "files": 1,
-      "kilobytes": 27,
+      "kilobytes": 26,
       "needsSvg": true,
       "sourceFile": "media/qr-code.tsx"
     },
