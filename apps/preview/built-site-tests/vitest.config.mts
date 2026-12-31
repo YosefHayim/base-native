@@ -12,7 +12,11 @@ const websiteFolder = fileURLToPath(new URL('../src', import.meta.url))
 const MOVEMENT_TESTS = '*.movement.test.ts'
 
 // These read what add-pictures-and-texts.ts adds to the site.
-const PICTURE_AND_TEXT_TESTS = ['answers.test.ts', 'pictures-and-texts.test.ts']
+const PICTURE_AND_TEXT_TESTS = [
+  'answers.test.ts',
+  'component-questions.test.ts',
+  'pictures-and-texts.test.ts',
+]
 
 // Each file opens a browser of its own. More than two at once take the time
 // from each other on GitHub's computers, and a test that watches a movement

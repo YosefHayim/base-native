@@ -40,6 +40,38 @@
       "Time slots": "/components/time-slots"
     }
   },
+  "askedQuestions": [
+    {
+      "question": "Can I force 24-hour time, or AM and PM?",
+      "answer": "Yes. Set `clock={24}` or `clock={12}` with `mode=\"time\"` or `mode=\"date-time\"`, and without it the language of the app decides, or else that of the phone. You get a `Date` in both cases, so only the look changes.",
+      "code": "<DatePicker mode=\"date-time\" clock={24} />",
+      "source": "https://github.com/henninghall/react-native-date-picker/issues/130"
+    },
+    {
+      "question": "Can I set the earliest time people can choose?",
+      "answer": "Yes, with `mode=\"date-time\"` and a `minDate` that has a time. Earlier times are only blocked on that first day. For the same hours every day, such as 9 to 17, use `Time picker` with `minTime` and `maxTime`.",
+      "links": { "Time picker": "/components/time-picker" },
+      "code": "<DatePicker\n  mode=\"date-time\"\n  minDate={new Date(2027, 4, 10, 14, 30)}\n/>",
+      "source": "https://github.com/react-native-datetimepicker/datetimepicker/issues/129"
+    },
+    {
+      "question": "Can the date picker start empty, and can people clear it again?",
+      "answer": "Yes. Without a `value`, or with `value={null}`, it shows Pick a day, and you can change that text with `words`. There is no clear button, so add your own that sets the value to null.",
+      "code": "const [day, setDay] = useState<Date | null>(null)\n\nreturn (\n  <View>\n    <DatePicker\n      value={day}\n      onValueChange={setDay}\n      words={{ placeholder: 'Your birthday' }}\n    />\n    <Text onPress={() => setDay(null)}>Clear</Text>\n  </View>\n)",
+      "source": "https://github.com/henninghall/react-native-date-picker/issues/186"
+    },
+    {
+      "question": "Can people pick only a month and a year, without a day?",
+      "answer": "Not with Date picker, which always asks for a day. Use `Month picker`, which you add with `npx touchmade add month-picker`. It gives you the first day of the chosen month as a `Date`, and it can also ask for a year or a span of months.",
+      "links": { "Month picker": "/components/month-picker" },
+      "source": "https://github.com/mmazzarolo/react-native-modal-datetime-picker/issues/69"
+    },
+    {
+      "question": "Does the date picker work in dark mode?",
+      "answer": "Yes. It draws its own field and calendar and doesn't open the picker of the phone, so there is no extra theme to set. It follows `colorMode` of your `DesignProvider`: system, light or dark.",
+      "source": "https://github.com/react-native-datetimepicker/datetimepicker/issues/15"
+    }
+  ],
   "api": [
     {
       "name": "words",

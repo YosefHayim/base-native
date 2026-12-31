@@ -15,6 +15,28 @@
   "installCommand": "npx touchmade add text-field",
   "manualImport": "import { TextField } from 'touchmade/text-field'",
   "codeSample": "import { TextField } from 'touchmade/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      value=\"Priya Raman\"\n      placeholder=\"Full name\"\n      onChangeText={handleType}\n    />\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "How do I put an icon inside a text field?",
+      "answer": "`TextField` has no setting for it. Use `InputGroup` and put the icon in an `InputGroupAddon`, before or after the `InputGroupInput`. That input has no visible label and no `kind`.",
+      "links": { "InputGroup": "/components/input-group" },
+      "code": "import { Icon } from 'touchmade/icon'\nimport { InputGroup, InputGroupAddon, InputGroupInput } from 'touchmade/input-group'\n\nexport function SearchField() {\n  return (\n    <InputGroup>\n      <InputGroupAddon><Icon name=\"search\" width={16} /></InputGroupAddon>\n      <InputGroupInput label=\"Search\" placeholder=\"Search\" />\n    </InputGroup>\n  )\n}",
+      "source": "https://github.com/callstack/react-native-paper/issues/903"
+    },
+    {
+      "question": "How can people show and hide the password they typed?",
+      "answer": "Not with `TextField`, where `kind=\"password\"` always hides the letters. Use `PasswordField`, which has an eye button in the field, with `purpose=\"current\"` for signing in or `purpose=\"new\"` for making a password.",
+      "links": { "PasswordField": "/components/password-field" },
+      "code": "import { PasswordField } from 'touchmade/password-field'\n\nexport function SignInPassword() {\n  return <PasswordField purpose=\"current\" />\n}",
+      "source": "https://github.com/callstack/react-native-paper-login-template/issues/6"
+    },
+    {
+      "question": "Why can I still type letters with kind=\"number\"?",
+      "answer": "`kind=\"number\"` only picks the number keyboard, so pasted text and a real keyboard can still bring letters. Clean the text in `onChangeText` before you keep it.",
+      "code": "import { useState } from 'react'\nimport { TextField } from 'touchmade/text-field'\n\nexport function AgeField() {\n  const [age, setAge] = useState('')\n\n  function keepDigits(typed: string) {\n    const digits = [...typed].filter((letter) => '0123456789'.includes(letter))\n    setAge(digits.join('').slice(0, 3))\n  }\n\n  return <TextField kind=\"number\" label=\"Age\" placeholder=\"30\" value={age} onChangeText={keepDigits} />\n}",
+      "source": "https://github.com/necolas/react-native-web/issues/1406"
+    }
+  ],
   "api": [
     {
       "name": "label",

@@ -24,6 +24,40 @@
   "installCommand": "npx touchmade add calendar",
   "manualImport": "import { Calendar } from 'touchmade/calendar'",
   "codeSample": "import { useState } from 'react'\nimport { Calendar } from 'touchmade/calendar'\n\nconst firstBookingDay = new Date(2027, 4, 10)\nconst lastBookingDay = new Date(2027, 8, 20)\n\nexport function CalendarSample() {\n  const [day, setDay] = useState(firstBookingDay)\n\n  return (\n    <Calendar\n      captionLayout=\"dropdown\"\n      maxDate={lastBookingDay}\n      minDate={firstBookingDay}\n      value={day}\n      onValueChange={setDay}\n    />\n  )\n}",
+  "askedQuestions": [
+    {
+      "question": "Can I turn off single days, such as every Sunday or days that are booked?",
+      "answer": "Not with a setting. Only `minDate` and `maxDate` turn days off, and there can't be a gap between them. You can ignore the press yourself, as below, but the day still looks like a free one.",
+      "code": "const [day, setDay] = useState<Date | null>(null)\n\nfunction takeDay(nextDay: Date) {\n  if (nextDay.getDay() != 0) {\n    setDay(nextDay)\n  }\n}\n\nreturn <Calendar value={day} onValueChange={takeDay} />",
+      "source": "https://github.com/wix/react-native-calendars/issues/40"
+    },
+    {
+      "question": "How do I show it in another language, with Monday as the first day?",
+      "answer": "Make a language with `createLanguage` and pass it to `DesignProvider`, and the month and day names follow its `locale`. Set `weekStartsOn` too, because without it the week starts on Sunday, also in German. Words such as Today you translate under `words`.",
+      "code": "import { Calendar } from 'touchmade/calendar'\nimport { DesignProvider } from 'touchmade/design-provider'\nimport { createLanguage } from 'touchmade/language'\n\nconst german = createLanguage({\n  locale: 'de-DE',\n  weekStartsOn: 'monday',\n  words: { shared: { today: 'Heute' } },\n})\n\nreturn (\n  <DesignProvider design={design} language={german}>\n    <Calendar showToday />\n  </DesignProvider>\n)",
+      "source": "https://github.com/wix/react-native-calendars/issues/169"
+    },
+    {
+      "question": "Can I put dots under days that have an appointment?",
+      "answer": "No, `Calendar` has no setting for dots or for the look of a single day, and its only dot is the one under today. For appointments use `Event calendar`, which draws the events in the month, or `Week strip`, which shows up to three dots under a day.",
+      "links": {
+        "Event calendar": "/components/event-calendar",
+        "Week strip": "/components/week-strip"
+      },
+      "source": "https://github.com/farhoudshapouran/react-native-ui-datepicker/issues/95"
+    },
+    {
+      "question": "Do the arrows stop at the first and last allowed month?",
+      "answer": "Yes. With `minDate` and `maxDate`, the back or next arrow is faded and can't be pressed when no allowed day lies that way. Months and years outside the limits can't be opened from the title either.",
+      "source": "https://github.com/wix/react-native-calendars/issues/349"
+    },
+    {
+      "question": "Can I mark a whole period with only its first and last day?",
+      "answer": "Yes. Use `mode=\"range\"` and pass `from` and `to`, and the days between are filled for you, also across two months. While people choose, `to` is null after the first press, and an earlier second day swaps the two.",
+      "code": "const booked = {\n  from: new Date(2027, 4, 12),\n  to: new Date(2027, 4, 20),\n}\n\nreturn <Calendar mode=\"range\" value={booked} />",
+      "source": "https://github.com/wix/react-native-calendars/issues/509"
+    }
+  ],
   "api": [
     {
       "name": "CalendarDayButton day",
