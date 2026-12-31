@@ -1,4 +1,5 @@
-import { StyleSheet, View } from 'react-native'
+import { type ComponentRef, useEffect, useRef } from 'react'
+import { Platform, StyleSheet, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { KitApp } from 'touchmade/kit/kit-app'
@@ -8,31 +9,97 @@ import copy from '@/copy/app-kit.json'
 import { FULL_PHONE_INSETS } from '@/docs/stages/phone-stage'
 
 import { pieces, screens } from './every-kit-part'
+import { PhoneFoot } from './phone-foot'
+import { isScreenName } from './use-kit-picks'
 
 interface KitPhoneAppProps {
   picks: readonly string[]
-  firstScreen: string | null
+  pickedName: string | null
 }
 
 // The same files that the command puts into an app, on the phone of the page.
-export function KitPhoneApp({ picks, firstScreen }: KitPhoneAppProps) {
+export function KitPhoneApp({ picks, pickedName }: KitPhoneAppProps) {
+  const styles = useStyles(createStyles)
+  const phoneRef = useRef<ComponentRef<typeof View>>(null)
+
   function isPicked({ name }: { name: string }) {
     return picks.includes(name)
   }
+
+  const pickedPieces = pieces.filter(isPicked)
+  const placeOfNewPiece = pickedPieces.findIndex(function isNew({ name }) {
+    return name == pickedName
+  })
+
+  // A long app would hide what was just picked below the edge of the phone.
+  useEffect(
+    function goToNewPiece() {
+      const phone: unknown = phoneRef.current
+
+      if (Platform.OS != 'web' || phone instanceof HTMLElement == false) {
+        return
+      }
+
+      const scroller = phone.firstElementChild
+      const content = scroller?.firstElementChild
+      // The title of the app stands before the first piece.
+      const newPiece = content?.children[placeOfNewPiece + 1]
+
+      if (
+        placeOfNewPiece < 0 ||
+        scroller == null ||
+        content == null ||
+        newPiece instanceof HTMLElement == false
+      ) {
+        return
+      }
+
+      // A chart knows its height a moment later, and moves what is below it.
+      const observer = new ResizeObserver(function showNewPiece() {
+        scroller.scrollTop = newPiece.offsetTop - ROOM_ABOVE_NEW_PIECE
+      })
+
+      function stopFollowing() {
+        observer.disconnect()
+      }
+
+      observer.observe(content)
+      const timer = setTimeout(stopFollowing, SETTLE_MILLISECONDS)
+
+      return function stopAtOnce() {
+        clearTimeout(timer)
+        stopFollowing()
+      }
+    },
+    [placeOfNewPiece],
+  )
 
   if (picks.length == 0) {
     return <EmptyPhone />
   }
 
+  let firstScreen: string | undefined
+
+  if (pickedName != null && isScreenName(pickedName)) {
+    firstScreen = pickedName
+  }
+
   return (
-    <KitApp
-      firstScreen={firstScreen ?? undefined}
-      insets={FULL_PHONE_INSETS}
-      pieces={pieces.filter(isPicked)}
-      screens={screens.filter(isPicked)}
-    />
+    <View ref={phoneRef} style={styles.app}>
+      <KitApp
+        firstScreen={firstScreen}
+        insets={FULL_PHONE_INSETS}
+        pieces={pickedPieces}
+        screens={screens.filter(isPicked)}
+      />
+      <PhoneFoot />
+    </View>
   )
 }
+
+const ROOM_ABOVE_NEW_PIECE = 260
+// After this the phone belongs to the person who scrolls it.
+const SETTLE_MILLISECONDS = 600
 
 function EmptyPhone() {
   const styles = useStyles(createStyles)
@@ -47,6 +114,9 @@ function EmptyPhone() {
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
+    app: {
+      flex: 1,
+    },
     glass: {
       flex: 1,
       alignItems: 'center',

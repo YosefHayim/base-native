@@ -342,6 +342,11 @@ const FILES_WITH_WORK_OF_OTHERS = [
     authors: ['Untitled UI', 'Bootstrap Authors', 'VK LLC'],
   },
   {
+    control: 'sign-in-screen',
+    file: 'sign-in-logos.ts',
+    authors: ['Untitled UI'],
+  },
+  {
     control: 'phone-field',
     file: 'phone-field-shapes.ts',
     authors: ['The Libphonenumber Authors'],

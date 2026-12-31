@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
 import type { Design } from 'touchmade/design'
 import { prepareStyles, useStyles } from 'touchmade/design-provider'
 import { TextField } from 'touchmade/text-field'
@@ -8,10 +8,14 @@ import copy from '@/copy/design-editor.json'
 import { docsColors } from '@/docs/theme/docs-colors'
 
 import { canStillBecomeBrand, readBrand } from './brand-text'
+import { RowTitle } from './choices/row-title'
+import { usePlayCount } from './choices/use-play-count'
+import { useReplay } from './choices/use-replay'
 
 interface BrandChoiceProps {
   brand: string | null
-  isShort: boolean
+  // What the kit does with a color that can hardly be seen.
+  adjustedLine: string
   onChoose: (brand: string | null) => void
 }
 
@@ -28,7 +32,11 @@ interface UnfinishedBrand {
   brandBefore: string | null
 }
 
-export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
+export function BrandChoice({
+  brand,
+  adjustedLine,
+  onChoose,
+}: BrandChoiceProps) {
   const styles = useStyles(createStyles)
   const [unfinished, setUnfinished] = useState<UnfinishedBrand | null>(null)
 
@@ -54,33 +62,35 @@ export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
   }
 
   return (
-    <View style={[styles.choice, isShort && styles.shortChoice]}>
-      <View aria-label={copy.colorTitle} role="group" style={styles.swatches}>
-        <Swatch
-          color={null}
-          isChosen={brand == null}
-          name={copy.blackAndWhite}
-          onChoose={handleSwatchChoose}
-        />
+    <View style={styles.row}>
+      <RowTitle chosenId={brand ?? ''} icon="palette" title={copy.colorTitle} />
 
-        {copy.brands.map(function showBrand(preset) {
-          return (
-            <Swatch
-              color={preset.color}
-              isChosen={brand == preset.color}
-              key={preset.color}
-              name={preset.name}
-              onChoose={handleSwatchChoose}
-            />
-          )
-        })}
-      </View>
+      <View style={styles.choice}>
+        <View aria-label={copy.colorTitle} role="group" style={styles.swatches}>
+          <Swatch
+            color={null}
+            isChosen={brand == null}
+            name={copy.blackAndWhite}
+            onChoose={handleSwatchChoose}
+          />
 
-      <View style={[styles.field, isShort && styles.shortField]}>
+          {copy.brands.map(function showBrand(preset) {
+            return (
+              <Swatch
+                color={preset.color}
+                isChosen={brand == preset.color}
+                key={preset.color}
+                name={preset.name}
+                onChoose={handleSwatchChoose}
+              />
+            )
+          })}
+        </View>
+
         <TextField
           entrance="none"
           invalid={isUnreadable}
-          label={readFieldLabel(isShort)}
+          label={copy.ownColorLabel}
           placeholder={copy.ownColorHint}
           value={fieldText}
           onChangeText={handleType}
@@ -91,6 +101,8 @@ export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
             {copy.ownColorProblem}
           </Text>
         )}
+
+        {adjustedLine != '' && <Text style={styles.line}>{adjustedLine}</Text>}
       </View>
     </View>
   )
@@ -98,6 +110,12 @@ export function BrandChoice({ brand, isShort, onChoose }: BrandChoiceProps) {
 
 function Swatch({ name, color, isChosen, onChoose }: SwatchProps) {
   const styles = useStyles(createStyles)
+  const { playCount, playOnce } = usePlayCount(false)
+  const progress = useReplay(playCount, 420)
+  const scale = progress.interpolate({
+    inputRange: [0, 0.45, 1],
+    outputRange: [1, 1.22, 1],
+  })
 
   function handlePress() {
     onChoose(color)
@@ -109,10 +127,15 @@ function Swatch({ name, color, isChosen, onChoose }: SwatchProps) {
       accessibilityRole="button"
       aria-pressed={isChosen}
       style={[styles.swatch, isChosen && styles.chosenSwatch]}
+      onHoverIn={playOnce}
       onPress={handlePress}
     >
-      <View
-        style={[styles.paint, color != null && { backgroundColor: color }]}
+      <Animated.View
+        style={[
+          styles.paint,
+          { transform: [{ scale }] },
+          color != null && { backgroundColor: color },
+        ]}
       />
     </Pressable>
   )
@@ -133,33 +156,30 @@ function readFieldText(
   return brand
 }
 
-function readFieldLabel(isShort: boolean) {
-  if (isShort) {
-    return copy.ownColorShortLabel
-  }
-
-  return copy.ownColorLabel
-}
-
-const SWATCH_SIDE = 28
-const PAINT_SIDE = 20
-const SWATCHES_WIDTH = 208
+const SWATCH_SIDE = 30
+const PAINT_SIDE = 22
+const SWATCH_GAP = 14
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({
-    choice: {
-      gap: 14,
-    },
-    shortChoice: {
+    row: {
       flexDirection: 'row',
-      alignItems: 'center',
-      gap: 16,
+      alignItems: 'flex-start',
+    },
+    choice: {
+      flex: 1,
+      minWidth: 0,
+      gap: 10,
+      paddingTop: 4,
+      // The field is as wide as the row of pictures below, so it needs air.
+      paddingBottom: 12,
     },
     swatches: {
-      width: SWATCHES_WIDTH,
+      maxWidth: SWATCH_SIDE * 6 + SWATCH_GAP * 5,
       flexDirection: 'row',
       flexWrap: 'wrap',
-      gap: 8,
+      columnGap: SWATCH_GAP,
+      rowGap: 2,
     },
     swatch: {
       width: SWATCH_SIDE,
@@ -181,19 +201,14 @@ function createStyles(design: Design) {
       borderRadius: PAINT_SIDE / 2,
       backgroundColor: design.foreground,
     },
-    field: {
-      flex: 1,
-      minWidth: 0,
-    },
-    shortField: {
-      maxWidth: 180,
-    },
     problem: {
-      position: 'absolute',
-      top: '100%',
-      marginTop: 4,
       color: design.destructiveInk,
       fontSize: 12,
+    },
+    line: {
+      color: design.mutedForeground,
+      fontSize: 12,
+      lineHeight: 17,
     },
   })
 

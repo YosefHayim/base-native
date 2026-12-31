@@ -1,5 +1,6 @@
 import { createDesignStyleSheet } from 'touchmade/design'
 
+import { stickyStageRules } from '@/design-editor/sticky-stage'
 import { darkMetalColors, lightMetalColors } from '@/devices/device-colors'
 import { componentPageRules } from '@/docs/component-page/component-page-rules'
 import { guideRules } from '@/docs/guide/guide-rules'
@@ -77,8 +78,7 @@ function createDocsStyleSheet(): string {
     // An answer takes the keyboard to be read aloud. Nobody can press it.
     '[role=status]:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',
-    // Keeps what the keyboard reaches below the settings bar of the design page.
-    '#design-result *{scroll-margin-top:160px}',
+    ...stickyStageRules,
     // React Native styles have no blur, sticky, clip, mask or balanced lines.
     '#docs-top-bar{backdrop-filter:blur(16px)}',
     '#front-page *{scroll-margin-block:80px}',
