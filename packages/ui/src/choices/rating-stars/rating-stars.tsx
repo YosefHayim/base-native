@@ -1,11 +1,6 @@
 import { StyleSheet } from 'react-native'
 
-import {
-  type Design,
-  prepareStyles,
-  useDesign,
-  useStyles,
-} from '../../design/touchmade'
+import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import { type RatingSize, RatingStarsBox, type RatingStarsProps } from './parts'
 
 export type { RatingSize } from './parts'
@@ -15,14 +10,13 @@ export function RatingStars({
   size = 'md',
   ...settings
 }: RatingStarsProps) {
-  const design = useDesign()
   const styles = useStyles(createStyles)
   const side = readStarSide(size)
 
   return (
     <RatingStarsBox
       {...settings}
-      color={color ?? design.foreground}
+      {...pickStarColors(color)}
       starSide={side}
       inputGap={side * INPUT_GAP_SHARE}
       rowStyle={styles.row}
@@ -33,6 +27,17 @@ export function RatingStars({
 
 // Fingers need more room between the stars than eyes do.
 const INPUT_GAP_SHARE = 0.25
+const GOLD = '#ffc61a'
+// Gold alone is too pale on white.
+const GOLD_EDGE = '#a86a00'
+
+function pickStarColors(ownColor: string | undefined) {
+  if (ownColor == null) {
+    return { color: GOLD, edgeColor: GOLD_EDGE }
+  }
+
+  return { color: ownColor, edgeColor: 'none' }
+}
 
 function readStarSide(size: RatingSize): number {
   switch (size) {

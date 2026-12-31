@@ -50,6 +50,7 @@ interface CarouselShare {
   slideIndex: number
   slideCount: number
   slideSize: StyleProp<ViewStyle> | null
+  slideGap: number
   stepLength: number
   visibleCount: number
   rememberSlideCount: (nextCount: number) => void
@@ -68,7 +69,8 @@ export interface CarouselProps {
 
 interface CarouselBoxProps extends CarouselProps {
   rootStyle: StyleProp<ViewStyle>
-  // The space between slides when more than one shows.
+  // The space between two slides. With one slide in view it shows only while
+  // they move.
   slideGap: number
 }
 
@@ -79,7 +81,6 @@ export interface CarouselContentProps {
 
 interface CarouselScrollerProps extends CarouselContentProps {
   viewportStyle: StyleProp<ViewStyle>
-  peekTrackStyle: StyleProp<ViewStyle>
 }
 
 export interface CarouselItemProps {
@@ -261,6 +262,7 @@ export function CarouselBox({
     slideIndex,
     slideCount,
     slideSize,
+    slideGap,
     stepLength,
     visibleCount,
     rememberSlideCount,
@@ -286,7 +288,6 @@ export function CarouselScroller({
   children,
   style,
   viewportStyle,
-  peekTrackStyle,
 }: CarouselScrollerProps) {
   const shared = useCarouselShare()
   const scrollerRef = useCarouselScroller()
@@ -314,19 +315,22 @@ export function CarouselScroller({
   }
 
   const isPaged = shared.visibleCount == 1
-  const snapInterval = readSnapInterval(shared.stepLength, isPaged)
   const scrollEventThrottle = 16
 
+  // A phone stops at snapToInterval, which counts the gap, and a swipe goes one
+  // slide on. A browser doesn't know it and stops at slides with pagingEnabled.
   return (
     <ScrollView
       ref={scrollerRef}
-      contentContainerStyle={isPaged == false && peekTrackStyle}
+      contentContainerStyle={{ gap: shared.slideGap }}
+      decelerationRate={pickSlowDown(isPaged)}
+      disableIntervalMomentum={isPaged}
       horizontal={shared.orientation == 'horizontal'}
       pagingEnabled={isPaged}
       scrollEventThrottle={scrollEventThrottle}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
-      snapToInterval={snapInterval}
+      snapToInterval={readSnapInterval(shared.stepLength)}
       style={[viewportStyle, style]}
       onLayout={handleContentLayout}
       onMomentumScrollEnd={handleScrollSettle}
@@ -507,22 +511,13 @@ function readCrossLength(
   }
 }
 
-function readGap(visibleCount: number, slideGap: number): number {
-  if (visibleCount == 1) {
-    return 0
-  }
-
-  return slideGap
-}
-
 function readSlideSpan(
   pageLength: number,
   visibleCount: number,
   slideGap: number,
 ): number {
-  const gap = readGap(visibleCount, slideGap)
   const gapSlots = visibleCount - 1
-  const reserved = gap * gapSlots
+  const reserved = slideGap * gapSlots
   const openLength = pageLength - reserved
 
   return openLength / visibleCount
@@ -538,9 +533,8 @@ function readStepLength(
   }
 
   const span = readSlideSpan(pageLength, visibleCount, slideGap)
-  const gap = readGap(visibleCount, slideGap)
 
-  return span + gap
+  return span + slideGap
 }
 
 function readIsOnLastSlide(
@@ -597,19 +591,20 @@ function createSlideSize(
   return slideLook.plate
 }
 
-function readSnapInterval(
-  stepLength: number,
-  isPaged: boolean,
-): number | undefined {
-  if (isPaged) {
-    return undefined
-  }
-
+function readSnapInterval(stepLength: number): number | undefined {
   if (stepLength == 0) {
     return undefined
   }
 
   return stepLength
+}
+
+function pickSlowDown(isPaged: boolean): 'fast' | 'normal' {
+  if (isPaged) {
+    return 'fast'
+  }
+
+  return 'normal'
 }
 
 function readControlLabel(label: string | undefined, mark: string): string {

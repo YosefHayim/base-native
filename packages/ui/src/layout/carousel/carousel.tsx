@@ -32,7 +32,7 @@ export function Carousel(settings: CarouselProps) {
     <CarouselBox
       {...settings}
       rootStyle={styles.root}
-      slideGap={design.actionGap}
+      slideGap={design.dialogGap}
     />
   )
 }
@@ -40,13 +40,7 @@ export function Carousel(settings: CarouselProps) {
 export function CarouselContent(settings: CarouselContentProps) {
   const styles = useStyles(createStyles)
 
-  return (
-    <CarouselScroller
-      {...settings}
-      viewportStyle={styles.viewport}
-      peekTrackStyle={styles.peekTrack}
-    />
-  )
+  return <CarouselScroller {...settings} viewportStyle={styles.viewport} />
 }
 
 export function CarouselItem(settings: CarouselItemProps) {
@@ -171,10 +165,6 @@ function createStyles(design: Design) {
     },
     currentDot: {
       backgroundColor: design.primary,
-    },
-    // Between the slides when more than one shows.
-    peekTrack: {
-      gap: design.actionGap,
     },
   })
 
