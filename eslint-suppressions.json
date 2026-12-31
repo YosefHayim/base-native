@@ -114,11 +114,6 @@
       "count": 1
     }
   },
-  "apps/preview/src/design-editor/setting-choice.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
   "apps/preview/src/devices/browser-device.tsx": {
     "max-lines": {
       "count": 1
@@ -941,11 +936,6 @@
     }
   },
   "apps/preview/src/stories/walks/shop-walk.stories.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/stories/website/design-editor.stories.tsx": {
     "max-lines": {
       "count": 1
     }
