@@ -15,7 +15,7 @@ import { findIcons } from '@/docs/catalogue/find-icons'
 import { writeClipboardSample } from '@/docs/component-page/copy-code-button'
 import { copyOnDevice } from '@/docs/component-page/copy-on-device'
 import { docsColors } from '@/docs/theme/docs-colors'
-import { useWidthOfWindow } from '@/docs/window/width-of-window'
+import { useWidthOfScreen } from '@/docs/window/width-of-screen'
 
 const iconGroups = listIconGroups()
 const sizeChoices = ['16', '24', '32']
@@ -34,14 +34,14 @@ interface IconLook {
 }
 
 export function IconShowcase() {
-  const windowWidth = useWidthOfWindow()
+  const screenWidth = useWidthOfScreen()
   const [typedText, setTypedText] = useState('')
   const [size, setSize] = useState('24')
   const [thickness, setThickness] = useState('1.5')
   const [copyAttempt, setCopyAttempt] = useState<CopyAttempt | null>(null)
 
   const foundGroups = findIcons(iconGroups, typedText)
-  const isPhone = windowWidth < phoneWidth
+  const isPhone = screenWidth < phoneWidth
   const iconLook = { size: Number(size), strokeWidth: Number(thickness) }
 
   useEffect(

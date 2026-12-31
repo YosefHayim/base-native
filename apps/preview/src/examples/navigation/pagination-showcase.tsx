@@ -6,7 +6,7 @@ import { PaginationNumbered } from 'touchmade/pagination'
 import copy from '@/copy/pagination.json'
 import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
 import { docsColors } from '@/docs/theme/docs-colors'
-import { useWidthOfWindow } from '@/docs/window/width-of-window'
+import { useWidthOfScreen } from '@/docs/window/width-of-screen'
 
 interface Order {
   name: string
@@ -24,11 +24,11 @@ export function PaginationShowcase() {
     firstPosition + ORDERS_PER_PAGE,
   )
 
-  const windowWidth = useWidthOfWindow()
+  const screenWidth = useWidthOfScreen()
   let pagerLook = styles.pager
 
   // Narrow screens show arrows only, which sit less far in than the words.
-  if (windowWidth < 480) {
+  if (screenWidth < 480) {
     pagerLook = styles.pagerNarrow
   }
 

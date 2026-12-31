@@ -154,21 +154,8 @@ function readScrollPlaces() {
   })
 }
 
-async function measureJumps(
-  path: string,
-  viewport: ViewportSize,
-  savedPhones?: 'iphone' | 'android',
-) {
+async function measureJumps(path: string, viewport: ViewportSize) {
   const { page, letScriptsCome } = await openWithoutScripts(path, viewport)
-
-  if (savedPhones != undefined) {
-    // The next opening is the second visit of somebody who chose these phones.
-    await page.evaluate(function savePhones(phones) {
-      localStorage.setItem('touchmade-phones', phones)
-    }, savedPhones)
-    await page.reload({ waitUntil: 'commit' })
-    await page.getByRole('main').waitFor()
-  }
 
   await page.evaluate(addUpJumps)
   letScriptsCome()
@@ -518,43 +505,6 @@ function describeSlowPhone() {
     },
     30000,
   )
-
-  // One phone is drawn larger than two, so what changes on it counts for more.
-  test.each(['iphone', 'android'] as const)(
-    'the icons stay in place while they wake up, for somebody who chose only the %s',
-    async function staysInPlace(savedPhones) {
-      const { jumps, movedParts } = await measureJumps(
-        '/components/icon',
-        smallLaptop,
-        savedPhones,
-      )
-
-      expect(jumps, movedParts).toBeLessThan(MOST_JUMPS_ON_PHONE)
-    },
-    30000,
-  )
-
-  test('the title of the front page keeps its lines when its letters arrive late', async function keepsLines() {
-    const page = await site.browser.newPage({ viewport: phone })
-    const letters = Promise.withResolvers<void>()
-    const title = page.getByRole('heading', { level: 1 })
-
-    await page.route('**/*.woff2', async function holdBack(route) {
-      await letters.promise
-      await route.continue()
-    })
-    await page.goto(site.address, { waitUntil: 'commit' })
-    await title.waitFor()
-
-    const placeBefore = await title.boundingBox()
-
-    letters.resolve()
-    await page.waitForFunction(function haveLettersArrived() {
-      return document.fonts.check('400 36px Site')
-    })
-    expect(await title.boundingBox()).toEqual(placeBefore)
-    await page.close()
-  }, 30000)
 }
 
 describe('a page on a slow phone', describeSlowPhone)

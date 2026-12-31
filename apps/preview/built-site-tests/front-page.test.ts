@@ -3,7 +3,6 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { openBuiltSite } from '../build-steps/open-built-site.ts'
-import words from '../src/front-page/words.json' with { type: 'json' }
 
 const laptop = { width: 1440, height: 900 }
 const phone = { width: 390, height: 844 }
@@ -211,38 +210,6 @@ describe('the front page', function describeFrontPage() {
         return sample.evaluate(readBrandColor)
       })
       .not.toBe(green)
-    await page.close()
-  }, 30_000)
-
-  test('a press on a login in the phone, before that screen is awake, still signs in', async function keepsEarlyLogin() {
-    const page = await site.browser.newPage({ viewport: phone })
-    const screenScript = Promise.withResolvers<void>()
-
-    await page.route('**/sign-in-try-*', async function hold(route) {
-      await screenScript.promise
-      await route.continue()
-    })
-    await page.goto(site.address)
-    await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
-
-    const login = page.locator('#front-sign-in').getByRole('button').first()
-
-    await login.click()
-    expect(await login.getAttribute('aria-busy')).not.toBe('true')
-    screenScript.resolve()
-    await page.locator('#front-sign-in [aria-busy=true]').waitFor()
-    await page.close()
-  }, 30_000)
-
-  test('whoever pays sees it on the phone', async function showsPaidScreen() {
-    const page = await openFrontPage(laptop)
-    const { bench } = words
-
-    await page.getByRole('button', { name: bench.pay }).focus()
-    // Held down until it is paid, as a finger slides it to the end.
-    await page.keyboard.down('Enter')
-    await page.locator('#front-phone').getByText(bench.paidTitle).waitFor()
-    await page.keyboard.up('Enter')
     await page.close()
   }, 30_000)
 

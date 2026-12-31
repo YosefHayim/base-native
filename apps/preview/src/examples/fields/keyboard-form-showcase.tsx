@@ -9,7 +9,7 @@ import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/keyboard-form.json'
 import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
-import { useWidthOfWindow } from '@/docs/window/width-of-window'
+import { useWidthOfScreen } from '@/docs/window/width-of-screen'
 
 const POSTCODE_LENGTH = 8
 const WIDEST_PHONE = 640
@@ -120,9 +120,9 @@ function pickSaveLabel(isSaved: boolean) {
 
 // A computer has no keyboard on the screen, so the page draws one.
 function DrawnKeyboard({ isShown }: { isShown: boolean }) {
-  const windowWidth = useWidthOfWindow()
+  const screenWidth = useWidthOfScreen()
 
-  if (isShown == false || windowWidth < WIDEST_PHONE) {
+  if (isShown == false || screenWidth < WIDEST_PHONE) {
     return null
   }
 

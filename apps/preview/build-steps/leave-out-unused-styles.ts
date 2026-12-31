@@ -11,14 +11,13 @@ const CLASS_LIST_START = ' class="'
 // this start are for one class. All others are for every page.
 const RULE_OF_A_CLASS = '.r-'
 
-// What can follow the name of the class in a rule, such as .r-1abc::placeholder
-// or .r-1abc>*
+// What follows the name of the class in a rule: .r-1abc{color:red;},
+// .r-1abc:focus{…} or .r-1abc>*{…}
 const SIGNS_AFTER_CLASS = [':', '>', '{']
 
-// While it builds, Expo collects the rules of all pages and writes them into
-// each of them. Most pages use a sixth of them, and no visitor sees any page
-// before its rules are there. What a page draws later brings its own rules: the
-// scripts add each one that is missing.
+// Expo writes the styles of all pages into each of them, so a visitor waited
+// for six times what a page needs before it was drawn. When somebody goes on to
+// another page, React Native for Web adds the styles that are missing.
 export async function leaveOutUnusedStyles() {
   const builtPages = await listBuiltPages()
 
@@ -29,9 +28,10 @@ export async function leaveOutUnusedStyles() {
   }
 }
 
-export function keepUsedRules(html: string) {
+function keepUsedRules(html: string) {
   const sheetPlace = html.indexOf(SHEET_START)
 
+  // A page that only leads to another one has no styles.
   if (sheetPlace == -1) {
     return html
   }
@@ -55,12 +55,13 @@ export function keepUsedRules(html: string) {
   return `${htmlBefore}${usedRules.join('\n')}${htmlAfter}`
 }
 
+// <a class="r-1abc r-2def"> and <p class="r-1abc"> give r-1abc and r-2def.
 function listUsedClasses(html: string) {
-  const [, ...partsWithClasses] = html.split(CLASS_LIST_START)
+  const [, ...piecesAfterClass] = html.split(CLASS_LIST_START)
   const usedClasses = new Set<string>()
 
-  for (const part of partsWithClasses) {
-    const [classList = ''] = part.split('"')
+  for (const piece of piecesAfterClass) {
+    const classList = piece.slice(0, piece.indexOf('"'))
 
     for (const className of classList.split(' ')) {
       usedClasses.add(className)
@@ -70,13 +71,17 @@ function listUsedClasses(html: string) {
   return usedClasses
 }
 
-// .r-1abc:focus{outline:none;} belongs to r-1abc
+// .r-1abc:focus{outline:none;} gives r-1abc
 function readClassName(rule: string) {
-  let className = rule.slice(1)
+  let nameEnd = rule.length
 
   for (const sign of SIGNS_AFTER_CLASS) {
-    className = className.split(sign)[0] ?? className
+    const signPlace = rule.indexOf(sign)
+
+    if (signPlace != -1 && signPlace < nameEnd) {
+      nameEnd = signPlace
+    }
   }
 
-  return className
+  return rule.slice(1, nameEnd)
 }
