@@ -138,6 +138,15 @@ export const KeySinks: Story = {
     const label = canvas.getByText(en.buttonPrimary)
     const restingTop = label.getBoundingClientRect().top
     const restingHeight = button.getBoundingClientRect().height
+    const buttonBottom = button.getBoundingClientRect().bottom
+    const partsHangingBelow = [...button.querySelectorAll('*')].filter(
+      function hangsBelowTheButton(part) {
+        return part.getBoundingClientRect().bottom > buttonBottom + 1
+      },
+    )
+
+    // The edge it sinks onto.
+    await expect(partsHangingBelow.length).toBeGreaterThan(0)
 
     await userEvent.pointer({ keys: '[MouseLeft>]', target: button })
 
