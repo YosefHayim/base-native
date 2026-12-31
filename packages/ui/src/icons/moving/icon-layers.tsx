@@ -30,6 +30,40 @@ export function IconLayer({ children, motion }: IconLayerProps) {
   )
 }
 
+interface SplitIconLayersProps extends IconLayersProps {
+  // From useIconMove: it runs from 0 to 1, and is 1 at rest.
+  progress: Animated.Value
+  // The still icon in one piece.
+  stillIcon: ReactNode
+}
+
+// Some still icons are one line that a moving icon has in parts. The parts are
+// smoothed a little differently at their edges, so at rest the still icon shows.
+export function SplitIconLayers({
+  children,
+  progress,
+  size,
+  stillIcon,
+}: SplitIconLayersProps) {
+  const stillOpacity = progress.interpolate({
+    inputRange: [0, 0.99, 1],
+    outputRange: [0, 0, 1],
+  })
+  const partsOpacity = progress.interpolate({
+    inputRange: [0, 0.99, 1],
+    outputRange: [1, 1, 0],
+  })
+
+  return (
+    <IconLayers size={size}>
+      <IconLayer motion={{ opacity: stillOpacity }}>{stillIcon}</IconLayer>
+      <IconLayer motion={{ opacity: partsOpacity }}>
+        <IconLayers size={size}>{children}</IconLayers>
+      </IconLayer>
+    </IconLayers>
+  )
+}
+
 const styles = StyleSheet.create({
   layer: {
     left: 0,
