@@ -14,6 +14,8 @@ Repairs only. Components that you copied with 6.0.0 keep working after `npm inst
 - Carousel: with a part of the next slide in view, such as `visibleCount={1.2}`, the name, the dots and the buttons follow every slide, also the last one. In a browser, several slides in view now come to rest in their place after a swipe.
 - On Android, a sheet or a step tray that opens while someone types no longer lies behind the keyboard when they type on in it.
 - A toast at the bottom of a page stands above an open keyboard, on iPhone and on Android. It lay behind it.
+- On an iPhone, the sound wave of a voice note and the tilt and zoom controls of the image cropper are back. They were squeezed to nothing.
+- On a phone, a part that you place with `alignSelf`, such as a toggle group in the middle, is only as high as what is in it. It could take all the free height and push the rest of the page away.
 - On Android, a heading in the text editor stays readable while you type on another line. It vanished, was cut off, or ran together with the line below. The lines in the field stand a little closer together there.
 
 ## 6.0.0

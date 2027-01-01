@@ -7,7 +7,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useDesign } from 'touchmade/design-provider'
-import { canUseNativeDriver } from 'touchmade/parts/native-driver'
 import { useRightToLeft } from 'touchmade/parts/use-right-to-left'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
@@ -100,18 +99,19 @@ export function MovingScreen({
       const pace = pickPace(movesLike, movement, isLeaving)
       const place = Number(isLeaving == false)
 
+      // The native driver closes the app at a share of the width, as '100%'.
       const moving = Animated.timing(motion.presence, {
         toValue: place,
         duration: pace.milliseconds * timeScale,
         easing: pace.easing,
-        useNativeDriver: canUseNativeDriver(),
+        useNativeDriver: false,
       })
       const fading = Animated.timing(motion.visibility, {
         toValue: place,
         delay: pace.fade.delay * timeScale,
         duration: pace.fade.milliseconds * timeScale,
         easing: Easing.linear,
-        useNativeDriver: canUseNativeDriver(),
+        useNativeDriver: false,
       })
 
       function start() {

@@ -74,10 +74,35 @@ export function splitPlace<Look extends ViewStyle | TextStyle>(
     looks.filter(isOtherLook),
   )
 
-  return { place, look: { ...otherLooks, ...FILLS_THE_PLACE } }
+  return { place, look: { ...otherLooks, ...fillPlace(place) } }
 }
 
-export const FILLS_THE_PLACE = {
+const HEIGHT_LOOKS = [
+  'aspectRatio',
+  'bottom',
+  'flex',
+  'flexBasis',
+  'flexGrow',
+  'height',
+  'minHeight',
+]
+
+// A box that is only put aside or in the middle is as high as what is in it. On
+// a phone, something that grows in there takes all the height that is free.
+export function fillPlace(place: ViewStyle) {
+  const isStretched = place.alignSelf == null || place.alignSelf == 'stretch'
+  const hasHeight = HEIGHT_LOOKS.some(function isAsked(name) {
+    return name in place
+  })
+
+  if (isStretched || hasHeight) {
+    return FILLS_THE_PLACE
+  }
+
+  return { alignSelf: 'stretch', flexShrink: 1 } as const
+}
+
+const FILLS_THE_PLACE = {
   alignSelf: 'stretch',
   flexGrow: 1,
   flexShrink: 1,

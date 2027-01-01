@@ -24,7 +24,7 @@ import { nameWithChoice } from '../../design/spoken-name'
 import { useSpokenLabel } from '../../fields/field/words'
 import { useOwnValue } from '../../hooks/use-own-value'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
-import { FILLS_THE_PLACE, splitPlace } from '../../motion/style-places'
+import { fillPlace, splitPlace } from '../../motion/style-places'
 import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
 import { opensPanel } from '../../overlays/panel-keys'
 import { PanelRow } from '../../overlays/panel-row'
@@ -171,7 +171,7 @@ export function NativeSelectList({
         <View
           ref={anchorNode}
           collapsable={false}
-          style={[anchorStyle, place != null && FILLS_THE_PLACE]}
+          style={[anchorStyle, place != null && fillPlace(place)]}
         >
           <Pressable
             accessibilityLabel={nameWithChoice(spokenName, chosenWords)}

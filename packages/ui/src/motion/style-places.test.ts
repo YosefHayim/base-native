@@ -14,6 +14,23 @@ describe('the place of a part in its row', function describePlace() {
     expect(look).toMatchObject({ borderRadius: 8, flexGrow: 1 })
   })
 
+  // An iPhone gives a box that grows all the height that is free.
+  test('a part that the app only centers is as high as what is in it', function staysLow() {
+    const centered = splitPlace({ alignSelf: 'center' }, badgeLook)
+    const wide = splitPlace({ width: '100%' }, badgeLook)
+
+    expect(centered.look).not.toHaveProperty('flexGrow')
+    expect(wide.look).not.toHaveProperty('flexGrow')
+  })
+
+  test('a part fills a height that the app gives it', function fillsHeight() {
+    const high = splitPlace({ alignSelf: 'center', height: 60 }, badgeLook)
+    const stretched = splitPlace({ alignSelf: 'stretch' }, badgeLook)
+
+    expect(high.look).toMatchObject({ flexGrow: 1 })
+    expect(stretched.look).toMatchObject({ flexGrow: 1 })
+  })
+
   test('without a wish from the app, a part stays where it was', function staysPut() {
     const appLook: ViewStyle = { width: 160, backgroundColor: 'beige' }
 

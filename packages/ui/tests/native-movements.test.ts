@@ -27,6 +27,15 @@ function listExampleFiles() {
   })
 }
 
+function readDemoFile(fileName: string) {
+  const address = new URL(
+    `../../../apps/preview/src/walks/${fileName}`,
+    import.meta.url,
+  )
+
+  return readFileSync(address, 'utf8')
+}
+
 function movesByShares(source: string) {
   const [, ...partsAfterRange] = source.split('outputRange:')
 
@@ -56,6 +65,18 @@ test('every movement of the kit asks if there is a native driver', function asks
     })
 
   expect(filesThatDontAsk).toEqual([])
+})
+
+// The screens of the demo move by shares, because the website draws them before
+// it knows how wide they are. The file with the shares is not the one that moves.
+test('the screens of the demo move in JavaScript, because they move by shares', function movesScreensByShares() {
+  const shares = readDemoFile('screen-movements.ts')
+  const movingScreen = readDemoFile('moving-screen.tsx')
+  const swipeBack = readDemoFile('use-swipe-back.ts')
+
+  expect(movesByShares(shares)).toBe(true)
+  expect(movesOutsideJavaScript(movingScreen)).toBe(false)
+  expect(movesOutsideJavaScript(swipeBack)).toBe(false)
 })
 
 // React Native turns every end of a movement into a number there. A share such
