@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Image, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { Circle, Svg } from 'react-native-svg'
 import { expect } from 'storybook/test'
 import { BrandIcon } from 'touchmade/brand-icon'
@@ -9,7 +9,6 @@ import { Flag } from 'touchmade/flag'
 import { Icon } from 'touchmade/icon'
 
 import { movingIcons } from '@/examples/icons/moving-icon-list'
-import { films } from '@/sound/films'
 
 const look = { size: 24 }
 
@@ -92,31 +91,11 @@ function ButtonWithALabelledIcon() {
   )
 }
 
-function ButtonWithADescribedPicture() {
-  return (
-    <Button
-      entrance="none"
-      icon={
-        <Image
-          alt="Verified"
-          source={{ uri: films.marble.posterAddress }}
-          style={styles.picture}
-        />
-      }
-      label="Maya"
-    />
-  )
-}
-
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 12,
-  },
-  picture: {
-    width: 16,
-    height: 16,
   },
 })
 
@@ -172,10 +151,5 @@ export const AnIconWithALabelIsReadOnce: Story = {
 
 export const ALabelledIconIsPartOfTheNameOfItsButton: Story = {
   render: ButtonWithALabelledIcon,
-  play: readsTheLabelWithTheWords,
-}
-
-export const APictureWithAltIsPartOfTheNameOfItsButton: Story = {
-  render: ButtonWithADescribedPicture,
   play: readsTheLabelWithTheWords,
 }
