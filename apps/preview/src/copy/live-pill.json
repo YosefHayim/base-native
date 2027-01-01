@@ -88,71 +88,88 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "The word it always shows. New words fade in and the pill fits itself to them. Required."
+      "isRequired": true,
+      "notes": "The word it always shows. New words fade in and the pill fits itself to them."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "The second words: beside the title when compact, below it when open. Hidden while resting."
     },
     {
       "name": "leading",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A small mark before the words. The pill is dark in both themes, so draw it light."
     },
     {
       "name": "trailing",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your own ending, in place of the progress ring. Hidden while resting."
     },
     {
       "name": "progress",
       "kind": "number",
+      "isRequired": false,
       "notes": "How far it is, from 0 to 1. Draws a ring at the end. Hidden while resting."
     },
     {
       "name": "color",
       "kind": "ColorToken | string",
-      "notes": "The color of the ring: a design color or your own. Default white."
+      "isRequired": false,
+      "defaultValue": "white",
+      "notes": "The color of the ring: a design color or your own."
     },
     {
       "name": "layout",
       "kind": "resting | compact",
-      "notes": "How much the closed pill says. Default resting."
+      "isRequired": false,
+      "defaultValue": "resting",
+      "notes": "How much the closed pill says."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the open card shows below the words. Without it the pill cannot be pressed."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the card is open, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the card is open at the start, when the pill decides. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a press or the Escape key opens or closes it."
     },
     {
       "name": "words",
       "kind": "Partial<LivePillWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: details and progress. The others stay English."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How a number in the words moves when it changes. Default: the design, or else none. None fades new words in."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How a number in the words moves when it changes. None fades new words in. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a place above the screen."
     }
   ]

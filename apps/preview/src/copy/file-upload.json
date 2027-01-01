@@ -34,57 +34,72 @@
     {
       "name": "prompt",
       "kind": "string",
-      "notes": "Main words inside the upload area. Default \"Add a file\"."
+      "isRequired": false,
+      "defaultValue": "\"Add a file\"",
+      "notes": "Main words inside the upload area."
     },
     {
       "name": "hint",
       "kind": "string",
+      "isRequired": false,
       "notes": "Smaller line under the main words. Without it, nothing shows there."
     },
     {
       "name": "retryLabel",
       "kind": "string",
-      "notes": "Words on the retry link for a failed file. Default \"Try again\"."
+      "isRequired": false,
+      "defaultValue": "\"Try again\"",
+      "notes": "Words on the retry link for a failed file."
     },
     {
       "name": "words",
       "kind": "Partial<FileUploadWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: addFile, uploading, complete, failed, tryAgain and removeFile. The others stay English."
     },
     {
       "name": "files",
       "kind": "readonly UploadFile[]",
-      "notes": "Files listed under the upload area, with their progress. The words under a file follow its status, or are its own statusLabel. Required."
+      "isRequired": true,
+      "notes": "Files listed under the upload area, with their progress. The words under a file follow its status, or are its own statusLabel."
     },
     {
       "name": "onPress",
       "kind": "() => void",
-      "notes": "Runs when someone presses the upload area. Required."
+      "isRequired": true,
+      "notes": "Runs when someone presses the upload area."
     },
     {
       "name": "onRemove",
       "kind": "(fileId: string) => void",
-      "notes": "Runs with the file's id when someone removes it. Required."
+      "isRequired": true,
+      "notes": "Runs with the file's id when someone removes it."
     },
     {
       "name": "onRetry",
       "kind": "(fileId: string) => void",
-      "notes": "Runs with the file's id when someone retries it. Required."
+      "isRequired": true,
+      "notes": "Runs with the file's id when someone retries it."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the upload area and file list."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

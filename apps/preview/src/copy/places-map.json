@@ -233,72 +233,87 @@
     {
       "name": "places",
       "kind": "MapPlace[]",
-      "notes": "What the pins stand for. Each has id, title, latitude and longitude, and may have a description. Required."
+      "isRequired": true,
+      "notes": "What the pins stand for. Each has id, title, latitude and longitude, and may have a description."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the chosen place, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The place chosen at the start. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(value: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when a place is chosen on the map or in the list, and with null when its card closes."
     },
     {
       "name": "tiles",
       "kind": "MapTiles",
+      "isRequired": false,
       "notes": "Map pictures from the service that you choose: address with {z}, {x} and {y} in it, credit, and if you like creditHref, largestZoom and headers. Without it the map draws the land in dots and calls no server. Touchmade never picks a service for you. The pictures of openstreetmap.org are run by volunteers: they are not made for heavy use, may not be used offline, want their credit on the map, and on a phone a User-Agent in headers that names your app."
     },
     {
       "name": "defaultView",
       "kind": "MapView",
+      "isRequired": false,
       "notes": "Where the map starts: latitude, longitude and zoom. 0 is the whole world, 11 a city and 16 a street. Without it the map shows all places, or as much of the world as fits."
     },
     {
       "name": "onViewChange",
       "kind": "(view: MapView) => void",
+      "isRequired": false,
       "notes": "Runs when the map comes to rest, such as to load the places around it."
     },
     {
       "name": "largestZoom",
       "kind": "number",
+      "isRequired": false,
       "notes": "How close the map goes. Default 9 on its own ground, which knows no streets, and 19 with pictures."
     },
     {
       "name": "onFindMyPlace",
       "kind": "() => Promise<MapPoint | null>",
+      "isRequired": false,
       "notes": "Runs when somebody presses the button for it. Your app asks for the permission here. Null means that the place isn't known. Without it there is no button, and nothing ever asks."
     },
     {
       "name": "renderPlace",
       "kind": "(place: MapPlace) => ReactNode",
+      "isRequired": false,
       "notes": "More about the chosen place, under its title, such as a button."
     },
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a finger takes the map and when it lets go. On an iPhone, set scrollEnabled of the ScrollView around the map to false while it is true. Android and the web need nothing. In a browser on a phone, one finger scrolls a page that is longer than the screen, and two move the map."
     },
     {
       "name": "words",
       "kind": "Partial<PlacesMapWords>",
+      "isRequired": false,
       "notes": "All words: placesInView, placesTogether, noPlacesInView, showAllPlaces, showMore, close, myPlaceFailed, useTwoFingers, map, zoomIn, zoomOut, myPlace and youAreHere. English by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. It is 440 high on its own."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

@@ -92,66 +92,83 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "The title on the card. It grows and travels to the page. Required."
+      "isRequired": true,
+      "notes": "The title on the card. It grows and travels to the page."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "One short line under the title. It travels too."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
-      "notes": "Fills the picture's frame, which changes its shape on the way. Give an image a width and height of 100%. Required."
+      "isRequired": true,
+      "notes": "Fills the picture's frame, which changes its shape on the way. Give an image a width and height of 100%."
     },
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The rest of the page. It arrives after the picture and is not on the screen while the card is closed. Required."
+      "isRequired": true,
+      "notes": "The rest of the page. It arrives after the picture and is not on the screen while the card is closed."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the page is open, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the page is open at the start, when the card decides. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(nextOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a person opens or closes the page: a press, a pull down, Escape or the back button."
     },
     {
       "name": "layout",
       "kind": "column | row",
-      "notes": "The picture above the words or beside them. Default column."
+      "isRequired": false,
+      "defaultValue": "column",
+      "notes": "The picture above the words or beside them."
     },
     {
       "name": "ratio",
       "kind": "number",
-      "notes": "Width of the picture on the card divided by its height, for the column layout. Default 1.5."
+      "isRequired": false,
+      "defaultValue": "1.5",
+      "notes": "Width of the picture on the card divided by its height, for the column layout."
     },
     {
       "name": "words",
       "kind": "Partial<SharedWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: close. The others stay English."
     },
     {
       "name": "topInset",
       "kind": "number",
-      "notes": "Room for the phone's status bar above the close button. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Room for the phone's status bar above the close button."
     },
     {
       "name": "bottomInset",
       "kind": "number",
-      "notes": "Room for the phone's home bar under the last words. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Room for the phone's home bar under the last words."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

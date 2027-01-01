@@ -49,46 +49,58 @@
     {
       "name": "value",
       "kind": "number",
-      "notes": "How much is in the jar. When it grows, a drop falls in and the liquid rises. Required."
+      "isRequired": true,
+      "notes": "How much is in the jar. When it grows, a drop falls in and the liquid rises."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "The goal, written at the line on the glass. At the goal the lid goes on, and more than that does not rise above the line. Required."
+      "isRequired": true,
+      "notes": "The goal, written at the line on the glass. At the goal the lid goes on, and more than that does not rise above the line."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What you save for. It stands under the jar, and a screen reader says it with the amount. Required."
+      "isRequired": true,
+      "notes": "What you save for. It stands under the jar, and a screen reader says it with the amount."
     },
     {
       "name": "markEvery",
       "kind": "number",
+      "isRequired": false,
       "notes": "How far apart the small marks are, in the same unit as max. A quarter of max if you leave it out. 0 draws none, and so do more than 19 marks."
     },
     {
       "name": "format",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the amounts, for example with a currency. By default in the app's language, such as 1,240."
     },
     {
       "name": "showCaption",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the amount and the label stand under the jar. On by default."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How large the jar is: 120, 192 or 240 wide. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How large the jar is: 120, 192 or 240 wide."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the amount under the jar moves when it changes. Default: the design, or else roll."
+      "isRequired": false,
+      "defaultValue": "roll",
+      "notes": "How the amount under the jar moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

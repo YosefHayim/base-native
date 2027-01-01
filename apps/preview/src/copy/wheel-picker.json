@@ -59,56 +59,69 @@
     {
       "name": "columns",
       "kind": "readonly WheelColumn[]",
+      "isRequired": true,
       "notes": "One or more columns. Each column has an id and choices with an id and a label."
     },
     {
       "name": "words",
       "kind": "Partial<WheelPickerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: title, cancel and confirm. The others stay English."
     },
     {
       "name": "value",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Optional. One id per column, in column order."
     },
     {
       "name": "defaultValue",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Optional. Used when value is omitted."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Optional. When set, the parent owns whether the picker is open."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "onConfirm",
       "kind": "(chosenIds: readonly string[]) => void",
+      "isRequired": false,
       "notes": "Called with one id per column. Then the picker closes."
     },
     {
       "name": "onCancel",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when cancel closes the picker. The pick is not confirmed."
     },
     {
       "name": "onOpenChange",
       "kind": "(nextOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Called when the picker closes."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the panel."
     }
   ]

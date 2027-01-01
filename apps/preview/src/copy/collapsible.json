@@ -17,61 +17,76 @@
     {
       "name": "Collapsible open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows or hides the content when you control it yourself."
     },
     {
       "name": "Collapsible defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "Collapsible onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when the content opens or closes."
     },
     {
       "name": "Collapsible disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "Collapsible children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Collapsible style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Collapsible entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "CollapsibleTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a trigger that shows only an icon, for screen readers."
     },
     {
       "name": "CollapsibleTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CollapsibleTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CollapsibleContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CollapsibleContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ],

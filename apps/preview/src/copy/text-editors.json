@@ -44,106 +44,131 @@
     {
       "name": "TextEditor children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The surface with the toolbar or the tooltip, in the order they are shown."
     },
     {
       "name": "TextEditor value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. The text as Markdown, held by the app. Another text starts with no steps to undo."
     },
     {
       "name": "TextEditor defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. The first text, when the editor holds it itself."
     },
     {
       "name": "TextEditor onChangeText",
       "kind": "(text: string) => void",
+      "isRequired": false,
       "notes": "Optional. Gives the Markdown after every change. Save it as it is."
     },
     {
       "name": "TextEditor onPickImage",
       "kind": "() => Promise<EditorPicture | null>",
+      "isRequired": false,
       "notes": "Optional. Opens the app's own picker and gives address and description. Without it there is no picture button."
     },
     {
       "name": "TextEditor canShowPicture",
       "kind": "(address: string) => boolean",
+      "isRequired": false,
       "notes": "Optional. Decides which pictures the eye loads. Default: https and http addresses."
     },
     {
       "name": "TextEditor level",
       "kind": "basic | advanced",
+      "isRequired": false,
       "notes": "Default basic: heading, bold, italic, lists and link. Advanced adds strikethrough, code and quote."
     },
     {
       "name": "TextEditor size",
       "kind": "sm | md",
-      "notes": "Default md. How high the empty field is. It grows with the text."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How high the empty field is. It grows with the text."
     },
     {
       "name": "TextEditor toolbar",
       "kind": "static | floating | contextual",
-      "notes": "Default static. Floating is for a toolbar below the surface, contextual for the tooltip."
+      "isRequired": false,
+      "defaultValue": "static",
+      "notes": "Floating is for a toolbar below the surface, contextual for the tooltip."
     },
     {
       "name": "TextEditor placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. Hint and accessible name of the field."
     },
     {
       "name": "TextEditor words",
       "kind": "Partial<EditorWords>",
-      "notes": "Default English. The name of each button and the words of the link form."
+      "isRequired": false,
+      "defaultValue": "English",
+      "notes": "The name of each button and the words of the link form."
     },
     {
       "name": "TextEditor style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "TextEditor entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "TextEditorSurface style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra look of the written words."
     },
     {
       "name": "TextEditorToolbar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the bar."
     },
     {
       "name": "TextEditorTooltip title",
       "kind": "string",
-      "notes": "Required. Heading of the panel."
+      "isRequired": true,
+      "notes": "Heading of the panel."
     },
     {
       "name": "TextEditorTooltip hint",
       "kind": "string",
-      "notes": "Required. Shown while nothing is on at the caret."
+      "isRequired": true,
+      "notes": "Shown while nothing is on at the caret."
     },
     {
       "name": "TextEditorTooltip style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the panel."
     },
     {
       "name": "TextEditorReading text",
       "kind": "string",
-      "notes": "Required. Shows the saved Markdown finished, without an editor. It reads what the buttons write, not tables or code blocks."
+      "isRequired": true,
+      "notes": "Shows the saved Markdown finished, without an editor. It reads what the buttons write, not tables or code blocks."
     },
     {
       "name": "TextEditorReading canShowPicture",
       "kind": "(address: string) => boolean",
+      "isRequired": false,
       "notes": "Optional. Decides which pictures are loaded. Others show their description. Default: https and http addresses."
     },
     {
       "name": "TextEditorReading style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the finished text."
     }
   ]

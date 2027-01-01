@@ -1,6 +1,11 @@
 export interface ApiRow {
   name: string
   kind: string
+  // Whether the code of the component refuses to go without it.
+  isRequired: boolean
+  // What the component does without it, as people read it: "md" or "24".
+  defaultValue?: string | undefined
+  // Only for people. Nothing reads these sentences.
   notes: string
 }
 

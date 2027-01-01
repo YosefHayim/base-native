@@ -27,41 +27,52 @@
     {
       "name": "ButtonGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ButtonGroup orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": ""
     },
     {
       "name": "ButtonGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ButtonGroup entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ButtonGroupText children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ButtonGroupText style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ButtonGroupSeparator orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default vertical."
+      "isRequired": false,
+      "defaultValue": "vertical",
+      "notes": ""
     },
     {
       "name": "ButtonGroupSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

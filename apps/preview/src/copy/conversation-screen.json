@@ -27,217 +27,335 @@
     {
       "name": "conversationId",
       "kind": "string",
-      "notes": "Another id starts the screen over, so a draft for one person never reaches the next. Required."
+      "isRequired": true,
+      "notes": "Another id starts the screen over, so a draft for one person never reaches the next."
     },
     {
       "name": "person",
       "kind": "ConversationPerson",
-      "notes": "{ name, line?, photo?, person?, presence? }: a person, or the name of a group. person is how their drawn face looks, as in Avatar. A message in a group takes it too. Required."
+      "isRequired": true,
+      "notes": "{ name, line?, photo?, person?, presence? }: a person, or the name of a group. person is how their drawn face looks, as in Avatar. A message in a group takes it too."
     },
     {
       "name": "messages",
       "kind": "readonly ConversationMessage[]",
-      "notes": "The oldest first. Each has { id, text, day, time, mine?, author?, authorPhoto?, status?, answerTo?, attachment?, attachmentLabel?, reactions? }. status is 'sending', 'sent', 'read' or 'failed'. A photo can go without text: attachmentLabel then says what it is. Required."
+      "isRequired": true,
+      "notes": "The oldest first. Each has { id, text, day, time, mine?, author?, authorPhoto?, status?, answerTo?, attachment?, attachmentLabel?, reactions? }. status is 'sending', 'sent', 'read' or 'failed'. A photo can go without text: attachmentLabel then says what it is."
     },
     {
       "name": "onSend",
       "kind": "(written: WrittenMessage) => void",
-      "notes": "{ text, answerTo }. Add the message with the status sending, then change the status. Required."
+      "isRequired": true,
+      "notes": "{ text, answerTo }. Add the message with the status sending, then change the status."
     },
     {
       "name": "status",
       "kind": "'ready' | 'loading' | 'offline' | 'failed'",
-      "notes": "Default ready. What someone started to write stays in every one of them."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "What someone started to write stays in every one of them."
     },
     {
       "name": "firstUnreadId",
       "kind": "string",
+      "isRequired": false,
       "notes": "The conversation opens here, under a line that counts what is new. Without it, it opens at the newest message."
     },
     {
       "name": "typingNames",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Who is typing right now. Stands under the name and is read out."
     },
     {
       "name": "group",
       "kind": "boolean",
-      "notes": "Shows who wrote each message, with a face. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows who wrote each message, with a face."
     },
     {
       "name": "onResend",
       "kind": "(messageId: string) => void",
+      "isRequired": false,
       "notes": "Shows Try again under a message that failed."
     },
     {
       "name": "onCopy",
       "kind": "(message: ConversationMessage) => void",
+      "isRequired": false,
       "notes": "Shows Copy under a pressed message. A phone has no clipboard without a package, so the app copies."
     },
     {
       "name": "listMessageTools",
       "kind": "(message: ConversationMessage) => MessageTool[]",
+      "isRequired": false,
       "notes": "Your own buttons under a pressed message, each with an id, a label, an icon and onPress, such as Read aloud."
     },
     {
       "name": "onReact",
       "kind": "(messageId: string, emoji: string) => void",
+      "isRequired": false,
       "notes": "Offers six signs over a pressed message. Keep them in the message as reactions: giveReaction from reaction-picker counts them, and takes one back when the same is given again."
     },
     {
       "name": "onLoadEarlier",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows the button over the oldest message. What is being read doesn't move when older messages come in. When it fails, the screen says so and offers to try again."
     },
     {
       "name": "defaultDraft",
       "kind": "string",
+      "isRequired": false,
       "notes": "What was started and never sent."
     },
     {
       "name": "onDraftChange",
       "kind": "(draft: string) => void",
+      "isRequired": false,
       "notes": "After every change in the field, so the app can keep it."
     },
     {
       "name": "files",
       "kind": "readonly ChatFile[]",
+      "isRequired": false,
       "notes": "The files that go out with the next message, as in ChatInput."
     },
     {
       "name": "onAttach",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the plus in the field."
     },
     {
       "name": "onRemoveFile",
       "kind": "(fileId: string) => void",
+      "isRequired": false,
       "notes": "Shows a cross on each file."
     },
     {
       "name": "showFieldActions",
       "kind": "(draft: { text, onChangeText }) => ReactNode",
+      "isRequired": false,
       "notes": "Your own buttons in the field, such as a microphone. They can read and change the draft."
     },
     {
       "name": "insteadOfBar",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Takes the place of the bar with the name, such as a search in the conversation."
     },
     {
       "name": "shownMessageId",
       "kind": "string",
+      "isRequired": false,
       "notes": "Brings this message into sight and marks it, such as one that a search has found."
     },
     {
       "name": "aboveField",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A line over the field, such as why a file was refused."
     },
     {
       "name": "insteadOfField",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Takes the place of the field, such as a recorder. The draft is still there afterwards."
     },
     {
       "name": "onOpenPerson",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Someone pressed the name in the bar."
     },
     {
       "name": "flyingPictureId",
       "kind": "string",
+      "isRequired": false,
       "notes": "The picture flies here from the screen before, and back, when both have the same id, such as the id of the person. Off by default. Put FlyingPictureRoom from flying-picture around your screens, and FlyingPictureScreen with inFront around each of them. The screen before has to stay there, as every navigator keeps it. With less motion the screen simply opens."
     },
     {
       "name": "onCall",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the phone in the bar."
     },
     {
       "name": "onVideoCall",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the camera in the bar."
     },
     {
       "name": "onRetry",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Try again when the status is failed. Return nothing when it worked, or { message }."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<ConversationWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "ConversationWords answerTo",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "Over the field while an answer is written."
     },
     {
       "name": "ConversationWords newMessages",
       "kind": "(count: number) => string",
+      "isRequired": false,
       "notes": "On the line where the new ones start."
     },
     {
       "name": "ConversationWords newestSays",
       "kind": "(name: string, text: string) => string",
-      "notes": "On the button that goes down. Default Noa: See you there."
+      "isRequired": false,
+      "defaultValue": "Noa: See you there",
+      "notes": "On the button that goes down."
     },
     {
       "name": "ConversationWords typing",
       "kind": "(names: readonly string[]) => string",
+      "isRequired": false,
       "notes": "Under the name while someone writes."
     },
     {
       "name": "ConversationWords emptyTitle",
       "kind": "(name: string) => string",
-      "notes": "Before the first message. Default Say hello to Noa."
+      "isRequired": false,
+      "defaultValue": "Say hello to Noa",
+      "notes": "Before the first message."
     }
   ],
   "words": {
-    "back": "The spoken name of the arrow. Default Back.",
-    "call": "The spoken name of the phone. Default Call.",
-    "videoCall": "The spoken name of the camera. Default Video call.",
-    "message": "In the empty field. Default Message.",
-    "send": "The spoken name of the arrow up. Default Send.",
-    "attach": "The spoken name of the plus. Default Attach a file.",
-    "removeFile": "The spoken name of the cross on a file. Default Remove.",
-    "you": "Your own name over a quote. Default You.",
-    "answer": "Under a pressed message. Default Answer.",
-    "answerToSelf": "Over the field when you answer your own message.",
-    "stopAnswer": "The spoken name of the cross beside the answer.",
-    "copy": "Under a pressed message. Default Copy.",
-    "goToAnswered": "What a screen reader says about a quote.",
-    "sending": "Default Sending.",
-    "sent": "Default Sent.",
-    "read": "Default Read.",
-    "notSent": "Default Not sent.",
-    "resend": "Default Try again.",
-    "toNewest": "The spoken name of the arrow down.",
-    "earlier": "Over the oldest message. Default Earlier messages.",
-    "offline": "Over the field without a connection.",
-    "loadingMessages": "What a screen reader says while it loads.",
-    "emptyLine": "Under Say hello.",
-    "failedTitle": "Default This conversation didn't load.",
-    "failedLine": "Says that nothing is lost.",
-    "tryAgain": "Default Try again.",
-    "stillFailed": "When trying again failed. Default Still not working."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "call": {
+      "defaultValue": "Call",
+      "notes": "The spoken name of the phone."
+    },
+    "videoCall": {
+      "defaultValue": "Video call",
+      "notes": "The spoken name of the camera."
+    },
+    "message": {
+      "defaultValue": "Message",
+      "notes": "In the empty field."
+    },
+    "send": {
+      "defaultValue": "Send",
+      "notes": "The spoken name of the arrow up."
+    },
+    "attach": {
+      "defaultValue": "Attach a file",
+      "notes": "The spoken name of the plus."
+    },
+    "removeFile": {
+      "defaultValue": "Remove",
+      "notes": "The spoken name of the cross on a file."
+    },
+    "you": {
+      "defaultValue": "You",
+      "notes": "Your own name over a quote."
+    },
+    "answer": {
+      "defaultValue": "Answer",
+      "notes": "Under a pressed message."
+    },
+    "answerToSelf": {
+      "notes": "Over the field when you answer your own message."
+    },
+    "stopAnswer": {
+      "notes": "The spoken name of the cross beside the answer."
+    },
+    "copy": {
+      "defaultValue": "Copy",
+      "notes": "Under a pressed message."
+    },
+    "goToAnswered": {
+      "notes": "What a screen reader says about a quote."
+    },
+    "sending": {
+      "defaultValue": "Sending",
+      "notes": ""
+    },
+    "sent": {
+      "defaultValue": "Sent",
+      "notes": ""
+    },
+    "read": {
+      "defaultValue": "Read",
+      "notes": ""
+    },
+    "notSent": {
+      "defaultValue": "Not sent",
+      "notes": ""
+    },
+    "resend": {
+      "defaultValue": "Try again",
+      "notes": ""
+    },
+    "toNewest": {
+      "notes": "The spoken name of the arrow down."
+    },
+    "earlier": {
+      "defaultValue": "Earlier messages",
+      "notes": "Over the oldest message."
+    },
+    "earlierFailed": {
+      "defaultValue": "Earlier messages didn't load",
+      "notes": "When the older messages didn't come."
+    },
+    "offline": {
+      "notes": "Over the field without a connection."
+    },
+    "loadingMessages": {
+      "notes": "What a screen reader says while it loads."
+    },
+    "emptyLine": {
+      "notes": "Under Say hello."
+    },
+    "failedTitle": {
+      "defaultValue": "This conversation didn't load",
+      "notes": ""
+    },
+    "failedLine": {
+      "notes": "Says that nothing is lost."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    },
+    "stillFailed": {
+      "defaultValue": "Still not working",
+      "notes": "When trying again failed."
+    }
   },
   "person": "Noa Levi",
   "firstName": "Noa",

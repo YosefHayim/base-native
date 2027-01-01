@@ -34,32 +34,49 @@
     {
       "name": "message",
       "kind": "string",
+      "isRequired": true,
       "notes": "The notice the bar shows."
     },
     {
       "name": "variant",
       "kind": "default | info | success | warning | destructive",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
+    },
+    {
+      "name": "icon",
+      "kind": "IconName | null",
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "Stands before the message."
     },
     {
       "name": "closeLabel",
       "kind": "string | null",
-      "notes": "Default null. When set, a close button hides the bar."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "When set, a close button hides the bar."
     },
     {
       "name": "onClose",
       "kind": "(() => void) | null",
-      "notes": "Default null. Called after the bar hides."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "Called after the bar hides."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

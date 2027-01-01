@@ -62,32 +62,40 @@
     {
       "name": "details",
       "kind": "Detail[]",
-      "notes": "The rows. Each has a label and a value, where null shows the word notSet. copyable makes a press copy the value, copyValue is copied in its place, and content is drawn in its place. Every label is there once. Required."
+      "isRequired": true,
+      "notes": "The rows. Each has a label and a value, where null shows the word notSet. copyable makes a press copy the value, copyValue is copied in its place, and content is drawn in its place. Every label is there once."
     },
     {
       "name": "columns",
       "kind": "auto | one",
-      "notes": "Default auto. Two columns as soon as each has 260 pixels."
+      "isRequired": false,
+      "defaultValue": "auto",
+      "notes": "Two columns as soon as each has 260 pixels."
     },
     {
       "name": "words",
       "kind": "Partial<DetailListWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: notSet, copy and copied. The others stay English."
     },
     {
       "name": "onCopy",
       "kind": "(text: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Copies on iPhone and Android, for example with expo-clipboard. The web copies by itself."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

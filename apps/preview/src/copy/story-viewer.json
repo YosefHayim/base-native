@@ -106,91 +106,111 @@
     {
       "name": "stories",
       "kind": "Story[]",
-      "notes": "Each has an id, a name and its slides, and may have an avatar, a person, which is how their drawn face looks, as in Avatar, and a note such as the time. A slide has an id, a label that says what is on it, and content (any element) or source (a picture). It may have a caption and seconds, usually 5. Give every slide its own id across all stories. Required."
+      "isRequired": true,
+      "notes": "Each has an id, a name and its slides, and may have an avatar, a person, which is how their drawn face looks, as in Avatar, and a note such as the time. A slide has an id, a label that says what is on it, and content (any element) or source (a picture). It may have a caption and seconds, usually 5. Give every slide its own id across all stories."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The id of the story that shows, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "The story it starts with, when the viewer decides. The first one without it."
     },
     {
       "name": "onValueChange",
       "kind": "(storyId: string) => void",
+      "isRequired": false,
       "notes": "Runs when another person's story shows."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the viewer shows, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it shows at the start, when the viewer decides. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(nextOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with false on close, on a swipe down and after the last slide."
     },
     {
       "name": "seen",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "Ids of the slides already seen. A story opens at its first new slide."
     },
     {
       "name": "onSeen",
       "kind": "(slideId: string, storyId: string) => void",
+      "isRequired": false,
       "notes": "Runs once for each slide that shows, each time the viewer opens."
     },
     {
       "name": "stage",
       "kind": "screen | frame",
-      "notes": "Over the whole screen, or inside your page. In a frame a swipe down scrolls the page. Default screen."
+      "isRequired": false,
+      "defaultValue": "screen",
+      "notes": "Over the whole screen, or inside your page. In a frame a swipe down scrolls the page."
     },
     {
       "name": "words",
       "kind": "Partial<StoryViewerLabels>",
+      "isRequired": false,
       "notes": "Replace only the words you want: close, pause, play, previousSlide, nextSlide and slidePlace. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. On a phone with a notch, give paddingTop here."
     },
     {
       "name": "StoryRings stories",
       "kind": "Story[]",
-      "notes": "The same stories. Required."
+      "isRequired": true,
+      "notes": "The same stories."
     },
     {
       "name": "StoryRings seen",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "Ids of the slides already seen. Their part of the ring becomes a thin line."
     },
     {
       "name": "StoryRings onPress",
       "kind": "(storyId: string) => void",
-      "notes": "Runs with the id of the pressed story. Required."
+      "isRequired": true,
+      "notes": "Runs with the id of the pressed story."
     },
     {
       "name": "StoryRings size",
       "kind": "sm | md | lg",
-      "notes": "Rings of 56, 72 or 88. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "Rings of 56, 72 or 88."
     },
     {
       "name": "StoryRings words",
       "kind": "Partial<StoryViewerLabels>",
+      "isRequired": false,
       "notes": "Replace only the words you want: newStory and seenStory. The others stay English."
     },
     {
       "name": "StoryRings style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the row."
     }
   ]

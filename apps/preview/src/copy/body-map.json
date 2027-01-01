@@ -49,66 +49,83 @@
     {
       "name": "value",
       "kind": "BodyMapValue",
+      "isRequired": false,
       "notes": "The level of each marked area by its id, such as { 'right-knee': 3 }, when your app holds it. Left and right are the person's own."
     },
     {
       "name": "defaultValue",
       "kind": "BodyMapValue",
+      "isRequired": false,
       "notes": "What is marked at the start, when the control holds it. Nothing by default."
     },
     {
       "name": "onValueChange",
       "kind": "(value: BodyMapValue) => void",
+      "isRequired": false,
       "notes": "Runs after each press with all marked areas. A cleared area is left out."
     },
     {
       "name": "levels",
       "kind": "1 | 2 | 3",
-      "notes": "How many presses go from light to strong. The next one clears. Default 3."
+      "isRequired": false,
+      "defaultValue": "3",
+      "notes": "How many presses go from light to strong. The next one clears."
     },
     {
       "name": "side",
       "kind": "front | back",
+      "isRequired": false,
       "notes": "Which side shows, when your app decides."
     },
     {
       "name": "defaultSide",
       "kind": "front | back",
-      "notes": "Which side shows at the start. Default front."
+      "isRequired": false,
+      "defaultValue": "front",
+      "notes": "Which side shows at the start."
     },
     {
       "name": "onSideChange",
       "kind": "(side: BodySide) => void",
+      "isRequired": false,
       "notes": "Runs when the turn button is pressed."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "The figure is 320, 440 or 580 high. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The figure is 320, 440 or 580 high."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows the marks without letting anyone change them. The body can still be turned."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says for the whole map. Default Body map."
+      "isRequired": false,
+      "defaultValue": "Body map",
+      "notes": "What a screen reader says for the whole map."
     },
     {
       "name": "words",
       "kind": "Partial<BodyMapWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: areaName, showBack, showFront, leftLetter and rightLetter. The others stay English."
     },
     {
       "name": "levelLabels",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The spoken words for the levels, beginning with none. Default Not marked, Light, Medium, Strong."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

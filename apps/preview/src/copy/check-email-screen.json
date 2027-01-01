@@ -32,83 +32,125 @@
     {
       "name": "email",
       "kind": "string",
-      "notes": "Where the link was sent. Required."
+      "isRequired": true,
+      "notes": "Where the link was sent."
     },
     {
       "name": "onResend",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Sends a new link. Return nothing when it is on its way, or { message }. Required."
+      "isRequired": true,
+      "notes": "Sends a new link. Return nothing when it is on its way, or { message }."
     },
     {
       "name": "mail",
       "kind": "{ sender: string; subject: string }",
+      "isRequired": false,
       "notes": "How your email looks in the inbox, so people find it at once."
     },
     {
       "name": "onOpenMail",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the main button. Open the mail app here: message:// on iPhone."
     },
     {
       "name": "resendSeconds",
       "kind": "number",
-      "notes": "Default 30. How long to wait before a new link can be sent."
+      "isRequired": false,
+      "defaultValue": "30",
+      "notes": "How long to wait before a new link can be sent."
     },
     {
       "name": "onChangeEmail",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the way to use another email."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Writes the time the way people do there, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "words",
       "kind": "Partial<CheckEmailWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title, such as your logo."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "CheckEmailWords line",
       "kind": "(email: string) => string",
+      "isRequired": false,
       "notes": "Says where the link was sent and what to do with it."
     },
     {
       "name": "CheckEmailWords sendAgainIn",
       "kind": "(timeLeft: string) => string",
+      "isRequired": false,
       "notes": "Gets the time that is left, such as 0:24."
     }
   ],
   "words": {
-    "title": "Default Check your email.",
-    "lookFor": "Stands over the email. Default Look for this one.",
-    "openMail": "The main button. Default Open my email.",
-    "useNewer": "Stands under an email that was sent before the last one. Default Use the newer one.",
-    "sendAgain": "Default Send it again.",
-    "sentAgain": "Default A new link is on its way.",
-    "otherEmail": "Default Use another email.",
-    "failed": "When onResend throws. Default That didn’t go through. Check your connection and try again.",
-    "back": "The spoken name of the back button. Default Back."
+    "title": {
+      "defaultValue": "Check your email",
+      "notes": ""
+    },
+    "lookFor": {
+      "defaultValue": "Look for this one",
+      "notes": "Stands over the email."
+    },
+    "openMail": {
+      "defaultValue": "Open my email",
+      "notes": "The main button."
+    },
+    "useNewer": {
+      "defaultValue": "Use the newer one",
+      "notes": "Stands under an email that was sent before the last one."
+    },
+    "sendAgain": {
+      "defaultValue": "Send it again",
+      "notes": ""
+    },
+    "sentAgain": {
+      "defaultValue": "A new link is on its way",
+      "notes": ""
+    },
+    "otherEmail": {
+      "defaultValue": "Use another email",
+      "notes": ""
+    },
+    "failed": {
+      "defaultValue": "That didn’t go through. Check your connection and try again",
+      "notes": "When onResend throws."
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    }
   }
 }

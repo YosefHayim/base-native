@@ -92,51 +92,61 @@
     {
       "name": "value",
       "kind": "Date | null",
+      "isRequired": false,
       "notes": "The chosen day, when the app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "Date | null",
+      "isRequired": false,
       "notes": "The day chosen at first. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(day: Date) => void",
+      "isRequired": false,
       "notes": "Told when another day is chosen."
     },
     {
       "name": "marks",
       "kind": "{ date: Date; count: number }[]",
+      "isRequired": false,
       "notes": "Dots under days, three at most. None by default."
     },
     {
       "name": "words",
       "kind": "Partial<WeekStripWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: marked, previousWeek, nextWeek and today. The others stay English."
     },
     {
       "name": "minDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The first day that can be chosen. No limit by default."
     },
     {
       "name": "maxDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The last day that can be chosen. No limit by default."
     },
     {
       "name": "weekStartsOn",
       "kind": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+      "isRequired": false,
       "notes": "First day of the week, 0 is Sunday. By default the one the app names, or else Monday."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Language of the day and month names. The app's language by default, or else the device's."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

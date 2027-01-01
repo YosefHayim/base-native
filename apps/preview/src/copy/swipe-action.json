@@ -27,56 +27,71 @@
     {
       "name": "title",
       "kind": "string",
+      "isRequired": false,
       "notes": "Bold first line of the row."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "Smaller second line of the row."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your own row, with a picture, a price or a badge, in place of title and description. Put no buttons inside it."
     },
     {
       "name": "leadingButtons",
       "kind": "readonly SwipeButton[]",
-      "notes": "Menus revealed when the line slides right. A press on the line opens them too, after the trailing ones. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "Menus revealed when the line slides right. A press on the line opens them too, after the trailing ones."
     },
     {
       "name": "trailingButtons",
       "kind": "readonly SwipeButton[]",
-      "notes": "Menus revealed when the line slides left, or with a press on it. The next press closes them. A button with runsOnFullPull is also pressed by pulling the line most of the way across. Offer an Undo if it removes something. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "Menus revealed when the line slides left, or with a press on it. The next press closes them. A button with runsOnFullPull is also pressed by pulling the line most of the way across. Offer an Undo if it removes something."
     },
     {
       "name": "rest",
       "kind": "shut | leading | trailing",
+      "isRequired": false,
       "notes": "Optional. The parent owns the resting side."
     },
     {
       "name": "defaultRest",
       "kind": "shut | leading | trailing",
-      "notes": "Default shut."
+      "isRequired": false,
+      "defaultValue": "shut",
+      "notes": ""
     },
     {
       "name": "onRestChange",
       "kind": "(nextRest: SwipeRest) => void",
+      "isRequired": false,
       "notes": "Called when the resting side changes."
     },
     {
       "name": "onButtonPress",
       "kind": "(buttonName: string) => void",
+      "isRequired": false,
       "notes": "Called when a menu is pressed. The line then closes, unless rest is set."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ],

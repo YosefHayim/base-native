@@ -57,56 +57,72 @@
     {
       "name": "sentence",
       "kind": "string",
-      "notes": "The sentence, with {word} where the words change. A translation can put it anywhere. Required."
+      "isRequired": true,
+      "notes": "The sentence, with {word} where the words change. A translation can put it anywhere."
     },
     {
       "name": "words",
       "kind": "readonly string[]",
-      "notes": "The words that take turns, each one only once in the list. Required."
+      "isRequired": true,
+      "notes": "The words that take turns, each one only once in the list."
     },
     {
       "name": "pause",
       "kind": "number",
-      "notes": "Default 2200. Milliseconds each word stays."
+      "isRequired": false,
+      "defaultValue": "2200",
+      "notes": "Milliseconds each word stays."
     },
     {
       "name": "loop",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Starts over after the last word. On by default. Turned off, the last word stays."
     },
     {
       "name": "paused",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps the word that is there now. Off by default."
     },
     {
       "name": "onWordChange",
       "kind": "(word: string) => void",
+      "isRequired": false,
       "notes": "Runs when the next word comes, for a picture that changes with it."
     },
     {
       "name": "effect",
       "kind": "rise | fade",
-      "notes": "Default rise. The new word comes from below."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "The new word comes from below."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
+      "isRequired": false,
+      "defaultValue": "lg",
       "notes": "Default lg, a headline."
     },
     {
       "name": "align",
       "kind": "start | center",
-      "notes": "Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": ""
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says instead of the sentence with all of its words."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

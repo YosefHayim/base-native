@@ -59,36 +59,46 @@
     {
       "name": "lines",
       "kind": "readonly string[]",
-      "notes": "The lines to type. A screen reader gets all of them at once. Other lines start again from the first letter. Required."
+      "isRequired": true,
+      "notes": "The lines to type. A screen reader gets all of them at once. Other lines start again from the first letter."
     },
     {
       "name": "loop",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "The lines share one place: each is typed, stays to be read, is erased, and the next one follows. Off by default."
     },
     {
       "name": "lettersPerSecond",
       "kind": "number",
-      "notes": "How fast it types. Default 28. Erasing is twice as fast."
+      "isRequired": false,
+      "defaultValue": "28",
+      "notes": "How fast it types. Erasing is twice as fast."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once, when the last letter is there. Never with loop."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md. lg is a headline."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "lg is a headline."
     },
     {
       "name": "variant",
       "kind": "default | muted",
-      "notes": "The colour of the letters. muted is the grey of a placeholder. Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": "The colour of the letters. muted is the grey of a placeholder."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

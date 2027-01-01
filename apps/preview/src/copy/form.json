@@ -29,86 +29,104 @@
     {
       "name": "Form children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Form style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Form entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "FormField name",
       "kind": "string",
-      "notes": "Name of this field, shared with the parts inside it. Required."
+      "isRequired": true,
+      "notes": "Name of this field, shared with the parts inside it."
     },
     {
       "name": "FormField error",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "Empty when left out."
     },
     {
       "name": "FormField children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "FormField style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the field."
     },
     {
       "name": "FormItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "FormItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "FormLabel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "FormLabel style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "FormControl children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "FormControl style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "FormDescription children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "FormDescription style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "FormMessage children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "FormMessage style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

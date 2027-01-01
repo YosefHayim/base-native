@@ -30,173 +30,321 @@
     {
       "name": "orderId",
       "kind": "string",
-      "notes": "The same for every try to pay this order. Required."
+      "isRequired": true,
+      "notes": "The same for every try to pay this order."
     },
     {
       "name": "orderNumber",
       "kind": "string",
+      "isRequired": false,
       "notes": "What people see after paying. The orderId by default."
     },
     {
       "name": "amounts",
       "kind": "OrderAmounts",
-      "notes": "{ lines, discounts?, delivery?, tax?, taxIsIncluded? } in cents. The total is always their sum. Required."
+      "isRequired": true,
+      "notes": "{ lines, discounts?, delivery?, tax?, taxIsIncluded? } in cents. The total is always their sum."
     },
     {
       "name": "currency",
       "kind": "string",
-      "notes": "Such as EUR. Required."
+      "isRequired": true,
+      "notes": "Such as EUR."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "How amounts are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "status",
       "kind": "'ready' | 'loading' | 'offline' | 'failed'",
-      "notes": "Default 'ready'. Going from 'offline' to 'ready' asks about an open payment again."
+      "isRequired": false,
+      "defaultValue": "'ready'",
+      "notes": "Going from 'offline' to 'ready' asks about an open payment again."
     },
     {
       "name": "address",
       "kind": "CheckoutChoice | null",
-      "notes": "{ title, line?, sign? }. Null when there is none yet. Required."
+      "isRequired": true,
+      "notes": "{ title, line?, sign? }. Null when there is none yet."
     },
     {
       "name": "delivery",
       "kind": "CheckoutChoice | null",
-      "notes": "Its title is also shown after paying, as the day it arrives. Required."
+      "isRequired": true,
+      "notes": "Its title is also shown after paying, as the day it arrives."
     },
     {
       "name": "payment",
       "kind": "CheckoutChoice | null",
-      "notes": "Such as a card, with its logo as the sign. Required."
+      "isRequired": true,
+      "notes": "Such as a card, with its logo as the sign."
     },
     {
       "name": "onAddress",
       "kind": "() => void",
-      "notes": "Opens your own screen. Required."
+      "isRequired": true,
+      "notes": "Opens your own screen."
     },
     {
       "name": "onDelivery",
       "kind": "() => void",
-      "notes": "Opens your own screen. Required."
+      "isRequired": true,
+      "notes": "Opens your own screen."
     },
     {
       "name": "onPayment",
       "kind": "() => void",
-      "notes": "Opens your own screen. Also the way out after a declined card. Required."
+      "isRequired": true,
+      "notes": "Opens your own screen. Also the way out after a declined card."
     },
     {
       "name": "onPay",
       "kind": "(request: PaymentRequest) => Promise<PaymentAnswer>",
-      "notes": "Gets { paymentId, total }. Your server must charge every paymentId only once, otherwise somebody can be charged twice. The same order and amount keep their id. After a decline, or another amount, there is a new one, but only once it's certain that the last one wasn't charged. Answer { status: 'paid' } or { status: 'declined', message }. When it throws or answers anything else, the screen asks onCheckPayment. Required."
+      "isRequired": true,
+      "notes": "Gets { paymentId, total }. Your server must charge every paymentId only once, otherwise somebody can be charged twice. The same order and amount keep their id. After a decline, or another amount, there is a new one, but only once it's certain that the last one wasn't charged. Answer { status: 'paid' } or { status: 'declined', message }. When it throws or answers anything else, the screen asks onCheckPayment."
     },
     {
       "name": "onCheckPayment",
       "kind": "(paymentId: string) => Promise<PaymentAnswer>",
-      "notes": "What happened to that payment: 'paid', 'declined', 'not-charged' or 'unsure'. Only answer 'not-charged' when it can't arrive any more. Everything else counts as 'unsure'. Required."
+      "isRequired": true,
+      "notes": "What happened to that payment: 'paid', 'declined', 'not-charged' or 'unsure'. Only answer 'not-charged' when it can't arrive any more. Everything else counts as 'unsure'."
     },
     {
       "name": "onPaymentChange",
       "kind": "(state: CheckoutPayment) => void",
+      "isRequired": false,
       "notes": "{ status, orderId, attempt, total, message? }. Keep it on the phone until the order is done, so a closed app knows that it was paying, and how much."
     },
     {
       "name": "defaultPaymentState",
       "kind": "CheckoutPayment",
+      "isRequired": false,
       "notes": "What you kept. A payment that was still open is asked about first. One of another order is left alone."
     },
     {
       "name": "onDone",
       "kind": "() => void",
-      "notes": "Leaves the screen after paying. Required."
+      "isRequired": true,
+      "notes": "Leaves the screen after paying."
     },
     {
       "name": "onTrack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Makes Follow your order the main button after paying."
     },
     {
       "name": "onCopy",
       "kind": "(orderNumber: string) => void",
+      "isRequired": false,
       "notes": "Copies the order number on a phone, with expo-clipboard for example."
     },
     {
       "name": "onRetry",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Try again when status is 'failed'."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button. It is gone while paying."
     },
     {
       "name": "note",
       "kind": "string",
+      "isRequired": false,
       "notes": "Under the button, such as how to send things back."
     },
     {
       "name": "words",
       "kind": "Partial<CheckoutWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "title": "Default Checkout.",
-    "back": "The spoken name of the back button. Default Back.",
-    "loading": "Spoken while status is 'loading'.",
-    "addAddress": "Default Add an address.",
-    "addDelivery": "Default Choose a delivery.",
-    "addPayment": "Default Choose how to pay.",
-    "addressMissing": "Default Say where it goes.",
-    "deliveryMissing": "Default Say how it gets there.",
-    "paymentMissing": "Default Say how you pay.",
-    "order": "Above the things. Default Your order.",
-    "subtotal": "Default Subtotal.",
-    "delivery": "Default Delivery.",
-    "tax": "Default Tax.",
-    "taxIncluded": "Default Includes tax of.",
-    "total": "Default Total.",
-    "free": "Default Free.",
-    "deliveryUnknown": "Default Not known yet.",
-    "onePiece": "Default 1 thing.",
-    "pieces": "With {count}. Default {count} things.",
-    "pay": "The main button, with {amount}. Default Pay {amount}.",
-    "totalBefore": "With {amount}, after the total changed. Default The total was {amount} before.",
-    "paying": "With {amount}. Default Paying {amount}.",
-    "payingLine": "Default This takes a few seconds.",
-    "unsure": "Default We lost the connection while you paid.",
-    "unsureLine": "Says that nobody pays twice.",
-    "checkAgain": "Default Ask again.",
-    "notCharged": "When the payment never arrived.",
-    "declined": "When the bank said no without a message.",
-    "otherPayment": "After a declined card. Default Pay another way.",
-    "offline": "Under the title when status is 'offline'.",
-    "offlinePay": "After pressing Pay without a connection.",
-    "paid": "Default Paid. Thank you!",
-    "paidLine": "Under paid.",
-    "orderNumber": "Default Order.",
-    "arrives": "Default Arrives.",
-    "copyOrderNumber": "Spoken. Default Copy the order number.",
-    "copied": "Default Copied.",
-    "track": "Default Follow your order.",
-    "done": "Default Done.",
-    "failedTitle": "Default Your order didn't load.",
-    "failedLine": "Default Check your connection and try again.",
-    "failed": "When your app throws.",
-    "tryAgain": "Default Try again."
+    "title": {
+      "defaultValue": "Checkout",
+      "notes": ""
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    },
+    "orderLoading": {
+      "defaultValue": "Your order is loading",
+      "notes": "Spoken while status is 'loading'."
+    },
+    "addAddress": {
+      "defaultValue": "Add an address",
+      "notes": ""
+    },
+    "addDelivery": {
+      "defaultValue": "Choose a delivery",
+      "notes": ""
+    },
+    "addPayment": {
+      "defaultValue": "Choose how to pay",
+      "notes": ""
+    },
+    "addressMissing": {
+      "defaultValue": "Say where it goes",
+      "notes": ""
+    },
+    "deliveryMissing": {
+      "defaultValue": "Say how it gets there",
+      "notes": ""
+    },
+    "paymentMissing": {
+      "defaultValue": "Say how you pay",
+      "notes": ""
+    },
+    "order": {
+      "defaultValue": "Your order",
+      "notes": "Above the things."
+    },
+    "subtotal": {
+      "defaultValue": "Subtotal",
+      "notes": ""
+    },
+    "delivery": {
+      "defaultValue": "Delivery",
+      "notes": ""
+    },
+    "tax": {
+      "defaultValue": "Tax",
+      "notes": ""
+    },
+    "taxIncluded": {
+      "defaultValue": "Includes tax of",
+      "notes": ""
+    },
+    "total": {
+      "defaultValue": "Total",
+      "notes": ""
+    },
+    "free": {
+      "defaultValue": "Free",
+      "notes": ""
+    },
+    "deliveryUnknown": {
+      "defaultValue": "Not known yet",
+      "notes": ""
+    },
+    "onePiece": {
+      "defaultValue": "1 thing",
+      "notes": ""
+    },
+    "pieces": {
+      "defaultValue": "{count} things",
+      "notes": "With {count}."
+    },
+    "pay": {
+      "defaultValue": "Pay {amount}",
+      "notes": "The main button, with {amount}."
+    },
+    "totalBefore": {
+      "defaultValue": "The total was {amount} before",
+      "notes": "With {amount}, after the total changed."
+    },
+    "paying": {
+      "defaultValue": "Paying {amount}",
+      "notes": "With {amount}."
+    },
+    "payingLine": {
+      "defaultValue": "This takes a few seconds",
+      "notes": ""
+    },
+    "unsure": {
+      "defaultValue": "We lost the connection while you paid",
+      "notes": ""
+    },
+    "unsureLine": {
+      "notes": "Says that nobody pays twice."
+    },
+    "checkAgain": {
+      "defaultValue": "Ask again",
+      "notes": ""
+    },
+    "notCharged": {
+      "notes": "When the payment never arrived."
+    },
+    "declined": {
+      "notes": "When the bank said no without a message."
+    },
+    "otherPayment": {
+      "defaultValue": "Pay another way",
+      "notes": "After a declined card."
+    },
+    "offline": {
+      "notes": "Under the title when status is 'offline'."
+    },
+    "offlinePay": {
+      "notes": "After pressing Pay without a connection."
+    },
+    "paid": {
+      "defaultValue": "Paid. Thank you!",
+      "notes": ""
+    },
+    "paidLine": {
+      "notes": "Under paid."
+    },
+    "orderNumber": {
+      "defaultValue": "Order",
+      "notes": ""
+    },
+    "arrives": {
+      "defaultValue": "Arrives",
+      "notes": ""
+    },
+    "copyOrderNumber": {
+      "defaultValue": "Copy the order number",
+      "notes": "Spoken."
+    },
+    "copied": {
+      "defaultValue": "Copied",
+      "notes": ""
+    },
+    "track": {
+      "defaultValue": "Follow your order",
+      "notes": ""
+    },
+    "done": {
+      "defaultValue": "Done",
+      "notes": ""
+    },
+    "failedTitle": {
+      "defaultValue": "Your order didn't load",
+      "notes": ""
+    },
+    "failedLine": {
+      "defaultValue": "Check your connection and try again",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When your app throws."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    }
   },
   "paymentTable": {
     "title": "Every payment state",

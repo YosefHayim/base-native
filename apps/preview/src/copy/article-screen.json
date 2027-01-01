@@ -19,99 +19,130 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "The name of the article. Required."
+      "isRequired": true,
+      "notes": "The name of the article."
     },
     {
       "name": "parts",
       "kind": "readonly ArticlePart[]",
-      "notes": "The text in order: { kind: 'paragraph' | 'heading' | 'quote', text } or { kind: 'picture', picture, line? }. Required."
+      "isRequired": true,
+      "notes": "The text in order: { kind: 'paragraph' | 'heading' | 'quote', text } or { kind: 'picture', picture, line? }."
     },
     {
       "name": "line",
       "kind": "string",
+      "isRequired": false,
       "notes": "One or two sentences under the title."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the text, as wide as the text."
     },
     {
       "name": "author",
       "kind": "ArticleAuthor",
+      "isRequired": false,
       "notes": "{ name, picture? }."
     },
     {
       "name": "publishedOn",
       "kind": "string",
+      "isRequired": false,
       "notes": "The date, written the way people read it."
     },
     {
       "name": "next",
       "kind": "NextArticle",
+      "isRequired": false,
       "notes": "{ title, line?, picture?, onOpen }. Stands under the text."
     },
     {
       "name": "defaultLetterSize",
       "kind": "small | normal | large | huge",
-      "notes": "Default normal. The size someone chose last time."
+      "isRequired": false,
+      "defaultValue": "normal",
+      "notes": "The size someone chose last time."
     },
     {
       "name": "onLetterSizeChange",
       "kind": "(letterSize: ArticleLetterSize) => void",
+      "isRequired": false,
       "notes": "Keep it, and give it back as defaultLetterSize."
     },
     {
       "name": "firstPart",
       "kind": "number",
+      "isRequired": false,
       "notes": "Opens at this part of parts, the first one is 0."
     },
     {
       "name": "onPartChange",
       "kind": "(partNumber: number) => void",
+      "isRequired": false,
       "notes": "Says which part is on the screen. Keep it, and give it back as firstPart."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once, when the last line was on the screen."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<ArticleWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "ArticleWords minutesLeft",
       "kind": "(minutes: number) => string",
+      "isRequired": false,
       "notes": "Stands in the bar, such as 3 min left."
     },
     {
       "name": "ArticleWords letterSizes",
       "kind": "Record<ArticleLetterSize, string>",
+      "isRequired": false,
       "notes": "The spoken name of each size, such as Huge letters."
     }
   ],
   "words": {
-    "back": "The spoken name of the arrow. Default Back.",
-    "finished": "Takes the place of the minutes at the end. Default Finished.",
-    "letterSize": "The spoken name of the button with two letters. Default Letter size.",
-    "next": "Stands over the next article. Default Read next."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "finished": {
+      "defaultValue": "Finished",
+      "notes": "Takes the place of the minutes at the end."
+    },
+    "letterSize": {
+      "defaultValue": "Letter size",
+      "notes": "The spoken name of the button with two letters."
+    },
+    "next": {
+      "defaultValue": "Read next",
+      "notes": "Stands over the next article."
+    }
   },
   "article": {
     "title": "A glaze made from the beach",

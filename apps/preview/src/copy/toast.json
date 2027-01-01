@@ -114,236 +114,295 @@
     {
       "name": "Toaster position",
       "kind": "ToastPosition",
-      "notes": "Default bottom-center. Also top-left, top-center, top-right, bottom-left and bottom-right. Left and right change places in a right-to-left app. A swipe sideways, or toward this edge, dismisses a toast."
+      "isRequired": false,
+      "defaultValue": "bottom-center",
+      "notes": "Also top-left, top-center, top-right, bottom-left and bottom-right. Left and right change places in a right-to-left app. A swipe sideways, or toward this edge, dismisses a toast."
     },
     {
       "name": "Toaster duration",
       "kind": "number",
-      "notes": "Default 4000. Milliseconds a toast stays, not counting the time it is touched or hovered."
+      "isRequired": false,
+      "defaultValue": "4000",
+      "notes": "Milliseconds a toast stays, not counting the time it is touched or hovered."
     },
     {
       "name": "Toaster showCloseButton",
       "kind": "boolean",
-      "notes": "Default true. Without the cross a press on the words dismisses the toast."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Without the cross a press on the words dismisses the toast."
     },
     {
       "name": "Toaster words",
       "kind": "Partial<SharedWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: close. The others stay English."
     },
     {
       "name": "Toaster topInset",
       "kind": "number",
-      "notes": "Default 0. Room for the status bar when it is at the top, such as insets.top from your safe-area library."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Room for the status bar when it is at the top, such as insets.top from your safe-area library."
     },
     {
       "name": "Toaster bottomInset",
       "kind": "number",
-      "notes": "Default 0. Room for the home indicator or a tab bar when it is at the bottom."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Room for the home indicator or a tab bar when it is at the bottom."
     },
     {
       "name": "Toaster toasterId",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shows only toasts called with the same toasterId. Of several without one, the newest shows them. While a dialog, an alert dialog, a command dialog or a sheet is open, the Toaster of the app shows its toasts there, unless that has a Toaster of its own. It never covers the buttons at the bottom of that dialog or sheet: where its own edge is full it takes the other one, so give it both insets."
     },
     {
       "name": "Toaster style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style around the toasts."
     },
     {
       "name": "Toaster entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when the Toaster itself mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when the Toaster itself mounts. Your design can set another one."
     },
     {
       "name": "toast title",
       "kind": "string",
+      "isRequired": false,
       "notes": "toast('Saved') shows it and returns its id. toast.success, toast.info, toast.warning, toast.error, toast.destructive and toast.loading choose the look. A loading toast stays until it is changed or dismissed."
     },
     {
       "name": "toast id",
       "kind": "string",
+      "isRequired": false,
       "notes": "A call with the id of a toast that is on the screen changes that toast and gives it its whole time again."
     },
     {
       "name": "toast description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A quieter line under the title."
     },
     {
       "name": "toast variant",
       "kind": "default | quiet | accent | info | success | warning | error | destructive | loading",
-      "notes": "Default default. The look, for when the call itself doesn't choose it."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": "The look, for when the call itself doesn't choose it."
     },
     {
       "name": "toast picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Shown in place of the icon, such as a photo or an Avatar."
     },
     {
       "name": "toast actionLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shows a button, such as Undo. A press also dismisses the toast, which runs back into the button it came out of."
     },
     {
       "name": "toast onActionPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses that button."
     },
     {
       "name": "toast progressPortion",
       "kind": "number",
+      "isRequired": false,
       "notes": "A bar from 0 to 1."
     },
     {
       "name": "toast progressLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "A line under the bar."
     },
     {
       "name": "toast duration",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "Its own time instead of the one of the Toaster. Null keeps it until it is dismissed."
     },
     {
       "name": "toast toasterId",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shows it only in the Toaster with this toasterId."
     },
     {
       "name": "toast from",
       "kind": "ref | PressedButton | null",
+      "isRequired": false,
       "notes": "What the toast comes out of. Left out, it is the Button that was pressed within the last second. Give it a ref for a control of your own. With null, or when the button is gone, off the screen or in another window, the toast moves in at its place. So it does with motion.selection 'classic' in the design, and with less motion."
     },
     {
       "name": "toast.button",
       "kind": "() => PressedButton | null",
+      "isRequired": false,
       "notes": "The Button that is pressed right now, for a toast that comes after a longer wait. Keep it before the wait: const button = toast.button(). Then await your request and call toast.success('Saved', { from: button })."
     },
     {
       "name": "toast.promise task",
       "kind": "() => Promise",
+      "isRequired": false,
       "notes": "Something that takes a while. The toast waits, then says that it is done or failed."
     },
     {
       "name": "toast.promise words",
       "kind": "{ loading, success, error, retryLabel? }",
+      "isRequired": false,
       "notes": "What it says. success and error can be functions of the answer or the problem. With retryLabel a failed toast gets a button that starts the task again."
     },
     {
       "name": "toast.dismiss id",
       "kind": "string",
+      "isRequired": false,
       "notes": "Takes back that toast, or all of them without an id."
     },
     {
       "name": "useToast toasts",
       "kind": "readonly ShownToast[]",
+      "isRequired": false,
       "notes": "What is shown now, for an app that draws its toasts itself. The hook also returns toast and dismiss."
     },
     {
       "name": "ToastViewport children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "Toasts that an app draws itself."
     },
     {
       "name": "ToastViewport position",
       "kind": "ToastPosition",
-      "notes": "Default bottom-center. The same places as the Toaster, also with topInset and bottomInset."
+      "isRequired": false,
+      "defaultValue": "bottom-center",
+      "notes": "The same places as the Toaster, also with topInset and bottomInset."
     },
     {
       "name": "ToastViewport topInset",
       "kind": "number",
-      "notes": "Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": ""
     },
     {
       "name": "ToastViewport bottomInset",
       "kind": "number",
-      "notes": "Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": ""
     },
     {
       "name": "ToastViewport style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style around the toasts."
     },
     {
       "name": "Toast children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The parts below, or anything else."
     },
     {
       "name": "Toast variant",
       "kind": "default | quiet | accent | info | success | warning | error | destructive | loading",
-      "notes": "Default default. The color of the title and the icon. Destructive fills the whole toast."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": "The color of the title and the icon. Destructive fills the whole toast."
     },
     {
       "name": "Toast onClose",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs after someone closed it or swiped it away, or when its time is over, so remove it here. Without it the toast stays."
     },
     {
       "name": "Toast duration",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "Milliseconds until it leaves on its own. Stays when left out."
     },
     {
       "name": "Toast progressPortion",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "A bar from 0 to 1. None when left out."
     },
     {
       "name": "Toast progressLabel",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "A line under the bar."
     },
     {
       "name": "Toast style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the toast."
     },
     {
       "name": "ToastTitle children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "The message."
     },
     {
       "name": "ToastTitle style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra style on the words."
     },
     {
       "name": "ToastDescription children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A quieter line under it."
     },
     {
       "name": "ToastDescription style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra style on the words."
     },
     {
       "name": "ToastClose label",
       "kind": "string",
-      "notes": "Default Close. Name read aloud by screen readers. The Toast around it needs onClose."
+      "isRequired": false,
+      "defaultValue": "Close",
+      "notes": "Name read aloud by screen readers. The Toast around it needs onClose."
     },
     {
       "name": "ToastClose style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the cross."
     },
     {
       "name": "ToastAction children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the button says."
     },
     {
       "name": "ToastAction onPress",
       "kind": "() => void",
-      "notes": "Required. Runs when someone presses the button."
+      "isRequired": true,
+      "notes": "Runs when someone presses the button."
     },
     {
       "name": "ToastAction style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the button."
     }
   ]

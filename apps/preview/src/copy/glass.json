@@ -55,26 +55,33 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What lies on the glass."
     },
     {
       "name": "blur",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your blur view for phones, filling the glass: BlurView from expo-blur or GlassView from expo-glass-effect. Without it the glass is nearly solid. The web blurs by itself."
     },
     {
       "name": "layout",
       "kind": "card | pill | top-bar | bottom-bar",
-      "notes": "Its shape and which edges catch the light. Default card."
+      "isRequired": false,
+      "defaultValue": "card",
+      "notes": "Its shape and which edges catch the light."
     },
     {
       "name": "variant",
       "kind": "regular | clear | solid",
+      "isRequired": false,
+      "defaultValue": "regular",
       "notes": "How much shines through. Default regular, where the main text color stays readable on any picture. Gray words need solid."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as padding or a width. In a rounded card, give a bar the card's corners here."
     }
   ]

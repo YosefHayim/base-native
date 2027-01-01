@@ -40,41 +40,52 @@
     {
       "name": "text",
       "kind": "string",
-      "notes": "Everything that has come in so far. Another text, as after a second try, starts from the first word. Required."
+      "isRequired": true,
+      "notes": "Everything that has come in so far. Another text, as after a second try, starts from the first word."
     },
     {
       "name": "status",
       "kind": "streaming | done | stopped",
-      "notes": "Whether more is coming, all of it is here, or the person stopped it. A stop keeps exactly the words on the screen. Default done."
+      "isRequired": false,
+      "defaultValue": "done",
+      "notes": "Whether more is coming, all of it is here, or the person stopped it. A stop keeps exactly the words on the screen."
     },
     {
       "name": "instant",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows everything that is here at once. A press on the text does the same. Off by default."
     },
     {
       "name": "wordsPerSecond",
       "kind": "number",
-      "notes": "The usual pace. It speeds up by itself when many words are waiting. Default 14."
+      "isRequired": false,
+      "defaultValue": "14",
+      "notes": "The usual pace. It speeds up by itself when many words are waiting."
     },
     {
       "name": "onFinish",
       "kind": "(shownText: string) => void",
+      "isRequired": false,
       "notes": "Runs when the last word is out or the text was stopped, with the words that are shown."
     },
     {
       "name": "renderText",
       "kind": "(shownText: string, isArriving: boolean) => ReactNode",
+      "isRequired": false,
       "notes": "Draws the words that are out in your own way, for example with Markdown."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "The size of the letters. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The size of the letters."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

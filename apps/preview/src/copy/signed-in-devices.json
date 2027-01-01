@@ -101,57 +101,71 @@
     {
       "name": "devices",
       "kind": "SignedInDevice[]",
-      "notes": "id and name, and if you like an icon, an app, a place and lastActiveAt. The id belongs to the sign-in, so a phone that signs in again gets a new one. The one used last comes first. Required."
+      "isRequired": true,
+      "notes": "id and name, and if you like an icon, an app, a place and lastActiveAt. The id belongs to the sign-in, so a phone that signs in again gets a new one. The one used last comes first."
     },
     {
       "name": "thisDeviceId",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The device in somebody's hand. It stands first and has no button. Without it the list warns, and there is no button for all others."
     },
     {
       "name": "status",
       "kind": "'ready' | 'loading' | 'failed'",
-      "notes": "Default ready. How the list itself is doing. Keep it ready while you load the list again."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "How the list itself is doing. Keep it ready while you load the list again."
     },
     {
       "name": "onRetry",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Try again when the list failed."
     },
     {
       "name": "onSignOut",
       "kind": "(deviceId: string) => Promise<void> | void",
+      "isRequired": false,
       "notes": "Shows Sign out for every other device. Runs after a yes. If it throws, the device stays signed in and says so."
     },
     {
       "name": "onSignOutOthers",
       "kind": "() => Promise<void> | void",
+      "isRequired": false,
       "notes": "Shows one button for all other devices. If it throws, pass the list again, because some of them may be signed out."
     },
     {
       "name": "now",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The time to count from. Default: the clock of the device."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above the list. Default Signed-in devices."
+      "isRequired": false,
+      "defaultValue": "Signed-in devices",
+      "notes": "The words above the list."
     },
     {
       "name": "words",
       "kind": "Partial<SignedInDevicesWords>",
+      "isRequired": false,
       "notes": "Other words for signOut, thisDevice, question, warning, activeNow, unknownPlace, placeNote and the rest."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

@@ -43,51 +43,69 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What is on the card. It has no space of its own at the edge, so a picture can fill it. Required."
+      "isRequired": true,
+      "notes": "What is on the card. It has no space of its own at the edge, so a picture can fill it."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Makes the whole card a button. Leave it out when there are buttons on the card."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says for the press. Needed with onPress."
     },
     {
       "name": "degrees",
       "kind": "number",
-      "notes": "Default 8. How far the card leans at its edge."
+      "isRequired": false,
+      "defaultValue": "8",
+      "notes": "How far the card leans at its edge."
     },
     {
       "name": "light",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Light where the finger is and shade across from it. On by default."
     },
     {
       "name": "radius",
       "kind": "number",
+      "isRequired": false,
       "notes": "The corners. Left out, they are the large corners of the design."
     },
     {
       "name": "listenToPhone",
       "kind": "(tellAngle: (angle: PhoneAngle) => void) => () => void",
+      "isRequired": false,
       "notes": "Starts your sensor, tells the card each angle in degrees, and gives back how to stop. Keep the function outside the component."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Layout on the outside, such as the width."
     },
     {
       "name": "TiltLayer depth",
       "kind": "number",
-      "notes": "Required. How high the layer floats over the card, in points. Below zero it lies deeper."
+      "isRequired": true,
+      "notes": "How high the layer floats over the card, in points. Below zero it lies deeper."
+    },
+    {
+      "name": "TiltLayer children",
+      "kind": "ReactNode",
+      "isRequired": true,
+      "notes": "What is on the layer."
     },
     {
       "name": "TiltLayer style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "The place of the layer on the card."
     }
   ]

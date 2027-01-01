@@ -62,132 +62,171 @@
     {
       "name": "CalendarDayButton day",
       "kind": "Date",
-      "notes": "The date this button shows. Required."
+      "isRequired": true,
+      "notes": "The date this button shows."
     },
     {
       "name": "CalendarDayButton selected",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CalendarDayButton today",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CalendarDayButton outside",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CalendarDayButton rangeStart",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CalendarDayButton rangeEnd",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CalendarDayButton rangeMiddle",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CalendarDayButton disabled",
       "kind": "boolean",
-      "notes": "Default false. The day looks faded and can't be pressed."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The day looks faded and can't be pressed."
     },
     {
       "name": "CalendarDayButton onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the day."
     },
     {
       "name": "CalendarDayButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Calendar mode",
       "kind": "single | range",
-      "notes": "Default single. One day, or a start and an end."
+      "isRequired": false,
+      "defaultValue": "single",
+      "notes": "One day, or a start and an end."
     },
     {
       "name": "Calendar value",
       "kind": "Date | null, or { from, to } for a range",
+      "isRequired": false,
       "notes": "The chosen day or range."
     },
     {
       "name": "Calendar onValueChange",
       "kind": "(day: Date) => void, or (span: { from, to }) => void",
+      "isRequired": false,
       "notes": "Called with the new day or range."
     },
     {
       "name": "Calendar minDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The first day that can be chosen. Months and years before it can't be opened."
     },
     {
       "name": "Calendar maxDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The last day that can be chosen. Months and years after it can't be opened."
     },
     {
       "name": "Calendar month",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The month whose days are shown, when your app holds it."
     },
     {
       "name": "Calendar defaultMonth",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The month it opens on. Without it, the chosen day's month, or this month."
     },
     {
       "name": "Calendar onMonthChange",
       "kind": "(month: Date) => void",
+      "isRequired": false,
       "notes": "Called with the first day of the new month. Looking around in months and years doesn't call it."
     },
     {
       "name": "Calendar defaultView",
       "kind": "days | months | years",
-      "notes": "Default days. What it shows when it opens."
+      "isRequired": false,
+      "defaultValue": "days",
+      "notes": "What it shows when it opens."
     },
     {
       "name": "Calendar captionLayout",
       "kind": "label | dropdown",
-      "notes": "Default label. The title can be pressed in both, dropdown also draws a frame and an arrow."
+      "isRequired": false,
+      "defaultValue": "label",
+      "notes": "The title can be pressed in both, dropdown also draws a frame and an arrow."
     },
     {
       "name": "Calendar buttonVariant",
       "kind": "ghost | default",
-      "notes": "Look of the back and next arrows. Default ghost."
+      "isRequired": false,
+      "defaultValue": "ghost",
+      "notes": "Look of the back and next arrows."
     },
     {
       "name": "Calendar showOutsideDays",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Shows days from neighbouring months. On by default."
     },
     {
       "name": "Calendar showToday",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Adds a button that picks today. Off by default."
     },
     {
       "name": "Calendar words",
       "kind": "Partial<CalendarWords>",
+      "isRequired": false,
       "notes": "Its words: today, chooseMonth, chooseYear, backToDays, previousMonth, nextMonth, previousYear, nextYear, previousYears, nextYears, days, months and years. English by default."
     },
     {
       "name": "Calendar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Calendar entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

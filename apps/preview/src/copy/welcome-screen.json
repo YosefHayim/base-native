@@ -29,53 +29,71 @@
     {
       "name": "pages",
       "kind": "readonly WelcomePage[]",
-      "notes": "One to four: { title, line?, picture? }. Required."
+      "isRequired": true,
+      "notes": "One to four: { title, line?, picture? }."
     },
     {
       "name": "onStart",
       "kind": "() => void",
-      "notes": "The main button, on every page. Required."
+      "isRequired": true,
+      "notes": "The main button, on every page."
     },
     {
       "name": "onSignIn",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the button for people who already have an account."
     },
     {
       "name": "words",
       "kind": "Partial<WelcomeWords>",
+      "isRequired": false,
       "notes": "The texts of the buttons. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "WelcomePage title",
       "kind": "string",
-      "notes": "What the app does for them. Required."
+      "isRequired": true,
+      "notes": "What the app does for them."
     },
     {
       "name": "WelcomePage line",
       "kind": "string",
+      "isRequired": false,
       "notes": "One sentence under it."
     },
     {
       "name": "WelcomePage picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Any control or image. A tall one gets smaller on a small phone."
     }
   ],
   "words": {
-    "start": "The main button. Default Get started.",
-    "signIn": "Default I already have an account.",
-    "progress": "Only a screen reader says it. Default Page {now} of {all}."
+    "start": {
+      "defaultValue": "Get started",
+      "notes": "The main button."
+    },
+    "signIn": {
+      "defaultValue": "I already have an account",
+      "notes": ""
+    },
+    "progress": {
+      "defaultValue": "Page {now} of {all}",
+      "notes": "Only a screen reader says it."
+    }
   },
   "boardTitle": "One board for the whole studio",
   "boardLine": "Orders, people and dates, set up the way you work",

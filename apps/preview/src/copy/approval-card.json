@@ -69,61 +69,75 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "Who wants to do what. Required."
+      "isRequired": true,
+      "notes": "Who wants to do what."
     },
     {
       "name": "changes",
       "kind": "ApprovalChange[]",
-      "notes": "What would change. Each has its own label, and before, after or both: only after is something new, only before is something that goes away. Required."
+      "isRequired": true,
+      "notes": "What would change. Each has its own label, and before, after or both: only after is something new, only before is something that goes away."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "Why the agent asks."
     },
     {
       "name": "icon",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "The mark of the agent, about 18 wide. A pencil by default."
     },
     {
       "name": "risk",
       "kind": "low | medium | high",
-      "notes": "How much can go wrong. More risk is a longer hold: 0.8, 1.3 or 2.2 seconds. High is drawn in the destructive color. Default low."
+      "isRequired": false,
+      "defaultValue": "low",
+      "notes": "How much can go wrong. More risk is a longer hold: 0.8, 1.3 or 2.2 seconds. High is drawn in the destructive color."
     },
     {
       "name": "riskLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "The risk in words. Default Low risk, Medium risk or High risk."
     },
     {
       "name": "value",
       "kind": "waiting | approved | declined | expired",
+      "isRequired": false,
       "notes": "The answer, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "waiting | approved | declined | expired",
-      "notes": "The answer at the start, when the card holds it. Default waiting."
+      "isRequired": false,
+      "defaultValue": "waiting",
+      "notes": "The answer at the start, when the card holds it."
     },
     {
       "name": "onValueChange",
       "kind": "(value: ApprovalValue) => void",
+      "isRequired": false,
       "notes": "Runs with approved after a full hold, and with declined after a press on Decline. The card never expires by itself: your app sets that."
     },
     {
       "name": "timeLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "The time beside the answer. By default the moment of the press."
     },
     {
       "name": "words",
       "kind": "Partial<ApprovalCardWords>",
+      "isRequired": false,
       "notes": "Your own words: hold, pressAgain, hint, decline, approved, declined, expired, before and after. English by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

@@ -1,30 +1,33 @@
 import { describe, expect, test } from 'vitest'
 
-import en from '@/en.json'
 import { matchesFilter, readApiParts } from './api-settings'
 
 const rows = [
   {
     name: 'size',
     kind: 'xs | sm | md',
-    notes: 'Default md. Icon sizes are square.',
+    isRequired: false,
+    defaultValue: 'md',
+    notes: 'Icon sizes are square.',
   },
   {
-    name: 'entrance',
-    kind: 'EntrancePreset',
-    notes: 'Default: the design, or else rise. Plays when the button mounts.',
-  },
-  {
-    name: 'width',
-    kind: 'number',
-    notes: 'Default 24, or the height.',
+    name: 'hint',
+    kind: 'string',
+    isRequired: false,
+    notes: 'Required when there is no label. Default nothing.',
   },
   {
     name: 'onPress',
     kind: '(event: PressEvent | null) => void',
+    isRequired: false,
     notes: 'Called when the button is pressed.',
   },
-  { name: 'label', kind: 'string', notes: 'Words on the button. Required.' },
+  {
+    name: 'label',
+    kind: 'string',
+    isRequired: true,
+    notes: 'Words on the button.',
+  },
 ]
 
 function readOnlyPart() {
@@ -60,17 +63,11 @@ function describeApiSettings() {
     })
   })
 
-  test('a default that the design of the app can change says so', function namesTheDesign() {
-    expect(findSetting('entrance')).toMatchObject({
-      defaultValue: 'rise',
-      meaning: `Plays when the button mounts. ${en.apiDesignDefault}`,
-    })
-  })
-
-  test('a default that depends on something stays a full sentence', function keepsTheSentence() {
-    expect(findSetting('width')).toMatchObject({
-      defaultValue: null,
-      meaning: 'Default 24, or the height.',
+  test('the words of a sentence change nothing but the sentence', function keepsTheSentence() {
+    expect(findSetting('hint')).toMatchObject({
+      isRequired: false,
+      defaultValue: undefined,
+      meaning: 'Required when there is no label. Default nothing.',
     })
   })
 

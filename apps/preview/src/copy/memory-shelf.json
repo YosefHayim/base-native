@@ -107,46 +107,55 @@
     {
       "name": "value",
       "kind": "Memory[]",
+      "isRequired": false,
       "notes": "The notes, when your app holds them: id, text, topic, source and state (new or paused)."
     },
     {
       "name": "defaultValue",
       "kind": "Memory[]",
+      "isRequired": false,
       "notes": "The notes at the start, when the shelf holds them. Empty by default."
     },
     {
       "name": "onValueChange",
       "kind": "(memories: Memory[]) => void",
+      "isRequired": false,
       "notes": "Runs when a note is corrected, paused, thrown away or brought back."
     },
     {
       "name": "allPaused",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether every note faces the wall, when your app decides."
     },
     {
       "name": "defaultAllPaused",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "The same at the start. Off by default."
     },
     {
       "name": "onAllPausedChange",
       "kind": "(isAllPaused: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when everything is paused or used again."
     },
     {
       "name": "title",
       "kind": "string",
+      "isRequired": false,
       "notes": "The heading over the shelves. None by default."
     },
     {
       "name": "words",
       "kind": "Partial<MemoryShelfWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: pauseAll, resumeAll, rememberedField, save, close, pause, resume, remove, removed, undo, paused, newMemory, nothingRemembered, unsaved, changedTo and discard. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

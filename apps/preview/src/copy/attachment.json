@@ -22,136 +22,168 @@
     {
       "name": "Attachment children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The media, the words and the actions."
     },
     {
       "name": "Attachment status",
       "kind": "idle | uploading | processing | error | done",
-      "notes": "Default done. idle has a dashed border, error turns the border and description red."
+      "isRequired": false,
+      "defaultValue": "done",
+      "notes": "idle has a dashed border, error turns the border and description red."
     },
     {
       "name": "Attachment size",
       "kind": "xs | sm | md",
-      "notes": "Default md. sm and xs make the title smaller."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "sm and xs make the title smaller."
     },
     {
       "name": "Attachment orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal. vertical stacks the parts."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": "vertical stacks the parts."
     },
     {
       "name": "Attachment style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the card."
     },
     {
       "name": "Attachment entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "AttachmentGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "Several attachments in a row that scrolls sideways."
     },
     {
       "name": "AttachmentGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the row."
     },
     {
       "name": "AttachmentMedia children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "A file icon or a picture."
     },
     {
       "name": "AttachmentMedia variant",
       "kind": "icon | image",
-      "notes": "Default icon. icon centers it on a plate, image fills the square."
+      "isRequired": false,
+      "defaultValue": "icon",
+      "notes": "icon centers it on a plate, image fills the square."
     },
     {
       "name": "AttachmentMedia style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the square."
     },
     {
       "name": "AttachmentContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The title and the description."
     },
     {
       "name": "AttachmentContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the column of words."
     },
     {
       "name": "AttachmentTitle children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The file name, cut off after one line."
     },
     {
       "name": "AttachmentTitle style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the title text."
     },
     {
       "name": "AttachmentDescription children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "A short line such as the size, cut off after one line."
     },
     {
       "name": "AttachmentDescription style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the description text."
     },
     {
       "name": "AttachmentActions children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The action buttons at the end."
     },
     {
       "name": "AttachmentActions style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the row of actions."
     },
     {
       "name": "AttachmentAction children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the button shows, usually an icon."
     },
     {
       "name": "AttachmentAction label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name read aloud by screen readers. Pass it when the button shows only an icon."
     },
     {
       "name": "AttachmentAction onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Optional. Called on press."
     },
     {
       "name": "AttachmentAction style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the button."
     },
     {
       "name": "AttachmentTrigger children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Optional. Content of a press area that covers the whole card."
     },
     {
       "name": "AttachmentTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name read aloud by screen readers. Pass it when the press area has no words of its own."
     },
     {
       "name": "AttachmentTrigger onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Optional. Called when the card is pressed."
     },
     {
       "name": "AttachmentTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the press area."
     }
   ],

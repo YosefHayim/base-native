@@ -144,46 +144,58 @@
     {
       "name": "lines",
       "kind": "LyricsLine[]",
-      "notes": "Each line has an id, its text and its start in seconds. With an end, long gaps show three dots that fill until the singing goes on. With wordStarts, every word follows its own time. Required."
+      "isRequired": true,
+      "notes": "Each line has an id, its text and its start in seconds. With an end, long gaps show three dots that fill until the singing goes on. With wordStarts, every word follows its own time."
     },
     {
       "name": "position",
       "kind": "number",
-      "notes": "Where the song is, in seconds. Two reports a second are enough: in between the words move on by themselves. Required."
+      "isRequired": true,
+      "notes": "Where the song is, in seconds. Two reports a second are enough: in between the words move on by themselves."
     },
     {
       "name": "playing",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the song plays, so the words know when to move on. Off by default."
     },
     {
       "name": "speed",
       "kind": "number",
-      "notes": "How fast the song plays. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "How fast the song plays."
     },
     {
       "name": "onSeek",
       "kind": "(seconds: number) => void",
+      "isRequired": false,
       "notes": "Runs with the start of a line when it is pressed. Without it lines can't be pressed."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How large the words are. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How large the words are."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Name of the words for a screen reader. Default Lyrics."
+      "isRequired": false,
+      "defaultValue": "Lyrics",
+      "notes": "Name of the words for a screen reader."
     },
     {
       "name": "words",
       "kind": "Partial<LyricsWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: backToSong and musicWithoutWords. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. The height is 320 until you set another one."
     }
   ]

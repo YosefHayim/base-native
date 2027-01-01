@@ -22,26 +22,33 @@
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the icon."
     },
     {
       "name": "name",
       "kind": "BrandIconName",
-      "notes": "Required. Picks the registered mark."
+      "isRequired": true,
+      "notes": "Picks the registered mark."
     },
     {
       "name": "color",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. Switches to the monochrome mark and overrides the inherited fill."
     },
     {
       "name": "width",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "24",
       "notes": "Default 24, or the height when only height is set."
     },
     {
       "name": "height",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "24",
       "notes": "Default 24, or the width when only width is set."
     }
   ],

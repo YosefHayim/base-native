@@ -25,26 +25,33 @@
     {
       "name": "variant",
       "kind": "glow | lines | grain | dots",
-      "notes": "What moves. Default glow."
+      "isRequired": false,
+      "defaultValue": "glow",
+      "notes": "What moves."
     },
     {
       "name": "color",
       "kind": "string",
-      "notes": "The color of the light, the lines or the dots. Default the design's primary color."
+      "isRequired": false,
+      "defaultValue": "the design's primary color",
+      "notes": "The color of the light, the lines or the dots."
     },
     {
       "name": "paused",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Stands still where it is, and goes on from there. Off by default."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What lies in front of it."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as flex or a height."
     }
   ]

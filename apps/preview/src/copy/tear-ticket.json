@@ -79,46 +79,56 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The part of the ticket that stays. Required."
+      "isRequired": true,
+      "notes": "The part of the ticket that stays."
     },
     {
       "name": "stub",
       "kind": "ReactNode",
-      "notes": "What is on the part that comes off, with a pull or by holding it still for 1.2 seconds. Its size is the size of the stub. Required."
+      "isRequired": true,
+      "notes": "What is on the part that comes off, with a pull or by holding it still for 1.2 seconds. Its size is the size of the stub."
     },
     {
       "name": "torn",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the stub is off, when your app decides. Back to false makes the ticket whole again."
     },
     {
       "name": "defaultTorn",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the stub is off at the start, when the ticket decides. Off by default."
     },
     {
       "name": "onTornChange",
       "kind": "(isTorn: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true at the moment the stub comes off."
     },
     {
       "name": "layout",
       "kind": "horizontal | vertical",
-      "notes": "The stub at the side or at the bottom. Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": "The stub at the side or at the bottom."
     },
     {
       "name": "words",
       "kind": "Partial<TearTicketWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: used and tearOffStub. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps the stub on, for a ticket that is not valid yet. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

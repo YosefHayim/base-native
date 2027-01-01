@@ -33,131 +33,166 @@
     {
       "name": "CodeBlock children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CodeBlock variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "CodeBlock size",
       "kind": "sm | md",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "CodeBlock style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CodeBlock entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "CodeBlockHeader children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CodeBlockHeader style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CodeBlockTitle children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CodeBlockTitle style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CodeBlockActions children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CodeBlockActions style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CodeBlockCopyButton value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The text that gets copied. Default: the code of the block around it, as text or as CodeBlockLine rows. Needed outside a block, and when your own component draws a line."
     },
     {
       "name": "CodeBlockCopyButton label",
       "kind": "string",
-      "notes": "Words on the button before copying. Default \"Copy\"."
+      "isRequired": false,
+      "defaultValue": "\"Copy\"",
+      "notes": "Words on the button before copying."
     },
     {
       "name": "CodeBlockCopyButton copiedLabel",
       "kind": "string",
-      "notes": "Words shown for two seconds after copying. Default \"Copied\"."
+      "isRequired": false,
+      "defaultValue": "\"Copied\"",
+      "notes": "Words shown for two seconds after copying."
     },
     {
       "name": "CodeBlockCopyButton onCopy",
       "kind": "(code: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Native apps need this: React Native itself has no clipboard. On the web the browser copies without it."
     },
     {
       "name": "CodeBlockCopyButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CodeBlockContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CodeBlockContent wrap",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CodeBlockContent lineNumbers",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CodeBlockContent startLine",
       "kind": "number",
-      "notes": "Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": ""
     },
     {
       "name": "CodeBlockContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CodeBlockLine children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CodeBlockLine variant",
       "kind": "default | added | removed | highlighted",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "CodeBlockLine style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CodeBlockFooter children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CodeBlockFooter style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

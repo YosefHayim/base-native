@@ -135,81 +135,100 @@
     {
       "name": "Around it",
       "kind": "KeyboardForm",
+      "isRequired": false,
       "notes": "Put KeyboardForm around the page that holds it. On a plain ScrollView the results of a field low on the screen lie behind the keyboard."
     },
     {
       "name": "onSearch",
       "kind": "(search: string) => Promise<AddressSuggestion[]>",
-      "notes": "Asks your address service, after a short pause in typing. A suggestion has id, title, description, distance for the end of its row and, when you know it already, address. An apartment in the typed words is left out. Required."
+      "isRequired": true,
+      "notes": "Asks your address service, after a short pause in typing. A suggestion has id, title, description, distance for the end of its row and, when you know it already, address. An apartment in the typed words is left out."
     },
     {
       "name": "onPick",
       "kind": "(suggestion: AddressSuggestion) => Promise<Partial<Address>>",
+      "isRequired": false,
       "notes": "Asks for the whole address of the chosen result, for services that need two steps. If it fails, the street is filled in and the rest is typed."
     },
     {
       "name": "value",
       "kind": "Address | null",
+      "isRequired": false,
       "notes": "The address, when your app holds it: street, extra, city, region, postalCode and country. null shows the search."
     },
     {
       "name": "defaultValue",
       "kind": "Address | null",
+      "isRequired": false,
       "notes": "The address at the start, when the control holds it. The search by default."
     },
     {
       "name": "onValueChange",
       "kind": "(address: Address | null) => void",
+      "isRequired": false,
       "notes": "Runs when an address is chosen, with every typed letter after that, and with null when somebody searches again."
     },
     {
       "name": "fields",
       "kind": "AddressField[]",
+      "isRequired": false,
       "notes": "The fields in the order of the country: part, label, optional and width full or half. American by default."
     },
     {
       "name": "errors",
       "kind": "{ postalCode: string }",
+      "isRequired": false,
       "notes": "What is wrong with a part, by its name. Shows under its field."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above it. Default Address."
+      "isRequired": false,
+      "defaultValue": "Address",
+      "notes": "The words above it."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Shows while the search is empty. Default Start typing your street."
+      "isRequired": false,
+      "defaultValue": "Start typing your street",
+      "notes": "Shows while the search is empty."
     },
     {
       "name": "unitWords",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The words that stand before an apartment, in small letters. Default apt, apartment, unit, suite, ste and flat."
     },
     {
       "name": "attribution",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Shows under the results. Some address services ask for their name there."
     },
     {
       "name": "words",
       "kind": "Partial<AddressSearchWords>",
+      "isRequired": false,
       "notes": "Other words for byHand, searchAgain, clear, searching, optional, noMatch, failed, tryAgain and found."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     },
     {
       "name": "listMissingParts",
       "kind": "(address: Address, fields: AddressField[]) => AddressPart[]",
+      "isRequired": false,
       "notes": "The parts that are still empty and not optional, to know when the address is finished."
     }
   ]

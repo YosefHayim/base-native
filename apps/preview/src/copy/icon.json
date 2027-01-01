@@ -84,27 +84,36 @@
     {
       "name": "name",
       "kind": "IconName",
-      "notes": "Required. Any name from the set above. In right-to-left, external-link, list, log-in, log-out, redo, send and undo turn around. Names with left or right keep their side."
+      "isRequired": true,
+      "notes": "Any name from the set above. In right-to-left, external-link, list, log-in, log-out, redo, send and undo turn around. Names with left or right keep their side."
     },
     {
       "name": "color",
       "kind": "ColorToken | string",
-      "notes": "Default foreground."
+      "isRequired": false,
+      "defaultValue": "foreground",
+      "notes": ""
     },
     {
       "name": "width",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "24",
       "notes": "Default 24, or the height when only height is set."
     },
     {
       "name": "height",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "24",
       "notes": "Default 24, or the width when only width is set."
     },
     {
       "name": "strokeWidth",
       "kind": "number",
-      "notes": "Default 1.5. How thick the lines are, on the 24 grid. A small mark on a dark plate often needs 2 or more."
+      "isRequired": false,
+      "defaultValue": "1.5",
+      "notes": "How thick the lines are, on the 24 grid. A small mark on a dark plate often needs 2 or more."
     }
   ]
 }

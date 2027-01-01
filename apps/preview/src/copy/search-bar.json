@@ -56,71 +56,93 @@
     {
       "name": "value",
       "kind": "string",
-      "notes": "Required. The typed words."
+      "isRequired": true,
+      "notes": "The typed words."
     },
     {
       "name": "onChangeText",
       "kind": "(nextValue: string) => void",
-      "notes": "Required. Runs on every letter, and with an empty text after Clear or Cancel."
+      "isRequired": true,
+      "notes": "Runs on every letter, and with an empty text after Clear or Cancel."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Default Search. The hint in the empty field."
+      "isRequired": false,
+      "defaultValue": "Search",
+      "notes": "The hint in the empty field."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Default the placeholder. What a screen reader calls the field."
+      "isRequired": false,
+      "defaultValue": "the placeholder",
+      "notes": "What a screen reader calls the field."
     },
     {
       "name": "onSubmit",
       "kind": "(value: string) => void",
+      "isRequired": false,
       "notes": "Runs with the typed words when a person presses Search or Enter."
     },
     {
       "name": "onCancel",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs after Cancel or Escape emptied the field and left it."
     },
     {
       "name": "showCancel",
       "kind": "boolean",
-      "notes": "Default true. Pass false for a field that never shows Cancel."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Pass false for a field that never shows Cancel."
     },
     {
       "name": "autoFocus",
       "kind": "boolean",
-      "notes": "For a search that somebody just opened, so they can type at once. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "For a search that somebody just opened, so they can type at once."
     },
     {
       "name": "words",
       "kind": "Partial<SearchBarWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: cancel, clearSearch and searching. The others stay English."
     },
     {
       "name": "busy",
       "kind": "boolean",
-      "notes": "Default false. Shows a turning wheel in place of the magnifier. Typing still works."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows a turning wheel in place of the magnifier. Typing still works."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Dims the field and stops typing."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Dims the field and stops typing."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md. The height and letter size."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The height and letter size."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

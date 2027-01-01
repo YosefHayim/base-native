@@ -44,51 +44,66 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "Required. The question, for a screen reader. Write it above the slider yourself."
+      "isRequired": true,
+      "notes": "The question, for a screen reader. Write it above the slider yourself."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "How good it was, from 0 to 100, when the app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "Default 50. Where the face starts when the control holds it."
+      "isRequired": false,
+      "defaultValue": "50",
+      "notes": "Where the face starts when the control holds it."
     },
     {
       "name": "onValueChange",
       "kind": "(mood: number) => void",
+      "isRequired": false,
       "notes": "Runs while the face is dragged, after a tap and after a key."
     },
     {
       "name": "words",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Default Awful, Bad, Okay, Good, Great. From the worst to the best, two or more, all different."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "Default 1. The face comes to rest on a multiple of it. From 10 up, dots show the places. An arrow key goes one step, and at least 5."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "The face comes to rest on a multiple of it. From 10 up, dots show the places. An arrow key goes one step, and at least 5."
     },
     {
       "name": "variant",
       "kind": "mood | primary",
+      "isRequired": false,
+      "defaultValue": "mood",
       "notes": "Default mood, a light from rainy blue to low sun. With primary the light is your brand color, stronger when it is better."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md. The face is 52, 72 or 92 wide."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The face is 52, 72 or 92 wide."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. The face stays where it is."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The face stays where it is."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

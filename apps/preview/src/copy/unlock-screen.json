@@ -35,83 +35,140 @@
     {
       "name": "person",
       "kind": "UnlockPerson",
-      "notes": "{ name, picture?, person? }: who comes back. Without a picture they get their own drawing, and person is how it looks, as in Avatar. Required."
+      "isRequired": true,
+      "notes": "{ name, picture?, person? }: who comes back. Without a picture they get their own drawing, and person is how it looks, as in Avatar."
     },
     {
       "name": "kind",
       "kind": "face | fingerprint | passkey | pin",
-      "notes": "What opens the app. A PIN brings its own keypad. Required."
+      "isRequired": true,
+      "notes": "What opens the app. A PIN brings its own keypad."
     },
     {
       "name": "onUnlock",
       "kind": "(pin: string) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Ask the phone or check the PIN here. Return nothing when it is them, or { message }. The pin is empty for the other kinds. Required."
+      "isRequired": true,
+      "notes": "Ask the phone or check the PIN here. Return nothing when it is them, or { message }. The pin is empty for the other kinds."
     },
     {
       "name": "pinLength",
       "kind": "number",
-      "notes": "Default 4. The last digit sends by itself."
+      "isRequired": false,
+      "defaultValue": "4",
+      "notes": "The last digit sends by itself."
     },
     {
       "name": "asksAtOnce",
       "kind": "boolean",
-      "notes": "Default true. Asks for the face, finger or passkey without a press."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Asks for the face, finger or passkey without a press."
     },
     {
       "name": "onUsePassword",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the way with a password, which becomes the main button after a miss."
     },
     {
       "name": "onNotMe",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the way to another account."
     },
     {
       "name": "words",
       "kind": "Partial<UnlockWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "UnlockWords title",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "Greets the person. Welcome back, and the name."
     },
     {
       "name": "UnlockWords notMe",
       "kind": "(name: string) => string",
-      "notes": "The way to another account, such as Not Noa?"
+      "isRequired": false,
+      "notes": "The way to another account, such as Not Noa?."
     },
     {
       "name": "UnlockWords typed",
       "kind": "(typedCount: number, pinLength: number) => string",
+      "isRequired": false,
       "notes": "Said to a screen reader after each digit, such as 2 of 4."
     }
   ],
   "words": {
-    "face": "Default Look at your phone to unlock.",
-    "fingerprint": "Default Touch the sensor to unlock.",
-    "passkey": "Default Unlock with your passkey.",
-    "pin": "Default Enter your PIN.",
-    "useFace": "The main button for a face. Default Use Face ID.",
-    "useFingerprint": "The main button for a finger. Default Use my fingerprint.",
-    "usePasskey": "The main button for a passkey. Default Use my passkey.",
-    "tryAgain": "The button after a miss. Default Try again.",
-    "usePassword": "Default Use my password.",
-    "open": "When it is them. Default Unlocked.",
-    "keypad": "The spoken name of the keypad. Default PIN.",
-    "deleteDigit": "The spoken name of the delete key. Default Delete.",
-    "deletePin": "The spoken name of holding the delete key. Default Delete everything.",
-    "failed": "When onUnlock throws. Default That didn’t go through. Check your connection and try again."
+    "face": {
+      "defaultValue": "Look at your phone to unlock",
+      "notes": ""
+    },
+    "fingerprint": {
+      "defaultValue": "Touch the sensor to unlock",
+      "notes": ""
+    },
+    "passkey": {
+      "defaultValue": "Unlock with your passkey",
+      "notes": ""
+    },
+    "pin": {
+      "defaultValue": "Enter your PIN",
+      "notes": ""
+    },
+    "useFace": {
+      "defaultValue": "Use Face ID",
+      "notes": "The main button for a face."
+    },
+    "useFingerprint": {
+      "defaultValue": "Use my fingerprint",
+      "notes": "The main button for a finger."
+    },
+    "usePasskey": {
+      "defaultValue": "Use my passkey",
+      "notes": "The main button for a passkey."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": "The button after a miss."
+    },
+    "usePassword": {
+      "defaultValue": "Use my password",
+      "notes": ""
+    },
+    "open": {
+      "defaultValue": "Unlocked",
+      "notes": "When it is them."
+    },
+    "keypad": {
+      "defaultValue": "PIN",
+      "notes": "The spoken name of the keypad."
+    },
+    "deleteDigit": {
+      "defaultValue": "Delete",
+      "notes": "The spoken name of the delete key."
+    },
+    "deletePin": {
+      "defaultValue": "Delete everything",
+      "notes": "The spoken name of holding the delete key."
+    },
+    "failed": {
+      "defaultValue": "That didn’t go through. Check your connection and try again",
+      "notes": "When onUnlock throws."
+    }
   }
 }

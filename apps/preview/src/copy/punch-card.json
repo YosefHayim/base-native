@@ -45,51 +45,65 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "Whose card it is, at the top. Required."
+      "isRequired": true,
+      "notes": "Whose card it is, at the top."
     },
     {
       "name": "reward",
       "kind": "string",
-      "notes": "What a full card is worth, at the bottom. Required."
+      "isRequired": true,
+      "notes": "What a full card is worth, at the bottom."
     },
     {
       "name": "total",
       "kind": "number",
-      "notes": "How many holes the card has. The last one carries a gift. Default 10."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "How many holes the card has. The last one carries a gift."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many holes are punched, when your app holds the count. Without onValueChange a press does nothing. When it grows by more than one, the dots fall one after the other."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "How many are punched at the start, when the card holds the count. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "How many are punched at the start, when the card holds the count."
     },
     {
       "name": "onValueChange",
       "kind": "(value: number) => void",
+      "isRequired": false,
       "notes": "Runs with the new count after a press. A full card can't be punched again."
     },
     {
       "name": "hole",
       "kind": "circle | heart | star",
-      "notes": "The shape of the punch. Default circle."
+      "isRequired": false,
+      "defaultValue": "circle",
+      "notes": "The shape of the punch."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps the card as it is. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<PunchCardWords>",
-      "notes": "Your own words for how many are left, a full card and what a screen reader says. Default in English."
+      "isRequired": false,
+      "defaultValue": "in English",
+      "notes": "Your own words for how many are left, a full card and what a screen reader says."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

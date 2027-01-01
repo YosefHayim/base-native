@@ -57,77 +57,98 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the dial shows, for screen readers. Required."
+      "isRequired": true,
+      "notes": "What the dial shows, for screen readers."
     },
     {
       "name": "value",
       "kind": "number",
-      "notes": "A new value moves the needle or the ring. One outside the dial stays at its end. Required."
+      "isRequired": true,
+      "notes": "A new value moves the needle or the ring. One outside the dial stays at its end."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "Where the dial starts. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Where the dial starts."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "Where the dial ends. Default 100."
+      "isRequired": false,
+      "defaultValue": "100",
+      "notes": "Where the dial ends."
     },
     {
       "name": "layout",
       "kind": "'half' | 'dial'",
-      "notes": "Half a circle, or three quarters of one. Default half."
+      "isRequired": false,
+      "defaultValue": "half",
+      "notes": "Half a circle, or three quarters of one."
     },
     {
       "name": "variant",
       "kind": "'fill' | 'needle'",
-      "notes": "A ring that fills, or a needle on the areas. Default fill."
+      "isRequired": false,
+      "defaultValue": "fill",
+      "notes": "A ring that fills, or a needle on the areas."
     },
     {
       "name": "size",
       "kind": "'sm' | 'md' | 'lg'",
-      "notes": "The largest width. It gets narrower with its place. The small one shows only the ring and the value. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The largest width. It gets narrower with its place. The small one shows only the ring and the value."
     },
     {
       "name": "areas",
       "kind": "readonly GaugeArea[]",
+      "isRequired": false,
       "notes": "Parts of the dial with a name: name, upTo (the highest value that still belongs to it) and, if you like, color. Without colors they are darker and darker steps of the accent."
     },
     {
       "name": "mark",
       "kind": "GaugeMark",
+      "isRequired": false,
       "notes": "A second value on the same dial, such as a goal or yesterday: name and value."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "Below the value. Default: the name of the area."
     },
     {
       "name": "formatValue",
       "kind": "(value: number) => string",
+      "isRequired": false,
       "notes": "Writes the value and the mark. Default: the plain number."
     },
     {
       "name": "formatTick",
       "kind": "(value: number) => string",
+      "isRequired": false,
       "notes": "Writes the numbers around the dial. Keep it short. Default: the plain number."
     },
     {
       "name": "numberEffect",
       "kind": "NumberEffect",
+      "isRequired": false,
       "notes": "How the number changes. Default: the design."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. The needle or the ring moves to its value either way."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "The needle or the ring moves to its value either way. Your design can set another one."
     }
   ]
 }

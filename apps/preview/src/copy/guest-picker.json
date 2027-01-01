@@ -35,62 +35,81 @@
     {
       "name": "value",
       "kind": "Guests",
+      "isRequired": false,
       "notes": "adults, childAges and rooms, when your app keeps them. childAges has one entry for each child, and null is an age that nobody chose yet."
     },
     {
       "name": "defaultValue",
       "kind": "Guests",
+      "isRequired": false,
       "notes": "Default: two adults in one room. The guests at the start, when the control keeps them itself."
     },
     {
       "name": "onValueChange",
       "kind": "(guests: Guests) => void",
+      "isRequired": false,
       "notes": "Called with all the guests and the rooms they need."
     },
     {
       "name": "maxRooms",
       "kind": "number",
-      "notes": "Default 8. With 1 there is no line for rooms, such as for a flight or a table."
+      "isRequired": false,
+      "defaultValue": "8",
+      "notes": "With 1 there is no line for rooms, such as for a flight or a table."
     },
     {
       "name": "maxGuestsPerRoom",
       "kind": "number",
-      "notes": "Default 4. Adults and children together. One guest more brings another room."
+      "isRequired": false,
+      "defaultValue": "4",
+      "notes": "Adults and children together. One guest more brings another room."
     },
     {
       "name": "maxChildren",
       "kind": "number",
-      "notes": "Default 10. With 0 there is no line for children."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "With 0 there is no line for children."
     },
     {
       "name": "maxChildAge",
       "kind": "number",
-      "notes": "Default 17. The oldest age in the list. Anybody older counts as an adult."
+      "isRequired": false,
+      "defaultValue": "17",
+      "notes": "The oldest age in the list. Anybody older counts as an adult."
     },
     {
       "name": "asksAges",
       "kind": "boolean",
-      "notes": "Default true. Without it the ages stay null."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Without it the ages stay null."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Nothing can be changed."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Nothing can be changed."
     },
     {
       "name": "words",
       "kind": "Partial<GuestPickerWords>",
+      "isRequired": false,
       "notes": "Other words for adults, roomNeedsAdult and the rest."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

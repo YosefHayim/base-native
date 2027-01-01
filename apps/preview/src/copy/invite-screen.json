@@ -47,72 +47,122 @@
     {
       "name": "person",
       "kind": "InviteGuest",
-      "notes": "{ name, picture?, person? }: who invites. Without a picture they get their own drawing, and person is how it looks, as in Avatar. Required."
+      "isRequired": true,
+      "notes": "{ name, picture?, person? }: who invites. Without a picture they get their own drawing, and person is how it looks, as in Avatar."
     },
     {
       "name": "link",
       "kind": "string",
-      "notes": "Where the invitation leads. Required."
+      "isRequired": true,
+      "notes": "Where the invitation leads."
     },
     {
       "name": "onShare",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Open the phone's own share sheet here. Return nothing when it worked, or { message }. Required."
+      "isRequired": true,
+      "notes": "Open the phone's own share sheet here. Return nothing when it worked, or { message }."
     },
     {
       "name": "code",
       "kind": "string",
+      "isRequired": false,
       "notes": "A short code to read aloud."
     },
     {
       "name": "friends",
       "kind": "readonly InvitedFriend[]",
+      "isRequired": false,
       "notes": "{ id, name, hasJoined, line, picture, person }. Whoever joined takes a seat at the top."
     },
     {
       "name": "onCopy",
       "kind": "(text: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Copies on a phone, for example with expo-clipboard. A browser copies by itself."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<InviteWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "InviteWords joinedLine",
       "kind": "(names: readonly string[]) => string",
+      "isRequired": false,
       "notes": "Names who came, and takes the place of the line."
     }
   ],
   "words": {
-    "title": "Default Invite your friends.",
-    "line": "While nobody came. Default Send them your link. They’ll land right next to you.",
-    "link": "Default Your link.",
-    "code": "Default Or say the code.",
-    "copyLink": "The spoken name of the button. Default Copy the link.",
-    "copyCode": "The spoken name of the button. Default Copy the code.",
-    "copied": "Default Copied.",
-    "share": "The main button. Default Share my link.",
-    "friends": "Stands over the list. Default Friends you invited.",
-    "waiting": "Under a friend who hasn't come. Default Not here yet.",
-    "joined": "Under a friend who came, without a line of their own. Default Joined.",
-    "failed": "When onShare throws. Default We couldn’t share it. Copy the link instead.",
-    "back": "The spoken name of the back button. Default Back."
+    "title": {
+      "defaultValue": "Invite your friends",
+      "notes": ""
+    },
+    "line": {
+      "defaultValue": "Send them your link. They’ll land right next to you",
+      "notes": "While nobody came."
+    },
+    "link": {
+      "defaultValue": "Your link",
+      "notes": ""
+    },
+    "code": {
+      "defaultValue": "Or say the code",
+      "notes": ""
+    },
+    "copyLink": {
+      "defaultValue": "Copy the link",
+      "notes": "The spoken name of the button."
+    },
+    "copyCode": {
+      "defaultValue": "Copy the code",
+      "notes": "The spoken name of the button."
+    },
+    "copied": {
+      "defaultValue": "Copied",
+      "notes": ""
+    },
+    "share": {
+      "defaultValue": "Share my link",
+      "notes": "The main button."
+    },
+    "friends": {
+      "defaultValue": "Friends you invited",
+      "notes": "Stands over the list."
+    },
+    "waiting": {
+      "defaultValue": "Not here yet",
+      "notes": "Under a friend who hasn't come."
+    },
+    "joined": {
+      "defaultValue": "Joined",
+      "notes": "Under a friend who came, without a line of their own."
+    },
+    "failed": {
+      "defaultValue": "We couldn’t share it. Copy the link instead",
+      "notes": "When onShare throws."
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    }
   }
 }

@@ -59,61 +59,77 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "The name of the whole. A chosen part puts its own name there. Required."
+      "isRequired": true,
+      "notes": "The name of the whole. A chosen part puts its own name there."
     },
     {
       "name": "parts",
       "kind": "StackedMeterPart[]",
-      "notes": "Each has id, label and amount, and optionally a color. Other amounts move the bar there. Required."
+      "isRequired": true,
+      "notes": "Each has id, label and amount, and optionally a color. Other amounts move the bar there."
     },
     {
       "name": "total",
       "kind": "number",
-      "notes": "How much there is. When the parts need more, a mark shows where it ends. Required."
+      "isRequired": true,
+      "notes": "How much there is. When the parts need more, a mark shows where it ends."
     },
     {
       "name": "formatAmount",
       "kind": "(amount: number) => string",
-      "notes": "Writes every amount, such as '86.4 GB'. Default the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes every amount, such as '86.4 GB'."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the chosen part, held by your app."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
-      "notes": "The part that is chosen at first. Default null."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The part that is chosen at first."
     },
     {
       "name": "onValueChange",
       "kind": "(partId: string | null) => void",
+      "isRequired": false,
       "notes": "Someone chose a part, or let go of it."
     },
     {
       "name": "legend",
       "kind": "'list' | 'names' | 'none'",
-      "notes": "Every part on its own line with its amount, only their names, or nothing. Default 'list'."
+      "isRequired": false,
+      "defaultValue": "'list'",
+      "notes": "Every part on its own line with its amount, only their names, or nothing."
     },
     {
       "name": "size",
       "kind": "'sm' | 'md' | 'lg'",
-      "notes": "How high the bar is. Default 'md'."
+      "isRequired": false,
+      "defaultValue": "'md'",
+      "notes": "How high the bar is."
     },
     {
       "name": "words",
       "kind": "Partial<StackedMeterWords>",
+      "isRequired": false,
       "notes": "Other words for free, over, usedOf, freeWithout and freeLabel."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it appears. Without it, the entrance of your design."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

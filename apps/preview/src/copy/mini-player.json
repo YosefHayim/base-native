@@ -73,116 +73,142 @@
     {
       "name": "cover",
       "kind": "ReactNode",
-      "notes": "The picture. It fills its square, from the bar to the large cover. Required."
+      "isRequired": true,
+      "notes": "The picture. It fills its square, from the bar to the large cover."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "What is playing. Required."
+      "isRequired": true,
+      "notes": "What is playing."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A second line, such as the band."
     },
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The controls of the grown player, such as an AudioPlayer. Required."
+      "isRequired": true,
+      "notes": "The controls of the grown player, such as an AudioPlayer."
     },
     {
       "name": "playing",
       "kind": "boolean",
-      "notes": "Whether the sound plays. The cover comes forward while it does. Required."
+      "isRequired": true,
+      "notes": "Whether the sound plays. The cover comes forward while it does."
     },
     {
       "name": "onPlayingChange",
       "kind": "(playing: boolean) => void",
-      "notes": "Runs on play and pause on the bar. Required."
+      "isRequired": true,
+      "notes": "Runs on play and pause on the bar."
     },
     {
       "name": "busy",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Play was pressed and the sound is still on its way. The pause mark becomes a turning ring. Off by default."
     },
     {
       "name": "position",
       "kind": "number",
+      "isRequired": false,
       "notes": "Where the sound is, in seconds. Together with seconds it draws the thin line on the bar."
     },
     {
       "name": "seconds",
       "kind": "number",
+      "isRequired": false,
       "notes": "How long the sound is."
     },
     {
       "name": "onNext",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Adds a next button to the bar."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the player is grown, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Grown from the start. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a tap, a drag, Escape or the back button opens or closes it."
     },
     {
       "name": "panel",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Something to show in place of the large cover, such as Lyrics. It gets the free height."
     },
     {
       "name": "words",
       "kind": "Partial<MiniPlayerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: lyrics, openPlayer, closePlayer, play, pause and next. The others stay English."
     },
     {
       "name": "panelOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the panel shows, when your app decides."
     },
     {
       "name": "defaultPanelOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows the panel from the start. Off by default."
     },
     {
       "name": "onPanelOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the panel is opened or closed."
     },
     {
       "name": "tint",
       "kind": "string",
+      "isRequired": false,
       "notes": "A color of the cover, which falls softly on the grown player."
     },
     {
       "name": "tabBarHeight",
       "kind": "number",
-      "notes": "Room under the bar for your tab bar. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Room under the bar for your tab bar."
     },
     {
       "name": "topInset",
       "kind": "number",
-      "notes": "The safe area above the grown player. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The safe area above the grown player."
     },
     {
       "name": "bottomInset",
       "kind": "number",
-      "notes": "The safe area below the grown player. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The safe area below the grown player."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "On the whole area the player can grow into. It fills its parent."
     }
   ]

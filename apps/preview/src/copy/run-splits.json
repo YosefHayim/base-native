@@ -55,47 +55,60 @@
     {
       "name": "points",
       "kind": "RunPoint[]",
-      "notes": "Where the runner was: latitude, longitude and seconds since the start. Distances, parts and paces are worked out from them. Required."
+      "isRequired": true,
+      "notes": "Where the runner was: latitude, longitude and seconds since the start. Distances, parts and paces are worked out from them."
     },
     {
       "name": "metersPerSplit",
       "kind": "number",
-      "notes": "How long one part is. Default 1000. A mile is 1609.344."
+      "isRequired": false,
+      "defaultValue": "1000",
+      "notes": "How long one part is. A mile is 1609.344."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "The number of the chosen part, when your app decides. The first is 1, and 0 is the whole run."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "The part chosen at the start. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The part chosen at the start."
     },
     {
       "name": "onValueChange",
       "kind": "(value: number) => void",
+      "isRequired": false,
       "notes": "Runs when a part is touched, or left again."
     },
     {
       "name": "formatPace",
       "kind": "(seconds: number) => string",
-      "notes": "Writes the time for one part. Default 5:12."
+      "isRequired": false,
+      "defaultValue": "5:12",
+      "notes": "Writes the time for one part."
     },
     {
       "name": "words",
       "kind": "Partial<RunSplitsWords>",
+      "isRequired": false,
       "notes": "All words: unit, whole, split, faster, slower, even, bars and replay. English and kilometres by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

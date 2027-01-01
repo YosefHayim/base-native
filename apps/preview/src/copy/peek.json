@@ -47,41 +47,49 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the words are, such as Balance. A screen reader says this instead of the hidden words. Required."
+      "isRequired": true,
+      "notes": "What the words are, such as Balance. A screen reader says this instead of the hidden words."
     },
     {
       "name": "children",
       "kind": "string",
-      "notes": "The private words. A new line in them starts a new line. Required."
+      "isRequired": true,
+      "notes": "The private words. A new line in them starts a new line."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether all the words show, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether all the words show at the start, when the control decides. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a press shows or hides all the words, and with false when the person leaves the app or the page. A peek through the lens does not count."
     },
     {
       "name": "textStyle",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Size, weight and color of the words. The soft shapes take the same color."
     },
     {
       "name": "words",
       "kind": "Partial<PeekControlWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: hidden, reveal and hide. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

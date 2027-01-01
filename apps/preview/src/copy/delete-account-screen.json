@@ -46,83 +46,138 @@
     {
       "name": "losses",
       "kind": "readonly AccountLoss[]",
-      "notes": "What goes with the account, with real numbers: { id, count, label }. Three are enough. Required."
+      "isRequired": true,
+      "notes": "What goes with the account, with real numbers: { id, count, label }. Three are enough."
     },
     {
       "name": "onDelete",
       "kind": "(answer: { reasonId: string | null }) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Return nothing when it is deleted, or { message }. Then the numbers come back. Required."
+      "isRequired": true,
+      "notes": "Return nothing when it is deleted, or { message }. Then the numbers come back."
     },
     {
       "name": "goneOn",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The day the last copy is gone. Without it, everything is gone at once."
     },
     {
       "name": "reasons",
       "kind": "readonly LeavingReason[]",
+      "isRequired": false,
       "notes": "{ id, label, instead }. Nobody has to choose one. With instead: { label, onPress }, a smaller step shows under the reason."
     },
     {
       "name": "onExport",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the way to take a copy along."
     },
     {
       "name": "onDone",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the button after deleting."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Writes numbers and dates the way people do there, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "words",
       "kind": "Partial<DeleteAccountWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "DeleteAccountWords deletedUntilLine",
       "kind": "(date: string) => string",
+      "isRequired": false,
       "notes": "Says until when signing in brings everything back."
     }
   ],
   "words": {
-    "title": "Default Delete your account.",
-    "line": "Default This goes with it, for you and for everyone you shared it with.",
-    "export": "Default Take a copy with you.",
-    "exportLine": "Default We email you everything as one file.",
-    "why": "Default What made you decide?",
-    "whyNote": "Default You don’t have to answer.",
-    "hold": "The button. Default Hold to delete.",
-    "keepHolding": "After a press that was too short. Default Keep holding to delete.",
-    "pressAgain": "For a screen reader, which cannot hold. Default Press again to delete.",
-    "failed": "When onDelete throws. Default Nothing was deleted. Check your connection and try again.",
-    "deletedTitle": "Default Your account is deleted.",
-    "deletedLine": "Without goneOn. Default Everything is gone, and we won’t email you again.",
-    "close": "The button after deleting. Default Close.",
-    "back": "The spoken name of the back button. Default Back."
+    "title": {
+      "defaultValue": "Delete your account",
+      "notes": ""
+    },
+    "line": {
+      "defaultValue": "This goes with it, for you and for everyone you shared it with",
+      "notes": ""
+    },
+    "export": {
+      "defaultValue": "Take a copy with you",
+      "notes": ""
+    },
+    "exportLine": {
+      "defaultValue": "We email you everything as one file",
+      "notes": ""
+    },
+    "why": {
+      "defaultValue": "What made you decide?",
+      "notes": ""
+    },
+    "whyNote": {
+      "defaultValue": "You don’t have to answer",
+      "notes": ""
+    },
+    "hold": {
+      "defaultValue": "Hold to delete",
+      "notes": "The button."
+    },
+    "keepHolding": {
+      "defaultValue": "Keep holding to delete",
+      "notes": "After a press that was too short."
+    },
+    "pressAgain": {
+      "defaultValue": "Press again to delete",
+      "notes": "For a screen reader, which cannot hold."
+    },
+    "failed": {
+      "defaultValue": "Nothing was deleted. Check your connection and try again",
+      "notes": "When onDelete throws."
+    },
+    "deletedTitle": {
+      "defaultValue": "Your account is deleted",
+      "notes": ""
+    },
+    "deletedLine": {
+      "defaultValue": "Everything is gone, and we won’t email you again",
+      "notes": "Without goneOn."
+    },
+    "close": {
+      "defaultValue": "Close",
+      "notes": "The button after deleting."
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    }
   }
 }

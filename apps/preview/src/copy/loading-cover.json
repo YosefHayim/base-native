@@ -43,26 +43,32 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What is covered: a card, a form or a whole screen. It keeps its size."
     },
     {
       "name": "busy",
       "kind": "boolean",
-      "notes": "Required. While true nothing inside can be pressed, by finger, keyboard or screen reader. Once the cover shows, it stays at least half a second."
+      "isRequired": true,
+      "notes": "While true nothing inside can be pressed, by finger, keyboard or screen reader. Once the cover shows, it stays at least half a second."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What is happening. Shown beside the spinner and said by a screen reader. Required."
+      "isRequired": true,
+      "notes": "What is happening. Shown beside the spinner and said by a screen reader."
     },
     {
       "name": "delay",
       "kind": "number",
-      "notes": "Default 300. Milliseconds until the cover shows."
+      "isRequired": false,
+      "defaultValue": "300",
+      "notes": "Milliseconds until the cover shows."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the outside. Give it flex: 1 around a whole screen."
     }
   ]

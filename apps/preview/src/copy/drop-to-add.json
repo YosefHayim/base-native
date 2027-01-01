@@ -105,61 +105,75 @@
     {
       "name": "createItem",
       "kind": "(place: { index: number; items: Item[] }) => Item",
-      "notes": "Makes the new row when the plus has landed. Its id has to be new. The list puts it into the gap. Required."
+      "isRequired": true,
+      "notes": "Makes the new row when the plus has landed. Its id has to be new. The list puts it into the gap."
     },
     {
       "name": "items",
       "kind": "DropToAddItem[]",
+      "isRequired": false,
       "notes": "The rows, each with an id, a label and a description if you like, when your app keeps them."
     },
     {
       "name": "defaultItems",
       "kind": "DropToAddItem[]",
+      "isRequired": false,
       "notes": "The rows at the start, when the list keeps them. Empty by default."
     },
     {
       "name": "onItemsChange",
       "kind": "(items: Item[]) => void",
+      "isRequired": false,
       "notes": "Runs with all rows once a new one is in."
     },
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the plus is carried and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the list to false while it is true. Android and the web need nothing."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says for the list. Required."
+      "isRequired": true,
+      "notes": "What a screen reader says for the list."
     },
     {
       "name": "renderItem",
       "kind": "(item: Item) => ReactNode",
+      "isRequired": false,
       "notes": "What stands in a row instead of its label."
     },
     {
       "name": "addLabel",
       "kind": "string",
-      "notes": "What a screen reader says for the plus. Default Add a row."
+      "isRequired": false,
+      "defaultValue": "Add a row",
+      "notes": "What a screen reader says for the plus."
     },
     {
       "name": "hint",
       "kind": "string",
+      "isRequired": false,
       "notes": "The words beside the plus."
     },
     {
       "name": "emptyLabel",
       "kind": "string",
-      "notes": "The words in a list without rows. Default Nothing here yet."
+      "isRequired": false,
+      "defaultValue": "Nothing here yet",
+      "notes": "The words in a list without rows."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps the plus where it is. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

@@ -35,76 +35,95 @@
     {
       "name": "yourPrice",
       "kind": "number",
-      "notes": "The price at the start of the rope. Required."
+      "isRequired": true,
+      "notes": "The price at the start of the rope."
     },
     {
       "name": "theirPrice",
       "kind": "number",
-      "notes": "The price at the other end, higher or lower. Required."
+      "isRequired": true,
+      "notes": "The price at the other end, higher or lower."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "The price on the tag, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "The price at the start, when the control holds it. Default halfway."
+      "isRequired": false,
+      "defaultValue": "halfway",
+      "notes": "The price at the start, when the control holds it."
     },
     {
       "name": "onValueChange",
       "kind": "(price: number) => void",
+      "isRequired": false,
       "notes": "Runs with every new price, also while the knot is pulled, and when a changed yourPrice or theirPrice leaves the old price outside."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "Prices are this far apart, counted from yours. Default 5."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "Prices are this far apart, counted from yours."
     },
     {
       "name": "likelyFrom",
       "kind": "number",
+      "isRequired": false,
       "notes": "The lowest price that is likely to be accepted. Colors the rope together with likelyTo."
     },
     {
       "name": "likelyTo",
       "kind": "number",
+      "isRequired": false,
       "notes": "The highest price that is likely to be accepted."
     },
     {
       "name": "currency",
       "kind": "string",
+      "isRequired": false,
       "notes": "A sign in front of every amount. None by default."
     },
     {
       "name": "formatPrice",
       "kind": "(price: number) => string",
+      "isRequired": false,
       "notes": "Writes the amounts your own way, such as 1.250 kr. By default the currency, then the number in the app's language."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The name a screen reader says. Default Price."
+      "isRequired": false,
+      "defaultValue": "Price",
+      "notes": "The name a screen reader says."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['priceTug']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: yourOffer, theirAsk and likely. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Fades it and lets nobody pull. Off by default."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the price on the tag moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the price on the tag moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

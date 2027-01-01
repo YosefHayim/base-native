@@ -47,72 +47,93 @@
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is typed. An amount always has a point, as in 12.50, so Number(value) works in every language."
     },
     {
       "name": "defaultValue",
       "kind": "string",
-      "notes": "What is typed at the start when the keypad keeps the value itself. Default empty."
+      "isRequired": false,
+      "defaultValue": "empty",
+      "notes": "What is typed at the start when the keypad keeps the value itself."
     },
     {
       "name": "onValueChange",
       "kind": "(nextValue: string) => void",
+      "isRequired": false,
       "notes": "Runs after every key that changes the value."
     },
     {
       "name": "kind",
       "kind": "amount | code",
-      "notes": "Default amount. A code takes the digits 0 to 9 and nothing else."
+      "isRequired": false,
+      "defaultValue": "amount",
+      "notes": "A code takes the digits 0 to 9 and nothing else."
     },
     {
       "name": "maxLength",
       "kind": "number",
+      "isRequired": false,
       "notes": "The most digits. In an amount, the digits after the decimal sign do not count."
     },
     {
       "name": "onComplete",
       "kind": "(code: string) => void",
+      "isRequired": false,
       "notes": "Runs when a code reaches maxLength."
     },
     {
       "name": "decimalSign",
       "kind": "string",
-      "notes": "Default a point. The sign on the decimal key."
+      "isRequired": false,
+      "defaultValue": "a point",
+      "notes": "The sign on the decimal key."
     },
     {
       "name": "extraKey",
       "kind": "{ label, icon?, onPress }",
+      "isRequired": false,
       "notes": "Your own key at the bottom left. Without an icon it shows the label. In an amount it takes the place of the decimal key, so only whole amounts can be typed."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md. The height of the keys."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The height of the keys."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Turns off the keys and the real keyboard."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Turns off the keys and the real keyboard."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Default Number keypad. The name a screen reader says."
+      "isRequired": false,
+      "defaultValue": "Number keypad",
+      "notes": "The name a screen reader says."
     },
     {
       "name": "words",
       "kind": "Partial<NumberKeypadWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: decimalSign, delete and deleteEverything. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Style on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -41,57 +41,73 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "Name shown with the field. Required."
+      "isRequired": false,
+      "notes": "Name shown with the field."
     },
     {
       "name": "value",
       "kind": "string",
-      "notes": "Text in the field. Required."
+      "isRequired": true,
+      "notes": "Text in the field."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Hint shown while the field is empty. Required."
+      "isRequired": true,
+      "notes": "Hint shown while the field is empty."
     },
     {
       "name": "onChangeText",
       "kind": "(typedText: string) => void",
-      "notes": "Runs with the typed text after each change. Required."
+      "isRequired": true,
+      "notes": "Runs with the typed text after each change."
     },
     {
       "name": "onSubmitEditing",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs on Enter in a browser, and on the key that ends typing on a phone."
     },
     {
       "name": "autoFocus",
       "kind": "boolean",
-      "notes": "Default false. The cursor is in the field as soon as it appears."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The cursor is in the field as soon as it appears."
     },
     {
       "name": "kind",
       "kind": "text | email | password | number | telephone | url",
-      "notes": "Default text."
+      "isRequired": false,
+      "defaultValue": "text",
+      "notes": ""
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "invalid",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

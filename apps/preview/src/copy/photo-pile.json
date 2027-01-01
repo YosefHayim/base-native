@@ -63,51 +63,63 @@
     {
       "name": "items",
       "kind": "PhotoPileItem[]",
-      "notes": "The photos, each with id, label, and optionally description, source (an image) or picture (any node). The last lies on top. Made for 3 to 12. Required."
+      "isRequired": true,
+      "notes": "The photos, each with id, label, and optionally description, source (an image) or picture (any node). The last lies on top. Made for 3 to 12."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the open photo, when your app decides. null is none."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
-      "notes": "The photo that is open at the start. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The photo that is open at the start."
     },
     {
       "name": "onValueChange",
       "kind": "(value: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when a photo is opened or put back."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "The name of the pile, shown under it while no photo is named."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A second quiet line under the name."
     },
     {
       "name": "defaultSpread",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the pile starts as a fan. Off by default."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How big the photos are. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How big the photos are."
     },
     {
       "name": "words",
       "kind": "Partial<PhotoPileWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: opensPhoto and putsPhotoBack. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

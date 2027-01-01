@@ -56,56 +56,68 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The message, such as a Bubble. Give it entrance none, so it stands still when it is lifted. Required."
+      "isRequired": true,
+      "notes": "The message, such as a Bubble. Give it entrance none, so it stands still when it is lifted."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the message. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the message."
     },
     {
       "name": "align",
       "kind": "start | end",
-      "notes": "The side the message stands on. Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": "The side the message stands on."
     },
     {
       "name": "value",
       "kind": "ReactionCount[]",
+      "isRequired": false,
       "notes": "The reactions given so far, when your app holds them. mine marks the one of this person."
     },
     {
       "name": "defaultValue",
       "kind": "ReactionCount[]",
+      "isRequired": false,
       "notes": "The reactions at the start, when the control holds them. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(counts: ReactionCount[], emoji: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new counts and the pressed emoji. The same one again takes it back."
     },
     {
       "name": "reactions",
       "kind": "ReactionChoice[]",
+      "isRequired": false,
       "notes": "The ones in the row, each with a name. By default six usual ones."
     },
     {
       "name": "onHighlight",
       "kind": "(emoji: string) => void",
+      "isRequired": false,
       "notes": "Runs when the finger reaches another one. The place for a small tick in the hand, with selectionAsync from expo-haptics."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['reactionPicker']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: react, moreReactions and yours. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether nobody can react. The counts stay. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

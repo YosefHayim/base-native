@@ -27,67 +27,85 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the text is, read aloud. Required."
+      "isRequired": true,
+      "notes": "What the text is, read aloud."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The saved text, when your app keeps it."
     },
     {
       "name": "defaultValue",
       "kind": "string",
-      "notes": "The text at the start, when it keeps itself. Default empty."
+      "isRequired": false,
+      "defaultValue": "empty",
+      "notes": "The text at the start, when it keeps itself."
     },
     {
       "name": "onSave",
       "kind": "(text: string) => void | Promise<unknown>",
+      "isRequired": false,
       "notes": "Called with the new text on Enter or on leaving, only when it changed. A promise shows that it saves; if it fails, its message is shown and the words stay."
     },
     {
       "name": "placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shown while the text is empty."
     },
     {
       "name": "multiline",
       "kind": "boolean",
-      "notes": "Default false. Enter starts a new line and leaving saves."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Enter starts a new line and leaving saves."
     },
     {
       "name": "required",
       "kind": "boolean",
-      "notes": "Default false. An emptied text gets its old words back."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "An emptied text gets its old words back."
     },
     {
       "name": "maxLength",
       "kind": "number",
+      "isRequired": false,
       "notes": "The most letters. No limit by default."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. The text can only be read."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The text can only be read."
     },
     {
       "name": "words",
       "kind": "Partial<EditableTextWords>",
+      "isRequired": false,
       "notes": "Other words for saving, saved and refused."
     },
     {
       "name": "textStyle",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Size, weight and color of the letters."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

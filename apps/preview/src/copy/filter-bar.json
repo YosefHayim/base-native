@@ -169,76 +169,93 @@
     {
       "name": "FilterBar subject",
       "kind": "string",
-      "notes": "What the sentence is about, such as Expenses. Required."
+      "isRequired": true,
+      "notes": "What the sentence is about, such as Expenses."
     },
     {
       "name": "FilterBar filters",
       "kind": "readonly Filter[]",
-      "notes": "Each has an id, a label, the lead words in front of the choice, and options with a value and a label. multiple allows several choices, required can't be removed. They are written in this order. Required."
+      "isRequired": true,
+      "notes": "Each has an id, a label, the lead words in front of the choice, and options with a value and a label. multiple allows several choices, required can't be removed. They are written in this order."
     },
     {
       "name": "FilterBar value",
       "kind": "FilterChoices",
+      "isRequired": false,
       "notes": "The chosen values by filter id, such as { month: ['march'] }. A filter that is not in it waits under the plus."
     },
     {
       "name": "FilterBar defaultValue",
       "kind": "FilterChoices",
-      "notes": "Default nothing. Where it starts when the bar keeps the choices itself."
+      "isRequired": false,
+      "defaultValue": "nothing",
+      "notes": "Where it starts when the bar keeps the choices itself."
     },
     {
       "name": "FilterBar onValueChange",
       "kind": "(choices: FilterChoices) => void",
+      "isRequired": false,
       "notes": "Runs with all choices after one is changed, added or removed."
     },
     {
       "name": "FilterBar summary",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is left, such as 3 expenses. Shown under the sentence, and a screen reader says every change."
     },
     {
       "name": "FilterBar words",
       "kind": "Partial<FilterBarWords>",
+      "isRequired": false,
       "notes": "The words addFilter, remove and clear, and or, which joins the last two choices."
     },
     {
       "name": "FilterBar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "FilterBar entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "FilterClause fieldLabel",
       "kind": "string",
-      "notes": "Name of the thing being filtered. Required."
+      "isRequired": true,
+      "notes": "Name of the thing being filtered."
     },
     {
       "name": "FilterClause operatorLabel",
       "kind": "string",
-      "notes": "Word linking the name and value, such as \"is\". Required."
+      "isRequired": true,
+      "notes": "Word linking the name and value, such as \"is\"."
     },
     {
       "name": "FilterClause pickedLabel",
       "kind": "string",
-      "notes": "The value chosen for this filter. Required."
+      "isRequired": true,
+      "notes": "The value chosen for this filter."
     },
     {
       "name": "FilterClause removeLabel",
       "kind": "string",
-      "notes": "Name read aloud for the remove button. Required."
+      "isRequired": true,
+      "notes": "Name read aloud for the remove button."
     },
     {
       "name": "FilterClause onRemove",
       "kind": "() => void",
-      "notes": "Runs when someone presses the remove button. Required."
+      "isRequired": true,
+      "notes": "Runs when someone presses the remove button."
     },
     {
       "name": "FilterClause style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

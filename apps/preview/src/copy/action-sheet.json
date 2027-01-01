@@ -33,116 +33,144 @@
     {
       "name": "ActionSheet open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Optional. Holds the panel open or closed."
     },
     {
       "name": "ActionSheet defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ActionSheet onOpenChange",
       "kind": "(nextOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Called when the panel opens or closes."
     },
     {
       "name": "ActionSheet children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The trigger and the panel."
     },
     {
       "name": "ActionSheet style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the trigger and panel in the page."
     },
     {
       "name": "ActionSheetPanel style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the panel."
     },
     {
       "name": "ActionSheetGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the card of choices."
     },
     {
       "name": "ActionSheetChoice style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the choice."
     },
     {
       "name": "ActionSheetCancel style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the cancel choice."
     },
     {
       "name": "ActionSheet entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ActionSheetTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a trigger that shows only an icon, for screen readers."
     },
     {
       "name": "ActionSheetTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the trigger draws."
     },
     {
       "name": "ActionSheetTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the trigger."
     },
     {
       "name": "ActionSheetPanel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The choices and the cancel choice."
     },
     {
       "name": "ActionSheetPanel docked",
       "kind": "boolean",
-      "notes": "Default false. Draws the panel in the page instead of a modal."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Draws the panel in the page instead of a modal."
     },
     {
       "name": "ActionSheetGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The choices in the top card. When there are too many for the screen they scroll, and the cancel choice stays."
     },
     {
       "name": "ActionSheetGroup title",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional heading."
     },
     {
       "name": "ActionSheetGroup description",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional line under the heading."
     },
     {
       "name": "ActionSheetChoice label",
       "kind": "string",
+      "isRequired": true,
       "notes": "The choice name."
     },
     {
       "name": "ActionSheetChoice variant",
       "kind": "default | destructive",
-      "notes": "Default default. Destructive draws in red."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": "Destructive draws in red."
     },
     {
       "name": "ActionSheetChoice disabled",
       "kind": "boolean",
-      "notes": "Default false. A disabled choice does nothing."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "A disabled choice does nothing."
     },
     {
       "name": "ActionSheetChoice onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs, then the panel closes. Skipped when the choice is disabled."
     },
     {
       "name": "ActionSheetCancel label",
       "kind": "string",
+      "isRequired": true,
       "notes": "Closes the panel and does not run a choice."
     }
   ]

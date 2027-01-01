@@ -49,151 +49,313 @@
     {
       "name": "account",
       "kind": "string",
-      "notes": "Whose account it is. Stands under the title. Required."
+      "isRequired": true,
+      "notes": "Whose account it is. Stands under the title."
     },
     {
       "name": "onCheckCode",
       "kind": "(check: TwoFactorCheck) => Promise<TwoFactorOn | ScreenProblem>",
-      "notes": "Gets { way, code }. Return { recoveryCodes } when it is right, or { message }. An empty list leaves that step out. Required."
+      "isRequired": true,
+      "notes": "Gets { way, code }. Return { recoveryCodes } when it is right, or { message }. An empty list leaves that step out."
     },
     {
       "name": "onDone",
       "kind": "() => void",
-      "notes": "Someone pressed Done at the end. Required."
+      "isRequired": true,
+      "notes": "Someone pressed Done at the end."
     },
     {
       "name": "onMakeKey",
       "kind": "() => Promise<TwoFactorKey | ScreenProblem>",
+      "isRequired": false,
       "notes": "Offers an authenticator app. Return { address, key } from your server. The screen forgets both once it is on."
     },
     {
       "name": "onSendText",
       "kind": "(phone: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Offers a text message. Gets the number with its country, such as +14155550142."
     },
     {
       "name": "onPasskey",
       "kind": "() => Promise<TwoFactorOn | ScreenProblem>",
+      "isRequired": false,
       "notes": "Offers a passkey. Open the phone's own window here."
     },
     {
       "name": "onOpenApp",
       "kind": "(address: string) => void",
+      "isRequired": false,
       "notes": "Shows the button that opens the authenticator app on the same phone."
     },
     {
       "name": "onCopy",
       "kind": "(text: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Copies the key or the recovery codes on a phone. A browser copies by itself."
     },
     {
       "name": "onSaveCodes",
       "kind": "(codes: readonly string[]) => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Save as a file beside Copy all."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Leaves the screen from its first step. The other steps go back by themselves."
     },
     {
       "name": "status",
       "kind": "'ready' | 'offline'",
-      "notes": "Default ready. Offline closes the ways and says why."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "Offline closes the ways and says why."
     },
     {
       "name": "codeLength",
       "kind": "number",
-      "notes": "Default 6."
+      "isRequired": false,
+      "defaultValue": "6",
+      "notes": ""
     },
     {
       "name": "defaultPhone",
       "kind": "string",
+      "isRequired": false,
       "notes": "A number you know already."
     },
     {
       "name": "defaultCountry",
       "kind": "string",
-      "notes": "Default US. The two letters of a country, for its dialling code."
+      "isRequired": false,
+      "defaultValue": "US",
+      "notes": "The two letters of a country, for its dialling code."
     },
     {
       "name": "autoFocus",
       "kind": "boolean",
-      "notes": "Default true. Off when the screen stands inside another page."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Off when the screen stands inside another page."
     },
     {
       "name": "words",
       "kind": "Partial<TwoFactorWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "back": "The spoken name of the arrow. Default Back.",
-    "title": "Default Add a second step.",
-    "line": "Under it. {account} becomes the account.",
-    "passkey": "Default Passkey.",
-    "passkeyLine": "Under it.",
-    "app": "Default Authenticator app.",
-    "appLine": "Under it.",
-    "text": "Default Text message.",
-    "textLine": "Under it.",
-    "offline": "Under the title without a connection.",
-    "addTitle": "Default Add us to your app.",
-    "addLine": "Asks where the authenticator app is.",
-    "place": "The spoken name of the two choices.",
-    "thisPhone": "Default On this phone.",
-    "otherDevice": "Default On another device.",
-    "openApp": "Default Open my authenticator app.",
-    "scan": "Under the square.",
-    "qrCode": "The spoken name of the square.",
-    "keyHere": "Over the key, when the app is on this phone.",
-    "keyThere": "Over the key, when the app is on another device.",
-    "copy": "The spoken name of the button beside the key. Default Copy.",
-    "copied": "For a moment afterwards. Default Copied.",
-    "loadingKey": "What a screen reader says until the key is there.",
-    "added": "Goes on to the code. Default I've added it.",
-    "tryAgain": "When no key came. Default Try again.",
-    "phoneTitle": "Default Where should the code go?",
-    "phoneLine": "Under it.",
-    "phone": "Over the field. Default Phone number.",
-    "phoneIncomplete": "Under the field, when the number is too short.",
-    "sendCode": "Default Send me a code.",
-    "appCodeTitle": "Default Type the code from your app.",
-    "appCodeLine": "Under it.",
-    "textCodeTitle": "Default Type the code.",
-    "textCodeLine": "Under it. {phone} becomes the number.",
-    "code": "The spoken name of the field.",
-    "check": "Default Turn it on.",
-    "codeIncomplete": "When somebody goes on too early.",
-    "clock": "After two wrong codes from an app.",
-    "sendAgain": "Default Send a new code.",
-    "sendAgainIn": "While it waits. {time} becomes the time that is left.",
-    "sentAgain": "Once a new code was sent.",
-    "otherPhone": "Default Use another number.",
-    "recoveryTitle": "Default Keep these codes.",
-    "recoveryLine": "Under it.",
-    "recoveryCodes": "The spoken name of the list.",
-    "copyCodes": "Default Copy all.",
-    "saveCodes": "Default Save as a file.",
-    "goOn": "Default Continue.",
-    "notKept": "When somebody goes on without copying or saving.",
-    "wroteDown": "The button then. Default I wrote them down.",
-    "doneTitle": "Default Your second step is on.",
-    "passkeyDone": "Under it, with a passkey.",
-    "appDone": "Under it, with an app.",
-    "textDone": "Under it, with a text message. {phone} becomes the number.",
-    "done": "Default Done.",
-    "failed": "When one of your functions throws."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "title": {
+      "defaultValue": "Add a second step",
+      "notes": ""
+    },
+    "line": {
+      "notes": "Under it. {account} becomes the account."
+    },
+    "passkey": {
+      "defaultValue": "Passkey",
+      "notes": ""
+    },
+    "passkeyLine": {
+      "notes": "Under it."
+    },
+    "app": {
+      "defaultValue": "Authenticator app",
+      "notes": ""
+    },
+    "appLine": {
+      "notes": "Under it."
+    },
+    "text": {
+      "defaultValue": "Text message",
+      "notes": ""
+    },
+    "textLine": {
+      "notes": "Under it."
+    },
+    "offline": {
+      "notes": "Under the title without a connection."
+    },
+    "addTitle": {
+      "defaultValue": "Add us to your app",
+      "notes": ""
+    },
+    "addLine": {
+      "notes": "Asks where the authenticator app is."
+    },
+    "place": {
+      "notes": "The spoken name of the two choices."
+    },
+    "thisPhone": {
+      "defaultValue": "On this phone",
+      "notes": ""
+    },
+    "otherDevice": {
+      "defaultValue": "On another device",
+      "notes": ""
+    },
+    "openApp": {
+      "defaultValue": "Open my authenticator app",
+      "notes": ""
+    },
+    "scan": {
+      "notes": "Under the square."
+    },
+    "qrCode": {
+      "notes": "The spoken name of the square."
+    },
+    "keyHere": {
+      "notes": "Over the key, when the app is on this phone."
+    },
+    "keyThere": {
+      "notes": "Over the key, when the app is on another device."
+    },
+    "copy": {
+      "defaultValue": "Copy",
+      "notes": "The spoken name of the button beside the key."
+    },
+    "copied": {
+      "defaultValue": "Copied",
+      "notes": "For a moment afterwards."
+    },
+    "loadingKey": {
+      "notes": "What a screen reader says until the key is there."
+    },
+    "added": {
+      "defaultValue": "I've added it",
+      "notes": "Goes on to the code."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": "When no key came."
+    },
+    "phoneTitle": {
+      "defaultValue": "Where should the code go?",
+      "notes": ""
+    },
+    "phoneLine": {
+      "notes": "Under it."
+    },
+    "phone": {
+      "defaultValue": "Phone number",
+      "notes": "Over the field."
+    },
+    "phoneIncomplete": {
+      "notes": "Under the field, when the number is too short."
+    },
+    "sendCode": {
+      "defaultValue": "Send me a code",
+      "notes": ""
+    },
+    "appCodeTitle": {
+      "defaultValue": "Type the code from your app",
+      "notes": ""
+    },
+    "appCodeLine": {
+      "notes": "Under it."
+    },
+    "textCodeTitle": {
+      "defaultValue": "Type the code",
+      "notes": ""
+    },
+    "textCodeLine": {
+      "notes": "Under it. {phone} becomes the number."
+    },
+    "code": {
+      "notes": "The spoken name of the field."
+    },
+    "check": {
+      "defaultValue": "Turn it on",
+      "notes": ""
+    },
+    "codeIncomplete": {
+      "notes": "When somebody goes on too early."
+    },
+    "clock": {
+      "notes": "After two wrong codes from an app."
+    },
+    "sendAgain": {
+      "defaultValue": "Send a new code",
+      "notes": ""
+    },
+    "sendAgainIn": {
+      "notes": "While it waits. {time} becomes the time that is left."
+    },
+    "sentAgain": {
+      "notes": "Once a new code was sent."
+    },
+    "otherPhone": {
+      "defaultValue": "Use another number",
+      "notes": ""
+    },
+    "recoveryTitle": {
+      "defaultValue": "Keep these codes",
+      "notes": ""
+    },
+    "recoveryLine": {
+      "notes": "Under it."
+    },
+    "recoveryCodes": {
+      "notes": "The spoken name of the list."
+    },
+    "copyCodes": {
+      "defaultValue": "Copy all",
+      "notes": ""
+    },
+    "saveCodes": {
+      "defaultValue": "Save as a file",
+      "notes": ""
+    },
+    "goOn": {
+      "defaultValue": "Continue",
+      "notes": ""
+    },
+    "notKept": {
+      "notes": "When somebody goes on without copying or saving."
+    },
+    "wroteDown": {
+      "defaultValue": "I wrote them down",
+      "notes": "The button then."
+    },
+    "doneTitle": {
+      "defaultValue": "Your second step is on",
+      "notes": ""
+    },
+    "passkeyDone": {
+      "notes": "Under it, with a passkey."
+    },
+    "appDone": {
+      "notes": "Under it, with an app."
+    },
+    "textDone": {
+      "notes": "Under it, with a text message. {phone} becomes the number."
+    },
+    "done": {
+      "defaultValue": "Done",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When one of your functions throws."
+    }
   },
   "german": {
     "title": "Zweiten Schritt einrichten",

@@ -127,61 +127,78 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "Required. Centered on the bar."
+      "isRequired": true,
+      "notes": "Centered on the bar."
     },
     {
       "name": "backLabel",
       "kind": "string | null",
-      "notes": "Default null. Null hides the back control."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "Null hides the back control."
     },
     {
       "name": "trailingLabel",
       "kind": "string | null",
-      "notes": "Default null. Null hides the trailing control."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "Null hides the trailing control."
     },
     {
       "name": "onBackPress",
       "kind": "(() => void) | null",
-      "notes": "Default null. Runs when back is pressed."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "Runs when back is pressed."
     },
     {
       "name": "onTrailingPress",
       "kind": "(() => void) | null",
-      "notes": "Default null. Runs when the trailing control is pressed."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "Runs when the trailing control is pressed."
     },
     {
       "name": "largeTitle",
       "kind": "LargeTitle",
+      "isRequired": false,
       "notes": "Optional, from useLargeTitle(). The bar's title and line wait until the large title has gone under the bar."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the bar."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "NavBarLargeTitle title",
       "kind": "string",
-      "notes": "Required. Put this part first in the page or as the header of a list. Up to two lines."
+      "isRequired": true,
+      "notes": "Put this part first in the page or as the header of a list. Up to two lines."
     },
     {
       "name": "NavBarLargeTitle largeTitle",
       "kind": "LargeTitle",
+      "isRequired": true,
       "notes": "Required, the same as on the bar."
     },
     {
       "name": "NavBarLargeTitle style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the large title."
     },
     {
       "name": "Helper useLargeTitle",
       "kind": "() => LargeTitle",
+      "isRequired": false,
       "notes": "Give its onScroll to any ScrollView or list, with scrollEventThrottle={16}, and itself to both parts."
     }
   ]

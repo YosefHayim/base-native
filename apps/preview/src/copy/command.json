@@ -82,151 +82,188 @@
     {
       "name": "Command children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Command defaultQuery",
       "kind": "string",
-      "notes": "Default empty."
+      "isRequired": false,
+      "defaultValue": "empty",
+      "notes": ""
     },
     {
       "name": "Command style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Command entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "CommandDialog children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CommandDialog description",
       "kind": "string",
-      "notes": "Short line under the dialog heading. Required."
+      "isRequired": true,
+      "notes": "Short line under the dialog heading."
     },
     {
       "name": "CommandDialog onOpenChange",
       "kind": "(nextOpen: boolean) => void",
-      "notes": "Runs with false when someone closes the dialog. Required."
+      "isRequired": true,
+      "notes": "Runs with false when someone closes the dialog."
     },
     {
       "name": "CommandDialog open",
       "kind": "boolean",
-      "notes": "Shows or hides the dialog. Required."
+      "isRequired": true,
+      "notes": "Shows or hides the dialog."
     },
     {
       "name": "CommandDialog showCloseButton",
       "kind": "boolean",
-      "notes": "Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": ""
     },
     {
       "name": "CommandDialog words",
       "kind": "Partial<SharedWords>",
+      "isRequired": false,
       "notes": "Replace the word: close."
     },
     {
       "name": "CommandDialog style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CommandDialog title",
       "kind": "string",
-      "notes": "Heading of the dialog. Required."
+      "isRequired": true,
+      "notes": "Heading of the dialog."
     },
     {
       "name": "CommandInput disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CommandInput style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CommandList children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CommandList style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CommandEmpty children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CommandEmpty style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CommandGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CommandGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CommandItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CommandInput placeholder",
       "kind": "string",
-      "notes": "Default empty. Shown until something is typed."
+      "isRequired": false,
+      "defaultValue": "empty",
+      "notes": "Shown until something is typed."
     },
     {
       "name": "CommandItem selected",
       "kind": "boolean",
-      "notes": "Default false. Highlights this row instead of the first one."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Highlights this row instead of the first one."
     },
     {
       "name": "CommandItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "CommandItem onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone picks this row."
     },
     {
       "name": "CommandItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CommandItem value",
       "kind": "string",
-      "notes": "Words the search matches this row against. Required."
+      "isRequired": true,
+      "notes": "Words the search matches this row against."
     },
     {
       "name": "CommandShortcut children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CommandShortcut style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CommandSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

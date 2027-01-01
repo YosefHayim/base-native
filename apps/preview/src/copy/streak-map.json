@@ -33,71 +33,85 @@
     {
       "name": "days",
       "kind": "Record<string, number>",
+      "isRequired": true,
       "notes": "Amounts by date, written '2027-03-12'. A date left out is drawn differently from 0."
     },
     {
       "name": "from",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The first day shown. The earliest date in days by default."
     },
     {
       "name": "to",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The last day shown. The latest date in days by default."
     },
     {
       "name": "value",
       "kind": "Date | null",
+      "isRequired": false,
       "notes": "The chosen day, when the app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "Date | null",
+      "isRequired": false,
       "notes": "The day chosen at first. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(day: Date) => void",
+      "isRequired": false,
       "notes": "Told when another day is chosen, also for each day a finger slides over."
     },
     {
       "name": "levels",
       "kind": "number[]",
+      "isRequired": false,
       "notes": "The amounts where steps 2 to 5 begin. Spread up to the largest day by default."
     },
     {
       "name": "formatDay",
       "kind": "(day: Date, amount: number | undefined) => string",
+      "isRequired": false,
       "notes": "The line under the map. '3 on 12 March' by default."
     },
     {
       "name": "words",
       "kind": "Partial<StreakMapWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: activeDays, lessActivity and moreActivity. The others stay English."
     },
     {
       "name": "weekStartsOn",
       "kind": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+      "isRequired": false,
       "notes": "First day of the week, 0 is Sunday. By default the one the app names, or else Monday."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Language of the month and day names. The app's language by default, or else the device's."
     },
     {
       "name": "size",
       "kind": "'sm' | 'md' | 'lg'",
+      "isRequired": false,
       "notes": "Size of a square. 'md' by default."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name a screen reader says. 'Activity' by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

@@ -67,36 +67,45 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says the button does. Required."
+      "isRequired": true,
+      "notes": "What a screen reader says the button does."
     },
     {
       "name": "colorMode",
       "kind": "light | dark",
-      "notes": "The theme that is on now. Required."
+      "isRequired": true,
+      "notes": "The theme that is on now."
     },
     {
       "name": "onColorModeChange",
       "kind": "(themeMode, change?) => void",
-      "notes": "Runs once for every press, with the new theme. Required."
+      "isRequired": true,
+      "notes": "Runs once for every press, with the new theme."
     },
     {
       "name": "spread",
       "kind": "none | circle | soft-circle | fade",
+      "isRequired": false,
+      "defaultValue": "none",
       "notes": "How the new theme spreads over the screen. Default none, which changes it at once. circle and soft-circle begin at the button."
     },
     {
       "name": "duration",
       "kind": "number",
-      "notes": "How long the spread takes, in milliseconds. Default 800. With reduce motion the theme changes at once."
+      "isRequired": false,
+      "defaultValue": "800",
+      "notes": "How long the spread takes, in milliseconds. With reduce motion the theme changes at once."
     },
     {
       "name": "words",
       "kind": "Partial<ThemeToggleWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: lightThemeIsOn and darkThemeIsOn. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the button."
     }
   ]

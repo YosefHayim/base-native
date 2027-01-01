@@ -46,32 +46,41 @@
     {
       "name": "text",
       "kind": "string",
-      "notes": "Text or web address the code holds. Required."
+      "isRequired": true,
+      "notes": "Text or web address the code holds."
     },
     {
       "name": "size",
       "kind": "sm | md | lg | xl",
-      "notes": "Default md. A code with much text is easier to read in xl."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "A code with much text is easier to read in xl."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says for the code, such as what it is for. Default QR code."
+      "isRequired": false,
+      "defaultValue": "QR code",
+      "notes": "What a screen reader says for the code, such as what it is for."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when somebody presses the code, also with Enter, the space bar or a screen reader. A finger that moves only ripples."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the code."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

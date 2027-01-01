@@ -81,47 +81,66 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the chart. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the chart."
     },
     {
       "name": "parts",
       "kind": "readonly SquaresPart[]",
-      "notes": "The parts of the whole, each with a name of its own, an amount and, if you like, a color. Required."
+      "isRequired": true,
+      "notes": "The parts of the whole, each with a name of its own, an amount and, if you like, a color."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "Name of the part that stands out, when your app decides. Null shows all alike."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
-      "notes": "Name of the part that stands out at the start. Default null."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "Name of the part that stands out at the start."
     },
     {
       "name": "onValueChange",
       "kind": "(partName: string | null) => void",
+      "isRequired": false,
       "notes": "Runs with the name of the part somebody presses, or null after a second press."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number) => string",
-      "notes": "Writes an amount. Default is the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes an amount."
     },
     {
       "name": "mostParts",
       "kind": "number",
-      "notes": "How many parts are shown. The smallest above it become one. Default 5. Give parts a color of their own for more."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "How many parts are shown. The smallest above it become one. Give parts a color of their own for more."
     },
     {
       "name": "words",
       "kind": "Partial<HundredSquaresWords>",
+      "isRequired": false,
       "notes": "The words on the chart, such as Too small for a square. Each one you leave out stays English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

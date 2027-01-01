@@ -35,81 +35,107 @@
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "The measure, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "The measure at the start, when the tape holds it. Default min."
+      "isRequired": false,
+      "defaultValue": "min",
+      "notes": "The measure at the start, when the tape holds it."
     },
     {
       "name": "onValueChange",
       "kind": "(value: number) => void",
+      "isRequired": false,
       "notes": "Runs each time the shown step changes."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "The lowest measure. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The lowest measure."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "The highest measure. Default 300."
+      "isRequired": false,
+      "defaultValue": "300",
+      "notes": "The highest measure."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "The size of one printed line, counted from zero. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "The size of one printed line, counted from zero."
     },
     {
       "name": "majorEvery",
       "kind": "number",
-      "notes": "Lines from one number to the next, and the reach of the Page keys. Default 10."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "Lines from one number to the next, and the reach of the Page keys."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the tape. Default Length."
+      "isRequired": false,
+      "defaultValue": "Length",
+      "notes": "What a screen reader calls the tape."
     },
     {
       "name": "unitLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "The unit beside the figure. Empty by default."
     },
     {
       "name": "formatValue",
       "kind": "(value: number) => string",
-      "notes": "Writes the large figure, such as feet and inches. Default the number."
+      "isRequired": false,
+      "defaultValue": "the number",
+      "notes": "Writes the large figure, such as feet and inches."
     },
     {
       "name": "formatTick",
       "kind": "(value: number) => string",
-      "notes": "Writes the numbers printed on the tape. Default the number."
+      "isRequired": false,
+      "defaultValue": "the number",
+      "notes": "Writes the numbers printed on the tape."
     },
     {
       "name": "layout",
       "kind": "horizontal | vertical",
-      "notes": "Which way the tape comes out. Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": "Which way the tape comes out."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the tape is locked. Off by default."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the large figure moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the large figure moves when it changes. Your design can set another one."
     },
     {
       "name": "words",
       "kind": "Partial<TapeMeasureWords>",
+      "isRequired": false,
       "notes": "Replace the word: length."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

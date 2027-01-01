@@ -45,101 +45,124 @@
     {
       "name": "levels",
       "kind": "number[]",
-      "notes": "Loudness from 0 to 1 for the whole sound, any number of them. More levels show more detail when the wave opens up. Required."
+      "isRequired": true,
+      "notes": "Loudness from 0 to 1 for the whole sound, any number of them. More levels show more detail when the wave opens up."
     },
     {
       "name": "seconds",
       "kind": "number",
-      "notes": "How long the sound is. Required."
+      "isRequired": true,
+      "notes": "How long the sound is."
     },
     {
       "name": "position",
       "kind": "number",
+      "isRequired": false,
       "notes": "Where your sound has got to, in seconds. Between two reports the player moves on by itself. Without it the player keeps its own time."
     },
     {
       "name": "defaultPosition",
       "kind": "number",
-      "notes": "Where the player begins when it keeps its own time. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Where the player begins when it keeps its own time."
     },
     {
       "name": "onSeek",
       "kind": "(seconds: number) => void",
+      "isRequired": false,
       "notes": "Runs once when a finger lets go, and on every skip or chapter."
     },
     {
       "name": "playing",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the sound plays, when your app decides."
     },
     {
       "name": "onPlayingChange",
       "kind": "(playing: boolean) => void",
+      "isRequired": false,
       "notes": "Runs on play and pause. Start or stop your sound here."
     },
     {
       "name": "busy",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Play was pressed and the sound is still on its way. The button shows a turning ring and the clock waits. Off by default."
     },
     {
       "name": "volume",
       "kind": "number",
-      "notes": "From 0, muted, to 1. Shown together with onVolumeChange. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "From 0, muted, to 1. Shown together with onVolumeChange."
     },
     {
       "name": "onVolumeChange",
       "kind": "(volume: number) => void",
+      "isRequired": false,
       "notes": "Adds a mute button and a volume line, and runs with the new volume."
     },
     {
       "name": "speed",
       "kind": "number",
+      "isRequired": false,
       "notes": "The speed now, when your app decides. The time left counts it in. Starts at 1."
     },
     {
       "name": "onSpeedChange",
       "kind": "(speed: number) => void",
+      "isRequired": false,
       "notes": "Runs with the next speed on a press."
     },
     {
       "name": "speeds",
       "kind": "number[]",
+      "isRequired": false,
       "notes": "The speeds to press through, slowest first. One speed hides the button. Default 1, 1.25, 1.5 and 2."
     },
     {
       "name": "skipSeconds",
       "kind": "number",
-      "notes": "How far the two round arrows go. 0 hides them. Default 15."
+      "isRequired": false,
+      "defaultValue": "15",
+      "notes": "How far the two round arrows go. 0 hides them."
     },
     {
       "name": "chapters",
       "kind": "AudioChapter[]",
+      "isRequired": false,
       "notes": "Parts with id, title and start in seconds. They get a dot under the wave and a list. None by default."
     },
     {
       "name": "onPrevious",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Adds a button for the sound before this one."
     },
     {
       "name": "onNext",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Adds a button for the sound after this one."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Turns everything off, such as while the sound loads. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "words",
       "kind": "Partial<AudioPlayerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: play, pause, positionInRecording, skipBackBy, skipForwardBy, previous, next, speedNow, chapters, scrubHint, finer, volume, mute and unmute. The others stay English."
     }
   ]

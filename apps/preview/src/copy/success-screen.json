@@ -66,62 +66,83 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "What worked. A screen reader hears it when the screen opens. Required."
+      "isRequired": true,
+      "notes": "What worked. A screen reader hears it when the screen opens."
     },
     {
       "name": "line",
       "kind": "string",
+      "isRequired": false,
       "notes": "One sentence about what happens next."
     },
     {
       "name": "facts",
       "kind": "readonly SuccessFact[]",
+      "isRequired": false,
       "notes": "{ label, value, copyable }: the amount, the date, a number to copy."
     },
     {
       "name": "onDone",
       "kind": "() => void",
-      "notes": "The main button. Required."
+      "isRequired": true,
+      "notes": "The main button."
     },
     {
       "name": "onMore",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the second, quiet button."
     },
     {
       "name": "onCopy",
       "kind": "(value: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Copies on a phone, for example with expo-clipboard. A browser copies by itself."
     },
     {
       "name": "words",
       "kind": "Partial<SuccessWords>",
+      "isRequired": false,
       "notes": "The words of the buttons. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Takes the place of the drawing."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "SuccessWords copyValue",
       "kind": "(label: string) => string",
-      "notes": "The spoken name of a copy button. Default Copy: Booking number."
+      "isRequired": false,
+      "defaultValue": "Copy: Booking number",
+      "notes": "The spoken name of a copy button."
     }
   ],
   "words": {
-    "done": "Default Done.",
-    "more": "Default See the details.",
-    "copied": "Default Copied."
+    "done": {
+      "defaultValue": "Done",
+      "notes": ""
+    },
+    "more": {
+      "defaultValue": "See the details",
+      "notes": ""
+    },
+    "copied": {
+      "defaultValue": "Copied",
+      "notes": ""
+    }
   }
 }

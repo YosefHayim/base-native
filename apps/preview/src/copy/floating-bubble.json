@@ -60,76 +60,95 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What is in the bubble: an icon, or a picture that fills it. Required."
+      "isRequired": true,
+      "notes": "What is in the bubble: an icon, or a picture that fills it."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says, such as \"Chat\". Required."
+      "isRequired": true,
+      "notes": "What a screen reader says, such as \"Chat\"."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The person pressed it. A drag is never a press."
     },
     {
       "name": "onRemove",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "It was dropped or thrown onto the cross and is gone. Take it out of your screen then. Without it there is no cross."
     },
     {
       "name": "value",
       "kind": "{ side: 'start' | 'end', height: number }",
+      "isRequired": false,
       "notes": "Where it stands, held by your app. Height runs from 0 at the top to 1 at the bottom."
     },
     {
       "name": "defaultValue",
       "kind": "{ side: 'start' | 'end', height: number }",
-      "notes": "Where it stands first when it holds its place itself. Default the end side at 0.8."
+      "isRequired": false,
+      "defaultValue": "the end side at 0.8",
+      "notes": "Where it stands first when it holds its place itself."
     },
     {
       "name": "onValueChange",
       "kind": "(place: BubblePlace) => void",
+      "isRequired": false,
       "notes": "It settled somewhere else. Save this to find it there next time."
     },
     {
       "name": "count",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "A count on its corner. Nothing at 0."
     },
     {
       "name": "hasDot",
       "kind": "boolean",
-      "notes": "A dot instead of a count. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "A dot instead of a count."
     },
     {
       "name": "insets",
       "kind": "{ top?: number, bottom?: number }",
+      "isRequired": false,
       "notes": "What the bars of the app and the phone cover. It never stands there. The keyboard is counted by itself."
     },
     {
       "name": "size",
       "kind": "'sm' | 'md' | 'lg'",
-      "notes": "44, 56 or 64 wide. Default 'md'."
+      "isRequired": false,
+      "defaultValue": "'md'",
+      "notes": "44, 56 or 64 wide."
     },
     {
       "name": "variant",
       "kind": "'primary' | 'outline'",
-      "notes": "In the color of your app, or quiet. Default 'primary'."
+      "isRequired": false,
+      "defaultValue": "'primary'",
+      "notes": "In the color of your app, or quiet."
     },
     {
       "name": "words",
       "kind": "Partial<FloatingBubbleWords & UnreadCountWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: otherSide, higher, lower, removeBubble and unread. The others stay English."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it appears. Without it, the entrance of your design."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "The place it may move in. It fills what it stands in, like a layer that lets touches through."
     }
   ]

@@ -32,42 +32,53 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says for the switch. Nothing is shown."
     },
     {
       "name": "id",
       "kind": "string",
+      "isRequired": false,
       "notes": "A Label with the same htmlFor names the switch. An iPhone needs label."
     },
     {
       "name": "checked",
       "kind": "boolean",
-      "notes": "Whether the switch is on. Required."
+      "isRequired": true,
+      "notes": "Whether the switch is on."
     },
     {
       "name": "onCheckedChange",
       "kind": "(nextIsOn: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when someone flips it. Leave it out in a row that you press as a whole: the switch then only shows its state."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "size",
       "kind": "sm | md",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

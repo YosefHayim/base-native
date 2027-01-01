@@ -25,22 +25,28 @@
     {
       "name": "slices",
       "kind": "readonly PieSlice[]",
-      "notes": "Name and amount for each slice. Required."
+      "isRequired": true,
+      "notes": "Name and amount for each slice."
     },
     {
       "name": "layout",
       "kind": "pie | donut | legend | labeled",
-      "notes": "Default pie."
+      "isRequired": false,
+      "defaultValue": "pie",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

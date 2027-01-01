@@ -26,27 +26,35 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The icon in the middle of the plate. Give it a color that shows on the plate."
     },
     {
       "name": "size",
       "kind": "sm | md | lg | xl",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "variant",
       "kind": "light | dark | outline",
-      "notes": "Default light."
+      "isRequired": false,
+      "defaultValue": "light",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the plate."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ],
   "showcaseDueTitle": "Invoice 1043 is due",

@@ -67,57 +67,73 @@
     {
       "name": "suggestions",
       "kind": "PromptSuggestion[]",
-      "notes": "The questions: id, title, and if you like description and icon. A chip shows no description. Required."
+      "isRequired": true,
+      "notes": "The questions: id, title, and if you like description and icon. A chip shows no description."
     },
     {
       "name": "onSuggestionPress",
       "kind": "(suggestion: PromptSuggestion) => void",
-      "notes": "Runs once with the pressed question. Two quick presses count as one. Required."
+      "isRequired": true,
+      "notes": "Runs once with the pressed question. Two quick presses count as one."
     },
     {
       "name": "variant",
       "kind": "chip | card",
-      "notes": "Small chips under an answer, or cards for an empty screen. Default chip."
+      "isRequired": false,
+      "defaultValue": "chip",
+      "notes": "Small chips under an answer, or cards for an empty screen."
     },
     {
       "name": "layout",
       "kind": "row | wrap",
-      "notes": "One row that scrolls sideways, or everything at once. Default row."
+      "isRequired": false,
+      "defaultValue": "row",
+      "notes": "One row that scrolls sideways, or everything at once."
     },
     {
       "name": "inset",
       "kind": "number",
-      "notes": "The empty space beside the row on your screen. The row scrolls through it to the edge. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The empty space beside the row on your screen. The row scrolls through it to the edge."
     },
     {
       "name": "title",
       "kind": "string",
+      "isRequired": false,
       "notes": "A quiet line above."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the list. Default Suggestions."
+      "isRequired": false,
+      "defaultValue": "Suggestions",
+      "notes": "What a screen reader calls the list."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Nothing can be pressed, for example while an answer is written. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['promptSuggestions']>",
+      "isRequired": false,
       "notes": "Replace the word: suggestionList."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }
