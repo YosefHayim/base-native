@@ -13,8 +13,6 @@ import {
   Animated,
   type GestureResponderEvent,
   I18nManager,
-  Keyboard,
-  type KeyboardEvent,
   type LayoutChangeEvent,
   Modal,
   Platform,
@@ -34,6 +32,7 @@ import { readPoints } from '../../device/read-points'
 import { pickImportance } from '../../device/screen-reader-reach'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useBackButton, useWindowBackButton } from '../../hooks/use-back-button'
+import { useKeyboardTop } from '../../hooks/use-keyboard-top'
 import { useMovingPose } from '../../hooks/use-moving-pose'
 import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
 import { useRightToLeft } from '../../hooks/use-right-to-left'
@@ -200,7 +199,10 @@ function OpenPanel({
   const appWindow = useWindowDimensions()
   const keyboardTop = useKeyboardTop()
   const windowWidth = appWindow.width
-  const windowHeight = Math.min(appWindow.height, keyboardTop)
+  const windowHeight = Math.min(
+    appWindow.height,
+    keyboardTop ?? appWindow.height,
+  )
   const windowSize = { width: windowWidth, height: windowHeight }
   let layerWidth = windowWidth
   let windowTop = useWindowTop()
@@ -907,39 +909,6 @@ function useClassicFade(isClassic: boolean, style: StyleProp<ViewStyle>) {
   }
 
   return { opacity: progress, transform: rise }
-}
-
-// A list under a field often opens when the keyboard is already there.
-function readFirstKeyboardTop(): number {
-  if (Platform.OS != 'android') {
-    return Number.POSITIVE_INFINITY
-  }
-
-  return Keyboard.metrics()?.screenY ?? Number.POSITIVE_INFINITY
-}
-
-function useKeyboardTop() {
-  const [keyboardTop, setKeyboardTop] = useState(readFirstKeyboardTop)
-
-  useEffect(function followTheKeyboard() {
-    function rememberTop(event: KeyboardEvent) {
-      setKeyboardTop(event.endCoordinates.screenY)
-    }
-
-    function forgetTop() {
-      setKeyboardTop(Number.POSITIVE_INFINITY)
-    }
-
-    const showing = Keyboard.addListener('keyboardDidShow', rememberTop)
-    const hiding = Keyboard.addListener('keyboardDidHide', forgetTop)
-
-    return function stopFollowing() {
-      showing.remove()
-      hiding.remove()
-    }
-  }, [])
-
-  return keyboardTop
 }
 
 function createStyles(design: Design) {

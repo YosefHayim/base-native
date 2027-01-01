@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import {
   Animated,
+  Dimensions,
   Easing,
-  Keyboard,
   type LayoutChangeEvent,
   type StyleProp,
   useWindowDimensions,
@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 
 import { useAnimatedValue } from '../../hooks/use-animated-value'
+import { useKeyboardTop } from '../../hooks/use-keyboard-top'
 import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
 import { pickPreviewHeight } from '../questions-screen/rules'
 
@@ -18,7 +19,14 @@ import { pickPreviewHeight } from '../questions-screen/rules'
 export function usePreviewHeight(isFinished: boolean) {
   const windowSize = useWindowDimensions()
   const [screenHeight, setScreenHeight] = useState(windowSize.height)
-  const keyboardHeight = useKeyboardHeight()
+  const keyboardTop = useKeyboardTop()
+  let keyboardHeight = 0
+
+  // Counted on the whole screen, because Android's window leaves out its bars.
+  if (keyboardTop != null) {
+    keyboardHeight = Dimensions.get('screen').height - keyboardTop
+  }
+
   const previewHeight = pickPreviewHeight(
     screenHeight - keyboardHeight,
     isFinished,
@@ -29,33 +37,6 @@ export function usePreviewHeight(isFinished: boolean) {
   }
 
   return { previewHeight, rememberScreenHeight }
-}
-
-// How far the keyboard covers the screen.
-function useKeyboardHeight(): number {
-  const [keyboardHeight, setKeyboardHeight] = useState(0)
-
-  useEffect(function followKeyboard() {
-    const opening = Keyboard.addListener(
-      'keyboardDidShow',
-      function rememberHeight({ endCoordinates }) {
-        setKeyboardHeight(endCoordinates.height)
-      },
-    )
-    const closing = Keyboard.addListener(
-      'keyboardDidHide',
-      function forgetHeight() {
-        setKeyboardHeight(0)
-      },
-    )
-
-    return function stopFollowing() {
-      opening.remove()
-      closing.remove()
-    }
-  }, [])
-
-  return keyboardHeight
 }
 
 interface PreviewRoomProps {

@@ -1,5 +1,10 @@
 # What changed in Touchmade
 
+## Unreleased
+
+- On Android, a sheet or a step tray that opens while someone types no longer lies behind the keyboard when they type on in it.
+- A toast at the bottom of a page stands above an open keyboard, on iPhone and on Android. It lay behind it.
+
 ## 6.0.0
 
 Touchmade works on three more versions of Expo, and eleven components ask for less. 23 of the files that you copied with version 5 have to be added again.
