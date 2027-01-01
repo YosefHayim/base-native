@@ -158,6 +158,7 @@ export function ThemeSpreadSign({ spread, size }: ThemeSpreadSignProps) {
 
   return (
     <Svg
+      aria-hidden
       fill="none"
       height={size}
       stroke={design.foreground}
