@@ -1,6 +1,8 @@
 # What changed in Touchmade
 
-## Unreleased
+## 6.0.1
+
+Repairs only. Components that you copied with 6.0.0 keep working after `npm install touchmade@latest`, and most repairs come with the package alone. These copied files changed too: `brand-icon`, `detail-list`, `file-icon`, `flag`, `gauge`, `journey-line`, `radar-chart`, `share-sheet`, `tag`, `theme-toggle`, `thinking-trail`, `video-player` and `waiting-shutter`. If you use one of them, take its new file, such as `npx touchmade add journey-line --overwrite`. That replaces the lines you changed yourself, so commit first.
 
 - On a phone, long numbers beside a chart, such as €1,500, are no longer cut to "€1,…".
 - Letters are no longer cut when the phone shows larger text: in the radar chart, the gauge, the candle timer, the page numbers of the document viewer, the share sheet, the thinking trail and the waiting shutter. The title of a navigation bar and the numbers of the radio tuner keep their size.
