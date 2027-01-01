@@ -31,15 +31,15 @@ function listComponentFolders() {
 
 export const componentFolders = listComponentFolders()
 
-const folderNames = componentFolders.map(function readName({ name }) {
-  return name
-})
+// With a button in two groups, nobody could tell which one belongs to the page.
+for (const { name } of componentFolders) {
+  const foldersWithThisName = componentFolders.filter(
+    function hasThisName(component) {
+      return component.name == name
+    },
+  )
 
-const doubledName = folderNames.find(function isDoubled(name, place) {
-  return folderNames.indexOf(name) != place
-})
-
-// Nobody could tell which of the two belongs to the page.
-if (doubledName != null) {
-  throw new Error(`src/components has more than one folder ${doubledName}.`)
+  if (foldersWithThisName.length > 1) {
+    throw new Error(`src/components has more than one folder ${name}.`)
+  }
 }

@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, test } from 'vitest'
 
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { openBuiltSite } from '../build-steps/open-built-site.ts'
-import { listShowcaseFolders, listShowcases } from './showcase-files.ts'
+import { listShowcaseGroups, listShowcases } from './showcase-files.ts'
 
 type SpokenRole = 'tab' | 'switch' | 'checkbox' | 'button' | 'slider'
 
@@ -69,7 +69,7 @@ function listShownNames(page: Page) {
 async function showsEveryComponent(folder: string, { expect }: TestContext) {
   const namesInFolder = listShowcases()
     .filter(function isInFolder(showcase) {
-      return showcase.folder == folder
+      return showcase.group == folder
     })
     .map(function readName({ name }) {
       return name
@@ -222,7 +222,7 @@ describe('a new Expo app in the browser', function describeNewApp() {
   beforeAll(openApp)
   afterAll(closeApp)
 
-  test.concurrent.for(listShowcaseFolders())(
+  test.concurrent.for(listShowcaseGroups())(
     'shows every component of %s',
     showsEveryComponent,
   )

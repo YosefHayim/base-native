@@ -5,22 +5,22 @@ import {
   websiteFolder,
 } from '../build-steps/component-folders.ts'
 
-// One example of every component. "folder" is its group, such as buttons, and
+// The main example of each component that has one, to try them all in a new app.
 // "path" is its file without the ending.
 export function listShowcases() {
   return componentFolders
     .map(function describeShowcase({ group, name, folder }) {
-      return { folder: group, name, path: `${folder}/showcase` }
+      return { group, name, path: `${folder}/showcase` }
     })
-    .filter(function isThere({ path }) {
+    .filter(function hasShowcaseFile({ path }) {
       return existsSync(`${websiteFolder}/${path}.tsx`)
     })
 }
 
-export function listShowcaseFolders() {
-  const folders = listShowcases().map(function readFolder({ folder }) {
-    return folder
+export function listShowcaseGroups() {
+  const groups = listShowcases().map(function readGroup({ group }) {
+    return group
   })
 
-  return [...new Set(folders)].toSorted()
+  return [...new Set(groups)].toSorted()
 }

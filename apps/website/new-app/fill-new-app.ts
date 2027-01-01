@@ -36,9 +36,9 @@ function writeShowcaseList() {
     return `import { ${showcase.componentName} } from '@/${showcase.path}'`
   })
   const entries = showcases.map(function writeEntry(showcase) {
-    const { folder, name, componentName } = showcase
+    const { group, name, componentName } = showcase
 
-    return `  { folder: '${folder}', name: '${name}', Showcase: ${componentName} },`
+    return `  { folder: '${group}', name: '${name}', Showcase: ${componentName} },`
   })
 
   return [...imports, 'export const showcases = [', ...entries, ']', ''].join(
