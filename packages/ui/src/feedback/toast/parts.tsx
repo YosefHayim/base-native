@@ -51,6 +51,7 @@ import {
 import { useToastFlight } from '../use-toast-flight'
 import { ToastFlight } from './flight'
 import type { ToastOpening } from './flight-plan'
+import { PageToastFloor } from './page-floor'
 import {
   findFrontToast,
   type PilePlace,
@@ -241,7 +242,11 @@ export function ToasterBox(toaster: ToasterBoxProps) {
   const { toastWindow, isVisiting } = useToastWindow()
 
   if (toastWindow == null) {
-    return <PlacedToaster {...toaster} />
+    return (
+      <PageToastFloor>
+        <PlacedToaster {...toaster} />
+      </PageToastFloor>
+    )
   }
 
   return (

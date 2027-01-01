@@ -29,6 +29,18 @@ interface ToastPlace {
   distance: number
 }
 
+// How much the keyboard covers at the bottom of a page.
+export function readCoveredHeight(
+  pageBottom: number,
+  keyboardTop: number | null,
+): number {
+  if (keyboardTop == null) {
+    return 0
+  }
+
+  return Math.max(pageBottom - keyboardTop, 0)
+}
+
 // A toast belongs to the window, and never covers the buttons of the dialog it
 // came from.
 export function pickToastPlace({

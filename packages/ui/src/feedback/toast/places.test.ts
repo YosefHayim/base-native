@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { type DialogPlaces, pickToastPlace } from './places'
+import { type DialogPlaces, pickToastPlace, readCoveredHeight } from './places'
 
 const GAP = 16
 const TOAST_HEIGHT = 46
@@ -64,6 +64,15 @@ test('a toast above the keyboard stands directly over it, without room for the h
     edge: 'bottom',
     distance: 568 - 352 + GAP,
   })
+})
+
+test('on a page the toasts rise by what the keyboard covers of it', function risesOnAPage() {
+  expect(readCoveredHeight(874, 539)).toBe(335)
+  expect(readCoveredHeight(874, null)).toBe(0)
+})
+
+test('a page that Android already made shorter keeps its toasts at its own bottom', function countsTheKeyboardOnce() {
+  expect(readCoveredHeight(520, 539)).toBe(0)
 })
 
 test('on Android a toast stays clear of the bars of the phone, also when the app names no insets', function staysClearOfTheBars() {

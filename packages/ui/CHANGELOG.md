@@ -10,6 +10,8 @@
 - On the web, a screen reader passes over an icon without a label, still, moving, or one that your app puts into a `Button`. Before, it could read an image without a name for each part of the icon. An icon in an element with a label is read once, with that label.
 - Deep carousel: on an iPhone the cards no longer cut through each other.
 - Carousel: with a part of the next slide in view, such as `visibleCount={1.2}`, the name, the dots and the buttons follow every slide, also the last one. In a browser, several slides in view now come to rest in their place after a swipe.
+- On Android, a sheet or a step tray that opens while someone types no longer lies behind the keyboard when they type on in it.
+- A toast at the bottom of a page stands above an open keyboard, on iPhone and on Android. It lay behind it.
 
 ## 6.0.0
 
