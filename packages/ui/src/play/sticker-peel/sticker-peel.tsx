@@ -16,6 +16,7 @@ import {
 } from '../../design/design-provider'
 import type { SomeWords } from '../../design/language'
 import { Announcement } from '../../device/announcement'
+import { keepLeftOnTheLeft } from '../../device/left-stays-left'
 import { useOwnValue } from '../../hooks/use-own-value'
 import { useWords } from '../../hooks/use-words'
 import { StickerOutline } from './figure'
@@ -521,7 +522,11 @@ export function StickerPeel({
           style={[styles.aim, isAimedAtTarget && styles.aimed]}
         />
 
-        <View dir="ltr" pointerEvents="box-none" style={styles.layer}>
+        <View
+          dir="ltr"
+          pointerEvents="box-none"
+          style={[styles.layer, keepLeftOnTheLeft()]}
+        >
           {shownPlaced.map(drawPlaced)}
         </View>
       </View>

@@ -6,6 +6,7 @@ import {
   useDesign,
   useStyles,
 } from '../../design/touchmade'
+import { keepLeftOnTheLeft } from '../../device/left-stays-left'
 import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
 import { Text } from '../../words-and-labels/text/text'
 import { type SeatMapProps, useSeatMap, ZoomButton } from './parts'
@@ -64,7 +65,12 @@ export function SeatMap(settings: SeatMapProps) {
       <View
         // A seating plan is a picture of a room, so it is never mirrored.
         dir="ltr"
-        style={[styles.window, room.windowPlace, pickTouchStyle()]}
+        style={[
+          styles.window,
+          room.windowPlace,
+          pickTouchStyle(),
+          keepLeftOnTheLeft(),
+        ]}
         {...room.windowTouches}
       >
         {room.isMeasured && (

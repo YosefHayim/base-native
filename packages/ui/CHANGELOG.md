@@ -2,7 +2,7 @@
 
 ## 6.0.1
 
-Repairs only. Components that you copied with 6.0.0 keep working after `npm install touchmade@latest`, and most repairs come with the package alone. These copied files changed too: `brand-icon`, `detail-list`, `file-icon`, `flag`, `gauge`, `journey-line`, `radar-chart`, `share-sheet`, `tag`, `theme-toggle`, `thinking-trail`, `video-player` and `waiting-shutter`. If you use one of them, take its new file, such as `npx touchmade add journey-line --overwrite`. That replaces the lines you changed yourself, so commit first.
+Repairs only. Components that you copied with 6.0.0 keep working after `npm install touchmade@latest`, and most repairs come with the package alone. These copied files changed too: `brand-icon`, `detail-list`, `file-icon`, `flag`, `gauge`, `journey-line`, `radar-chart`, `seat-map`, `share-sheet`, `sticker-peel`, `tag`, `theme-toggle`, `thinking-trail`, `video-player` and `waiting-shutter`. If you use one of them, take its new file, such as `npx touchmade add journey-line --overwrite`. That replaces the lines you changed yourself, so commit first.
 
 - On a phone, long numbers beside a chart, such as €1,500, are no longer cut to "€1,…".
 - Letters are no longer cut when the phone shows larger text: in the radar chart, the gauge, the candle timer, the page numbers of the document viewer, the share sheet, the thinking trail and the waiting shutter. The title of a navigation bar and the numbers of the radio tuner keep their size.
@@ -16,6 +16,7 @@ Repairs only. Components that you copied with 6.0.0 keep working after `npm inst
 - A toast at the bottom of a page stands above an open keyboard, on iPhone and on Android. It lay behind it.
 - On an iPhone, the sound wave of a voice note and the tilt and zoom controls of the image cropper are back. They were squeezed to nothing.
 - On a phone, a part that you place with `alignSelf`, such as a toggle group in the middle, is only as high as what is in it. It could take all the free height and push the rest of the page away.
+- On a phone that reads from right to left, code is read from the left, the seats of a room are not mirrored, and a sticker with a lifted corner stays in its place.
 - On Android, a heading in the text editor stays readable while you type on another line. It vanished, was cut off, or ran together with the line below. The lines in the field stand a little closer together there.
 
 ## 6.0.0

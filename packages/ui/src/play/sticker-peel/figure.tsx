@@ -2,6 +2,7 @@ import { type ReactNode, useId } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg'
 
+import { keepLeftOnTheLeft } from '../../device/left-stays-left'
 import { type Point, readFold } from './rules'
 
 interface StickerFigureProps {
@@ -100,7 +101,7 @@ export function StickerFigure({
 
   if (lifted <= 0.002) {
     return (
-      <View style={{ width: size, height: size }}>
+      <View style={[{ width: size, height: size }, keepLeftOnTheLeft()]}>
         {shadowInTheAir}
         {front}
       </View>
@@ -132,7 +133,7 @@ export function StickerFigure({
   ]
 
   return (
-    <View style={{ width: size, height: size }}>
+    <View style={[{ width: size, height: size }, keepLeftOnTheLeft()]}>
       {shadowInTheAir}
 
       <View style={[styles.window, windowPlace]}>

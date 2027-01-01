@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native'
 import { CopyButton } from '../../buttons/copy-button/copy-button'
 import type { Design } from '../../design/design/design'
 import { prepareStyles, useStyles } from '../../design/design-provider'
+import { keepLeftOnTheLeft } from '../../device/left-stays-left'
 import { Text } from '../text/text'
 import { type CodeTone, readCodePieces } from './code'
 import { CODE_FONT, SharedReading } from './reading'
@@ -23,7 +24,7 @@ export function MarkdownCode({ code, language }: MarkdownCodeProps) {
   const lines = code.split('\n')
 
   return (
-    <View dir="ltr" style={styles.box}>
+    <View dir="ltr" style={[styles.box, keepLeftOnTheLeft()]}>
       <View style={styles.heading}>
         <Text numberOfLines={1} style={styles.language}>
           {language}

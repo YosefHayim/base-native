@@ -1119,6 +1119,7 @@
     "./parts/leaderboard-podium": "./src/play/leaderboard/podium.tsx",
     "./parts/leaderboard-row": "./src/play/leaderboard/row.tsx",
     "./parts/leaderboard-rules": "./src/play/leaderboard/rules.ts",
+    "./parts/left-stays-left": "./src/device/left-stays-left.ts",
     "./parts/legal-screen-words": "./src/screens/legal-screen/words.ts",
     "./parts/lesson-path-parts": "./src/play/lesson-path/parts.tsx",
     "./parts/lesson-path-trail": "./src/play/lesson-path/trail.ts",
