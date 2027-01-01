@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { URL } from 'node:url'
 
 // Every component with its { name, title, group, description, page }. The website
-// writes this file: pnpm --filter preview facts
+// writes this file: pnpm --filter website facts
 const LIST_FILE = new URL('./component-list.json', import.meta.url)
 
 interface ComponentFacts {

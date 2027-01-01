@@ -6,4 +6,4 @@ git diff --cached --name-only --diff-filter=ACMR -z -- '*.js' '*.jsx' '*.mjs' '*
 
 # No file in a wrong folder.
 pnpm --filter touchmade exec vitest run tests/folders.test.ts
-pnpm --filter preview exec vitest run --project=unit src/docs/checks/main-folders.test.ts
+pnpm --filter website exec vitest run --project=unit src/docs/checks/main-folders.test.ts

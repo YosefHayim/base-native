@@ -38,34 +38,34 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Install a browser for the pictures
-        run: pnpm --filter preview exec playwright install --only-shell chromium
+        run: pnpm --filter website exec playwright install --only-shell chromium
 
       # Always built from zero. Pull requests take the parts that they don't
       # change from here, so their checks are faster.
       - name: Build the site with its pictures and texts
         env:
           EXPO_METRO_CACHE_OUTPUT_DIR: ${{ github.workspace }}/.metro-cache
-        run: pnpm --filter preview build:site
+        run: pnpm --filter website build:site
 
       - name: Save the parts for the checks of pull requests
         continue-on-error: true
         uses: actions/cache/save@v6.1.0
         with:
           path: .metro-cache
-          key: metro-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'apps/preview/app.json', 'apps/preview/*.config.js') }}-${{ github.sha }}
+          key: metro-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'apps/website/app.json', 'apps/website/*.config.js') }}-${{ github.sha }}
 
       - name: Keep the files that pages opened before this deploy still need
         # A live site that doesn't answer must not stop the new one from going online.
         # The script ends itself after four minutes.
         continue-on-error: true
         timeout-minutes: 5
-        run: node apps/preview/build-steps/keep-earlier-files.ts
+        run: node apps/website/build-steps/keep-earlier-files.ts
 
       - uses: actions/configure-pages@v6.0.0
 
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
-          path: apps/preview/dist
+          path: apps/website/dist
 
   deploy:
     needs: build

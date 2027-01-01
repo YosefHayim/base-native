@@ -35,7 +35,7 @@ jobs:
         id: prices
         # On a line of its own, so that a script that crashes stops the job.
         run: |
-          age=$(node apps/preview/scripts/price-age.ts)
+          age=$(node apps/website/scripts/price-age.ts)
           echo "age=$age" >> "$GITHUB_OUTPUT"
 
       - name: Open an issue, unless one is open
@@ -51,4 +51,4 @@ jobs:
             exit 0
           fi
 
-          gh issue create --title "$TITLE" --body "Compare and Pricing show them with the day they were read. Open every source in \`apps/preview/src/compare/library-prices.json\` again, correct what differs, and change \`checkedOn\`."
+          gh issue create --title "$TITLE" --body "Compare and Pricing show them with the day they were read. Open every source in \`apps/website/src/compare/library-prices.json\` again, correct what differs, and change \`checkedOn\`."

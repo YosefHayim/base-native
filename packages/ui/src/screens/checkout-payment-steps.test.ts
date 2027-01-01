@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import copy from '../../../../apps/preview/src/copy/checkout-screen.json'
+import copy from '../../../../apps/website/src/copy/checkout-screen.json'
 import {
   answerPayment,
   type CheckoutPayment,

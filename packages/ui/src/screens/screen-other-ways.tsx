@@ -1,6 +1,6 @@
 // The ways to sign in, each with its words and its logo. How they look is in
 // other-ways-to-sign-in.tsx. A new way gets one line in each of the two lists, and
-// a new company one in apps/preview/build-steps/sign-in-logos.ts too.
+// a new company one in apps/website/build-steps/sign-in-logos.ts too.
 import type { StyleProp, ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 

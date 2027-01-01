@@ -1,4 +1,4 @@
-// Written by `pnpm --filter preview facts` from icons/brand-icon/svgs.ts, never
+// Written by `pnpm --filter website facts` from icons/brand-icon/svgs.ts, never
 // typed in. The logos are trademarks of their companies. Apple, Facebook, Google
 // and X are under the MIT License, Copyright (c) 2025 Untitled UI. Microsoft is
 // drawn here, and the others are CC0. The full texts: https://github.com/touchmade/touchmade/tree/main/packages/ui/licenses
