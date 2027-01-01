@@ -6,6 +6,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useDesign, useStyles } from '../design/design-provider'
+import { pickSpokenChecked } from '../device/spoken-checked'
 import { useControlledOpen } from '../hooks/use-controlled-open'
 import { useOwnValue } from '../hooks/use-own-value'
 import { CheckMark } from '../icons/check-mark'
@@ -162,7 +163,7 @@ export function MenuCheckboxItem({
   return (
     <PanelRow
       disabled={disabled}
-      isChosen={readShownCheck(checked)}
+      isChosen={pickSpokenChecked(checked)}
       onPress={toggleItem}
       role="menuitemcheckbox"
       style={style}
@@ -171,14 +172,6 @@ export function MenuCheckboxItem({
       <PanelWords>{children}</PanelWords>
     </PanelRow>
   )
-}
-
-function readShownCheck(checked: MenuChecked): boolean | 'mixed' {
-  if (checked == 'indeterminate') {
-    return 'mixed'
-  }
-
-  return checked
 }
 
 export function MenuRadioGroup({

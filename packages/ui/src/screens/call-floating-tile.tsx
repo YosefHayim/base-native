@@ -10,11 +10,11 @@ import type { Design } from '../design/design/design'
 import { prepareStyles, useStyles } from '../design/design-provider'
 import { keepFinger } from '../device/keep-finger'
 import { canUseNativeDriver } from '../device/native-driver'
+import { pickPhoneDirection } from '../device/phone-direction'
 import { neverScrolls } from '../device/web-touches'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
 import { useRightToLeft } from '../hooks/use-right-to-left'
-import { pickPhoneDirection } from '../motion/moving-number/moving-number'
 import {
   findNearestCorner,
   moveCornerWithKey,

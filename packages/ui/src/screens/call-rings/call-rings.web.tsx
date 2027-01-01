@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
+import { canBrowserAnimate } from '../../device/browser-element'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import type { CallRingsProps } from './call-rings'
 import {
@@ -42,7 +43,11 @@ function CallRing({ ringNumber, side, color, style }: CallRingProps) {
     function keepRinging() {
       const element: object | null = ring.current
 
-      if (isMotionReduced || element == null || canMove(element) == false) {
+      if (
+        isMotionReduced ||
+        element == null ||
+        canBrowserAnimate<BrowserElement>(element) == false
+      ) {
         return undefined
       }
 
@@ -82,10 +87,6 @@ function CallRing({ ringNumber, side, color, style }: CallRingProps) {
       ]}
     />
   )
-}
-
-function canMove(element: object): element is BrowserElement {
-  return 'animate' in element && typeof element.animate == 'function'
 }
 
 const styles = StyleSheet.create({

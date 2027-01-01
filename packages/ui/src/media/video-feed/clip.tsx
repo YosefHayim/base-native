@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
 import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
@@ -430,14 +431,6 @@ function pickSinkDistance(height: number, isMotionReduced: boolean) {
   }
 
   return height * 0.35
-}
-
-function isScreenReaderClick(click: object): boolean {
-  if ('pointerType' in click == false || 'detail' in click == false) {
-    return false
-  }
-
-  return click.pointerType == '' && click.detail == 0
 }
 
 function doNothing() {}

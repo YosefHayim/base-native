@@ -15,6 +15,7 @@ import { keepBetween } from '../../device/keep-between'
 import { useOwnValue } from '../../hooks/use-own-value'
 import { useSidewaysDrag } from '../../hooks/use-sideways-drag'
 import type { EntrancePreset } from '../../motion/entrance/entrance'
+import { readSidewaysStep } from '../../overlays/panel-keys'
 
 export interface ImageComparisonProps {
   before: ReactNode
@@ -284,12 +285,10 @@ export function readKeyedPercent({
   step,
   direction,
 }: ComparisonKey): number | null {
-  const forwardKey = pickForwardKey(direction)
-
   switch (key) {
     case 'ArrowLeft':
     case 'ArrowRight':
-      if (key == forwardKey) {
+      if (readSidewaysStep(key, direction == 'rtl') == 'forward') {
         return keepInRange(percent + step)
       }
 
@@ -310,12 +309,4 @@ export function readKeyedPercent({
     default:
       return null
   }
-}
-
-function pickForwardKey(direction: Direction) {
-  if (direction == 'rtl') {
-    return 'ArrowLeft'
-  }
-
-  return 'ArrowRight'
 }

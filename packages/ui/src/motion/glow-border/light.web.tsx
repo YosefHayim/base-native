@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { View, type ViewInstance } from 'react-native'
 import { Path } from 'react-native-svg'
+import { canBrowserAnimate } from '../../device/browser-element'
 
 import {
   type GlowLightProps,
@@ -41,7 +42,7 @@ export function GlowLight({
     function runAround() {
       const element: unknown = frame.current
 
-      if (isMovable(element) == false) {
+      if (canBrowserAnimate<MovableElement>(element) == false) {
         return
       }
 
@@ -108,12 +109,3 @@ export function GlowLight({
 }
 
 const STROKE_COUNT = 30
-
-function isMovable(element: unknown): element is MovableElement {
-  return (
-    typeof element == 'object' &&
-    element != null &&
-    'animate' in element &&
-    typeof element.animate == 'function'
-  )
-}

@@ -357,7 +357,7 @@
     },
     "npx touchmade add confetti": {
       "files": 1,
-      "kilobytes": 10,
+      "kilobytes": 9,
       "needsSvg": false,
       "sourceFile": "feedback/confetti/confetti.tsx"
     },

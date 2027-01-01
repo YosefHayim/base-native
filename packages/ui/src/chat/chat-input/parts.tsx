@@ -25,6 +25,7 @@ import {
 } from 'react-native'
 
 import type { SomeWords } from '../../design/language'
+import { askMedia } from '../../device/media-question'
 import { useOwnValue } from '../../hooks/use-own-value'
 import { useWords } from '../../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
@@ -569,22 +570,8 @@ export function isSendKey({
   return key == 'Enter' && shiftKey == false
 }
 
-interface MediaHost {
-  matchMedia: (query: string) => { matches: boolean }
-}
-
-function canAskMedia(host: object): host is MediaHost {
-  return 'matchMedia' in host && typeof host.matchMedia == 'function'
-}
-
 function hasMouseAndKeyboard(): boolean {
-  const host: object = globalThis
-
-  if (Platform.OS != 'web' || canAskMedia(host) == false) {
-    return false
-  }
-
-  return host.matchMedia('(hover: hover) and (pointer: fine)').matches
+  return askMedia('(hover: hover) and (pointer: fine)')?.matches == true
 }
 
 // Without a last character a browser gives an empty last line no height.

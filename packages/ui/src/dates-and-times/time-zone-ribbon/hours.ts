@@ -1,4 +1,5 @@
 import type { Direction } from '../../design/direction'
+import { readSidewaysStep } from '../../overlays/panel-keys'
 import { MINUTES_IN_DAY } from '../time-units'
 
 const USUAL_WORK_START = 9 * 60
@@ -230,7 +231,7 @@ export function readKeyedValue({
 
     case 'ArrowLeft':
     case 'ArrowRight':
-      if (key == pickLaterKey(direction)) {
+      if (readSidewaysStep(key, direction == 'rtl') == 'forward') {
         return snapToStep(value + step, step)
       }
 
@@ -245,14 +246,6 @@ export function readKeyedValue({
     default:
       return null
   }
-}
-
-function pickLaterKey(direction: Direction) {
-  if (direction == 'rtl') {
-    return 'ArrowLeft'
-  }
-
-  return 'ArrowRight'
 }
 
 function keepInDay(minutes: number): number {

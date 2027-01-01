@@ -1,17 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { Platform } from 'react-native'
 
+import { askMedia } from '../device/media-question'
+
 const FINGER_QUERY = '(pointer: coarse)'
-
-interface Pointer {
-  matches: boolean
-  addEventListener: (name: 'change', listener: () => void) => void
-  removeEventListener: (name: 'change', listener: () => void) => void
-}
-
-interface MediaHost {
-  matchMedia: (query: string) => Pointer
-}
 
 // Whether the screen is touched with a finger, in an app or in a phone's
 // browser. A mouse is exact enough for something smaller.
@@ -23,22 +15,8 @@ export function useIsFinger(): boolean {
   )
 }
 
-function canAskMedia(host: object): host is MediaHost {
-  return 'matchMedia' in host && typeof host.matchMedia == 'function'
-}
-
-function findPointer(): Pointer | null {
-  const host: object = globalThis
-
-  if (Platform.OS != 'web' || canAskMedia(host) == false) {
-    return null
-  }
-
-  return host.matchMedia(FINGER_QUERY)
-}
-
 function followPointer(onChange: () => void) {
-  const pointer = findPointer()
+  const pointer = askMedia(FINGER_QUERY)
 
   pointer?.addEventListener('change', onChange)
 
@@ -52,7 +30,7 @@ function isPointerFinger(): boolean {
     return true
   }
 
-  return findPointer()?.matches == true
+  return askMedia(FINGER_QUERY)?.matches == true
 }
 
 // The page is drawn once before anybody knows what it is touched with.

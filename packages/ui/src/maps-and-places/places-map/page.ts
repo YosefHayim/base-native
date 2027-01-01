@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import { Platform } from 'react-native'
 
+import { canListenTo } from '../../device/browser-element'
 import { canPageScroll } from '../../lists-and-tables/reorder-list/page'
 
 // The little of a browser element that a phone's type list leaves out.
@@ -33,7 +34,7 @@ export function usePageFinger(mapRef: RefObject<unknown>) {
     function followFingers() {
       const map = mapRef.current
 
-      if (Platform.OS != 'web' || isTouched(map) == false) {
+      if (Platform.OS != 'web' || canListenTo<TouchedElement>(map) == false) {
         return
       }
 
@@ -71,8 +72,4 @@ export function usePageFinger(mapRef: RefObject<unknown>) {
   )
 
   return isPageFinger
-}
-
-function isTouched(node: unknown): node is TouchedElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }

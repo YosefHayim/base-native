@@ -1,25 +1,17 @@
-import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { CopyButton } from '../../buttons/copy-button/copy-button'
 import type { Design } from '../../design/design/design'
 import { prepareStyles, useStyles } from '../../design/design-provider'
 import { type CopyForApp, canCopyText } from '../../device/copy-text'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
 import { Skeleton } from '../../feedback/skeleton/skeleton'
 import { QrCode } from '../../media/qr-code'
 import { Text } from '../../words-and-labels/text/text'
 import { splitKey } from '../two-factor-rules'
 import type { TwoFactorWords } from './words'
 
-// A key and a code are read from the left in every language. A phone reads this
-// from the style, a browser from dir.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
-}
-
-const PHONE_DIRECTION = pickPhoneDirection()
+// A key and a code are read from the left in every language.
+const PHONE_DIRECTION = keepsLeftOnLeft()
 
 interface KeySquareProps {
   // The address of the key, or null while the app makes it.

@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import { Platform } from 'react-native'
+import { canListenTo } from '../../device/browser-element'
 
 interface WheelEvent {
   clientX: number
@@ -48,7 +49,7 @@ export function useWheel(stageRef: RefObject<unknown>, answer: WheelAnswer) {
     function listenToWheel() {
       const stage = stageRef.current
 
-      if (Platform.OS != 'web' || isPageElement(stage) == false) {
+      if (Platform.OS != 'web' || canListenTo<PageElement>(stage) == false) {
         return
       }
 
@@ -86,8 +87,4 @@ function pickSpeed(isPinch: boolean) {
   }
 
   return WHEEL_SPEED
-}
-
-function isPageElement(node: unknown): node is PageElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }

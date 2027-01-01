@@ -14,6 +14,7 @@ import {
   type ViewInstance,
 } from 'react-native'
 
+import { canListenTo } from '../device/browser-element'
 import {
   CLOSE_TO_NEWEST,
   countMessagesAfter,
@@ -72,15 +73,6 @@ type HandListener = (event: HandEvent) => void
 interface WebRoom {
   addEventListener: (name: string, listener: HandListener) => void
   removeEventListener: (name: string, listener: HandListener) => void
-}
-
-function isWebRoom(listRoom: unknown): listRoom is WebRoom {
-  return (
-    IS_WEB &&
-    typeof listRoom == 'object' &&
-    listRoom != null &&
-    'addEventListener' in listRoom
-  )
 }
 
 // A row of the list: a message, or a line between two of them.
@@ -203,7 +195,11 @@ export function useConversationPlace<Line extends PlacedLine>({
   useEffect(function followHand() {
     const listRoom: unknown = room.current
 
-    if (isPlaced == false || isWebRoom(listRoom) == false) {
+    if (
+      isPlaced == false ||
+      IS_WEB == false ||
+      canListenTo<WebRoom>(listRoom) == false
+    ) {
       return
     }
 

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { View, type ViewInstance } from 'react-native'
+import { canBrowserAnimate } from '../../device/browser-element'
 import { useTimeScale } from '../../hooks/use-reduced-motion'
 import { GLIDE, type WordLook, type WordMoveProps } from './move'
 
@@ -39,7 +40,7 @@ export function WordMove({
     function moveOnce() {
       const element: unknown = frame.current
 
-      if (isMovable(element) == false) {
+      if (canBrowserAnimate<MovableElement>(element) == false) {
         return
       }
 
@@ -69,13 +70,4 @@ export function WordMove({
 
 function writeLook({ opacity, shift, drop }: WordLook): BrowserLook {
   return { opacity, transform: `translate(${shift}px, ${drop}px)` }
-}
-
-function isMovable(element: unknown): element is MovableElement {
-  return (
-    typeof element == 'object' &&
-    element != null &&
-    'animate' in element &&
-    typeof element.animate == 'function'
-  )
 }

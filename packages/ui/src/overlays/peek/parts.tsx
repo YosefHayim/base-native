@@ -23,6 +23,7 @@ import { useDesign } from '../../design/touchmade'
 import { Announcement } from '../../device/announcement'
 import { KEEP_FINGER } from '../../device/keep-finger'
 import { canUseNativeDriver } from '../../device/native-driver'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { readPoints } from '../../device/read-points'
 import { neverScrolls, scrollsUpAndDown } from '../../device/web-touches'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
@@ -552,15 +553,6 @@ function readSpaceWidth(word: PeekWord): number {
 
 function writePercent(share: number): `${number}%` {
   return `${share * 100}%`
-}
-
-// The web reads the direction from `dir`, a phone from the style.
-function pickPhoneDirection(direction: 'ltr' | 'rtl'): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction }
 }
 
 // How the words take touches and lie in their lines. Nothing here is a look.

@@ -3,7 +3,6 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -26,6 +25,7 @@ import {
   useDesign,
   useStyles,
 } from '../../design/design-provider'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
@@ -494,16 +494,9 @@ function describeOrbit({ turn, start, reach }: OrbitRequest) {
   return { transform: [{ translateX }, { translateY }] }
 }
 
-// A phone swaps left and right for the whole app. A drawing has no language.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
+// A drawing has no language.
+const PHONE_DIRECTION = keepsLeftOnLeft()
 
-  return { direction: 'ltr' }
-}
-
-const PHONE_DIRECTION = pickPhoneDirection()
 const LINE_COUNT = 15
 const DOT_SPACING = 16
 const GRAIN_SIDE = 140

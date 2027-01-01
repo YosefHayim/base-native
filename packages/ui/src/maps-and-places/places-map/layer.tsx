@@ -1,12 +1,5 @@
 import { useMemo, useState } from 'react'
-import {
-  Animated,
-  Image,
-  Platform,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { Animated, Image, Platform, StyleSheet, View } from 'react-native'
 
 import type { Design } from '../../design/design/design'
 import {
@@ -14,6 +7,7 @@ import {
   useLanguage,
   useStyles,
 } from '../../design/design-provider'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
 import type { MapPoint } from '../location-picker/points'
 import { DRAWN_MARGIN, type usePlacesMapCamera } from '../use-places-map-camera'
 import { type MapCamera, type MapSize, projectPoint } from './camera'
@@ -97,7 +91,7 @@ export function PlacesMapLayer({
       pointerEvents="box-none"
       style={[
         styles.layer,
-        pickPhoneDirection(),
+        keepsLeftOnLeft(),
         {
           transform: [
             { translateX: layer.right },
@@ -217,15 +211,6 @@ function groupAroundChosen(
 // Groups change at every half zoom, and not with every small move.
 function roundDownToHalf(zoom: number): number {
   return Math.floor(zoom * 2) / 2
-}
-
-// A phone reads this from the style, a browser from dir.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
 }
 
 const MY_PLACE_SIDE = 18

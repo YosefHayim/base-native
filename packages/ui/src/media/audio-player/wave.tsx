@@ -6,7 +6,6 @@ import {
   type KeyDownEvent,
   type LayoutChangeEvent,
   PixelRatio,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -22,6 +21,7 @@ import {
 import { ADJUST_ACTIONS } from '../../device/adjust-actions'
 import { BackSwipeHold } from '../../device/back-swipe-hold'
 import { keepBetween } from '../../device/keep-between'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
 import { scrollsUpAndDown } from '../../device/web-touches'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { mixNumbers, useGlide } from '../../hooks/use-glide'
@@ -490,19 +490,10 @@ interface PlayingDirectionProps {
 // themselves: https://m1.material.io/usability/bidirectionality.html
 export function PlayingDirection({ children, style }: PlayingDirectionProps) {
   return (
-    <View dir="ltr" style={[style, pickPhoneDirection()]}>
+    <View dir="ltr" style={[style, keepsLeftOnLeft()]}>
       {children}
     </View>
   )
-}
-
-// A phone reads the direction from the style, a browser from dir.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
 }
 
 const WAVE_HEIGHT = 56

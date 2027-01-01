@@ -3,12 +3,12 @@ import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
-  Platform,
   ScrollView,
   StyleSheet,
   View,
 } from 'react-native'
 import type { Direction } from '../../design/direction'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { useRightToLeft } from '../../hooks/use-right-to-left'
 import { EDGE_ROOM, MenuFade } from './fade'
 import {
@@ -135,7 +135,7 @@ export function MenuRows({
         scrollEventThrottle={16}
         style={[
           LIST_LOOK,
-          describePhoneDirection(direction),
+          pickPhoneDirection(direction),
           {
             left: listLeft,
             top: openMenu.top - opening.top + EDGE_ROOM,
@@ -217,15 +217,6 @@ function pickDirection(isRightToLeft: boolean): Direction {
   }
 
   return 'ltr'
-}
-
-// A phone reads the direction from the style, a browser from the element.
-export function describePhoneDirection(direction: Direction) {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction }
 }
 
 // The end of a long menu doesn't scroll the page behind it.

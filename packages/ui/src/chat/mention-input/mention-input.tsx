@@ -19,6 +19,7 @@ import {
 } from '../../design/design-provider'
 import type { SharedWords, SomeWords } from '../../design/language'
 import { Announcement } from '../../device/announcement'
+import { askMedia } from '../../device/media-question'
 import { useOwnValue } from '../../hooks/use-own-value'
 import { useWords } from '../../hooks/use-words'
 import { ArrowUpIcon } from '../../icons/single/arrow-up-glyph'
@@ -358,23 +359,9 @@ export function MentionText({
 const NOTHING_WRITTEN: MentionMessage = { text: '', mentions: [] }
 const PANEL_PADDING = 4
 
-interface MediaHost {
-  matchMedia: (query: string) => { matches: boolean }
-}
-
-function canAskMedia(host: object): host is MediaHost {
-  return 'matchMedia' in host && typeof host.matchMedia == 'function'
-}
-
 // On a phone Enter starts a new line, and the arrow sends.
 function hasMouse(): boolean {
-  const host: object = globalThis
-
-  if (canAskMedia(host) == false) {
-    return false
-  }
-
-  return host.matchMedia('(hover: hover) and (pointer: fine)').matches
+  return askMedia('(hover: hover) and (pointer: fine)')?.matches == true
 }
 
 function pickSendInk(canSend: boolean, design: Design): string {

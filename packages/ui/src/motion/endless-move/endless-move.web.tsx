@@ -1,6 +1,7 @@
 import { type ComponentRef, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 
+import { canBrowserAnimate } from '../../device/browser-element'
 import {
   completeStop,
   type EndlessMoveProps,
@@ -49,7 +50,10 @@ export function EndlessMove({
     function moveInTheBrowser() {
       const element: unknown = viewRef.current
 
-      if (stops.length == 1 || isMovable(element) == false) {
+      if (
+        stops.length == 1 ||
+        canBrowserAnimate<MovableElement>(element) == false
+      ) {
         passedShare.current = 0
         return
       }
@@ -133,13 +137,4 @@ function describeStop(stop: MoveStop, stops: readonly MoveStop[]) {
     ...(stops.some(namesOpacity) && { opacity }),
     ...(stops.some(namesTransform) && { transform }),
   }
-}
-
-function isMovable(element: unknown): element is MovableElement {
-  return (
-    typeof element == 'object' &&
-    element != null &&
-    'animate' in element &&
-    typeof element.animate == 'function'
-  )
 }

@@ -1,3 +1,4 @@
+import { canMatchSelectors } from '../device/browser-element'
 import { readNextRow, readSidewaysStep } from '../overlays/panel-keys'
 import type { ArrowKeyGroup } from './arrow-keys-page'
 
@@ -35,7 +36,7 @@ export function keepOneTabStop(
   group: unknown,
   stopRole: ArrowKeyGroup['stopRole'],
 ) {
-  if (isPageElement(group) == false) {
+  if (canMatchSelectors<PageElement>(group) == false) {
     return
   }
 
@@ -60,7 +61,7 @@ export function followArrowKeys({
   axis,
   isRightToLeft,
 }: ArrowKeyGroup) {
-  if (isPageElement(group) == false) {
+  if (canMatchSelectors<PageElement>(group) == false) {
     return stopNothing
   }
 
@@ -144,10 +145,6 @@ function listStops(
   return stops.filter(function canBeChosen(stop) {
     return stop.matches('[aria-disabled=true]') == false
   })
-}
-
-function isPageElement(element: unknown): element is PageElement {
-  return typeof element == 'object' && element != null && 'matches' in element
 }
 
 function stopNothing() {

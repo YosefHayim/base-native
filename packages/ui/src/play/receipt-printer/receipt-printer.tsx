@@ -18,6 +18,7 @@ import {
   useStyles,
 } from '../../design/design-provider'
 import type { SomeWords } from '../../design/language'
+import { canListenTo } from '../../device/browser-element'
 import { keepFinger } from '../../device/keep-finger'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
@@ -221,7 +222,7 @@ export function ReceiptPrinter({
     function keepPullFromScrolling() {
       const node: unknown = paperView.current
 
-      if (Platform.OS != 'web' || isTouchedElement(node) == false) {
+      if (Platform.OS != 'web' || canListenTo<TouchedElement>(node) == false) {
         return
       }
 
@@ -428,10 +429,6 @@ export function ReceiptPrinter({
       </View>
     </View>
   )
-}
-
-function isTouchedElement(node: unknown): node is TouchedElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }
 
 function Row({ line }: RowProps) {

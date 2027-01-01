@@ -14,6 +14,7 @@ import { useDesign } from '../../design/design-provider'
 import type { Direction } from '../../design/direction'
 import { useLocale } from '../../design/locale'
 import { FirstFrameRules } from '../../device/first-frame-rules'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import { useRightToLeft } from '../../hooks/use-right-to-left'
 import { ChevronLeftIcon } from '../../icons/single/chevron-left-glyph'
@@ -419,13 +420,4 @@ function pickDirection(isRightToLeft: boolean): Direction {
   }
 
   return 'ltr'
-}
-
-// The web reads the direction from the element, a phone from the style.
-function pickPhoneDirection(direction: Direction) {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction }
 }

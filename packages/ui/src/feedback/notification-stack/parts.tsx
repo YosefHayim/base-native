@@ -25,6 +25,7 @@ import {
 } from 'react-native'
 import { prepareStyles, useStyles } from '../../design/design-provider'
 import type { SomeWords } from '../../design/language'
+import { canMatchSelectors } from '../../device/browser-element'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { scrollsUpAndDown } from '../../device/web-touches'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
@@ -474,7 +475,10 @@ function StackCard({
 
   function startFocus({ target }: FocusEvent) {
     // On the web a press gives focus too. Only the keyboard shows the cross.
-    if (isWebElement(target) && target.matches(':focus-visible') == false) {
+    if (
+      canMatchSelectors<WebElement>(target) &&
+      target.matches(':focus-visible') == false
+    ) {
       return
     }
 
@@ -559,10 +563,6 @@ function StackCard({
 
 interface WebElement {
   matches: (selector: string) => boolean
-}
-
-function isWebElement(element: unknown): element is WebElement {
-  return typeof element == 'object' && element != null && 'matches' in element
 }
 
 // Nothing to clear shows no button for it.

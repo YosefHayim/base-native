@@ -10,13 +10,10 @@ import {
 } from 'react-native'
 
 import { useLocale } from '../../design/locale'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { Text } from '../../words-and-labels/text/text'
 import { DigitReel } from '../digit-reel'
-import {
-  MovingNumber,
-  type NumberEffect,
-  pickPhoneDirection,
-} from '../moving-number/moving-number'
+import { MovingNumber, type NumberEffect } from '../moving-number/moving-number'
 
 export type NumberTickerSize = 'sm' | 'md' | 'lg'
 

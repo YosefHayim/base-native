@@ -1,14 +1,13 @@
 import { type Ref, useEffect, useState } from 'react'
 import {
   Animated,
-  Platform,
   StyleSheet,
   type TextInputInstance,
   View,
-  type ViewStyle,
 } from 'react-native'
 import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../hooks/use-reduced-motion'
@@ -161,17 +160,8 @@ function CodeDigit({ digit, isInUse, isNext, isWrong }: CodeDigitProps) {
   )
 }
 
-// A code is read from the left in every language. A phone reads this from the
-// style, a browser from dir.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
-}
-
-const PHONE_DIRECTION = pickPhoneDirection()
+// A code is read from the left in every language.
+const PHONE_DIRECTION = keepsLeftOnLeft()
 
 function createStyles(design: Design) {
   const styles = StyleSheet.create({

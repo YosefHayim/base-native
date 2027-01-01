@@ -27,6 +27,7 @@ import {
 } from '../../design/design-provider'
 import type { SomeWords } from '../../design/language'
 import { keepFinger } from '../../device/keep-finger'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { neverScrolls } from '../../device/web-touches'
 import { useKeyboardTop } from '../../hooks/use-keyboard-top'
 import { useMovingPose } from '../../hooks/use-moving-pose'
@@ -35,7 +36,6 @@ import { useRightToLeft } from '../../hooks/use-right-to-left'
 import { useSelectionMotion } from '../../hooks/use-selection-motion'
 import { useWords } from '../../hooks/use-words'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
-import { pickPhoneDirection } from '../../motion/moving-number/moving-number'
 import { UnreadCount } from '../unread-count/unread-count'
 import {
   englishUnreadCountWords,

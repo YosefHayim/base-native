@@ -1,5 +1,6 @@
 import type { Direction } from '../../design/direction'
 import { keepBetween } from '../../device/keep-between'
+import { readSidewaysStep } from '../../overlays/panel-keys'
 
 interface TwoPrices {
   yourPrice: number
@@ -76,7 +77,8 @@ export function readKeyedPrice(pressed: PressedKey): number | null {
   switch (key) {
     case 'ArrowLeft':
     case 'ArrowRight':
-      if (key == pickKeyToTheirs(direction)) {
+      // Their price stands where a line of text ends.
+      if (readSidewaysStep(key, direction == 'rtl') == 'forward') {
         return snapPrice({ ...pressed, price: price + stepToTheirs })
       }
 
@@ -130,12 +132,4 @@ export function keepBetweenPrices({
 
 function roundToCents(price: number): number {
   return Math.round(price * 100) / 100
-}
-
-function pickKeyToTheirs(direction: Direction) {
-  if (direction == 'rtl') {
-    return 'ArrowLeft'
-  }
-
-  return 'ArrowRight'
 }

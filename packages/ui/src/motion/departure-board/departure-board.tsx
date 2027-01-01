@@ -1,12 +1,7 @@
-import {
-  Platform,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import type { Design } from '../../design/design/design'
 import { prepareStyles, useStyles } from '../../design/design-provider'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { useRightToLeft } from '../../hooks/use-right-to-left'
 import { Text } from '../../words-and-labels/text/text'
 import { boardColors, type DepartureBoardSize, FlapCell } from './cell'
@@ -180,7 +175,7 @@ function BoardWord({ column, text, rowPosition, size }: BoardWordProps) {
       style={[
         styles.word,
         describeWidth(column),
-        pickPhoneDirection(isTextRightToLeft),
+        pickPhoneDirection(pickWebDirection(isTextRightToLeft)),
       ]}
     >
       {[...letters.entries()].map(function showCell([position, letter]) {
@@ -262,14 +257,6 @@ function pickWebDirection(isRightToLeft: boolean): 'ltr' | 'rtl' {
   }
 
   return 'ltr'
-}
-
-function pickPhoneDirection(isRightToLeft: boolean): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: pickWebDirection(isRightToLeft) }
 }
 
 function createStyles(design: Design) {
