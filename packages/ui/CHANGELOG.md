@@ -1,5 +1,10 @@
 # What changed in Touchmade
 
+## Unreleased
+
+- The words of a button stay while it turns off or on. Before, they were gone for a moment, in every look.
+- On the web, a screen reader passes over an icon without a label, still, moving, or one that your app puts into a `Button`. Before, it could read an image without a name for each part of the icon. An icon in an element with a label is read once, with that label.
+
 ## 6.0.0
 
 Touchmade works on three more versions of Expo, and eleven components ask for less. 23 of the files that you copied with version 5 have to be added again.

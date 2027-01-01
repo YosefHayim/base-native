@@ -48,7 +48,12 @@ export function FileIcon({
 
   return (
     <Entrance preset={entrance} style={style}>
-      <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
+      <SvgXml
+        aria-hidden={true}
+        height={drawnHeight}
+        width={drawnWidth}
+        xml={artwork}
+      />
     </Entrance>
   )
 }

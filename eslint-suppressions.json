@@ -1423,11 +1423,6 @@
       "count": 1
     }
   },
-  "packages/ui/src/buttons/press-movements/liquid/places.ts": {
-    "max-lines": {
-      "count": 1
-    }
-  },
   "packages/ui/src/buttons/selection-bar/parts.tsx": {
     "max-lines": {
       "count": 1

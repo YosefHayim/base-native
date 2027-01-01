@@ -28,11 +28,15 @@ import {
 } from '../press-movements/liquid/liquid'
 import {
   type ButtonBox,
+  isPlateDrained,
   readLiquidBody,
   readSize,
 } from '../press-movements/liquid/places'
 import { LiquidPlate } from '../press-movements/liquid/plate'
-import type { PressMovementProps } from '../press-movements/press-movement'
+import {
+  type PressMovementProps,
+  SharedIsPlateDrained,
+} from '../press-movements/press-movement'
 import {
   addStatusToBody,
   type ButtonStatus,
@@ -100,8 +104,7 @@ export function StatusLiquid({ children, ...press }: PressMovementProps) {
     sideways = -sideways
   }
 
-  const labelShare =
-    keepShare(pose.springs.label.at) * keepShare(statusPose.springs.label.at)
+  const labelShare = keepShare(statusPose.springs.label.at)
   const labelLook = {
     // While the body draws together or opens, words fit only when it is wide.
     opacity: labelShare * readRoomForWords(body, box),
@@ -138,7 +141,11 @@ export function StatusLiquid({ children, ...press }: PressMovementProps) {
         </View>
       )}
 
-      <View style={[styles.label, isMoving && labelLook]}>{children}</View>
+      <View style={[styles.label, isMoving && labelLook]}>
+        <SharedIsPlateDrained value={isPlateDrained(pose)}>
+          {children}
+        </SharedIsPlateDrained>
+      </View>
 
       {showsStatus && (
         <View

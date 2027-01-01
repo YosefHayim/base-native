@@ -34,6 +34,7 @@ export function BrandIcon({
 
   return (
     <SvgXml
+      aria-hidden={true}
       fill={fill}
       height={iconHeight}
       style={style}

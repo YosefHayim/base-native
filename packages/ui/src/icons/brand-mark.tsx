@@ -27,7 +27,12 @@ export function BrandMark() {
   const press = useAnimatedValue(1)
 
   return (
-    <Svg height={MARK_SIZE} viewBox="2 2 96 96" width={MARK_SIZE}>
+    <Svg
+      aria-hidden={true}
+      height={MARK_SIZE}
+      viewBox="2 2 96 96"
+      width={MARK_SIZE}
+    >
       <PressedKey press={press} />
     </Svg>
   )
@@ -69,6 +74,7 @@ export function BrandWord({ label, style }: BrandWordProps) {
       onTouchStart={lift}
     >
       <Svg
+        aria-hidden={true}
         height={WORD_HEIGHT}
         style={styles.word}
         viewBox="-924 -700 6085 712"
