@@ -84,7 +84,6 @@ const HEIGHT_LOOKS = [
   'flexBasis',
   'flexGrow',
   'height',
-  'minHeight',
 ]
 
 // A box that is only put aside or in the middle is as high as what is in it. On
@@ -99,7 +98,10 @@ export function fillPlace(place: ViewStyle) {
     return FILLS_THE_PLACE
   }
 
-  return { alignSelf: 'stretch', flexShrink: 1 } as const
+  // The smallest height of the outer box, or a badge looks flat in there.
+  const { minHeight } = place
+
+  return { alignSelf: 'stretch', flexShrink: 1, minHeight } as const
 }
 
 const FILLS_THE_PLACE = {
