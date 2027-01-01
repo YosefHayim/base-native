@@ -30,3 +30,16 @@ function listComponentFolders() {
 }
 
 export const componentFolders = listComponentFolders()
+
+const folderNames = componentFolders.map(function readName({ name }) {
+  return name
+})
+
+const doubledName = folderNames.find(function isDoubled(name, place) {
+  return folderNames.indexOf(name) != place
+})
+
+// Nobody could tell which of the two belongs to the page.
+if (doubledName != null) {
+  throw new Error(`src/components has more than one folder ${doubledName}.`)
+}

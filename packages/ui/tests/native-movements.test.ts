@@ -5,12 +5,12 @@ import { expect, test } from 'vitest'
 
 import { kitFiles } from './kit-files.ts'
 
-const examplesFolder = fileURLToPath(
-  new URL('../../../apps/website/src/components/', import.meta.url),
+const websiteFolder = fileURLToPath(
+  new URL('../../../apps/website/src/', import.meta.url),
 )
 
-function listExampleFiles() {
-  const everyFileName = readdirSync(examplesFolder, {
+function listWebsiteFiles() {
+  const everyFileName = readdirSync(websiteFolder, {
     recursive: true,
     encoding: 'utf8',
   })
@@ -21,7 +21,7 @@ function listExampleFiles() {
   })
 
   return fileNames.map(function toSourceFile(fileName) {
-    const source = readFileSync(`${examplesFolder}${fileName}`, 'utf8')
+    const source = readFileSync(`${websiteFolder}${fileName}`, 'utf8')
 
     return { fileName, source }
   })
@@ -83,8 +83,8 @@ test('the screens of the demo move in JavaScript, because they move by shares', 
 // as '50%' is none, so the whole app closes. This looks at one file at a time:
 // a share in one file that another file moves is not seen.
 test('nothing moves by a share of its size outside JavaScript, which closes the app on a phone', function movesInPoints() {
-  const exampleFiles = listExampleFiles()
-  const sourceFiles = [...kitFiles, ...exampleFiles]
+  const websiteFiles = listWebsiteFiles()
+  const sourceFiles = [...kitFiles, ...websiteFiles]
   const filesThatCloseTheApp = sourceFiles
     .filter(function closesTheApp({ source }) {
       return movesOutsideJavaScript(source) && movesByShares(source)
@@ -93,6 +93,6 @@ test('nothing moves by a share of its size outside JavaScript, which closes the 
       return fileName
     })
 
-  expect(exampleFiles.length).toBeGreaterThan(300)
+  expect(websiteFiles.length).toBeGreaterThan(300)
   expect(filesThatCloseTheApp).toEqual([])
 })
