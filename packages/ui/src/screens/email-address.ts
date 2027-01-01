@@ -8,8 +8,9 @@ export function hasEmailShape(typedEmail: string) {
     return false
   }
 
-  const hasDotInside =
-    ending.includes('.') && !ending.startsWith('.') && !ending.endsWith('.')
+  // "mail.co.il" has three parts, and "mail..com" has an empty one.
+  const endingParts = ending.split('.')
+  const isEndingWhole = endingParts.length > 1 && !endingParts.includes('')
 
-  return hasDotInside && !email.includes(' ')
+  return isEndingWhole && !email.includes(' ')
 }

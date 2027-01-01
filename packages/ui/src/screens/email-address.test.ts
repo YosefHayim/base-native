@@ -15,6 +15,7 @@ describe('email address', function describeEmail() {
     expect(hasEmailShape('noa@')).toBe(false)
     expect(hasEmailShape('noa@example')).toBe(false)
     expect(hasEmailShape('noa@example.')).toBe(false)
+    expect(hasEmailShape('noa@example..com')).toBe(false)
     expect(hasEmailShape('noa levi@example.com')).toBe(false)
     expect(hasEmailShape('noa@levi@example.com')).toBe(false)
   })
