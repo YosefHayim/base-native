@@ -1,18 +1,18 @@
 # Working on Touchmade
 
-`packages/ui` is the npm package `touchmade`. `apps/preview` is the website touchmade.dev and Storybook. Each has its own `AGENTS.md`: read it before you change something there. `skills/touchmade` is the skill for people who build apps with the package, not for work on this repository.
+`packages/ui` is the npm package `touchmade`. `apps/website` is the website touchmade.dev and Storybook. Each has its own `AGENTS.md`: read it before you change something there. `skills/touchmade` is the skill for people who build apps with the package, not for work on this repository.
 
 ## Commands
 
 - Node.js 24 and pnpm, as `package.json` says. No npm or Yarn for the workspace.
-- `pnpm --filter preview dev:web` opens the website at http://localhost:8090, `pnpm storybook` the stories at http://127.0.0.1:6006.
+- `pnpm --filter website dev:web` opens the website at http://localhost:8090, `pnpm storybook` the stories at http://127.0.0.1:6006.
 - There is no `pnpm check`. The full gate on your computer is these, and the tests need a browser first:
 
 ```sh
 pnpm lint
 pnpm lint:eslint
 pnpm typecheck
-pnpm --filter preview exec playwright install --only-shell chromium
+pnpm --filter website exec playwright install --only-shell chromium
 pnpm test
 ```
 
@@ -20,8 +20,8 @@ pnpm test
 
 ```sh
 pnpm --filter touchmade exec vitest run src/sliders/slider/slider.test.ts
-pnpm --filter preview exec vitest run --project=unit src/docs/catalogue
-pnpm --filter preview exec vitest run --project=storybook src/stories/sliders/slider.stories.tsx
+pnpm --filter website exec vitest run --project=unit src/docs/catalogue
+pnpm --filter website exec vitest run --project=storybook src/stories/sliders/slider.stories.tsx
 ```
 
 - A test that runs out of time in a full run on a busy computer: run it alone before you look for a fault.
@@ -32,11 +32,11 @@ pnpm --filter preview exec vitest run --project=storybook src/stories/sliders/sl
 Run both after you add or remove a component, or change its imports, files or page. Commit what they write. The words of a component have a command of their own, in `packages/ui/AGENTS.md`.
 
 ```sh
-pnpm --filter preview facts      # lists, pages, facts and the README
+pnpm --filter website facts      # lists, pages, facts and the README
 pnpm --filter touchmade exports  # what an app can import, in packages/ui/package.json
 ```
 
-- Never edit a written file: what `git status` shows after these commands, and what says so in its first line. In `exports` of `packages/ui/package.json` you write only the line of a new component, and the command writes the rest. `README.md` is a link to `packages/ui/README.md`, and that is written from `apps/preview/build-steps/readme-text.md`.
+- Never edit a written file: what `git status` shows after these commands, and what says so in its first line. In `exports` of `packages/ui/package.json` you write only the line of a new component, and the command writes the rest. `README.md` is a link to `packages/ui/README.md`, and that is written from `apps/website/build-steps/readme-text.md`.
 - A merge conflict in a written file: take either side and run the commands again.
 
 ## Code

@@ -1,180 +1,180 @@
 {
-  "apps/preview/build-steps/assistant-texts.ts": {
+  "apps/website/build-steps/assistant-texts.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/build-steps/catalogue-files.ts": {
+  "apps/website/build-steps/catalogue-files.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/build-steps/guide-texts.ts": {
+  "apps/website/build-steps/guide-texts.ts": {
     "no-restricted-syntax": {
       "count": 4
     }
   },
-  "apps/preview/build-steps/open-built-site.ts": {
+  "apps/website/build-steps/open-built-site.ts": {
     "no-ternary": {
       "count": 1
     }
   },
-  "apps/preview/build-steps/readme-art/hero.ts": {
+  "apps/website/build-steps/readme-art/hero.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/build-steps/readme-art/ui.ts": {
+  "apps/website/build-steps/readme-art/ui.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/compare.test.ts": {
+  "apps/website/built-site-tests/compare.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/front-page.test.ts": {
+  "apps/website/built-site-tests/front-page.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/late-card-pictures.test.ts": {
+  "apps/website/built-site-tests/late-card-pictures.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/list-liquid.movement.test.ts": {
+  "apps/website/built-site-tests/list-liquid.movement.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/list-preview.test.ts": {
+  "apps/website/built-site-tests/list-preview.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/list-signs.test.ts": {
+  "apps/website/built-site-tests/list-signs.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/page-turns.movement.test.ts": {
+  "apps/website/built-site-tests/page-turns.movement.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/page-weight.test.ts": {
+  "apps/website/built-site-tests/page-weight.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/pricing.test.ts": {
+  "apps/website/built-site-tests/pricing.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/search-engines.test.ts": {
+  "apps/website/built-site-tests/search-engines.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/shared-links.test.ts": {
+  "apps/website/built-site-tests/shared-links.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/slow-phone.test.ts": {
+  "apps/website/built-site-tests/slow-phone.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/visitor-counting.test.ts": {
+  "apps/website/built-site-tests/visitor-counting.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/visitor.ts": {
+  "apps/website/built-site-tests/visitor.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/built-site-tests/waking-parts.test.ts": {
+  "apps/website/built-site-tests/waking-parts.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/media-workshop/make-films.ts": {
+  "apps/website/media-workshop/make-films.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/assistant/assistant-window.tsx": {
+  "apps/website/src/assistant/assistant-window.tsx": {
     "no-ternary": {
       "count": 1
     }
   },
-  "apps/preview/src/devices/browser-device.tsx": {
+  "apps/website/src/devices/browser-device.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/devices/device-frame.tsx": {
+  "apps/website/src/devices/device-frame.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/assistants/assistant-list.tsx": {
+  "apps/website/src/docs/assistants/assistant-list.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/catalogue/catalogue-playgrounds.test.tsx": {
+  "apps/website/src/docs/catalogue/catalogue-playgrounds.test.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/catalogue/component-groups.ts": {
+  "apps/website/src/docs/catalogue/component-groups.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/checks/agent-skill.test.ts": {
+  "apps/website/src/docs/checks/agent-skill.test.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/checks/app-settings.test.tsx": {
+  "apps/website/src/docs/checks/app-settings.test.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/checks/dragged-controls.test.tsx": {
+  "apps/website/src/docs/checks/dragged-controls.test.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/api-list.tsx": {
+  "apps/website/src/docs/component-page/api-list.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/api-settings.ts": {
+  "apps/website/src/docs/component-page/api-settings.ts": {
     "no-ternary": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/code-pieces.ts": {
+  "apps/website/src/docs/component-page/code-pieces.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/component-page.tsx": {
+  "apps/website/src/docs/component-page/component-page.tsx": {
     "no-ternary": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/copy-code-button.tsx": {
+  "apps/website/src/docs/component-page/copy-code-button.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -182,25 +182,17 @@
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/facts.tsx": {
+  "apps/website/src/docs/component-page/facts.tsx": {
     "no-ternary": {
       "count": 3
     }
   },
-  "apps/preview/src/docs/component-page/page-actions.tsx": {
+  "apps/website/src/docs/component-page/page-actions.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/page-end.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "no-ternary": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/component-page/section-bar.web.tsx": {
+  "apps/website/src/docs/component-page/page-end.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -208,37 +200,45 @@
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/stage/example-with-settings.tsx": {
+  "apps/website/src/docs/component-page/section-bar.web.tsx": {
     "max-lines": {
       "count": 1
-    }
-  },
-  "apps/preview/src/docs/component-page/stage/fitted-piece.tsx": {
+    },
     "no-ternary": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/stage/page-choices.ts": {
+  "apps/website/src/docs/component-page/stage/example-with-settings.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/stage/phones.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/component-page/stage/settings-drawer.tsx": {
+  "apps/website/src/docs/component-page/stage/fitted-piece.tsx": {
     "no-ternary": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/stage/stage-movement.web.ts": {
+  "apps/website/src/docs/component-page/stage/page-choices.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/component-page/stage/stage-object.tsx": {
+  "apps/website/src/docs/component-page/stage/phones.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/component-page/stage/settings-drawer.tsx": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/component-page/stage/stage-movement.web.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/component-page/stage/stage-object.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -246,7 +246,7 @@
       "count": 4
     }
   },
-  "apps/preview/src/docs/component-page/stage/stage.tsx": {
+  "apps/website/src/docs/component-page/stage/stage.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -254,315 +254,67 @@
       "count": 3
     }
   },
-  "apps/preview/src/docs/example-apps/example-people.ts": {
+  "apps/website/src/docs/example-apps/example-people.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/example-apps/identity-check-scene.tsx": {
+  "apps/website/src/docs/example-apps/identity-check-scene.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/example-apps/team-board-example.tsx": {
+  "apps/website/src/docs/example-apps/team-board-example.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/header-menu/use-header-menu.ts": {
+  "apps/website/src/docs/header-menu/use-header-menu.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/list-liquid/follow-list.ts": {
+  "apps/website/src/docs/list-liquid/follow-list.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/list-preview/own-movements.ts": {
+  "apps/website/src/docs/list-preview/own-movements.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/list-preview/play-steps.ts": {
+  "apps/website/src/docs/list-preview/play-steps.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/list-preview/preview-room.web.tsx": {
+  "apps/website/src/docs/list-preview/preview-room.web.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/page-turn/page-turn.web.ts": {
+  "apps/website/src/docs/page-turn/page-turn.web.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/playground-section/code-sample.test.tsx": {
+  "apps/website/src/docs/playground-section/code-sample.test.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/playground-section/code-sample.ts": {
+  "apps/website/src/docs/playground-section/code-sample.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/playground-section/setting-field.tsx": {
+  "apps/website/src/docs/playground-section/setting-field.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/docs/shell/component-list.tsx": {
-    "max-lines": {
-      "count": 1
-    },
-    "no-ternary": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/shell/component-search.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/shell/docs-shell.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/shell/docs-top-bar.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/signs/data-and-chat.ts": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/signs/forms-and-play.ts": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/signs/screens-and-layout.ts": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/docs/stages/screen-phone.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/ai/thinking-trail-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/buttons/button-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/buttons/confirm-slider-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/buttons/floating-bubble-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/buttons/floating-toolbar-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/buttons/selection-bar-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/buttons/thumb-menu-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/charts/chart-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/chat/chat-input-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/feedback/empty-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/feedback/flying-progress-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/feedback/live-pill-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/feedback/toast-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/icons/brand-icon-examples.tsx": {
-    "no-ternary": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/icons/icon-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/layout/carousel-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/layout/masonry-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/layout/scroll-fade-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/layout/split-view-plants.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/lists-and-tables/data-table-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/maps-and-places/location-picker-town.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/maps-and-places/map-stops-town.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/media/code-scanner-scene.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/media/document-viewer-logbook.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/media/mini-player-covers.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/media/photo-grid-scenes.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/media/story-viewer-scenes.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/navigation/tabs-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/overlays/command-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/overlays/expanding-card-pictures.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/overlays/share-sheet-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/overlays/sheet-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/play/card-wallet-showcase.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/play/passport-stamps-examples.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/examples/play/sticker-peel-art.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/front-page/app-phone-screens.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/front-page/ask-assistant.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/front-page/bench.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/front-page/coin-workshop.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/home/component-wall.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/home/phone-device.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "apps/preview/src/offer/popup.tsx": {
+  "apps/website/src/docs/shell/component-list.tsx": {
     "max-lines": {
       "count": 1
     },
@@ -570,547 +322,795 @@
       "count": 1
     }
   },
-  "apps/preview/src/offer/shown-offer.tsx": {
+  "apps/website/src/docs/shell/component-search.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/shell/docs-shell.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/shell/docs-top-bar.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/signs/data-and-chat.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/signs/forms-and-play.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/signs/screens-and-layout.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/docs/stages/screen-phone.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/ai/thinking-trail-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/buttons/button-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/buttons/confirm-slider-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/buttons/floating-bubble-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/buttons/floating-toolbar-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/buttons/selection-bar-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/buttons/thumb-menu-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/charts/chart-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/chat/chat-input-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/feedback/empty-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/feedback/flying-progress-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/feedback/live-pill-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/feedback/toast-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/icons/brand-icon-examples.tsx": {
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/icons/icon-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/layout/carousel-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/layout/masonry-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/layout/scroll-fade-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/layout/split-view-plants.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/lists-and-tables/data-table-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/maps-and-places/location-picker-town.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/maps-and-places/map-stops-town.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/media/code-scanner-scene.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/media/document-viewer-logbook.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/media/mini-player-covers.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/media/photo-grid-scenes.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/media/story-viewer-scenes.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/navigation/tabs-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/overlays/command-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/overlays/expanding-card-pictures.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/overlays/share-sheet-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/overlays/sheet-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/play/card-wallet-showcase.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/play/passport-stamps-examples.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/examples/play/sticker-peel-art.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/front-page/app-phone-screens.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/front-page/ask-assistant.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/front-page/bench.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/front-page/coin-workshop.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/home/component-wall.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/home/phone-device.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "apps/website/src/offer/popup.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "no-ternary": {
+      "count": 1
+    }
+  },
+  "apps/website/src/offer/shown-offer.tsx": {
     "no-ternary": {
       "count": 2
     }
   },
-  "apps/preview/src/pages/site/link-picture-screen.tsx": {
+  "apps/website/src/pages/site/link-picture-screen.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/pricing/booking-app/booking-screens.tsx": {
+  "apps/website/src/pricing/booking-app/booking-screens.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/sale/switch-wall.ts": {
+  "apps/website/src/sale/switch-wall.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/ai/approval-card.stories.tsx": {
+  "apps/website/src/stories/ai/approval-card.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/ai/memory-shelf.stories.tsx": {
+  "apps/website/src/stories/ai/memory-shelf.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/ai/source-peek.stories.tsx": {
+  "apps/website/src/stories/ai/source-peek.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/buttons/button-question.stories.tsx": {
+  "apps/website/src/stories/buttons/button-question.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/buttons/button.stories.tsx": {
+  "apps/website/src/stories/buttons/button.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/buttons/confirm-slider.stories.tsx": {
+  "apps/website/src/stories/buttons/confirm-slider.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/buttons/social-button.stories.tsx": {
+  "apps/website/src/stories/buttons/social-button.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/buttons/thumb-menu.stories.tsx": {
+  "apps/website/src/stories/buttons/thumb-menu.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/charts/chart.stories.tsx": {
+  "apps/website/src/stories/charts/chart.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/charts/missing-numbers.stories.tsx": {
+  "apps/website/src/stories/charts/missing-numbers.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/chat/comment-thread.stories.tsx": {
+  "apps/website/src/stories/chat/comment-thread.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/chat/message-scroller-list.stories.tsx": {
+  "apps/website/src/stories/chat/message-scroller-list.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/chat/voice-note.stories.tsx": {
+  "apps/website/src/stories/chat/voice-note.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/choices/gliding-choices.stories.tsx": {
+  "apps/website/src/stories/choices/gliding-choices.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/dates-and-times/calendar-months.stories.tsx": {
+  "apps/website/src/stories/dates-and-times/calendar-months.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/dates-and-times/date-picker.stories.tsx": {
+  "apps/website/src/stories/dates-and-times/date-picker.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/dates-and-times/repeat-picker.stories.tsx": {
+  "apps/website/src/stories/dates-and-times/repeat-picker.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/dates-and-times/task-to-hour.stories.tsx": {
+  "apps/website/src/stories/dates-and-times/task-to-hour.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/feedback/toast.stories.tsx": {
+  "apps/website/src/stories/feedback/toast.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/fields/text-editors.stories.tsx": {
+  "apps/website/src/stories/fields/text-editors.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/illustrations/illustrations.stories.tsx": {
+  "apps/website/src/stories/illustrations/illustrations.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/layout/resizable.stories.tsx": {
+  "apps/website/src/stories/layout/resizable.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/lists-and-tables/data-table.stories.tsx": {
+  "apps/website/src/stories/lists-and-tables/data-table.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/lists-and-tables/drop-to-add.stories.tsx": {
+  "apps/website/src/stories/lists-and-tables/drop-to-add.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/lists-and-tables/reorder-list.stories.tsx": {
+  "apps/website/src/stories/lists-and-tables/reorder-list.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/lists-and-tables/signed-in-devices.stories.tsx": {
+  "apps/website/src/stories/lists-and-tables/signed-in-devices.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/lists-and-tables/swipe-action.stories.tsx": {
+  "apps/website/src/stories/lists-and-tables/swipe-action.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/lists-and-tables/table-on-phones.stories.tsx": {
+  "apps/website/src/stories/lists-and-tables/table-on-phones.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/lists-and-tables/table.stories.tsx": {
+  "apps/website/src/stories/lists-and-tables/table.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/maps-and-places/dot-globe.stories.tsx": {
+  "apps/website/src/stories/maps-and-places/dot-globe.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/maps-and-places/places-map.stories.tsx": {
+  "apps/website/src/stories/maps-and-places/places-map.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/media/audio-player.stories.tsx": {
+  "apps/website/src/stories/media/audio-player.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/media/document-viewer.stories.tsx": {
+  "apps/website/src/stories/media/document-viewer.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/motion/travelling-marker.stories.tsx": {
+  "apps/website/src/stories/motion/travelling-marker.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/navigation/header-navigation.stories.tsx": {
+  "apps/website/src/stories/navigation/header-navigation.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/navigation/menu-button.stories.tsx": {
+  "apps/website/src/stories/navigation/menu-button.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/navigation/pagination.stories.tsx": {
+  "apps/website/src/stories/navigation/pagination.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/navigation/sidebar.stories.tsx": {
+  "apps/website/src/stories/navigation/sidebar.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/navigation/tabs.stories.tsx": {
+  "apps/website/src/stories/navigation/tabs.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/overlays/long-words.stories.tsx": {
+  "apps/website/src/stories/overlays/long-words.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/overlays/open-panels.stories.tsx": {
+  "apps/website/src/stories/overlays/open-panels.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/overlays/sheet-on-android.stories.tsx": {
+  "apps/website/src/stories/overlays/sheet-on-android.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/overlays/sheet.stories.tsx": {
+  "apps/website/src/stories/overlays/sheet.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/people/account-switcher.stories.tsx": {
+  "apps/website/src/stories/people/account-switcher.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/play/developing-photo.stories.tsx": {
+  "apps/website/src/stories/play/developing-photo.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/play/shredder.stories.tsx": {
+  "apps/website/src/stories/play/shredder.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/play/tear-ticket.stories.tsx": {
+  "apps/website/src/stories/play/tear-ticket.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/play/toss-bin.stories.tsx": {
+  "apps/website/src/stories/play/toss-bin.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/call-screen.stories.tsx": {
+  "apps/website/src/stories/screens/call-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/cart-screen.stories.tsx": {
+  "apps/website/src/stories/screens/cart-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/checkout-screen.stories.tsx": {
+  "apps/website/src/stories/screens/checkout-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/conversation-screen.stories.tsx": {
+  "apps/website/src/stories/screens/conversation-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/identity-check-screen.stories.tsx": {
+  "apps/website/src/stories/screens/identity-check-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/inbox-screen.stories.tsx": {
+  "apps/website/src/stories/screens/inbox-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/search-screen.stories.tsx": {
+  "apps/website/src/stories/screens/search-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/sign-in-screen.stories.tsx": {
+  "apps/website/src/stories/screens/sign-in-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/screens/two-factor-screen.stories.tsx": {
+  "apps/website/src/stories/screens/two-factor-screen.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/shop/bill-splitter.stories.tsx": {
+  "apps/website/src/stories/shop/bill-splitter.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/shop/saved-cards.stories.tsx": {
+  "apps/website/src/stories/shop/saved-cards.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/sliders/radio-tuner.stories.tsx": {
+  "apps/website/src/stories/sliders/radio-tuner.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/steps/focus-marks.ts": {
+  "apps/website/src/stories/steps/focus-marks.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/steps/moments-of-screens.tsx": {
+  "apps/website/src/stories/steps/moments-of-screens.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/theme/theme-scene-pixels.stories.tsx": {
+  "apps/website/src/stories/theme/theme-scene-pixels.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/theme/theme-toggle-in-apps.stories.tsx": {
+  "apps/website/src/stories/theme/theme-toggle-in-apps.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/walks/account-walk.stories.tsx": {
+  "apps/website/src/stories/walks/account-walk.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/walks/messages-walk-files.stories.tsx": {
+  "apps/website/src/stories/walks/messages-walk-files.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/walks/messages-walk-speech.stories.tsx": {
+  "apps/website/src/stories/walks/messages-walk-speech.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/walks/messages-walk-voice.stories.tsx": {
+  "apps/website/src/stories/walks/messages-walk-voice.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/walks/messages-walk.stories.tsx": {
+  "apps/website/src/stories/walks/messages-walk.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/walks/shop-walk.stories.tsx": {
+  "apps/website/src/stories/walks/shop-walk.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/website/offer.stories.tsx": {
+  "apps/website/src/stories/website/offer.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/website/stage-changes.stories.tsx": {
+  "apps/website/src/stories/website/stage-changes.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/website/voice-drawing.stories.tsx": {
+  "apps/website/src/stories/website/voice-drawing.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/bars-on-android.stories.tsx": {
+  "apps/website/src/stories/whole-kit/bars-on-android.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/basic-controls.stories.tsx": {
+  "apps/website/src/stories/whole-kit/basic-controls.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/first-frame.stories.tsx": {
+  "apps/website/src/stories/whole-kit/first-frame.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/own-value.stories.tsx": {
+  "apps/website/src/stories/whole-kit/own-value.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/room-in-a-row.stories.tsx": {
+  "apps/website/src/stories/whole-kit/room-in-a-row.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/screen-moments.stories.tsx": {
+  "apps/website/src/stories/whole-kit/screen-moments.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/spoken-names.stories.tsx": {
+  "apps/website/src/stories/whole-kit/spoken-names.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/visible-lines.stories.tsx": {
+  "apps/website/src/stories/whole-kit/visible-lines.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/stories/whole-kit/window-focus.stories.tsx": {
+  "apps/website/src/stories/whole-kit/window-focus.stories.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/support/invitation-styles.ts": {
+  "apps/website/src/support/invitation-styles.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/theme-effects/scene-picture.web.tsx": {
+  "apps/website/src/theme-effects/scene-picture.web.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/account-screens.tsx": {
+  "apps/website/src/walks/account-screens.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/account-walk.tsx": {
+  "apps/website/src/walks/account-walk.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/chat-recorder.tsx": {
+  "apps/website/src/walks/chat-recorder.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/chat-screen.tsx": {
+  "apps/website/src/walks/chat-screen.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/file-screen.tsx": {
+  "apps/website/src/walks/file-screen.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/messages-walk.tsx": {
+  "apps/website/src/walks/messages-walk.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/person-screen.tsx": {
+  "apps/website/src/walks/person-screen.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/screen-movements.ts": {
+  "apps/website/src/walks/screen-movements.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/screen-stack.tsx": {
+  "apps/website/src/walks/screen-stack.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/sent-files.tsx": {
+  "apps/website/src/walks/sent-files.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/settings-screens.tsx": {
+  "apps/website/src/walks/settings-screens.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/settings-walk.tsx": {
+  "apps/website/src/walks/settings-walk.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/shop-data.tsx": {
+  "apps/website/src/walks/shop-data.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/shop-front.tsx": {
+  "apps/website/src/walks/shop-front.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/shop-orders.tsx": {
+  "apps/website/src/walks/shop-orders.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/shop-photos.tsx": {
+  "apps/website/src/walks/shop-photos.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/shop-product.tsx": {
+  "apps/website/src/walks/shop-product.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/shop-walk.tsx": {
+  "apps/website/src/walks/shop-walk.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/use-attachments.ts": {
+  "apps/website/src/walks/use-attachments.ts": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/use-chats.tsx": {
+  "apps/website/src/walks/use-chats.tsx": {
     "max-lines": {
       "count": 1
     }
   },
-  "apps/preview/src/walks/use-dictation.web.ts": {
+  "apps/website/src/walks/use-dictation.web.ts": {
     "max-lines": {
       "count": 1
     }

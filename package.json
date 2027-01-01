@@ -22,14 +22,14 @@
   "license": "MIT",
   "author": "YosefHayim",
   "scripts": {
-    "dev": "pnpm --filter preview dev",
+    "dev": "pnpm --filter website dev",
     "lint": "biome check . --error-on-warnings",
     "lint:eslint": "eslint .",
-    "lint:eslint:moved": "node apps/preview/scripts/move-suppressions.ts && eslint . --prune-suppressions",
+    "lint:eslint:moved": "node apps/website/scripts/move-suppressions.ts && eslint . --prune-suppressions",
     "prepare": "husky",
-    "storybook": "pnpm --filter preview storybook",
+    "storybook": "pnpm --filter website storybook",
     "test": "pnpm -r --if-present test",
-    "test:storybook": "pnpm --filter preview test:storybook",
+    "test:storybook": "pnpm --filter website test:storybook",
     "typecheck": "pnpm -r --if-present typecheck"
   },
   "devDependencies": {

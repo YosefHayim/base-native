@@ -4,15 +4,15 @@
     "includes": [
       "**",
       "!**/.rnstorybook/storybook.requires.ts",
-      "!apps/preview/public/english-words.ts",
-      "!apps/preview/build-steps/readme-text.md",
+      "!apps/website/public/english-words.ts",
+      "!apps/website/build-steps/readme-text.md",
       "!README.md",
       "!packages/ui/README.md",
       "!packages/ui/src/icons/single",
-      "!apps/preview/src/docs/catalogue/card-picture-loaders.ts",
-      "!apps/preview/src/docs/catalogue/catalogue-card-pictures.ts",
-      "!apps/preview/src/docs/catalogue/catalogue-playgrounds.ts",
-      "!apps/preview/src/front-page/wall-loaders.ts",
+      "!apps/website/src/docs/catalogue/card-picture-loaders.ts",
+      "!apps/website/src/docs/catalogue/catalogue-card-pictures.ts",
+      "!apps/website/src/docs/catalogue/catalogue-playgrounds.ts",
+      "!apps/website/src/front-page/wall-loaders.ts",
       "!eslint-suppressions.json"
     ]
   },

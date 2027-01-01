@@ -6,7 +6,7 @@ import { expect, test } from 'vitest'
 import { kitFiles } from './kit-files.ts'
 
 const examplesFolder = fileURLToPath(
-  new URL('../../../apps/preview/src/examples/', import.meta.url),
+  new URL('../../../apps/website/src/examples/', import.meta.url),
 )
 
 function listExampleFiles() {
@@ -29,7 +29,7 @@ function listExampleFiles() {
 
 function readDemoFile(fileName: string) {
   const address = new URL(
-    `../../../apps/preview/src/walks/${fileName}`,
+    `../../../apps/website/src/walks/${fileName}`,
     import.meta.url,
   )
 

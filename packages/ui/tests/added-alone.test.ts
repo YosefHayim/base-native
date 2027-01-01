@@ -8,7 +8,7 @@ import { findTypeMistakes } from './type-check-alone.ts'
 
 // The website is an Expo app, so it has the settings that a new app starts with.
 const websiteFile = new URL(
-  '../../../apps/preview/package.json',
+  '../../../apps/website/package.json',
   import.meta.url,
 )
 const requireInExpoApp = createRequire(websiteFile)
