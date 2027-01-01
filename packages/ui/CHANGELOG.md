@@ -8,6 +8,8 @@
 - A screen reader says the name of the full screen button in the video player. Translate it with `words.fullScreen`.
 - The words of a button stay while it turns off or on. Before, they were gone for a moment, in every look.
 - On the web, a screen reader passes over an icon without a label, still, moving, or one that your app puts into a `Button`. Before, it could read an image without a name for each part of the icon. An icon in an element with a label is read once, with that label.
+- Deep carousel: on an iPhone the cards no longer cut through each other.
+- Carousel: with a part of the next slide in view, such as `visibleCount={1.2}`, the name, the dots and the buttons follow every slide, also the last one. In a browser, several slides in view now come to rest in their place after a swipe.
 
 ## 6.0.0
 

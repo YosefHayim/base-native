@@ -39,6 +39,7 @@ import {
   readSlideOffset,
   readSnapInterval,
   readStepLength,
+  readStepsToEnd,
 } from './places'
 
 type CarouselOrientation = 'horizontal' | 'vertical'
@@ -211,8 +212,8 @@ export function CarouselBox({
 
     return {
       stepLength: measureStep(frameRef.current),
-      lastIndex: readLastIndex(slideCountRef.current, visibleCount),
-      scrollCount: pickScrollCount(isSidewaysFromRight, Platform.OS == 'web'),
+      stepsToEnd: readStepsToEnd(slideCountRef.current, visibleCount),
+      scrollCount: pickScrollCount(isSidewaysFromRight, IS_BROWSER),
     }
   }
 
@@ -333,7 +334,7 @@ export function CarouselScroller({
       decelerationRate={pickSlowDown(isPaged)}
       disableIntervalMomentum={isPaged}
       horizontal={shared.orientation == 'horizontal'}
-      pagingEnabled={isPaged}
+      pagingEnabled={isPaged || IS_BROWSER}
       scrollEventThrottle={scrollEventThrottle}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
@@ -552,11 +553,7 @@ function readSlidePlate(measure: SlideMeasure): ViewStyle {
 }
 
 function createSlideSize(measure: SlideMeasure): StyleProp<ViewStyle> | null {
-  if (measure.frame.width == 0) {
-    return null
-  }
-
-  if (measure.frame.height == 0) {
+  if (measure.frame.width == 0 || measure.frame.height == 0) {
     return null
   }
 
@@ -605,6 +602,7 @@ function useCarouselScroller(): RefObject<ScrollViewInstance | null> {
 }
 
 const EMPTY_FRAME: FrameSize = { width: 0, height: 0 }
+const IS_BROWSER = Platform.OS == 'web'
 
 const SharedCarousel = createContext<CarouselShare | null>(null)
 const SharedCarouselScroller =
