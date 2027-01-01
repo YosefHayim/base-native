@@ -109,6 +109,29 @@ export const RightToLeft: Story = {
   },
 }
 
+function findTurnedCards(canvasElement: HTMLElement) {
+  const parts = Array.from(canvasElement.querySelectorAll('div'))
+
+  return parts.filter(function isTurned(part) {
+    return part.style.transform.includes('rotateY')
+  })
+}
+
+// A browser lays turned cards over each other. An iPhone lets them cut through
+// each other, unless each one is alone in a flat layer.
+export const EveryCardHasALayerOfItsOwn: Story = {
+  render: showRooms,
+  async play({ canvasElement }) {
+    const turnedCards = findTurnedCards(canvasElement)
+
+    await expect(turnedCards.length).toBeGreaterThan(2)
+
+    for (const card of turnedCards) {
+      await expect(card.parentElement?.children).toHaveLength(1)
+    }
+  },
+}
+
 const styles = StyleSheet.create({
   phone: {
     width: 342,

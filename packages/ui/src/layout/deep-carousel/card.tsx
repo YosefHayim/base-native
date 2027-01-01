@@ -130,53 +130,61 @@ export function CardInDepth({
     extrapolate: 'clamp',
   })
 
+  // On an iPhone, turned cards in one view cut through each other, whatever
+  // their zIndex. Alone in a flat layer, a card can only lie before or behind.
   return (
-    <Animated.View
-      style={[
-        styles.place,
-        {
-          start: (frameWidth - cardWidth) / 2,
-          width: cardWidth,
-          height,
-          zIndex: LAYERS - distance,
-          opacity,
-          transform: [
-            { perspective: EYE_DISTANCE },
-            { translateX },
-            { scale },
-            { rotateY: turn },
-          ],
-        },
-      ]}
+    <View
+      pointerEvents="box-none"
+      style={[styles.layer, { zIndex: LAYERS - distance }]}
     >
-      <View
-        accessibilityElementsHidden={isInFront == false}
-        aria-hidden={isInFront == false}
-        importantForAccessibility={pickImportance(isInFront == false)}
-        inert={isInFront == false}
-        style={styles.content}
-      >
-        <SharedCard value={{ isInFront, nameFrontCard }}>{children}</SharedCard>
-      </View>
-
       <Animated.View
-        aria-hidden
-        pointerEvents="none"
-        style={[styles.veil, { opacity: veil }]}
-      />
+        style={[
+          styles.place,
+          {
+            start: (frameWidth - cardWidth) / 2,
+            width: cardWidth,
+            height,
+            opacity,
+            transform: [
+              { perspective: EYE_DISTANCE },
+              { translateX },
+              { scale },
+              { rotateY: turn },
+            ],
+          },
+        ]}
+      >
+        <View
+          accessibilityElementsHidden={isInFront == false}
+          aria-hidden={isInFront == false}
+          importantForAccessibility={pickImportance(isInFront == false)}
+          inert={isInFront == false}
+          style={styles.content}
+        >
+          <SharedCard value={{ isInFront, nameFrontCard }}>
+            {children}
+          </SharedCard>
+        </View>
 
-      {isInFront == false && distance < FURTHEST_DISTANCE && (
-        <Pressable
-          accessibilityElementsHidden
+        <Animated.View
           aria-hidden
-          focusable={false}
-          importantForAccessibility="no"
-          onPress={handleBringToFront}
-          style={styles.pressArea}
-          tabIndex={-1}
+          pointerEvents="none"
+          style={[styles.veil, { opacity: veil }]}
         />
-      )}
-    </Animated.View>
+
+        {isInFront == false && distance < FURTHEST_DISTANCE && (
+          <Pressable
+            accessibilityElementsHidden
+            aria-hidden
+            focusable={false}
+            importantForAccessibility="no"
+            onPress={handleBringToFront}
+            style={styles.pressArea}
+            tabIndex={-1}
+          />
+        )}
+      </Animated.View>
+    </View>
   )
 }
 
@@ -194,6 +202,7 @@ function createStyles(design: Design) {
   } as const
 
   const styles = StyleSheet.create({
+    layer: cover,
     place: {
       position: 'absolute',
       top: 0,

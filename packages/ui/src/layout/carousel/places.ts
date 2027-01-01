@@ -8,7 +8,8 @@ export type ScrollCount = 'up' | 'below-zero' | 'down-from-the-end'
 export interface CarouselTrack {
   // From the start of a slide to the start of the next one.
   stepLength: number
-  lastIndex: number
+  // How many steps the slides can be scrolled, such as 3.8.
+  stepsToEnd: number
   scrollCount: ScrollCount
 }
 
@@ -63,45 +64,63 @@ export function pickScrollCount(
 
 export function readSlideOffset(
   slideIndex: number,
-  { stepLength, lastIndex, scrollCount }: CarouselTrack,
+  { stepLength, stepsToEnd, scrollCount }: CarouselTrack,
 ): number {
+  const steps = Math.min(slideIndex, stepsToEnd)
+
   switch (scrollCount) {
     case 'up':
-      return slideIndex * stepLength
+      return steps * stepLength
 
     case 'below-zero':
-      return -slideIndex * stepLength
+      return -steps * stepLength
 
     case 'down-from-the-end':
-      return (lastIndex - slideIndex) * stepLength
+      return (stepsToEnd - steps) * stepLength
   }
 }
 
 // The slide that is nearest to where the scrolling stands.
 export function readSlideAt(offset: number, track: CarouselTrack): number {
-  const { stepLength, lastIndex, scrollCount } = track
+  const { stepLength, stepsToEnd, scrollCount } = track
 
   if (stepLength == 0) {
     return 0
   }
 
-  let steps = Math.round(offset / stepLength)
+  let steps = offset / stepLength
 
   if (scrollCount == 'below-zero') {
     steps = -steps
   }
 
   if (scrollCount == 'down-from-the-end') {
-    steps = lastIndex - steps
+    steps = stepsToEnd - steps
   }
 
-  return keepBetween(steps, 0, lastIndex)
+  const lastIndex = Math.ceil(stepsToEnd)
+  // The way to the last slide can be shorter than a whole step.
+  const halfwayToLast = (lastIndex - 1 + stepsToEnd) / 2
+
+  if (steps >= halfwayToLast) {
+    return lastIndex
+  }
+
+  return keepBetween(Math.round(steps), 0, lastIndex)
 }
 
-// With two slides in view, the last one is never the first of the two.
-export function readLastIndex(
+export function readStepsToEnd(
   slideCount: number,
   visibleCount: number,
 ): number {
   return Math.max(slideCount - visibleCount, 0)
+}
+
+// With two slides in view, the last one is never the first of the two. With 1.2
+// in view it is, a little further from the start.
+export function readLastIndex(
+  slideCount: number,
+  visibleCount: number,
+): number {
+  return Math.ceil(readStepsToEnd(slideCount, visibleCount))
 }

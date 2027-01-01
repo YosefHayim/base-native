@@ -1,5 +1,10 @@
 # What changed in Touchmade
 
+## Unreleased
+
+- Deep carousel: on an iPhone the cards no longer cut through each other.
+- Carousel: with a part of the next slide in view, such as `visibleCount={1.2}`, the name, the dots and the buttons follow every slide, also the last one. In a browser, several slides in view now come to rest in their place after a swipe.
+
 ## 6.0.0
 
 Touchmade works on three more versions of Expo, and eleven components ask for less. 23 of the files that you copied with version 5 have to be added again.
