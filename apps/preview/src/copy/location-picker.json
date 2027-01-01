@@ -66,62 +66,76 @@
     {
       "name": "children",
       "kind": "ReactNode | (map: LocationPickerMap) => ReactNode",
-      "notes": "The map of your app. A function gets the point to show, and two callbacks for when the map starts and stops moving. Required."
+      "isRequired": true,
+      "notes": "The map of your app. A function gets the point to show, and two callbacks for when the map starts and stops moving."
     },
     {
       "name": "onFindAddress",
       "kind": "(point: MapPoint) => Promise<PickedAddress | null>",
-      "notes": "Looks up the address when the pin lands. Null means that there is none, and a problem in the answer closes the button. Required."
+      "isRequired": true,
+      "notes": "Looks up the address when the pin lands. Null means that there is none, and a problem in the answer closes the button."
     },
     {
       "name": "value",
       "kind": "MapPoint",
+      "isRequired": false,
       "notes": "The latitude and longitude under the pin, when your app holds them."
     },
     {
       "name": "defaultValue",
       "kind": "MapPoint",
+      "isRequired": false,
       "notes": "Where the map begins."
     },
     {
       "name": "onValueChange",
       "kind": "(point: MapPoint) => void",
+      "isRequired": false,
       "notes": "Runs when the pin lands on another place."
     },
     {
       "name": "onFindMyPlace",
       "kind": "() => Promise<MapPoint | null>",
+      "isRequired": false,
       "notes": "Where the person is, for the round button on the map. Without it there is no button. Null means that it isn't known."
     },
     {
       "name": "onConfirm",
       "kind": "(location: PickedLocation) => void",
+      "isRequired": false,
       "notes": "Runs when the button is pressed, with the point and its address."
     },
     {
       "name": "stepMeters",
       "kind": "number",
-      "notes": "How far an arrow key moves the map, and five times as far with Shift. Default 10."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "How far an arrow key moves the map, and five times as far with Shift."
     },
     {
       "name": "words",
       "kind": "Partial<LocationPickerWords>",
+      "isRequired": false,
       "notes": "Other words, such as for the button."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Stops the buttons and the keys. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. The height is 520 by default."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

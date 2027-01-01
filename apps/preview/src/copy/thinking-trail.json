@@ -78,41 +78,49 @@
     {
       "name": "steps",
       "kind": "ThinkingStep[]",
-      "notes": "The steps from first to last. Each has an id, a kind (think, search, read, write or run), a title and a state (waiting, running, done or failed), and can have a description and a timeLabel. Required."
+      "isRequired": true,
+      "notes": "The steps from first to last. Each has an id, a kind (think, search, read, write or run), a title and a state (waiting, running, done or failed), and can have a description and a timeLabel."
     },
     {
       "name": "busy",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether more steps can still come. Off by default. Turn it on when your agent decides its next step only after the last one, so the trail does not fold too early."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the steps show, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the steps show at the start, when the trail decides. Without it, a trail starts folded only when it is finished."
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a press opens or folds the trail, when it folds after its last step, and when it opens because work starts again."
     },
     {
       "name": "doneLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "The line that stays when the work is done. Without it, the number of steps, such as 5 steps."
     },
     {
       "name": "words",
       "kind": "Partial<ThinkingTrailWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: working, waiting and failed. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

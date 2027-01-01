@@ -30,37 +30,46 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": true,
       "notes": "Words on the main button."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when the main button is used."
     },
     {
       "name": "secondaryLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. When set, a words-only button sits beside the main button."
     },
     {
       "name": "onSecondaryPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when the second button is used."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. When true, the main press does not run."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "When true, the main press does not run."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the docked bar."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -54,62 +54,78 @@
     {
       "name": "before",
       "kind": "ReactNode",
-      "notes": "Required. Stands on the side where reading starts."
+      "isRequired": true,
+      "notes": "Stands on the side where reading starts."
     },
     {
       "name": "after",
       "kind": "ReactNode",
-      "notes": "Required. It sets the height, so give before the same shape."
+      "isRequired": true,
+      "notes": "It sets the height, so give before the same shape."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Required. Says to a screen reader what is compared."
+      "isRequired": true,
+      "notes": "Says to a screen reader what is compared."
     },
     {
       "name": "beforeLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "The word on the before side. Without it there is none."
     },
     {
       "name": "afterLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "The word on the after side. Without it there is none."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "How much of before is shown, from 0 to 100, when the app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "Default 50. Where the handle starts when the control holds it."
+      "isRequired": false,
+      "defaultValue": "50",
+      "notes": "Where the handle starts when the control holds it."
     },
     {
       "name": "onValueChange",
       "kind": "(percentBefore: number) => void",
+      "isRequired": false,
       "notes": "Runs while the handle is dragged, after a tap and after a key."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "Default 5. How far one arrow key or one swipe of a screen reader goes. Home and End go to both ends."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "How far one arrow key or one swipe of a screen reader goes. Home and End go to both ends."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. The handle stays where it is."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The handle stays where it is."
     },
     {
       "name": "style",
       "kind": "ViewStyle",
+      "isRequired": false,
       "notes": "Goes on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -25,17 +25,21 @@
     {
       "name": "scores",
       "kind": "readonly RadarScore[]",
-      "notes": "Label and size for each corner of the chart. Required."
+      "isRequired": true,
+      "notes": "Label and size for each corner of the chart."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

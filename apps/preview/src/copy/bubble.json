@@ -17,66 +17,84 @@
     {
       "name": "BubbleGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The bubbles, stacked from top to bottom."
     },
     {
       "name": "BubbleGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the column of bubbles."
     },
     {
       "name": "Bubble children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The content and, if wanted, the reactions."
     },
     {
       "name": "Bubble variant",
       "kind": "primary | secondary | muted | tinted | outline | ghost | destructive",
-      "notes": "Default primary. The colors of the bubble. ghost also takes the full width."
+      "isRequired": false,
+      "defaultValue": "primary",
+      "notes": "The colors of the bubble. ghost also takes the full width."
     },
     {
       "name": "Bubble align",
       "kind": "start | end",
-      "notes": "Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": ""
     },
     {
       "name": "Bubble style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the bubble."
     },
     {
       "name": "Bubble entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "BubbleContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "Text is colored to match the variant. Other elements are drawn as they are."
     },
     {
       "name": "BubbleContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the colored plate."
     },
     {
       "name": "BubbleReactions children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The emoji or short text on the chip."
     },
     {
       "name": "BubbleReactions side",
       "kind": "top | bottom",
-      "notes": "Default bottom. The edge the chip hangs on."
+      "isRequired": false,
+      "defaultValue": "bottom",
+      "notes": "The edge the chip hangs on."
     },
     {
       "name": "BubbleReactions align",
       "kind": "start | end",
-      "notes": "Default end. The end of that edge."
+      "isRequired": false,
+      "defaultValue": "end",
+      "notes": "The end of that edge."
     },
     {
       "name": "BubbleReactions style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the chip."
     }
   ],

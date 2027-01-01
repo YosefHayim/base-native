@@ -18,11 +18,19 @@ function BoxLid(_lid: { size?: 'sm' | 'md' }) {
   return null
 }
 
+const sizes = {
+  kind: 'sm | md',
+  isRequired: false,
+  defaultValue: 'md',
+  notes: '',
+}
+const yesOrNo = { kind: 'boolean', isRequired: false, notes: '' }
+
 const apiRows = [
-  { name: 'size', kind: 'sm | md', notes: 'Default md.' },
-  { name: 'open', kind: 'boolean', notes: 'Default false.' },
-  { name: 'defaultOpen', kind: 'boolean', notes: 'Default false.' },
-  { name: 'BoxLid size', kind: 'sm | md', notes: 'Default md.' },
+  { name: 'size', ...sizes },
+  { name: 'open', ...yesOrNo },
+  { name: 'defaultOpen', ...yesOrNo },
+  { name: 'BoxLid size', ...sizes },
 ]
 
 const importsByPath = { 'touchmade/box': { Box, BoxLid } }

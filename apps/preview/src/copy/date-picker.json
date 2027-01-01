@@ -76,77 +76,98 @@
     {
       "name": "words",
       "kind": "Partial<DatePickerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: openCalendar, placeholder, timeLabel, startCaption, endCaption, emptyDay, today, lastSevenDays, lastThirtyDays, presetCaption and noPreset. The others stay English. Its calendar and time keys take the calendar's and the time field's own words."
     },
     {
       "name": "minDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The first day that can be chosen. In date-time its time counts too, and in time it is the first time of today."
     },
     {
       "name": "maxDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The last day that can be chosen. In date-time its time counts too, unless it is midnight: then the whole day can be used. In time it is the last time of today."
     },
     {
       "name": "layout",
       "kind": "single | rangePresets | calendar | calendarCard | range",
-      "notes": "Default single. One day or a span, and how it looks. Only for mode date."
+      "isRequired": false,
+      "defaultValue": "single",
+      "notes": "One day or a span, and how it looks. Only for mode date."
     },
     {
       "name": "mode",
       "kind": "date | time | date-time",
-      "notes": "Default date. date-time puts a time field beside the day; time is that field alone."
+      "isRequired": false,
+      "defaultValue": "date",
+      "notes": "date-time puts a time field beside the day; time is that field alone."
     },
     {
       "name": "value",
       "kind": "Date | null",
+      "isRequired": false,
       "notes": "The chosen day or moment, when your app keeps it. The range layouts take range instead."
     },
     {
       "name": "defaultValue",
       "kind": "Date | null",
-      "notes": "The day or moment at the start, when the picker keeps it itself. Default null."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The day or moment at the start, when the picker keeps it itself."
     },
     {
       "name": "onValueChange",
       "kind": "(moment: Date | null) => void",
+      "isRequired": false,
       "notes": "Called with the day, or in date-time once both the day and the time are there."
     },
     {
       "name": "range",
       "kind": "{ from: Date | null, to: Date | null } | null",
+      "isRequired": false,
       "notes": "The first and the last day, when your app keeps them. The calendar turns to a range that your app changes. For the range layouts."
     },
     {
       "name": "defaultRange",
       "kind": "{ from: Date | null, to: Date | null } | null",
-      "notes": "The range at the start, when the picker keeps it itself. Default null."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The range at the start, when the picker keeps it itself."
     },
     {
       "name": "onRangeChange",
       "kind": "(range: { from: Date | null, to: Date | null }) => void",
+      "isRequired": false,
       "notes": "Called with from and to in the range layouts."
     },
     {
       "name": "minuteStep",
       "kind": "number",
-      "notes": "Default 5. The minutes between two times."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "The minutes between two times."
     },
     {
       "name": "clock",
       "kind": "12 | 24",
+      "isRequired": false,
       "notes": "Hours on the clock. The reader's language decides by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the field or calendar in the page."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -35,66 +35,82 @@
     {
       "name": "Alert children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Alert confirmLabel",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "Empty when left out."
     },
     {
       "name": "Alert closeLabel",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "Empty when left out."
     },
     {
       "name": "Alert layout",
       "kind": "stacked | floating | banner",
-      "notes": "Default stacked."
+      "isRequired": false,
+      "defaultValue": "stacked",
+      "notes": ""
     },
     {
       "name": "Alert onConfirm",
       "kind": "(() => void) | null",
+      "isRequired": false,
       "notes": "Runs when someone presses the confirm button."
     },
     {
       "name": "Alert onClose",
       "kind": "(() => void) | null",
+      "isRequired": false,
       "notes": "Runs when someone presses the dismiss button."
     },
     {
       "name": "Alert style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Alert variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "Alert entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "AlertTitle children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertTitle style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDescription children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDescription style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

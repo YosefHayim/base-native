@@ -18,107 +18,245 @@
     {
       "name": "onSignUp",
       "kind": "(newAccount: { name: string; email: string; password: string }) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Return nothing when it worked, or { message, field }. The field is name, email or password. Required."
+      "isRequired": true,
+      "notes": "Return nothing when it worked, or { message, field }. The field is name, email or password."
     },
     {
       "name": "onSignIn",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the link for people who have an account."
     },
     {
       "name": "onTerms",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the link to your terms."
     },
     {
       "name": "onPrivacy",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the link to your privacy policy."
     },
     {
       "name": "ways",
       "kind": "WayToSignIn[]",
+      "isRequired": false,
       "notes": "One button for each, in this order: apple, google, passkey, email-link, phone, github, gitlab, microsoft, facebook, linkedin, discord, slack, spotify, twitch, tiktok, x."
     },
     {
       "name": "onSignInWith",
       "kind": "(way: WayToSignIn) => void",
+      "isRequired": false,
       "notes": "Gets the way that was pressed. Without it, no button is shown."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<SignUpWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title, such as your logo."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "SignUpWords strengths",
       "kind": "[string, string, string, string]",
+      "isRequired": false,
       "notes": "From the weakest to the strongest. Default Weak, Fair, Good, Strong."
     }
   ],
   "words": {
-    "title": "Default Create your account.",
-    "back": "The spoken name of the back button. Default Back.",
-    "haveAccount": "Default Already have one?",
-    "signIn": "Default Sign in.",
-    "name": "Default Name.",
-    "email": "Default Email.",
-    "emailExample": "Shown in the empty field. Default you@example.com.",
-    "didYouMean": "Stands before the repaired email. Default Did you mean.",
-    "password": "Default Password.",
-    "showPassword": "The spoken name of the eye. Default Show password.",
-    "hidePassword": "The same eye while the password shows. Default Hide password.",
-    "strength": "The spoken name of the strength line. Default Strength.",
-    "lengthRule": "Default At least 8 characters.",
-    "ruleMet": "Said after a met rule. Default done.",
-    "ruleNotMet": "Said after the others. Default not yet.",
-    "create": "The main button. Default Create account.",
-    "agree": "Stands before the two links. Default By joining you agree to our.",
-    "terms": "Default Terms.",
-    "privacy": "Default Privacy policy.",
-    "or": "Between the main button and the others. Default or.",
-    "apple": "Default Continue with Apple.",
-    "google": "Default Continue with Google.",
-    "passkey": "Default Use a passkey.",
-    "email-link": "Default Email me a link.",
-    "phone": "Default Text me a code.",
-    "github": "Default Continue with GitHub.",
-    "gitlab": "Default Continue with GitLab.",
-    "microsoft": "Default Continue with Microsoft.",
-    "facebook": "Default Continue with Facebook.",
-    "linkedin": "Default Continue with LinkedIn.",
-    "discord": "Default Continue with Discord.",
-    "slack": "Default Continue with Slack.",
-    "spotify": "Default Continue with Spotify.",
-    "twitch": "Default Continue with Twitch.",
-    "tiktok": "Default Continue with TikTok.",
-    "x": "Default Continue with X.",
-    "nameMissing": "Default Type your name.",
-    "emailMissing": "Default Type your email.",
-    "emailIncomplete": "Default Check your email, it looks unfinished.",
-    "passwordMissing": "Default Choose a password.",
-    "passwordWeak": "Default This password needs a little more.",
-    "failed": "When onSignUp throws. Default That didn't work. Check your connection."
+    "title": {
+      "defaultValue": "Create your account",
+      "notes": ""
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    },
+    "haveAccount": {
+      "defaultValue": "Already have one?",
+      "notes": ""
+    },
+    "signIn": {
+      "defaultValue": "Sign in",
+      "notes": ""
+    },
+    "name": {
+      "defaultValue": "Name",
+      "notes": ""
+    },
+    "email": {
+      "defaultValue": "Email",
+      "notes": ""
+    },
+    "emailExample": {
+      "defaultValue": "you@example.com",
+      "notes": "Shown in the empty field."
+    },
+    "didYouMean": {
+      "defaultValue": "Did you mean",
+      "notes": "Stands before the repaired email."
+    },
+    "password": {
+      "defaultValue": "Password",
+      "notes": ""
+    },
+    "showPassword": {
+      "defaultValue": "Show password",
+      "notes": "The spoken name of the eye."
+    },
+    "hidePassword": {
+      "defaultValue": "Hide password",
+      "notes": "The same eye while the password shows."
+    },
+    "strength": {
+      "defaultValue": "Strength",
+      "notes": "The spoken name of the strength line."
+    },
+    "lengthRule": {
+      "defaultValue": "At least 8 characters",
+      "notes": ""
+    },
+    "ruleMet": {
+      "defaultValue": "done",
+      "notes": "Said after a met rule."
+    },
+    "ruleNotMet": {
+      "defaultValue": "not yet",
+      "notes": "Said after the others."
+    },
+    "create": {
+      "defaultValue": "Create account",
+      "notes": "The main button."
+    },
+    "agree": {
+      "defaultValue": "By joining you agree to our",
+      "notes": "Stands before the two links."
+    },
+    "terms": {
+      "defaultValue": "Terms",
+      "notes": ""
+    },
+    "privacy": {
+      "defaultValue": "Privacy policy",
+      "notes": ""
+    },
+    "or": {
+      "defaultValue": "or",
+      "notes": "Between the main button and the others."
+    },
+    "apple": {
+      "defaultValue": "Continue with Apple",
+      "notes": ""
+    },
+    "google": {
+      "defaultValue": "Continue with Google",
+      "notes": ""
+    },
+    "passkey": {
+      "defaultValue": "Use a passkey",
+      "notes": ""
+    },
+    "email-link": {
+      "defaultValue": "Email me a link",
+      "notes": ""
+    },
+    "phone": {
+      "defaultValue": "Text me a code",
+      "notes": ""
+    },
+    "github": {
+      "defaultValue": "Continue with GitHub",
+      "notes": ""
+    },
+    "gitlab": {
+      "defaultValue": "Continue with GitLab",
+      "notes": ""
+    },
+    "microsoft": {
+      "defaultValue": "Continue with Microsoft",
+      "notes": ""
+    },
+    "facebook": {
+      "defaultValue": "Continue with Facebook",
+      "notes": ""
+    },
+    "linkedin": {
+      "defaultValue": "Continue with LinkedIn",
+      "notes": ""
+    },
+    "discord": {
+      "defaultValue": "Continue with Discord",
+      "notes": ""
+    },
+    "slack": {
+      "defaultValue": "Continue with Slack",
+      "notes": ""
+    },
+    "spotify": {
+      "defaultValue": "Continue with Spotify",
+      "notes": ""
+    },
+    "twitch": {
+      "defaultValue": "Continue with Twitch",
+      "notes": ""
+    },
+    "tiktok": {
+      "defaultValue": "Continue with TikTok",
+      "notes": ""
+    },
+    "x": {
+      "defaultValue": "Continue with X",
+      "notes": ""
+    },
+    "nameMissing": {
+      "defaultValue": "Type your name",
+      "notes": ""
+    },
+    "emailMissing": {
+      "defaultValue": "Type your email",
+      "notes": ""
+    },
+    "emailIncomplete": {
+      "defaultValue": "Check your email, it looks unfinished",
+      "notes": ""
+    },
+    "passwordMissing": {
+      "defaultValue": "Choose a password",
+      "notes": ""
+    },
+    "passwordWeak": {
+      "defaultValue": "This password needs a little more",
+      "notes": ""
+    },
+    "failed": {
+      "defaultValue": "That didn't work. Check your connection",
+      "notes": "When onSignUp throws."
+    }
   },
   "name": "Noa Levi",
   "email": "noa.levi@example.com",

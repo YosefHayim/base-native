@@ -72,97 +72,180 @@
     {
       "name": "purposes",
       "kind": "readonly PrivacyPurpose[]",
-      "notes": "Each has { id, title, line, necessaryBecause?, keeps?, keptFor?, sharedWith? }. With necessaryBecause it is always on and says why. Required."
+      "isRequired": true,
+      "notes": "Each has { id, title, line, necessaryBecause?, keeps?, keptFor?, sharedWith? }. With necessaryBecause it is always on and says why."
     },
     {
       "name": "onSave",
       "kind": "(acceptedIds: string[]) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Gets the ids that got a yes, never the necessary ones. An empty list is a no to everything. Return nothing when it worked, or { message }. Required."
+      "isRequired": true,
+      "notes": "Gets the ids that got a yes, never the necessary ones. An empty list is a no to everything. Return nothing when it worked, or { message }."
     },
     {
       "name": "savedIds",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The ids that got a yes before. Leave it out for somebody who never chose, then everything starts off."
     },
     {
       "name": "savedOn",
       "kind": "Date",
+      "isRequired": false,
       "notes": "Says under the title when somebody chose."
     },
     {
       "name": "status",
       "kind": "'ready' | 'loading' | 'offline' | 'failed'",
-      "notes": "Default ready."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": ""
     },
     {
       "name": "onDone",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Done once the choice is saved."
     },
     {
       "name": "onPolicy",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the way to the privacy policy."
     },
     {
       "name": "onRetry",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Try again when the status is failed."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button. Leave it out when somebody has to answer first."
     },
     {
       "name": "locale",
       "kind": "string",
-      "notes": "Such as de-DE, for the date. Default is the app's language."
+      "isRequired": false,
+      "defaultValue": "the app's language",
+      "notes": "Such as de-DE, for the date."
     },
     {
       "name": "words",
       "kind": "Partial<PrivacyChoicesWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "back": "The spoken name of the arrow. Default Back.",
-    "title": "Default Your privacy.",
-    "line": "Under the title, for somebody who never chose.",
-    "chosenOn": "Under the title when savedOn is set. {date} becomes the date.",
-    "sharedWithNobody": "Above the buttons when no company gets anything.",
-    "sharedWith": "Above the buttons. {companies} becomes their names.",
-    "alwaysOn": "Over the necessary ones, and said for the lock. Default Always on.",
-    "details": "Opens the details of a purpose. Default What exactly.",
-    "keeps": "Over what is kept.",
-    "keptFor": "Over how long it is kept.",
-    "goesTo": "Over the companies that get it.",
-    "staysHere": "Instead of the companies when there are none. Default Nobody.",
-    "onlyNecessary": "Says no to the rest and saves. Default Only necessary.",
-    "acceptAll": "Says yes to all and saves. Default Accept all.",
-    "saveChoice": "Comes as soon as a switch changed. Default Save my choice.",
-    "saved": "Default Your choice is saved.",
-    "changeLater": "Under it.",
-    "done": "Default Done.",
-    "policy": "Default Read the privacy policy.",
-    "nothingToChoose": "Under the title when every purpose is necessary.",
-    "goOn": "The only button then. Default Continue.",
-    "loadingChoices": "What a screen reader says while it loads.",
-    "offline": "Without a connection, and when somebody saves then.",
-    "failedTitle": "Default Your choices didn't load.",
-    "failedLine": "Under it.",
-    "tryAgain": "Default Try again.",
-    "failed": "When your onSave or onRetry throws."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "title": {
+      "defaultValue": "Your privacy",
+      "notes": ""
+    },
+    "line": {
+      "notes": "Under the title, for somebody who never chose."
+    },
+    "chosenOn": {
+      "notes": "Under the title when savedOn is set. {date} becomes the date."
+    },
+    "sharedWithNobody": {
+      "notes": "Above the buttons when no company gets anything."
+    },
+    "sharedWith": {
+      "notes": "Above the buttons. {companies} becomes their names."
+    },
+    "alwaysOn": {
+      "defaultValue": "Always on",
+      "notes": "Over the necessary ones, and said for the lock."
+    },
+    "details": {
+      "defaultValue": "What exactly",
+      "notes": "Opens the details of a purpose."
+    },
+    "keeps": {
+      "notes": "Over what is kept."
+    },
+    "keptFor": {
+      "notes": "Over how long it is kept."
+    },
+    "goesTo": {
+      "notes": "Over the companies that get it."
+    },
+    "staysHere": {
+      "defaultValue": "Nobody",
+      "notes": "Instead of the companies when there are none."
+    },
+    "onlyNecessary": {
+      "defaultValue": "Only necessary",
+      "notes": "Says no to the rest and saves."
+    },
+    "acceptAll": {
+      "defaultValue": "Accept all",
+      "notes": "Says yes to all and saves."
+    },
+    "saveChoice": {
+      "defaultValue": "Save my choice",
+      "notes": "Comes as soon as a switch changed."
+    },
+    "saved": {
+      "defaultValue": "Your choice is saved",
+      "notes": ""
+    },
+    "changeLater": {
+      "notes": "Under it."
+    },
+    "done": {
+      "defaultValue": "Done",
+      "notes": ""
+    },
+    "policy": {
+      "defaultValue": "Read the privacy policy",
+      "notes": ""
+    },
+    "nothingToChoose": {
+      "notes": "Under the title when every purpose is necessary."
+    },
+    "goOn": {
+      "defaultValue": "Continue",
+      "notes": "The only button then."
+    },
+    "loadingChoices": {
+      "notes": "What a screen reader says while it loads."
+    },
+    "offline": {
+      "notes": "Without a connection, and when somebody saves then."
+    },
+    "failedTitle": {
+      "defaultValue": "Your choices didn't load",
+      "notes": ""
+    },
+    "failedLine": {
+      "notes": "Under it."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When your onSave or onRetry throws."
+    }
   },
   "german": {
     "title": "Deine Daten",

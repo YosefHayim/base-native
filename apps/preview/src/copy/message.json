@@ -34,101 +34,123 @@
     {
       "name": "MessageGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The messages, stacked from top to bottom."
     },
     {
       "name": "MessageGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the column of messages."
     },
     {
       "name": "Message children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The avatar and the content of one message."
     },
     {
       "name": "Message align",
       "kind": "start | end",
-      "notes": "Default start. end puts the avatar on the right and moves the footer there."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": "end puts the avatar on the right and moves the footer there."
     },
     {
       "name": "Message style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the message row."
     },
     {
       "name": "Message entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "MessageAvatar children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "Initials as text, or a picture. Drawn in a circle."
     },
     {
       "name": "MessageAvatar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the circle."
     },
     {
       "name": "MessageContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The header, the note and the footer of one message."
     },
     {
       "name": "MessageContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the column next to the avatar."
     },
     {
       "name": "MessageHeader children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "Usually the sender. Text is drawn small and quiet."
     },
     {
       "name": "MessageHeader style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the header row."
     },
     {
       "name": "MessageFooter children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "Usually the time. Text is drawn small and quiet."
     },
     {
       "name": "MessageFooter style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the footer row."
     },
     {
       "name": "MessageStatus status",
       "kind": "sent | read",
-      "notes": "Required. read draws the label in the primary color, sent in the quiet color."
+      "isRequired": true,
+      "notes": "read draws the label in the primary color, sent in the quiet color."
     },
     {
       "name": "MessageStatus label",
       "kind": "string",
-      "notes": "Required. The word that is shown, such as Read."
+      "isRequired": true,
+      "notes": "The word that is shown, such as Read."
     },
     {
       "name": "MessageStatus style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the status line."
     },
     {
       "name": "MessageReaction label",
       "kind": "string",
-      "notes": "Required. The word or emoji on the chip."
+      "isRequired": true,
+      "notes": "The word or emoji on the chip."
     },
     {
       "name": "MessageReaction count",
       "kind": "number",
-      "notes": "Required. The starting count. Each press adds one."
+      "isRequired": true,
+      "notes": "The starting count. Each press adds one."
     },
     {
       "name": "MessageReaction style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the reaction button."
     }
   ],

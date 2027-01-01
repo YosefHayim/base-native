@@ -73,31 +73,37 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the path. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the path."
     },
     {
       "name": "steps",
       "kind": "LessonStep[]",
-      "notes": "The steps in their order: id, label, description and kind, which is lesson, test or reward. Required."
+      "isRequired": true,
+      "notes": "The steps in their order: id, label, description and kind, which is lesson, test or reward."
     },
     {
       "name": "doneCount",
       "kind": "number",
-      "notes": "How many steps are done. The one after them is next, the rest is locked. When it grows, the trail is walked to the next step. Required."
+      "isRequired": true,
+      "notes": "How many steps are done. The one after them is next, the rest is locked. When it grows, the trail is walked to the next step."
     },
     {
       "name": "onStepPress",
       "kind": "(id: string) => void",
+      "isRequired": false,
       "notes": "Runs with the pressed step. Done steps and the next one can be pressed."
     },
     {
       "name": "words",
       "kind": "Partial<LessonPathWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: start, doneStep, nextStep and lockedStep. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

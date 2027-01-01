@@ -50,92 +50,115 @@
     {
       "name": "closeMenuLabel",
       "kind": "string",
-      "notes": "Name of the menu button read aloud while the menu is open. Default \"Close menu\"."
+      "isRequired": false,
+      "defaultValue": "\"Close menu\"",
+      "notes": "Name of the menu button read aloud while the menu is open."
     },
     {
       "name": "currentCaption",
       "kind": "string",
-      "notes": "Name read aloud for the current page line. Default \"Current section\"."
+      "isRequired": false,
+      "defaultValue": "\"Current section\"",
+      "notes": "Name read aloud for the current page line."
     },
     {
       "name": "links",
       "kind": "readonly HeaderNavigationLink[]",
-      "notes": "Page links. Each has a name, and can have sublinks: its own smaller links. Required."
+      "isRequired": true,
+      "notes": "Page links. Each has a name, and can have sublinks: its own smaller links."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the current link, or of a page outside the links. Leave out to let it manage itself."
     },
     {
       "name": "defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the link that is current at first. Without it, the first one."
     },
     {
       "name": "onValueChange",
       "kind": "(linkName: string) => void",
+      "isRequired": false,
       "notes": "Runs with the link's name when someone presses it. Open its page here."
     },
     {
       "name": "sublink",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the current smaller link. Leave out to let it manage itself."
     },
     {
       "name": "defaultSublink",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the smaller link that is current at first. Without it, the first one."
     },
     {
       "name": "onSublinkChange",
       "kind": "(sublinkName: string, linkName: string) => void",
+      "isRequired": false,
       "notes": "Runs with the names of the smaller link and the link above it."
     },
     {
       "name": "menuLabel",
       "kind": "string",
-      "notes": "Words on the menu button on narrow screens. Default \"Menu\"."
+      "isRequired": false,
+      "defaultValue": "\"Menu\"",
+      "notes": "Words on the menu button on narrow screens."
     },
     {
       "name": "primaryAction",
       "kind": "string",
-      "notes": "Words on the main button. Required."
+      "isRequired": true,
+      "notes": "Words on the main button."
     },
     {
       "name": "productName",
       "kind": "string",
-      "notes": "Product name shown at the top. Required."
+      "isRequired": true,
+      "notes": "Product name shown at the top."
     },
     {
       "name": "secondaryAction",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. A second, quieter button."
     },
     {
       "name": "onPrimaryPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when the primary button is pressed."
     },
     {
       "name": "onSecondaryPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when the second button is pressed."
     },
     {
       "name": "layout",
       "kind": "simple | dualTier",
-      "notes": "Default simple. \"dualTier\" adds a row of smaller links; \"simple\" hides it."
+      "isRequired": false,
+      "defaultValue": "simple",
+      "notes": "\"dualTier\" adds a row of smaller links; \"simple\" hides it."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the header."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

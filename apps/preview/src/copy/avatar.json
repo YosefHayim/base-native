@@ -92,136 +92,171 @@
     {
       "name": "Avatar name",
       "kind": "string",
+      "isRequired": false,
       "notes": "The person's name. It makes their drawing, and a screen reader says it."
     },
     {
       "name": "Avatar drawing",
       "kind": "people | animals | forms | worlds | signals",
-      "notes": "Default people. Which family to draw when there is a name."
+      "isRequired": false,
+      "defaultValue": "people",
+      "notes": "Which family to draw when there is a name."
     },
     {
       "name": "Avatar person",
       "kind": "Partial<DrawnPerson>",
+      "isRequired": false,
       "notes": "How they look, such as skin, hair, glasses or a head covering. The rest comes from the name, which never guesses a beard, a head covering or an age."
     },
     {
       "name": "Avatar people",
       "kind": "PeopleLook",
-      "notes": "Default: the design, or else softPeople. How this one person is drawn."
+      "isRequired": false,
+      "defaultValue": "softPeople",
+      "notes": "How this one person is drawn. Your design can set another one."
     },
     {
       "name": "Avatar blinks",
       "kind": "boolean",
-      "notes": "Default true. People blink now and then at xl, animals from md. Nobody blinks when the phone asks for less motion."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "People blink now and then at xl, animals from md. Nobody blinks when the phone asks for less motion."
     },
     {
       "name": "Avatar children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A photo, letters or a badge, on top of the drawing."
     },
     {
       "name": "Avatar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Avatar size",
       "kind": "sm | md | lg | xl",
-      "notes": "Default md. From 24 to 80 pixels."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "From 24 to 80 pixels."
     },
     {
       "name": "Avatar presence",
       "kind": "online | busy | away | offline",
+      "isRequired": false,
       "notes": "Shows how the person can be reached, each state with its own shape and color. Use it in place of a badge."
     },
     {
       "name": "Avatar presenceLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Words a screen reader says after the name, in place of the English word."
     },
     {
       "name": "Avatar plan",
       "kind": "string",
+      "isRequired": false,
       "notes": "The plan the person pays for, such as Pro. A screen reader says it after the name. Leave it out until the app knows it: the plan then fades in and nothing else moves. Touchmade doesn't ask the store or a server."
     },
     {
       "name": "Avatar planLook",
       "kind": "PlanLook",
+      "isRequired": false,
       "notes": "Default: the look in createDesign({ plans }), or else markPlans. The others are ringPlans, labelPlans, bezelPlans, eclipsePlans and banknotePlans, and your app only gets the ones it imports. To leave the mark out too, change its import in your avatar.tsx. plans also takes colors: { Pro: '#6d4fe6' }."
     },
     {
       "name": "Avatar planState",
       "kind": "active | team | trial | paymentFailed | ended",
-      "notes": "Default active. Other people see an active plan or nothing. That somebody's team pays is heard only on their own picture."
+      "isRequired": false,
+      "defaultValue": "active",
+      "notes": "Other people see an active plan or nothing. That somebody's team pays is heard only on their own picture."
     },
     {
       "name": "Avatar ownPicture",
       "kind": "boolean",
-      "notes": "Default false. True when the person looks at their own picture. Only then a trial, a failed payment and an ended plan show."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "True when the person looks at their own picture. Only then a trial, a failed payment and an ended plan show."
     },
     {
       "name": "Avatar planCorner",
       "kind": "start | end",
-      "notes": "Default end. The upper corner of the plan. Choose the start when an unread number has the end."
+      "isRequired": false,
+      "defaultValue": "end",
+      "notes": "The upper corner of the plan. Choose the start when an unread number has the end."
     },
     {
       "name": "Avatar entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "none",
       "notes": "Default: the design, or else none, so it is there together with the name beside it. Plays when it mounts."
     },
     {
       "name": "AvatarImage src",
       "kind": "string | ImageSourcePropType",
-      "notes": "A web address, or a photo of the app: require('./maya.webp'). Required."
+      "isRequired": true,
+      "notes": "A web address, or a photo of the app: require('./maya.webp')."
     },
     {
       "name": "AvatarImage alt",
       "kind": "string",
+      "isRequired": false,
       "notes": "Words a screen reader says for the picture."
     },
     {
       "name": "AvatarImage style",
       "kind": "StyleProp<ImageStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AvatarFallback children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AvatarFallback style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AvatarBadge children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "AvatarBadge style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AvatarGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AvatarGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AvatarGroupCount children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AvatarGroupCount style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

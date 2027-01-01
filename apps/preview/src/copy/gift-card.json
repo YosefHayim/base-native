@@ -53,87 +53,106 @@
     {
       "name": "amount",
       "kind": "number",
-      "notes": "What it was bought for, in cents. Required."
+      "isRequired": true,
+      "notes": "What it was bought for, in cents."
     },
     {
       "name": "currency",
       "kind": "string",
-      "notes": "The three letters of the currency, such as USD. Required."
+      "isRequired": true,
+      "notes": "The three letters of the currency, such as USD."
     },
     {
       "name": "balance",
       "kind": "number",
+      "isRequired": false,
       "notes": "The cents that are left. Without it nothing was spent."
     },
     {
       "name": "validUntil",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The last day it works, which counts in full."
     },
     {
       "name": "to",
       "kind": "string",
+      "isRequired": false,
       "notes": "Who gets it."
     },
     {
       "name": "from",
       "kind": "string",
+      "isRequired": false,
       "notes": "Who gives it."
     },
     {
       "name": "message",
       "kind": "string",
+      "isRequired": false,
       "notes": "A few words that come with it."
     },
     {
       "name": "code",
       "kind": "string",
+      "isRequired": false,
       "notes": "Lies under foil, to be scratched or shown with a button. Leave it out while somebody still gives the card. It isn't shown when nothing is left or the card has ended."
     },
     {
       "name": "onCodeShow",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when the foil is off."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the ribbon is off, when your app holds it."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Default true. With false it is tied, and the amount is a surprise."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "With false it is tied, and the amount is a surprise."
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when somebody opens it."
     },
     {
       "name": "today",
       "kind": "Date",
+      "isRequired": false,
       "notes": "Decides whether it has ended. The device decides by default."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
     },
     {
       "name": "words",
       "kind": "Partial<GiftCardWords>",
+      "isRequired": false,
       "notes": "Other words for giftCard, open, scratchForCode, showCode, empty, forName, fromName, leftOf, until and ended."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

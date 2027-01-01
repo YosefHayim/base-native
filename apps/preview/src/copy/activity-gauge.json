@@ -28,37 +28,47 @@
     {
       "name": "rings",
       "kind": "readonly ActivityGaugeRing[]",
-      "notes": "Each ring's name, amount and maximum, outermost first. Required."
+      "isRequired": true,
+      "notes": "Each ring's name, amount and maximum, outermost first."
     },
     {
       "name": "size",
       "kind": "xs | sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number in the middle moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the number in the middle moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "description",
       "kind": "string",
-      "notes": "Small words under the title, inside the rings. Required."
+      "isRequired": true,
+      "notes": "Small words under the title, inside the rings."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Large words in the middle of the rings. Required."
+      "isRequired": true,
+      "notes": "Large words in the middle of the rings."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

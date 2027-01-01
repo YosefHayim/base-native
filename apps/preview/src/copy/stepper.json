@@ -26,57 +26,75 @@
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "Optional. The current number when the parent owns it."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "Default 1. Used when amount is omitted."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "Used when amount is omitted."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "Default 0. Minus is quiet here."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Minus is quiet here."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "Default 10. Plus is quiet here."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "Plus is quiet here."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "Default 1. Added or removed on each press."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "Added or removed on each press."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "onValueChange",
       "kind": "(nextAmount: number) => void",
+      "isRequired": false,
       "notes": "Called when the number changes."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number moves when it changes. While a person types it stands still. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the number moves when it changes. While a person types it stands still. Your design can set another one."
     },
     {
       "name": "words",
       "kind": "Partial<StepperWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: decrease, increase and amount. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the stepper."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

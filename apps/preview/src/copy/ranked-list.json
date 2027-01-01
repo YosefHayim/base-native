@@ -96,47 +96,66 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the list. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the list."
     },
     {
       "name": "rows",
       "kind": "readonly RankedListRow[]",
-      "notes": "In any order, each with a name of its own, an amount and, if you like, a color. Required."
+      "isRequired": true,
+      "notes": "In any order, each with a name of its own, an amount and, if you like, a color."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the row whose details are open, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "string",
-      "notes": "Name of the row that is open at the start. Default is the first place."
+      "isRequired": false,
+      "defaultValue": "the first place",
+      "notes": "Name of the row that is open at the start."
     },
     {
       "name": "onValueChange",
       "kind": "(rowName: string) => void",
+      "isRequired": false,
       "notes": "Runs with the name of the row somebody presses."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number) => string",
-      "notes": "Writes an amount. Default is the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes an amount."
     },
     {
       "name": "mostRows",
       "kind": "number",
-      "notes": "How many rows are shown until somebody opens the rest. Default 5."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "How many rows are shown until somebody opens the rest."
     },
     {
       "name": "words",
       "kind": "Partial<RankedListWords>",
+      "isRequired": false,
       "notes": "The words around the list, such as Show fewer. Each one you leave out stays English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

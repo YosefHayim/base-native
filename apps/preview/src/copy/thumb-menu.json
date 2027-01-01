@@ -47,36 +47,43 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What can be held. It is drawn a second time, lifted, while the menu is open. On a phone, a hold silences the onPress of what you wrap directly, not of something deeper inside. Required."
+      "isRequired": true,
+      "notes": "What can be held. It is drawn a second time, lifted, while the menu is open. On a phone, a hold silences the onPress of what you wrap directly, not of something deeper inside."
     },
     {
       "name": "actions",
       "kind": "ThumbMenuAction[]",
-      "notes": "3 to 6 of { id, label, icon, destructive }. icon is an SVG path on a 24 by 24 field. Required."
+      "isRequired": true,
+      "notes": "3 to 6 of { id, label, icon, destructive }. icon is an SVG path on a 24 by 24 field."
     },
     {
       "name": "onAction",
       "kind": "(id: string) => void",
-      "notes": "Runs once with the picked action. Required."
+      "isRequired": true,
+      "notes": "Runs once with the picked action."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The name of what is held, for screen readers. Required."
+      "isRequired": true,
+      "notes": "The name of what is held, for screen readers."
     },
     {
       "name": "words",
       "kind": "Partial<ThumbMenuWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: actions. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether holding does nothing. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

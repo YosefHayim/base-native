@@ -36,52 +36,66 @@
     {
       "name": "event",
       "kind": "EventForCalendar",
-      "notes": "id, title, from and to, and if you like allDay, description, place and url. An event of the Event calendar fits too. End the id with your own domain, because calendars use it to change an event instead of adding it twice. Required."
+      "isRequired": true,
+      "notes": "id, title, from and to, and if you like allDay, description, place and url. An event of the Event calendar fits too. End the id with your own domain, because calendars use it to change an event instead of adding it twice."
     },
     {
       "name": "calendars",
       "kind": "('apple' | 'google' | 'outlook' | 'outlook-work' | 'other')[]",
+      "isRequired": false,
       "notes": "Default apple, google and outlook. other is a file for any calendar. One that can't work on a device is left out there."
     },
     {
       "name": "onAddToPhone",
       "kind": "(event) => unknown | Promise<boolean | undefined>",
+      "isRequired": false,
       "notes": "Opens the calendar of the phone, for example with expo-calendar. Answer true only when the event was saved. A browser doesn't use it."
     },
     {
       "name": "fileUrl",
       "kind": "string",
+      "isRequired": false,
       "notes": "The file on your own server, sent as text/calendar. writeCalendarFile writes it. It is the surest way for an iPhone, in the browser and in an app without onAddToPhone."
     },
     {
       "name": "variant",
       "kind": "'primary' | 'secondary' | 'outline' | 'ghost'",
-      "notes": "Default outline. The look of the button."
+      "isRequired": false,
+      "defaultValue": "outline",
+      "notes": "The look of the button."
     },
     {
       "name": "size",
       "kind": "'sm' | 'md' | 'lg'",
-      "notes": "Default md. The size of the button."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The size of the button."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. An event without a valid time is disabled by itself, and a press says why."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "An event without a valid time is disabled by itself, and a press says why."
     },
     {
       "name": "words",
       "kind": "Partial<AddToCalendarWords>",
+      "isRequired": false,
       "notes": "Other words for addToCalendar, added and the rest."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

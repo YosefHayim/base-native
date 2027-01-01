@@ -49,66 +49,83 @@
     {
       "name": "icon",
       "kind": "IconName",
-      "notes": "The picture on the front. Required."
+      "isRequired": true,
+      "notes": "The picture on the front."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the medal is for. A screen reader says it. Required."
+      "isRequired": true,
+      "notes": "What the medal is for. A screen reader says it."
     },
     {
       "name": "record",
       "kind": "string",
-      "notes": "Engraved large on the back. A longer one gets smaller letters and is never cut. Required."
+      "isRequired": true,
+      "notes": "Engraved large on the back. A longer one gets smaller letters and is never cut."
     },
     {
       "name": "date",
       "kind": "string",
-      "notes": "Engraved below the record. Required."
+      "isRequired": true,
+      "notes": "Engraved below the record."
     },
     {
       "name": "metal",
       "kind": "string",
-      "notes": "The metal, as a hex color. Default is the main color of your design."
+      "isRequired": false,
+      "defaultValue": "the main color of your design",
+      "notes": "The metal, as a hex color."
     },
     {
       "name": "size",
       "kind": "number",
-      "notes": "The width of the medal. Default 180."
+      "isRequired": false,
+      "defaultValue": "180",
+      "notes": "The width of the medal."
     },
     {
       "name": "side",
       "kind": "'front' | 'back'",
+      "isRequired": false,
       "notes": "The side that looks at the reader, when your app keeps it."
     },
     {
       "name": "defaultSide",
       "kind": "'front' | 'back'",
-      "notes": "The side at the start, when the medal keeps it. Default front."
+      "isRequired": false,
+      "defaultValue": "front",
+      "notes": "The side at the start, when the medal keeps it."
     },
     {
       "name": "onSideChange",
       "kind": "(side: 'front' | 'back') => void",
+      "isRequired": false,
       "notes": "Runs when the medal will come to rest on its other side."
     },
     {
       "name": "turnLabel",
       "kind": "string",
-      "notes": "What a screen reader says a press does. Default Turn the medal over."
+      "isRequired": false,
+      "defaultValue": "Turn the medal over",
+      "notes": "What a screen reader says a press does."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps the medal still. Off by default."
     },
     {
       "name": "spins",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Turns slowly without end, with a band of light that crosses it. A press gives it a burst and a throw dies down. Stands still with reduced motion. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

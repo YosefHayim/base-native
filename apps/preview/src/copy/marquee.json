@@ -73,41 +73,51 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What the row holds. It is drawn more than once, and a screen reader and the Tab key only find it once. Required."
+      "isRequired": true,
+      "notes": "What the row holds. It is drawn more than once, and a screen reader and the Tab key only find it once."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "The name of the row for a screen reader."
     },
     {
       "name": "speed",
       "kind": "number",
-      "notes": "Pixels per second. Default 40."
+      "isRequired": false,
+      "defaultValue": "40",
+      "notes": "Pixels per second."
     },
     {
       "name": "direction",
       "kind": "start | end",
+      "isRequired": false,
       "notes": "The side it moves to. Default start: to the left, or to the right in a right-to-left app."
     },
     {
       "name": "gap",
       "kind": "number",
+      "isRequired": false,
       "notes": "Space between the pieces, also where the row starts again. By default the gap of a dialog in your design."
     },
     {
       "name": "pauseOnHover",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether it waits under the mouse. On by default. It always waits for a finger and for the keyboard."
     },
     {
       "name": "edgeColor",
       "kind": "string",
+      "isRequired": false,
       "notes": "The colour the row fades into at both ends. Use the colour behind it. By default your design's background."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

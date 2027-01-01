@@ -50,56 +50,70 @@
     {
       "name": "stickers",
       "kind": "Sticker[]",
-      "notes": "The stickers on the sheet, each with an id, a label for screen readers, content to draw and an outline: square, circle or an SVG path in a box of 100 by 100. Each can be used once. Required."
+      "isRequired": true,
+      "notes": "The stickers on the sheet, each with an id, a label for screen readers, content to draw and an outline: square, circle or an SVG path in a box of 100 by 100. Each can be used once."
     },
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What the stickers go on. Required."
+      "isRequired": true,
+      "notes": "What the stickers go on."
     },
     {
       "name": "placed",
       "kind": "PlacedSticker[]",
+      "isRequired": false,
       "notes": "The stickers on the page, when your app holds them: the sticker's id, x and y of its middle as shares of the page from 0 to 1, and its angle in degrees. The last one lies on top."
     },
     {
       "name": "defaultPlaced",
       "kind": "PlacedSticker[]",
-      "notes": "The stickers on the page at the start. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The stickers on the page at the start."
     },
     {
       "name": "onPlacedChange",
       "kind": "(placed: PlacedSticker[]) => void",
+      "isRequired": false,
       "notes": "Runs when a sticker is put on, moved, turned or taken off."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "The most stickers on the page. Default all of them."
+      "isRequired": false,
+      "defaultValue": "all of them",
+      "notes": "The most stickers on the page."
     },
     {
       "name": "freePlaces",
       "kind": "StickerPlace[]",
+      "isRequired": false,
       "notes": "Where a press may put a sticker, so it stays off your words. It takes the emptiest one. Dragging goes anywhere. Default all nine: topLeft, top, topRight, left, middle, right, bottomLeft, bottom and bottomRight."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Side of a sticker: 56, 72 or 100. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "Side of a sticker: 56, 72 or 100."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps every sticker where it is. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<StickerPeelWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: stickerSheet, howToPlace, placeTopLeft, placeTop, placeTopRight, placeLeft, placeMiddle, placeRight, placeBottomLeft, placeBottom, placeBottomRight, stickerOnPage, stickerBackOnSheet, putOnPage and putBackOnSheet. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

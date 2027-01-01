@@ -41,41 +41,50 @@
     {
       "name": "text",
       "kind": "string",
-      "notes": "The Markdown. HTML is shown as it is written, apart from a line break. A picture becomes a link with its name. Required."
+      "isRequired": true,
+      "notes": "The Markdown. HTML is shown as it is written, apart from a line break. A picture becomes a link with its name."
     },
     {
       "name": "streaming",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether more text is coming. Half-written signs stay hidden and the newest words are light. Off by default."
     },
     {
       "name": "onTextChange",
       "kind": "(text: string) => void",
+      "isRequired": false,
       "notes": "Runs when a checkbox is pressed, with the whole text and that box changed. Without it the boxes can't be pressed."
     },
     {
       "name": "onLinkPress",
       "kind": "(link: string) => void",
+      "isRequired": false,
       "notes": "Opens a link in your own way. Without it web, mail and phone links open by themselves, and any other link is plain words."
     },
     {
       "name": "onCopy",
       "kind": "(code: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Copies code on a phone, for example with expo-clipboard. The web needs nothing."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "The size of the letters. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The size of the letters."
     },
     {
       "name": "words",
       "kind": "Partial<MarkdownWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: copyCode and copied. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

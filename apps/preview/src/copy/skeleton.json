@@ -35,17 +35,21 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "The size and corners of the box. In a row, flex: 1 takes the room that is left."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

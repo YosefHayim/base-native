@@ -22,86 +22,131 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "Such as Terms of use or Privacy policy. Required."
+      "isRequired": true,
+      "notes": "Such as Terms of use or Privacy policy."
     },
     {
       "name": "updatedOn",
       "kind": "string",
-      "notes": "The date, written the way people read it. Required."
+      "isRequired": true,
+      "notes": "The date, written the way people read it."
     },
     {
       "name": "sections",
       "kind": "readonly LegalSection[]",
-      "notes": "Each has { id, title, short, paragraphs, changed? }. short says the whole part in one plain sentence. Required."
+      "isRequired": true,
+      "notes": "Each has { id, title, short, paragraphs, changed? }. short says the whole part in one plain sentence."
     },
     {
       "name": "onAccept",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows the button to agree, from the start. Return nothing when it is saved, or { message }."
     },
     {
       "name": "onAsk",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a button for questions under the text."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "defaultVersion",
       "kind": "short | full",
-      "notes": "Default full. The version it opens with. People can always change it."
+      "isRequired": false,
+      "defaultValue": "full",
+      "notes": "The version it opens with. People can always change it."
     },
     {
       "name": "firstSectionId",
       "kind": "string",
+      "isRequired": false,
       "notes": "Opens at this part, such as the one a link points to."
     },
     {
       "name": "onSectionChange",
       "kind": "(sectionId: string) => void",
+      "isRequired": false,
       "notes": "Says which part is on the screen. Keep it, and give it back as firstSectionId."
     },
     {
       "name": "words",
       "kind": "Partial<LegalWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "LegalWords updated",
       "kind": "(updatedOn: string) => string",
+      "isRequired": false,
       "notes": "Stands under the title, such as Updated 3 December 2026."
     },
     {
       "name": "LegalWords minutes",
       "kind": "(minutes: number) => string",
+      "isRequired": false,
       "notes": "How long a version takes to read, such as 3 min."
     }
   ],
   "words": {
-    "back": "The spoken name of the arrow. Default Back.",
-    "contents": "Opens the list of all parts. Default Contents.",
-    "closeContents": "The spoken name while the list is open. Default Close contents.",
-    "shortVersion": "Default In short.",
-    "fullText": "Default Full text.",
-    "whatCounts": "Says over the full text which of the two versions counts.",
-    "whatCountsInShort": "Says it over the short version.",
-    "changed": "Stands beside a part with changed. Default Changed.",
-    "ask": "Default Ask us about this.",
-    "accept": "Default I agree.",
-    "failed": "When onAccept throws, such as We couldn't save that."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "contents": {
+      "defaultValue": "Contents",
+      "notes": "Opens the list of all parts."
+    },
+    "closeContents": {
+      "defaultValue": "Close contents",
+      "notes": "The spoken name while the list is open."
+    },
+    "shortVersion": {
+      "defaultValue": "In short",
+      "notes": ""
+    },
+    "fullText": {
+      "defaultValue": "Full text",
+      "notes": ""
+    },
+    "whatCounts": {
+      "notes": "Says over the full text which of the two versions counts."
+    },
+    "whatCountsInShort": {
+      "notes": "Says it over the short version."
+    },
+    "changed": {
+      "defaultValue": "Changed",
+      "notes": "Stands beside a part with changed."
+    },
+    "ask": {
+      "defaultValue": "Ask us about this",
+      "notes": ""
+    },
+    "accept": {
+      "defaultValue": "I agree",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When onAccept throws, such as We couldn't save that."
+    }
   },
   "problem": "Someone else just changed these terms. Please read them again.",
   "terms": {

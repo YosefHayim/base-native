@@ -49,71 +49,92 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the knob sets. Shown under the number and said by a screen reader. Required."
+      "isRequired": true,
+      "notes": "What the knob sets. Shown under the number and said by a screen reader."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "The number it stands on, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "The number at the start, when the dial decides. Default is min."
+      "isRequired": false,
+      "defaultValue": "min",
+      "notes": "The number at the start, when the dial decides."
     },
     {
       "name": "onValueChange",
       "kind": "(value: number) => void",
+      "isRequired": false,
       "notes": "Runs at each step the knob passes."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "The number where the ring begins. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The number where the ring begins."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "The number where the ring ends. Default 100."
+      "isRequired": false,
+      "defaultValue": "100",
+      "notes": "The number where the ring ends."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "The distance between two numbers it can stand on. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "The distance between two numbers it can stand on."
     },
     {
       "name": "unit",
       "kind": "string",
+      "isRequired": false,
       "notes": "A short sign or word after the number, such as ° or min. None by default."
     },
     {
       "name": "format",
       "kind": "(value: number) => string",
+      "isRequired": false,
       "notes": "Writes the number your way, such as 7:15. By default it has as many decimals as the step."
     },
     {
       "name": "sweep",
       "kind": "number",
-      "notes": "How many degrees the ring covers, up to 360. The open part is at the bottom, and a full circle begins at the top. Default 270."
+      "isRequired": false,
+      "defaultValue": "270",
+      "notes": "How many degrees the ring covers, up to 360. The open part is at the bottom, and a full circle begins at the top."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "160, 216 or 280 wide. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "160, 216 or 280 wide."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it stays as it is and looks faded. Off by default."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the number moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

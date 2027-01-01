@@ -37,61 +37,74 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "What is being shared. Required."
+      "isRequired": true,
+      "notes": "What is being shared."
     },
     {
       "name": "url",
       "kind": "string",
+      "isRequired": false,
       "notes": "Its address, shown with a copy button. None by default."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A quiet line under the title."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A small picture of what is shared."
     },
     {
       "name": "people",
       "kind": "SharePerson[]",
+      "isRequired": false,
       "notes": "Each with id, name and optionally picture, person and onPress. person draws their face, as in Avatar, in place of the initials. A promise from onPress shows Sending until it ends. A long row swipes on phones and goes on in a second line on the web."
     },
     {
       "name": "targets",
       "kind": "ShareTarget[]",
+      "isRequired": false,
       "notes": "Apps or places, each with id, label, icon and onPress."
     },
     {
       "name": "actions",
       "kind": "ShareAction[]",
+      "isRequired": false,
       "notes": "Plain actions, each with id, label, icon and optionally variant 'destructive' and onPress."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the sheet is open, when your app holds that."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Whether it starts open. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether it starts open."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "The person closed it."
     },
     {
       "name": "words",
       "kind": "Partial<ShareSheetWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: sending, sent, finished, tryAgain, copy, copied and sentTo. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the content of the sheet."
     }
   ]

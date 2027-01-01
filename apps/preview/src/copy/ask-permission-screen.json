@@ -18,93 +18,135 @@
     {
       "name": "permission",
       "kind": "notifications | calendar | camera | contacts | location | microphone | photos | tracking",
-      "notes": "What the phone asks next. Only notifications can be left with onLater or onBack, as Apple rejects a way around the others. Required."
+      "isRequired": true,
+      "notes": "What the phone asks next. Only notifications can be left with onLater or onBack, as Apple rejects a way around the others."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "What people get, in your own words. Required."
+      "isRequired": true,
+      "notes": "What people get, in your own words."
     },
     {
       "name": "line",
       "kind": "string",
-      "notes": "When you use it, and when you don't. Required."
+      "isRequired": true,
+      "notes": "When you use it, and when you don't."
     },
     {
       "name": "example",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "The real thing they get, such as NotificationWeek or a map. Never a picture of the phone's question."
     },
     {
       "name": "onAllow",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Ask the phone here, and show your next screen after it. Required."
+      "isRequired": true,
+      "notes": "Ask the phone here, and show your next screen after it."
     },
     {
       "name": "onLater",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Not now. Only for notifications."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button. Only for notifications."
     },
     {
       "name": "backSign",
       "kind": "back | close",
-      "notes": "A cross for a screen that came up over another one. Only for notifications. Default back."
+      "isRequired": false,
+      "defaultValue": "back",
+      "notes": "A cross for a screen that came up over another one. Only for notifications."
     },
     {
       "name": "blocked",
       "kind": "boolean",
-      "notes": "They said no before, so the phone won't ask again. Shows the way through Settings. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "They said no before, so the phone won't ask again. Shows the way through Settings."
     },
     {
       "name": "settingsSteps",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "What to press in Settings, one step each."
     },
     {
       "name": "onOpenSettings",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The main button while it is blocked."
     },
     {
       "name": "onGoWithout",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The way on while it is blocked, so nobody is stuck."
     },
     {
       "name": "words",
       "kind": "Partial<AskPermissionWords>",
+      "isRequired": false,
       "notes": "Every other text on the screen. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "back": "The spoken name of the back button. Default Back.",
-    "goOn": "The main button. Apple wants Continue or Next, never Allow. Default Continue.",
-    "next": "Stands over the main button. Default Your phone asks next. You can change it later.",
-    "later": "Default Not now.",
-    "blocked": "Stands over the steps. Default It's off for this app. To turn it on in Settings:",
-    "openSettings": "Default Open Settings.",
-    "goWithout": "Default Go on without it.",
-    "failed": "When onAllow throws. Default Your phone didn't ask. Try again."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    },
+    "goOn": {
+      "defaultValue": "Continue",
+      "notes": "The main button. Apple wants Continue or Next, never Allow."
+    },
+    "next": {
+      "defaultValue": "Your phone asks next. You can change it later",
+      "notes": "Stands over the main button."
+    },
+    "later": {
+      "defaultValue": "Not now",
+      "notes": ""
+    },
+    "blocked": {
+      "defaultValue": "It's off for this app. To turn it on in Settings:",
+      "notes": "Stands over the steps."
+    },
+    "openSettings": {
+      "defaultValue": "Open Settings",
+      "notes": ""
+    },
+    "goWithout": {
+      "defaultValue": "Go on without it",
+      "notes": ""
+    },
+    "failed": {
+      "defaultValue": "Your phone didn't ask. Try again",
+      "notes": "When onAllow throws."
+    }
   },
   "noAnswer": "Your phone is busy. Try again in a moment.",
   "notifications": {

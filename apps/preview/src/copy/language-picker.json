@@ -68,71 +68,85 @@
     {
       "name": "languages",
       "kind": "(string | PickerLanguage)[]",
-      "notes": "Codes such as de or pt-BR. The kit knows the names of more than 50. For any other, or for other names: { code, ownName, translatedName, continueLabel }. Required."
+      "isRequired": true,
+      "notes": "Codes such as de or pt-BR. The kit knows the names of more than 50. For any other, or for other names: { code, ownName, translatedName, continueLabel }."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The code of the chosen language, when the app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The language chosen at first. A whole screen starts with the one of the phone, a list with none."
     },
     {
       "name": "onValueChange",
       "kind": "(code: string) => void",
+      "isRequired": false,
       "notes": "Told when another language is chosen."
     },
     {
       "name": "layout",
       "kind": "'list' | 'screen'",
+      "isRequired": false,
       "notes": "Only the list, or a whole screen with a title and a button. 'list' by default."
     },
     {
       "name": "phoneLanguage",
       "kind": "string",
+      "isRequired": false,
       "notes": "The language of the phone, such as de-AT from expo-localization. It stands first, and German is found for it too. By default the one JavaScript knows."
     },
     {
       "name": "showSearch",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "The search above the list. By default from 8 languages on."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Nothing can be chosen, for instance while the app saves. false by default."
     },
     {
       "name": "onContinue",
       "kind": "(code: string) => void",
+      "isRequired": false,
       "notes": "Told the chosen language when the button of the screen is pressed."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Adds a back button to the screen."
     },
     {
       "name": "insets",
       "kind": "{ top: number; bottom: number }",
+      "isRequired": false,
       "notes": "Room for the status bar and the home line, with layout screen. None by default."
     },
     {
       "name": "words",
       "kind": "Partial<LanguagePickerWords>",
+      "isRequired": false,
       "notes": "Other words, such as title. The app's words by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How the list arrives. The one of the app by default."
     }
   ]

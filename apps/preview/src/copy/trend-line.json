@@ -70,42 +70,60 @@
     {
       "name": "amounts",
       "kind": "readonly number[]",
-      "notes": "The amounts from old to new. The change is the last against the first. Required."
+      "isRequired": true,
+      "notes": "The amounts from old to new. The change is the last against the first."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What is measured. A screen reader says it before the change. Required."
+      "isRequired": true,
+      "notes": "What is measured. A screen reader says it before the change."
     },
     {
       "name": "change",
       "kind": "string",
+      "isRequired": false,
       "notes": "Your own words beside the arrow instead of the percentage."
     },
     {
       "name": "showChange",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the arrow and the number stand beside the line. On by default."
     },
     {
       "name": "goodDirection",
       "kind": "up | down",
-      "notes": "Which way is good news. The other way gets the warning color. Default up."
+      "isRequired": false,
+      "defaultValue": "up",
+      "notes": "Which way is good news. The other way gets the warning color."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "sm fits a line of text, md a row, lg a card. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "sm fits a line of text, md a row, lg a card."
     },
     {
       "name": "words",
       "kind": "Partial<TrendLineWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: up, down and unchanged. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

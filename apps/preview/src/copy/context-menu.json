@@ -34,236 +34,301 @@
     {
       "name": "ContextMenu open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows or hides the menu when you control it yourself."
     },
     {
       "name": "ContextMenu defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenu onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when the menu opens or closes."
     },
     {
       "name": "ContextMenu children",
       "kind": "ReactNode",
-      "notes": "The trigger and the menu content. Required."
+      "isRequired": true,
+      "notes": "The trigger and the menu content."
     },
     {
       "name": "ContextMenu entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. The menu card also rises when it opens."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "The menu card also rises when it opens. Your design can set another one."
     },
     {
       "name": "ContextMenuTrigger asChild",
       "kind": "boolean",
-      "notes": "Default false. The child is the control, such as a row that opens on a press. It has to take onLongPress, like a Pressable or a Button."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The child is the control, such as a row that opens on a press. It has to take onLongPress, like a Pressable or a Button."
     },
     {
       "name": "ContextMenuTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a trigger that shows only a picture, for screen readers."
     },
     {
       "name": "ContextMenuTrigger children",
       "kind": "ReactNode",
-      "notes": "What people long-press to open the menu. Required."
+      "isRequired": true,
+      "notes": "What people long-press to open the menu."
     },
     {
       "name": "ContextMenuTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "ContextMenuContent children",
       "kind": "ReactNode",
-      "notes": "Rows shown inside the menu. Required."
+      "isRequired": true,
+      "notes": "Rows shown inside the menu."
     },
     {
       "name": "ContextMenuContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "ContextMenuItem children",
       "kind": "ReactNode",
-      "notes": "Words or content shown in the row. Required."
+      "isRequired": true,
+      "notes": "Words or content shown in the row."
     },
     {
       "name": "ContextMenuItem inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenuItem variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "ContextMenuItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenuItem onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone picks this row."
     },
     {
       "name": "ContextMenuItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "ContextMenuCheckboxItem children",
       "kind": "ReactNode",
-      "notes": "Words or content shown in the row. Required."
+      "isRequired": true,
+      "notes": "Words or content shown in the row."
     },
     {
       "name": "ContextMenuCheckboxItem checked",
       "kind": "boolean | indeterminate",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenuCheckboxItem onCheckedChange",
       "kind": "(checked: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with the new checked state when someone presses it."
     },
     {
       "name": "ContextMenuCheckboxItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenuCheckboxItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "ContextMenuRadioItem value",
       "kind": "string",
-      "notes": "The choice this row stands for. Required."
+      "isRequired": true,
+      "notes": "The choice this row stands for."
     },
     {
       "name": "ContextMenuRadioItem children",
       "kind": "ReactNode",
-      "notes": "Words or content shown in the row. Required."
+      "isRequired": true,
+      "notes": "Words or content shown in the row."
     },
     {
       "name": "ContextMenuRadioItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenuRadioItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "ContextMenuLabel children",
       "kind": "ReactNode",
-      "notes": "Heading words inside the menu. Required."
+      "isRequired": true,
+      "notes": "Heading words inside the menu."
     },
     {
       "name": "ContextMenuLabel inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenuLabel style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra style for the words."
     },
     {
       "name": "ContextMenuSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the dividing line."
     },
     {
       "name": "ContextMenuShortcut children",
       "kind": "ReactNode",
-      "notes": "Key hint shown in a row. Required."
+      "isRequired": true,
+      "notes": "Key hint shown in a row."
     },
     {
       "name": "ContextMenuShortcut style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra style for the words."
     },
     {
       "name": "ContextMenuGroup children",
       "kind": "ReactNode",
-      "notes": "Rows that belong together. Required."
+      "isRequired": true,
+      "notes": "Rows that belong together."
     },
     {
       "name": "ContextMenuGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "ContextMenuSub open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows or hides the submenu when you control it yourself."
     },
     {
       "name": "ContextMenuSub defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenuSub onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when the submenu opens or closes."
     },
     {
       "name": "ContextMenuSub children",
       "kind": "ReactNode",
-      "notes": "The submenu's trigger row and content. Required."
+      "isRequired": true,
+      "notes": "The submenu's trigger row and content."
+    },
+    {
+      "name": "ContextMenuSub style",
+      "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
+      "notes": "Extra layout on the root."
     },
     {
       "name": "ContextMenuSubContent children",
       "kind": "ReactNode",
-      "notes": "Rows shown inside the submenu. Required."
+      "isRequired": true,
+      "notes": "Rows shown inside the submenu."
     },
     {
       "name": "ContextMenuSubContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "ContextMenuSubTrigger children",
       "kind": "ReactNode",
-      "notes": "Words on the row that opens the submenu. Required."
+      "isRequired": true,
+      "notes": "Words on the row that opens the submenu."
     },
     {
       "name": "ContextMenuSubTrigger inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ContextMenuSubTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "ContextMenuRadioGroup value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The choice that is marked as picked."
     },
     {
       "name": "ContextMenuRadioGroup onValueChange",
       "kind": "(selected: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new choice when someone picks a row."
     },
     {
       "name": "ContextMenuRadioGroup children",
       "kind": "ReactNode",
-      "notes": "The one-choice rows in this group. Required."
+      "isRequired": true,
+      "notes": "The one-choice rows in this group."
     },
     {
       "name": "ContextMenuRadioGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     }
   ]

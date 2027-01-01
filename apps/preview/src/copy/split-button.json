@@ -57,62 +57,77 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "The main action. Required."
+      "isRequired": true,
+      "notes": "The main action."
     },
     {
       "name": "onPress",
       "kind": "() => void",
-      "notes": "Runs the main action. Required."
+      "isRequired": true,
+      "notes": "Runs the main action."
     },
     {
       "name": "actions",
       "kind": "SplitButtonAction[]",
-      "notes": "The rows of the menu, each with label, and optionally onPress, description, icon, selected, destructive and disabled. Required."
+      "isRequired": true,
+      "notes": "The rows of the menu, each with label, and optionally onPress, description, icon, selected, destructive and disabled."
     },
     {
       "name": "words",
       "kind": "Partial<SplitButtonWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: moreOptions. The others stay English."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the menu is open, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it starts open. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the menu opens or closes."
     },
     {
       "name": "variant",
       "kind": "primary | secondary | outline | destructive",
-      "notes": "Its look. Default primary."
+      "isRequired": false,
+      "defaultValue": "primary",
+      "notes": "Its look."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Its height, the same as Button. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "Its height, the same as Button."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Blocks both halves. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

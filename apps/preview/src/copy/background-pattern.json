@@ -16,27 +16,36 @@
     {
       "name": "variant",
       "kind": "grid | dots | circles",
-      "notes": "Default grid."
+      "isRequired": false,
+      "defaultValue": "grid",
+      "notes": ""
     },
     {
       "name": "width",
       "kind": "number",
-      "notes": "How wide the pattern is. Default 240."
+      "isRequired": false,
+      "defaultValue": "240",
+      "notes": "How wide the pattern is."
     },
     {
       "name": "height",
       "kind": "number",
-      "notes": "How tall the pattern is. Default 120."
+      "isRequired": false,
+      "defaultValue": "120",
+      "notes": "How tall the pattern is."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the pattern."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ],
   "showcaseTitle": "Notebook paper",

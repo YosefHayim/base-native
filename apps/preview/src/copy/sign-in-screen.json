@@ -30,93 +30,203 @@
     {
       "name": "onSignIn",
       "kind": "(typed: { email: string; password: string }) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Return nothing when it worked, or { message, field }. The field is email or password. Required."
+      "isRequired": true,
+      "notes": "Return nothing when it worked, or { message, field }. The field is email or password."
     },
     {
       "name": "defaultEmail",
       "kind": "string",
+      "isRequired": false,
       "notes": "The email at the start, such as the last one used."
     },
     {
       "name": "onForgotPassword",
       "kind": "(email: string) => void",
+      "isRequired": false,
       "notes": "Gets the typed email. Without it, the link isn't shown."
     },
     {
       "name": "onSignUp",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the link to a new account."
     },
     {
       "name": "ways",
       "kind": "WayToSignIn[]",
+      "isRequired": false,
       "notes": "One button for each, in this order: apple, google, passkey, email-link, phone, github, gitlab, microsoft, facebook, linkedin, discord, slack, spotify, twitch, tiktok, x."
     },
     {
       "name": "onSignInWith",
       "kind": "(way: WayToSignIn) => void",
+      "isRequired": false,
       "notes": "Gets the way that was pressed. Without it, no button is shown."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<SignInWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title, such as your logo."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "title": "Default Welcome back.",
-    "back": "The spoken name of the back button. Default Back.",
-    "email": "Default Email.",
-    "emailExample": "Shown in the empty field. Default you@example.com.",
-    "password": "Default Password.",
-    "showPassword": "The spoken name of the eye. Default Show password.",
-    "hidePassword": "The same eye while the password shows. Default Hide password.",
-    "forgot": "Default Forgot password?",
-    "resetFor": "Takes its place after a wrong password. {email} becomes the typed one. Default Reset it for {email}.",
-    "signIn": "The main button. Default Sign in.",
-    "or": "Between the main button and the others. Default or.",
-    "apple": "Default Continue with Apple.",
-    "google": "Default Continue with Google.",
-    "passkey": "Default Use a passkey.",
-    "email-link": "Default Email me a link.",
-    "phone": "Default Text me a code.",
-    "github": "Default Continue with GitHub.",
-    "gitlab": "Default Continue with GitLab.",
-    "microsoft": "Default Continue with Microsoft.",
-    "facebook": "Default Continue with Facebook.",
-    "linkedin": "Default Continue with LinkedIn.",
-    "discord": "Default Continue with Discord.",
-    "slack": "Default Continue with Slack.",
-    "spotify": "Default Continue with Spotify.",
-    "twitch": "Default Continue with Twitch.",
-    "tiktok": "Default Continue with TikTok.",
-    "x": "Default Continue with X.",
-    "newHere": "Default New here?",
-    "signUp": "Default Create an account.",
-    "emailMissing": "Default Type your email.",
-    "emailIncomplete": "Default Check your email, it looks unfinished.",
-    "passwordMissing": "Default Type your password.",
-    "failed": "When onSignIn throws. Default That didn't work. Check your connection."
+    "title": {
+      "defaultValue": "Welcome back",
+      "notes": ""
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    },
+    "email": {
+      "defaultValue": "Email",
+      "notes": ""
+    },
+    "emailExample": {
+      "defaultValue": "you@example.com",
+      "notes": "Shown in the empty field."
+    },
+    "password": {
+      "defaultValue": "Password",
+      "notes": ""
+    },
+    "showPassword": {
+      "defaultValue": "Show password",
+      "notes": "The spoken name of the eye."
+    },
+    "hidePassword": {
+      "defaultValue": "Hide password",
+      "notes": "The same eye while the password shows."
+    },
+    "forgot": {
+      "defaultValue": "Forgot password?",
+      "notes": ""
+    },
+    "resetFor": {
+      "defaultValue": "Reset it for {email}",
+      "notes": "Takes its place after a wrong password. {email} becomes the typed one."
+    },
+    "signIn": {
+      "defaultValue": "Sign in",
+      "notes": "The main button."
+    },
+    "or": {
+      "defaultValue": "or",
+      "notes": "Between the main button and the others."
+    },
+    "apple": {
+      "defaultValue": "Continue with Apple",
+      "notes": ""
+    },
+    "google": {
+      "defaultValue": "Continue with Google",
+      "notes": ""
+    },
+    "passkey": {
+      "defaultValue": "Use a passkey",
+      "notes": ""
+    },
+    "email-link": {
+      "defaultValue": "Email me a link",
+      "notes": ""
+    },
+    "phone": {
+      "defaultValue": "Text me a code",
+      "notes": ""
+    },
+    "github": {
+      "defaultValue": "Continue with GitHub",
+      "notes": ""
+    },
+    "gitlab": {
+      "defaultValue": "Continue with GitLab",
+      "notes": ""
+    },
+    "microsoft": {
+      "defaultValue": "Continue with Microsoft",
+      "notes": ""
+    },
+    "facebook": {
+      "defaultValue": "Continue with Facebook",
+      "notes": ""
+    },
+    "linkedin": {
+      "defaultValue": "Continue with LinkedIn",
+      "notes": ""
+    },
+    "discord": {
+      "defaultValue": "Continue with Discord",
+      "notes": ""
+    },
+    "slack": {
+      "defaultValue": "Continue with Slack",
+      "notes": ""
+    },
+    "spotify": {
+      "defaultValue": "Continue with Spotify",
+      "notes": ""
+    },
+    "twitch": {
+      "defaultValue": "Continue with Twitch",
+      "notes": ""
+    },
+    "tiktok": {
+      "defaultValue": "Continue with TikTok",
+      "notes": ""
+    },
+    "x": {
+      "defaultValue": "Continue with X",
+      "notes": ""
+    },
+    "newHere": {
+      "defaultValue": "New here?",
+      "notes": ""
+    },
+    "signUp": {
+      "defaultValue": "Create an account",
+      "notes": ""
+    },
+    "emailMissing": {
+      "defaultValue": "Type your email",
+      "notes": ""
+    },
+    "emailIncomplete": {
+      "defaultValue": "Check your email, it looks unfinished",
+      "notes": ""
+    },
+    "passwordMissing": {
+      "defaultValue": "Type your password",
+      "notes": ""
+    },
+    "failed": {
+      "defaultValue": "That didn't work. Check your connection",
+      "notes": "When onSignIn throws."
+    }
   },
   "email": "noa.levi@example.com",
   "unfinishedEmail": "noa.levi",

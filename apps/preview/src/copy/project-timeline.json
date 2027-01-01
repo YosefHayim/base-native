@@ -123,72 +123,91 @@
     {
       "name": "tasks",
       "kind": "TimelineTask[]",
+      "isRequired": false,
       "notes": "The tasks, in the order of their rows. Each has an id, a title and from, and if you like to (its last day), milestone, progress from 0 to 1, person, group and waitsFor with the ids it waits for. Without onTasksChange they can't be moved."
     },
     {
       "name": "defaultTasks",
       "kind": "TimelineTask[]",
-      "notes": "Default none. The first tasks, when the timeline keeps the changes itself."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The first tasks, when the timeline keeps the changes itself."
     },
     {
       "name": "onTasksChange",
       "kind": "(tasks: TimelineTask[]) => void",
+      "isRequired": false,
       "notes": "Called with all tasks when one was moved, made longer or shorter, or taken back, and when the ones behind it moved too."
     },
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a task is picked up and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the timeline to false while it is true. Android and the web need nothing."
     },
     {
       "name": "onTaskPress",
       "kind": "(task: TimelineTask) => void",
+      "isRequired": false,
       "notes": "Called when a bar is pressed, to open the task."
     },
     {
       "name": "zoom",
       "kind": "days | weeks | months",
+      "isRequired": false,
       "notes": "The shown zoom, when the app holds it."
     },
     {
       "name": "defaultZoom",
       "kind": "days | weeks | months",
-      "notes": "Default weeks. The first zoom."
+      "isRequired": false,
+      "defaultValue": "weeks",
+      "notes": "The first zoom."
     },
     {
       "name": "onZoomChange",
       "kind": "(zoom: TimelineZoom) => void",
+      "isRequired": false,
       "notes": "Called when another zoom is chosen."
     },
     {
       "name": "now",
       "kind": "Date",
-      "notes": "Default none. Draws the line for today, begins there and shows the button that goes back to it."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "Draws the line for today, begins there and shows the button that goes back to it."
     },
     {
       "name": "weekStartsOn",
       "kind": "sunday | monday | saturday",
+      "isRequired": false,
       "notes": "Default the first weekday of the country in the app's language, else Sunday."
     },
     {
       "name": "words",
       "kind": "Partial<ProjectTimelineWords>",
+      "isRequired": false,
       "notes": "Other words for the buttons, the days a task is too early and a screen reader."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Shows the tasks, but none can be moved or opened."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows the tasks, but none can be moved or opened."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

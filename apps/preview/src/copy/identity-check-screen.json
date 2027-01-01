@@ -155,156 +155,328 @@
     {
       "name": "reason",
       "kind": "string",
-      "notes": "Why your app has to ask, in one or two sentences. Required."
+      "isRequired": true,
+      "notes": "Why your app has to ask, in one or two sentences."
     },
     {
       "name": "pictureUse",
       "kind": "{ purpose; seenBy; keptUntil }",
-      "notes": "What the pictures are for, who sees them and how long they are kept. Said before the first picture. The screen adds nothing of its own, so it has to be true in your app. Required."
+      "isRequired": true,
+      "notes": "What the pictures are for, who sees them and how long they are kept. Said before the first picture. The screen adds nothing of its own, so it has to be true in your app."
     },
     {
       "name": "documents",
       "kind": "IdentityDocument[]",
-      "notes": "What people can show: { id, name, line?, kind }. A card is taken from both sides, a page only once. With one document nobody has to choose. Required."
+      "isRequired": true,
+      "notes": "What people can show: { id, name, line?, kind }. A card is taken from both sides, a page only once. With one document nobody has to choose."
     },
     {
       "name": "camera",
       "kind": "(shot, document) => ReactNode",
-      "notes": "Your camera. It fills the picture behind the frame. The shot is front, back or selfie. Required."
+      "isRequired": true,
+      "notes": "Your camera. It fills the picture behind the frame. The shot is front, back or selfie."
     },
     {
       "name": "onTakePicture",
       "kind": "(shot, document) => Promise<{ uri, view? } | { message }>",
-      "notes": "Take the picture and give back where it is, or a message such as a blurred one. A view is drawn instead of the picture at uri. The screen keeps the uri only until it closes. It writes no file, stores nothing and logs nothing: the files are your camera's. Required."
+      "isRequired": true,
+      "notes": "Take the picture and give back where it is, or a message such as a blurred one. A view is drawn instead of the picture at uri. The screen keeps the uri only until it closes. It writes no file, stores nothing and logs nothing: the files are your camera's."
     },
     {
       "name": "onSend",
       "kind": "(identity: SentIdentity) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Gets { documentId, pictures }: a uri for front, back and selfie. After a no, only the ones taken again. Return nothing once they arrived, or { message }. Right after that they go to onPicturesUnneeded. Required."
+      "isRequired": true,
+      "notes": "Gets { documentId, pictures }: a uri for front, back and selfie. After a no, only the ones taken again. Return nothing once they arrived, or { message }. Right after that they go to onPicturesUnneeded."
     },
     {
       "name": "onPicturesUnneeded",
       "kind": "(uris: string[]) => void",
+      "isRequired": false,
       "notes": "Delete these files. Called when a picture is taken again, comes too late, belongs to another document, was sent, or when somebody leaves the screen. A closed app calls nothing, so also delete old pictures when your app starts."
     },
     {
       "name": "The list of open apps",
       "kind": "What a phone shows of your app",
+      "isRequired": false,
       "notes": "Android’s list shows the picture of the document unless your app adds expo-screen-capture, see Installation. The screen’s own cover comes too late there and only works on an iPhone."
     },
     {
       "name": "review",
       "kind": "IdentityReview",
+      "isRequired": false,
       "notes": "The answer, whenever it comes: { status: 'waiting' | 'accepted' | 'rejected', line? }. A rejected one also has problems: { step, reason }[], and an id that is new for every answer, or a second no with the same words isn't shown. The step is front, back, selfie or document. Without problems nothing can be taken again."
     },
     {
       "name": "defaultDocumentId",
       "kind": "string",
+      "isRequired": false,
       "notes": "Which document was sent, for somebody who opens the app again."
     },
     {
       "name": "hint",
       "kind": "string",
+      "isRequired": false,
       "notes": "What your camera sees right now, such as Move a little closer. It takes the place of the usual line."
     },
     {
       "name": "inFrame",
       "kind": "boolean",
-      "notes": "Default false. Your camera sees all of it, and the frame gets a strong line."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Your camera sees all of it, and the frame gets a strong line."
     },
     {
       "name": "cameraBlocked",
       "kind": "boolean",
-      "notes": "Default false. The phone doesn't let the app use the camera."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The phone doesn't let the app use the camera."
     },
     {
       "name": "onOpenSettings",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the button to the phone's settings when the camera is blocked."
     },
     {
       "name": "onPrivacy",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the way to the privacy policy."
     },
     {
       "name": "onDone",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the button that goes on after a yes."
     },
     {
       "name": "onHelp",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a way to people after a no."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Leaves the screen, from its first page and from the answer. In between, back goes one step back and no picture is lost."
     },
     {
       "name": "words",
       "kind": "Partial<IdentityCheckWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
-      "name": "IdentityCheckWords send",
+      "name": "IdentityCheckWords sendPictures",
       "kind": "(pictureCount: number) => string",
+      "isRequired": false,
       "notes": "The button that sends, such as Send 3 pictures."
     },
     {
       "name": "IdentityCheckWords rejected",
       "kind": "(pictureCount: number) => string",
+      "isRequired": false,
       "notes": "The title after a no, such as One picture is needed again."
     }
   ],
   "words": {
-    "title": "The first page. Default Check that it’s you.",
-    "purpose": "Stands over pictureUse.purpose. Default What your pictures are for.",
-    "seenBy": "Stands over pictureUse.seenBy. Default Who sees them.",
-    "keptUntil": "Stands over pictureUse.keptUntil. Default How long they’re kept.",
-    "privacy": "Default Read the privacy policy.",
-    "start": "Default Continue.",
-    "document": "Default What do you have with you?",
-    "documentLine": "Default It has to be the real one, not a copy or a screen.",
-    "takeFront": "Default The front. Its line: takeFrontLine.",
-    "takeBack": "Default Now the back. Its line: takeBackLine.",
-    "takePage": "Default The page with your photo. Its line: takePageLine.",
-    "takeFace": "Default Now your face. Its line: takeFaceLine.",
-    "takePicture": "The spoken name of the shutter. Default Take the picture.",
-    "checkDocument": "After a picture of a document. Default Can you read every word? Its line: checkDocumentLine.",
-    "checkFace": "After a picture of the face. Default Is your face clear? Its line: checkFaceLine.",
-    "usePicture": "Default Use this picture.",
-    "takeAgain": "Default Take it again.",
-    "cameraFailed": "When onTakePicture throws. Default The camera didn’t answer. Try again.",
-    "blocked": "Default The camera is off for this app. Its line: blockedLine.",
-    "openSettings": "Default Open Settings.",
-    "front": "The name of a picture in a list. Default Front.",
-    "backSide": "The name of a picture in a list. Default Back.",
-    "page": "The name of a picture in a list. Default Photo page.",
-    "face": "The name of a picture in a list. Default Your face.",
-    "ready": "Default Ready to send. Its line: readyLine.",
-    "sending": "Default Sending your pictures. Its line: sendingLine.",
-    "sendingFailed": "When onSend throws. Default That didn’t go through. Check your connection and try again, your pictures are still here.",
-    "waiting": "Default Your pictures are being checked.",
-    "accepted": "Default It’s you.",
-    "goOn": "Default Continue.",
-    "takeAllAgain": "When more than one picture is wrong. Default Take them again.",
-    "otherDocument": "When a problem is about the document. Default Another document is needed.",
-    "chooseDocument": "Default Choose another document.",
-    "refused": "A no without problems. Default We couldn’t check who you are.",
-    "help": "Default Get help.",
-    "back": "The spoken name of the arrow. Default Back.",
-    "close": "The spoken name of the cross. Default Close."
+    "title": {
+      "defaultValue": "Check that it’s you",
+      "notes": "The first page."
+    },
+    "purpose": {
+      "defaultValue": "What your pictures are for",
+      "notes": "Stands over pictureUse.purpose."
+    },
+    "seenBy": {
+      "defaultValue": "Who sees them",
+      "notes": "Stands over pictureUse.seenBy."
+    },
+    "keptUntil": {
+      "defaultValue": "How long they’re kept",
+      "notes": "Stands over pictureUse.keptUntil."
+    },
+    "privacy": {
+      "defaultValue": "Read the privacy policy",
+      "notes": ""
+    },
+    "start": {
+      "defaultValue": "Continue",
+      "notes": ""
+    },
+    "document": {
+      "defaultValue": "What do you have with you?",
+      "notes": ""
+    },
+    "documentLine": {
+      "defaultValue": "It has to be the real one, not a copy or a screen",
+      "notes": ""
+    },
+    "takeFront": {
+      "defaultValue": "The front",
+      "notes": "Its line: takeFrontLine."
+    },
+    "takeFrontLine": {
+      "defaultValue": "Fit all four corners into the frame",
+      "notes": "Under takeFront."
+    },
+    "takeBack": {
+      "defaultValue": "Now the back",
+      "notes": "Its line: takeBackLine."
+    },
+    "takeBackLine": {
+      "defaultValue": "Turn it over and fit it in again",
+      "notes": "Under takeBack."
+    },
+    "takePage": {
+      "defaultValue": "The page with your photo",
+      "notes": "Its line: takePageLine."
+    },
+    "takePageLine": {
+      "defaultValue": "Fit the whole page into the frame",
+      "notes": "Under takePage."
+    },
+    "takeFace": {
+      "defaultValue": "Now your face",
+      "notes": "Its line: takeFaceLine."
+    },
+    "takeFaceLine": {
+      "defaultValue": "Look straight ahead, without glasses or a cap",
+      "notes": "Under takeFace."
+    },
+    "takePicture": {
+      "defaultValue": "Take the picture",
+      "notes": "The spoken name of the shutter."
+    },
+    "checkDocument": {
+      "defaultValue": "Can you read every word?",
+      "notes": "After a picture of a document. Its line: checkDocumentLine."
+    },
+    "checkDocumentLine": {
+      "defaultValue": "Nothing cut off, no bright spots",
+      "notes": "Under checkDocument."
+    },
+    "checkFace": {
+      "defaultValue": "Is your face clear?",
+      "notes": "After a picture of the face. Its line: checkFaceLine."
+    },
+    "checkFaceLine": {
+      "defaultValue": "In the light, with nothing in front of it",
+      "notes": "Under checkFace."
+    },
+    "usePicture": {
+      "defaultValue": "Use this picture",
+      "notes": ""
+    },
+    "takeAgain": {
+      "defaultValue": "Take it again",
+      "notes": ""
+    },
+    "cameraFailed": {
+      "defaultValue": "The camera didn’t answer. Try again",
+      "notes": "When onTakePicture throws."
+    },
+    "blocked": {
+      "defaultValue": "The camera is off for this app",
+      "notes": "Its line: blockedLine."
+    },
+    "blockedLine": {
+      "defaultValue": "Turn it on in Settings and come back here",
+      "notes": "Under blocked."
+    },
+    "openSettings": {
+      "defaultValue": "Open Settings",
+      "notes": ""
+    },
+    "front": {
+      "defaultValue": "Front",
+      "notes": "The name of a picture in a list."
+    },
+    "backSide": {
+      "defaultValue": "Back",
+      "notes": "The name of a picture in a list."
+    },
+    "page": {
+      "defaultValue": "Photo page",
+      "notes": "The name of a picture in a list."
+    },
+    "face": {
+      "defaultValue": "Your face",
+      "notes": "The name of a picture in a list."
+    },
+    "ready": {
+      "defaultValue": "Ready to send",
+      "notes": "Its line: readyLine."
+    },
+    "readyLine": {
+      "defaultValue": "Look once more. Press a picture to take it again",
+      "notes": "Under ready."
+    },
+    "sending": {
+      "defaultValue": "Sending your pictures",
+      "notes": "Its line: sendingLine."
+    },
+    "sendingLine": {
+      "defaultValue": "Keep the app open for a moment",
+      "notes": "Under sending."
+    },
+    "sendingFailed": {
+      "defaultValue": "That didn’t go through. Check your connection and try again, your pictures are still here",
+      "notes": "When onSend throws."
+    },
+    "waiting": {
+      "defaultValue": "Your pictures are being checked",
+      "notes": ""
+    },
+    "accepted": {
+      "defaultValue": "It’s you",
+      "notes": ""
+    },
+    "goOn": {
+      "defaultValue": "Continue",
+      "notes": ""
+    },
+    "takeAllAgain": {
+      "defaultValue": "Take them again",
+      "notes": "When more than one picture is wrong."
+    },
+    "otherDocument": {
+      "defaultValue": "Another document is needed",
+      "notes": "When a problem is about the document."
+    },
+    "chooseDocument": {
+      "defaultValue": "Choose another document",
+      "notes": ""
+    },
+    "refused": {
+      "defaultValue": "We couldn’t check who you are",
+      "notes": "A no without problems."
+    },
+    "help": {
+      "defaultValue": "Get help",
+      "notes": ""
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "close": {
+      "defaultValue": "Close",
+      "notes": "The spoken name of the cross."
+    }
   }
 }

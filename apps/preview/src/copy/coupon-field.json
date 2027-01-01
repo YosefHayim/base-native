@@ -44,62 +44,77 @@
     {
       "name": "currency",
       "kind": "string",
-      "notes": "The three letters of the currency that is saved, such as USD. Required."
+      "isRequired": true,
+      "notes": "The three letters of the currency that is saved, such as USD."
     },
     {
       "name": "onCheck",
       "kind": "(code: string) => Promise<CouponAnswer>",
-      "notes": "Asks your server. The code comes without spaces and in capitals. Answer with status applied and savings in cents, or with wrong, expired or refused and a message. Required."
+      "isRequired": true,
+      "notes": "Asks your server. The code comes without spaces and in capitals. Answer with status applied and savings in cents, or with wrong, expired or refused and a message."
     },
     {
       "name": "value",
       "kind": "Coupon | null",
+      "isRequired": false,
       "notes": "The coupon that is on the order, when your app holds it: code, savings and description."
     },
     {
       "name": "defaultValue",
       "kind": "Coupon | null",
+      "isRequired": false,
       "notes": "The coupon at the start, when the field holds it. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(coupon: Coupon | null) => void",
+      "isRequired": false,
       "notes": "Runs when a code was applied, and with null when it was removed."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
       "notes": "Whether the field shows at once. Default false: one quiet line that opens it."
     },
     {
       "name": "error",
       "kind": "string",
+      "isRequired": false,
       "notes": "What your app found out later, such as a cart that got too small. An applied coupon says it in place of its savings. Mark its discount in the order summary invalid too, and clear the error when the coupon changes."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above the field. Default Coupon code."
+      "isRequired": false,
+      "defaultValue": "Coupon code",
+      "notes": "The words above the field."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "How the amount is written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "words",
       "kind": "Partial<CouponFieldWords>",
+      "isRequired": false,
       "notes": "Other words for couponCode, add, apply, checking, removeCode, codeRemoved, wrong, expired, failed and savings."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

@@ -47,246 +47,307 @@
     {
       "name": "DropdownMenu open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows or hides the menu when you control it yourself."
     },
     {
       "name": "DropdownMenu defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenu onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when the menu opens or closes."
     },
     {
       "name": "DropdownMenu children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenu style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenu entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "DropdownMenuTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a trigger that shows only an icon, for screen readers."
     },
     {
       "name": "DropdownMenuTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuContent sideOffset",
       "kind": "number",
-      "notes": "Default 6."
+      "isRequired": false,
+      "defaultValue": "6",
+      "notes": ""
     },
     {
       "name": "DropdownMenuContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuLabel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuLabel inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenuLabel style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuItem inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenuItem variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "DropdownMenuItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenuItem onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone picks this row."
     },
     {
       "name": "DropdownMenuItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuCheckboxItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuCheckboxItem checked",
       "kind": "boolean | indeterminate",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenuCheckboxItem onCheckedChange",
       "kind": "(checked: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with the new checked state when someone presses it."
     },
     {
       "name": "DropdownMenuCheckboxItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenuCheckboxItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuRadioGroup value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The choice that is marked as picked."
     },
     {
       "name": "DropdownMenuRadioGroup onValueChange",
       "kind": "(selected: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new choice when someone picks a row."
     },
     {
       "name": "DropdownMenuRadioGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuRadioGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuRadioItem value",
       "kind": "string",
-      "notes": "The choice this row stands for. Required."
+      "isRequired": true,
+      "notes": "The choice this row stands for."
     },
     {
       "name": "DropdownMenuRadioItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuRadioItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenuRadioItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuShortcut children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuShortcut style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuSub open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows or hides the submenu when you control it yourself."
     },
     {
       "name": "DropdownMenuSub defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenuSub onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when the submenu opens or closes."
     },
     {
       "name": "DropdownMenuSub children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuSub style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuSubTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuSubTrigger inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "DropdownMenuSubTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "DropdownMenuSubContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "DropdownMenuSubContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

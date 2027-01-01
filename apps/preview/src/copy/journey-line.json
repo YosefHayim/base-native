@@ -78,36 +78,44 @@
     {
       "name": "stops",
       "kind": "JourneyStop[]",
+      "isRequired": true,
       "notes": "Stops in order: id, title, description, planned and expected minutes after midnight, skipped."
     },
     {
       "name": "now",
       "kind": "number",
+      "isRequired": true,
       "notes": "The time now, in minutes after midnight. It places the traveller."
     },
     {
       "name": "layout",
       "kind": "'vertical' | 'horizontal'",
+      "isRequired": false,
       "notes": "Vertical, the default, shows all details. Horizontal is compact."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Name for screen readers. Default 'Journey'."
+      "isRequired": false,
+      "defaultValue": "'Journey'",
+      "notes": "Name for screen readers."
     },
     {
       "name": "words",
       "kind": "Partial<JourneyLineWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: passed, delay, next, arrived and skipped. The others stay English."
     },
     {
       "name": "formatTime",
       "kind": "(minutes: number) => string",
+      "isRequired": false,
       "notes": "Writes a time. Default is a 24 hour clock, '14:52'."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

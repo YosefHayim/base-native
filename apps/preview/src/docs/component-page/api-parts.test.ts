@@ -4,43 +4,46 @@ import { groupApiRows } from './api-parts'
 
 function keepsPlainPropsUnderTheControl() {
   const parts = groupApiRows('Button', [
-    { name: 'label', kind: 'string', notes: 'Required.' },
+    { name: 'label', kind: 'string', isRequired: true, notes: '' },
   ])
 
   expect(parts).toEqual([
     {
       partName: 'Button',
-      rows: [{ name: 'label', kind: 'string', notes: 'Required.' }],
+      rows: [{ name: 'label', kind: 'string', isRequired: true, notes: '' }],
     },
   ])
 }
 
 function separatesThePropsOfEachPart() {
+  const day = { kind: 'Date', isRequired: true, notes: 'The day.' }
+  const mode = { kind: 'single', isRequired: false, notes: 'One day.' }
+  const onPress = { kind: '() => void', isRequired: false, notes: '' }
+
   const parts = groupApiRows('Calendar', [
-    { name: 'CalendarDayButton day', kind: 'Date', notes: 'Required.' },
-    { name: 'Calendar mode', kind: 'single', notes: 'Optional.' },
-    { name: 'CalendarDayButton onPress', kind: '() => void', notes: '' },
+    { name: 'CalendarDayButton day', ...day },
+    { name: 'Calendar mode', ...mode },
+    { name: 'CalendarDayButton onPress', ...onPress },
   ])
 
   expect(parts).toEqual([
-    {
-      partName: 'Calendar',
-      rows: [{ name: 'mode', kind: 'single', notes: 'Optional.' }],
-    },
+    { partName: 'Calendar', rows: [{ name: 'mode', ...mode }] },
     {
       partName: 'CalendarDayButton',
       rows: [
-        { name: 'day', kind: 'Date', notes: 'Required.' },
-        { name: 'onPress', kind: '() => void', notes: '' },
+        { name: 'day', ...day },
+        { name: 'onPress', ...onPress },
       ],
     },
   ])
 }
 
 function putsTheControlBeforeItsHelpers() {
+  const settings = { kind: 'string', isRequired: false, notes: '' }
+
   const parts = groupApiRows('Button group', [
-    { name: 'ButtonGroupText children', kind: 'ReactNode', notes: '' },
-    { name: 'ButtonGroup orientation', kind: 'horizontal', notes: '' },
+    { name: 'ButtonGroupText children', ...settings },
+    { name: 'ButtonGroup orientation', ...settings },
   ])
 
   expect(parts[0]?.partName).toBe('ButtonGroup')

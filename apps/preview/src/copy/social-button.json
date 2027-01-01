@@ -59,62 +59,79 @@
     {
       "name": "platform",
       "kind": "google | facebook | apple | twitter | figma | dribble | github | microsoft | discord | slack | linkedin | gitlab | twitch | spotify | dropbox | reddit | notion | amazon | line | tiktok | zoom",
-      "notes": "Which company's logo and color the button shows. Required."
+      "isRequired": true,
+      "notes": "Which company's logo and color the button shows."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Words on the button. Without them, only the logo shows."
     },
     {
       "name": "variant",
       "kind": "brand | color | gray",
-      "notes": "Default brand."
+      "isRequired": false,
+      "defaultValue": "brand",
+      "notes": ""
     },
     {
       "name": "size",
       "kind": "md | lg",
-      "notes": "Default lg."
+      "isRequired": false,
+      "defaultValue": "lg",
+      "notes": ""
     },
     {
       "name": "status",
       "kind": "idle | loading | done | failed",
-      "notes": "Default idle. While loading or done, a press does nothing. A failure goes back to idle by itself."
+      "isRequired": false,
+      "defaultValue": "idle",
+      "notes": "While loading or done, a press does nothing. A failure goes back to idle by itself."
     },
     {
       "name": "loadingEffect",
       "kind": "edge | glass | squares | bars | tiles | voice | cursor | relay | beams | quiet",
+      "isRequired": false,
       "notes": "What plays while loading. By default the one that suits the platform."
     },
     {
       "name": "glow",
       "kind": "none | { opacity?, blur?, spread? }",
+      "isRequired": false,
       "notes": "The light around the button while it waits. opacity goes from 0 to 1, blur and spread from 0 to 24. What you leave out stays as the effect has it. none turns it off, also behind the check mark. Of the loading effects, edge and voice have such a light."
     },
     {
       "name": "words",
       "kind": "Partial<SocialButtonWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: loading, finished and failed. Yours are shown and read out. Without them the label stays, and the English ones are only read out."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the button."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the button."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

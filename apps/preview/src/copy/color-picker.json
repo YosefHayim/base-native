@@ -135,91 +135,110 @@
     {
       "name": "ColorPicker children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ColorPicker value",
       "kind": "ColorChannels",
+      "isRequired": false,
       "notes": "The chosen color. Leave out to let it manage itself."
     },
     {
       "name": "ColorPicker defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the swatch chosen at the start. Without it, the first one."
     },
     {
       "name": "ColorPicker onValueChange",
       "kind": "(color: ColorChannels) => void",
+      "isRequired": false,
       "notes": "Runs with the new color after a press or a slide. formatColor writes it as hex, rgb or hsl."
     },
     {
       "name": "ColorPicker swatches",
       "kind": "readonly ColorSwatch[]",
-      "notes": "Ready-made colors people can pick. Required."
+      "isRequired": true,
+      "notes": "Ready-made colors people can pick."
     },
     {
       "name": "ColorPicker entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ColorPicker style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the picker."
     },
     {
       "name": "ColorPickerField style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the color field."
     },
     {
       "name": "ColorPickerHueSlider style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the hue slider."
     },
     {
       "name": "ColorPickerAlphaSlider style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the see-through slider."
     },
     {
       "name": "ColorPickerFormats style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the row of buttons."
     },
     {
       "name": "ColorPickerReadout style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra style on the color code."
     },
     {
       "name": "ColorPickerSwatches style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the swatches."
     },
     {
       "name": "ColorPickerHueSlider label",
       "kind": "string",
-      "notes": "Name of the hue slider. Required."
+      "isRequired": true,
+      "notes": "Name of the hue slider."
     },
     {
       "name": "ColorPickerAlphaSlider label",
       "kind": "string",
-      "notes": "Name of the see-through slider. Required."
+      "isRequired": true,
+      "notes": "Name of the see-through slider."
     },
     {
       "name": "ColorPickerFormats labels",
       "kind": "ColorFormatLabels",
-      "notes": "Words on the hex, rgb and hsl buttons. Required."
+      "isRequired": true,
+      "notes": "Words on the hex, rgb and hsl buttons."
     },
     {
       "name": "ColorPickerReadout label",
       "kind": "string",
-      "notes": "Words a screen reader says for the color code. Required."
+      "isRequired": true,
+      "notes": "Words a screen reader says for the color code."
     },
     {
       "name": "ColorPickerSwatches caption",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "Heading above the swatches. Without it, only the swatches show."
     }
   ]

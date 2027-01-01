@@ -131,66 +131,84 @@
     {
       "name": "steps",
       "kind": "StepTrayStep[]",
-      "notes": "Each step has an id, a title and a buttonLabel. A description, content, variant, ready and waiting are up to you. Required."
+      "isRequired": true,
+      "notes": "Each step has an id, a title and a buttonLabel. A description, content, variant, ready and waiting are up to you."
     },
     {
       "name": "step",
       "kind": "string",
+      "isRequired": false,
       "notes": "The id of the step that shows, when your app decides."
     },
     {
       "name": "defaultStep",
       "kind": "string",
-      "notes": "The step it opens with every time, when the tray keeps it. Default is the first."
+      "isRequired": false,
+      "defaultValue": "the first",
+      "notes": "The step it opens with every time, when the tray keeps it."
     },
     {
       "name": "onStepChange",
       "kind": "(stepId: string) => void",
+      "isRequired": false,
       "notes": "Runs when a person goes on or back."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when the button of the last step is pressed. A tray over the app has closed itself then."
     },
     {
       "name": "layout",
       "kind": "'window' | 'page'",
-      "notes": "Over the dimmed app, or standing in the page like a card. Default window."
+      "isRequired": false,
+      "defaultValue": "window",
+      "notes": "Over the dimmed app, or standing in the page like a card."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the tray is over the app, when your app keeps it."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it starts open, when the tray keeps it. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when it closes: by the cross, a press beside it, a pull down, Escape or the last step."
     },
     {
       "name": "backLabel",
       "kind": "string",
-      "notes": "What a screen reader says for the arrow. Default Back."
+      "isRequired": false,
+      "defaultValue": "Back",
+      "notes": "What a screen reader says for the arrow."
     },
     {
       "name": "closeLabel",
       "kind": "string",
-      "notes": "What a screen reader says for the cross. Default Close."
+      "isRequired": false,
+      "defaultValue": "Close",
+      "notes": "What a screen reader says for the cross."
     },
     {
       "name": "bottomInset",
       "kind": "number",
-      "notes": "Room for the home indicator of the phone. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Room for the home indicator of the phone."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

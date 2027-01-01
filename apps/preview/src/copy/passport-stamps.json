@@ -39,31 +39,38 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "Whose book it is, at the top of every page. Required."
+      "isRequired": true,
+      "notes": "Whose book it is, at the top of every page."
     },
     {
       "name": "stamps",
       "kind": "PassportStamp[]",
-      "notes": "Each has an id, a place and a date, and may have a region, a note, a shape (circle, oval, box, hexagon, triangle) and an ink (blue, red, green, violet, brand). Add new ones at the end: they come down on the page. Required."
+      "isRequired": true,
+      "notes": "Each has an id, a place and a date, and may have a region, a note, a shape (circle, oval, box, hexagon, triangle) and an ink (blue, red, green, violet, brand). Add new ones at the end: they come down on the page."
     },
     {
       "name": "onStampPress",
       "kind": "(stamp: PassportStamp) => void",
+      "isRequired": false,
       "notes": "Runs when somebody presses a stamp. Its full place, date and note are also shown under the book."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps the book as it is. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<PassportStampsWords>",
-      "notes": "Your own words for the count, the pages, an empty book and what a screen reader says. Default in English."
+      "isRequired": false,
+      "defaultValue": "in English",
+      "notes": "Your own words for the count, the pages, an empty book and what a screen reader says."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

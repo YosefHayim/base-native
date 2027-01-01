@@ -26,145 +26,239 @@
     {
       "name": "orderNumber",
       "kind": "string",
-      "notes": "Above the things, with a copy button. Required."
+      "isRequired": true,
+      "notes": "Above the things, with a copy button."
     },
     {
       "name": "arrival",
       "kind": "OrderArrival",
-      "notes": "{ title, line?, before?, reason? }, already written. before is crossed out, reason says why it changed. Required."
+      "isRequired": true,
+      "notes": "{ title, line?, before?, reason? }, already written. before is crossed out, reason says why it changed."
     },
     {
       "name": "stops",
       "kind": "readonly TrackingStop[]",
-      "notes": "{ id, title, line?, time?, sign? } from the first to the door. sign is the icon on the road. Required."
+      "isRequired": true,
+      "notes": "{ id, title, line?, time?, sign? } from the first to the door. sign is the icon on the road."
     },
     {
       "name": "currentStopId",
       "kind": "string",
-      "notes": "Where it is now. The last stop means delivered. For an id that isn't in stops, the screen says that nobody knows. Required."
+      "isRequired": true,
+      "notes": "Where it is now. The last stop means delivered. For an id that isn't in stops, the screen says that nobody knows."
     },
     {
       "name": "status",
       "kind": "'ready' | 'loading' | 'offline' | 'failed'",
-      "notes": "Default 'ready'."
+      "isRequired": false,
+      "defaultValue": "'ready'",
+      "notes": ""
     },
     {
       "name": "attention",
       "kind": "OrderAttention",
+      "isRequired": false,
       "notes": "{ title, line?, actionLabel, onPress }: something only this person can solve."
     },
     {
       "name": "courier",
       "kind": "OrderCourier",
+      "isRequired": false,
       "notes": "{ name, line?, picture?, person? }. person is how their drawn face looks, as in Avatar. Show it once somebody is on the way."
     },
     {
       "name": "onCall",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the call button beside the courier."
     },
     {
       "name": "onMessage",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the message button beside the courier."
     },
     {
       "name": "map",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your own map, 200 high. The kit brings none."
     },
     {
       "name": "proof",
       "kind": "DeliveryProof",
+      "isRequired": false,
       "notes": "{ picture, line }: where it stands now."
     },
     {
       "name": "things",
       "kind": "readonly TrackedThing[]",
+      "isRequired": false,
       "notes": "{ id, title, line?, picture? }: what is in the parcel."
     },
     {
       "name": "receipt",
       "kind": "OrderLink",
+      "isRequired": false,
       "notes": "{ title, line?, onPress? }: a row below the things that leads to the receipt in your app. Without onPress it only tells something."
     },
     {
       "name": "returns",
       "kind": "OrderLink",
+      "isRequired": false,
       "notes": "The same row for sending things back. Leave out onPress when it is too early, and say in line from when on it works."
     },
     {
       "name": "updatedAt",
       "kind": "string",
+      "isRequired": false,
       "notes": "Already written, such as 10:12."
     },
     {
       "name": "onRefresh",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows the round arrow. When it throws, the last known place stays."
     },
     {
       "name": "onRetry",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Try again when status is 'failed'."
     },
     {
       "name": "onHelp",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Something is wrong at the bottom."
     },
     {
       "name": "onCopy",
       "kind": "(orderNumber: string) => void",
+      "isRequired": false,
       "notes": "Copies the order number on a phone, with expo-clipboard for example."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<OrderTrackingWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "back": "The spoken name of the back button. Default Back.",
-    "parcelLoading": "Spoken while status is 'loading'.",
-    "refresh": "The spoken name of the round arrow. Default Look again.",
-    "refreshFailed": "When onRefresh throws.",
-    "arrives": "Above the day. Default Arrives.",
-    "arrived": "Above the day once it is there. Default Arrived.",
-    "waits": "Above the title while there is attention. Default Waits for you.",
-    "before": "Spoken for the crossed out day, with {date}.",
-    "place": "Spoken for the road, with {stop}, {number} and {count}.",
-    "updated": "With {time}. Default Updated {time}.",
-    "offline": "Without updatedAt. Default You're offline.",
-    "offlineSince": "With {time}. Default You're offline. This is from {time}.",
-    "call": "Spoken, with {name}. Default Call {name}.",
-    "message": "Spoken, with {name}. Default Write to {name}.",
-    "history": "Default The whole way.",
-    "stopCount": "Under the road, with {number} and {count}. Default {number} of {count}.",
-    "order": "With {number}. Default Order {number}.",
-    "copyOrderNumber": "Spoken. Default Copy the order number.",
-    "copied": "Default Copied.",
-    "help": "The button at the bottom. Default Something is wrong.",
-    "placeUnknown": "When currentStopId isn't one of the stops. Default We don't know where it is right now.",
-    "failedTitle": "Default We can't show your parcel right now.",
-    "failedLine": "Default Check your connection and try again.",
-    "failed": "When onRetry throws.",
-    "tryAgain": "Default Try again."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    },
+    "parcelLoading": {
+      "notes": "Spoken while status is 'loading'."
+    },
+    "refresh": {
+      "defaultValue": "Look again",
+      "notes": "The spoken name of the round arrow."
+    },
+    "refreshFailed": {
+      "notes": "When onRefresh throws."
+    },
+    "arrives": {
+      "defaultValue": "Arrives",
+      "notes": "Above the day."
+    },
+    "arrived": {
+      "defaultValue": "Arrived",
+      "notes": "Above the day once it is there."
+    },
+    "waits": {
+      "defaultValue": "Waits for you",
+      "notes": "Above the title while there is attention."
+    },
+    "before": {
+      "notes": "Spoken for the crossed out day, with {date}."
+    },
+    "place": {
+      "notes": "Spoken for the road, with {stop}, {number} and {count}."
+    },
+    "updated": {
+      "defaultValue": "Updated {time}",
+      "notes": "With {time}."
+    },
+    "offline": {
+      "defaultValue": "You're offline",
+      "notes": "Without updatedAt."
+    },
+    "offlineSince": {
+      "defaultValue": "You're offline. This is from {time}",
+      "notes": "With {time}."
+    },
+    "call": {
+      "defaultValue": "Call {name}",
+      "notes": "Spoken, with {name}."
+    },
+    "message": {
+      "defaultValue": "Write to {name}",
+      "notes": "Spoken, with {name}."
+    },
+    "history": {
+      "defaultValue": "The whole way",
+      "notes": ""
+    },
+    "stopCount": {
+      "defaultValue": "{number} of {count}",
+      "notes": "Under the road, with {number} and {count}."
+    },
+    "order": {
+      "defaultValue": "Order {number}",
+      "notes": "With {number}."
+    },
+    "copyOrderNumber": {
+      "defaultValue": "Copy the order number",
+      "notes": "Spoken."
+    },
+    "copied": {
+      "defaultValue": "Copied",
+      "notes": ""
+    },
+    "help": {
+      "defaultValue": "Something is wrong",
+      "notes": "The button at the bottom."
+    },
+    "placeUnknown": {
+      "defaultValue": "We don't know where it is right now",
+      "notes": "When currentStopId isn't one of the stops."
+    },
+    "failedTitle": {
+      "defaultValue": "We can't show your parcel right now",
+      "notes": ""
+    },
+    "failedLine": {
+      "defaultValue": "Check your connection and try again",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When onRetry throws."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    }
   },
   "onTime": "On time",
   "known": "Known",

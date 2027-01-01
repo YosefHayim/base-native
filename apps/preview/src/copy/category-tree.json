@@ -136,57 +136,70 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the tree. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the tree."
     },
     {
       "name": "categories",
       "kind": "readonly Category[]",
-      "notes": "Each has an id, a label, and can have children and disabled. Required."
+      "isRequired": true,
+      "notes": "Each has an id, a label, and can have children and disabled."
     },
     {
       "name": "value",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The picked ids, when your app keeps them. Only categories without children count."
     },
     {
       "name": "defaultValue",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The picked ids at the start, when the tree keeps them itself."
     },
     {
       "name": "onValueChange",
       "kind": "(pickedIds: readonly string[]) => void",
+      "isRequired": false,
       "notes": "Called with every picked id after a press."
     },
     {
       "name": "open",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The ids of the open categories, when your app keeps them."
     },
     {
       "name": "defaultOpen",
       "kind": "readonly string[]",
-      "notes": "The categories that are open at the start. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The categories that are open at the start."
     },
     {
       "name": "onOpenChange",
       "kind": "(openIds: readonly string[]) => void",
+      "isRequired": false,
       "notes": "Called when a category opens or closes."
     },
     {
       "name": "words",
       "kind": "Partial<CategoryTreeWords>",
+      "isRequired": false,
       "notes": "Other words for empty and pickedOf."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

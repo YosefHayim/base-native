@@ -28,81 +28,102 @@
     {
       "name": "InputOTP label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. Nothing is shown."
     },
     {
       "name": "InputOTP maxLength",
       "kind": "number",
-      "notes": "Most characters the code can have. Required."
+      "isRequired": true,
+      "notes": "Most characters the code can have."
     },
     {
       "name": "InputOTP value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The code shown when your code controls it."
     },
     {
       "name": "InputOTP onChangeText",
       "kind": "(typed: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new code each time someone types."
     },
     {
       "name": "InputOTP disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputOTP invalid",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputOTP success",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputOTP required",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputOTP children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "InputOTP style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "InputOTP entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "InputOTPGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "InputOTPGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "InputOTPSlot index",
       "kind": "number",
-      "notes": "Which character this box shows, counting from 0. Required."
+      "isRequired": true,
+      "notes": "Which character this box shows, counting from 0."
     },
     {
       "name": "InputOTPSlot style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "InputOTPSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

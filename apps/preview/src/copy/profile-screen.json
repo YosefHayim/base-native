@@ -79,78 +79,110 @@
     {
       "name": "person",
       "kind": "ProfilePerson",
-      "notes": "{ name, userName, line, person }. person is how their drawn face looks, as in Avatar. Only the name must be there. Required."
+      "isRequired": true,
+      "notes": "{ name, userName, line, person }. person is how their drawn face looks, as in Avatar. Only the name must be there."
     },
     {
       "name": "numbers",
       "kind": "readonly ProfileNumber[]",
+      "isRequired": false,
       "notes": "{ id, amount, label, onPress }. The amount is text, so you write it the way people do there."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How a number moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How a number moves when it changes. Your design can set another one."
     },
     {
       "name": "sections",
       "kind": "readonly ProfileSection[]",
+      "isRequired": false,
       "notes": "{ id, title, children }. Anything of yours, under a title."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A photo of any size, cut round at 80. Without it, the name gets its own drawing."
     },
     {
       "name": "drawing",
       "kind": "people | animals | forms | worlds | signals",
-      "notes": "What is drawn without a photo. Use forms for a group. Default people."
+      "isRequired": false,
+      "defaultValue": "people",
+      "notes": "What is drawn without a photo. Use forms for a group."
     },
     {
       "name": "onOpenPicture",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Makes the picture a button, for the photo at full size."
     },
     {
       "name": "flyingPictureId",
       "kind": "string",
+      "isRequired": false,
       "notes": "The picture flies here from the screen before, and back. Off by default. The conversation screen says how to set it up."
     },
     {
       "name": "onEdit",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Edit in the bar, and offers to add a line when there is none."
     },
     {
       "name": "onShare",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the share button."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<ProfileWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "back": "Spoken for the back button. Default Back.",
-    "edit": "Default Edit.",
-    "share": "Spoken for the share button. Default Share profile.",
-    "addLine": "Default Add a few words about you."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "Spoken for the back button."
+    },
+    "edit": {
+      "defaultValue": "Edit",
+      "notes": ""
+    },
+    "share": {
+      "defaultValue": "Share profile",
+      "notes": "Spoken for the share button."
+    },
+    "addLine": {
+      "defaultValue": "Add a few words about you",
+      "notes": ""
+    },
+    "openPicture": {
+      "defaultValue": "Open the photo",
+      "notes": "The spoken name of the picture, when it is a button."
+    }
   }
 }

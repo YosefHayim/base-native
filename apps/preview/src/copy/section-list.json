@@ -100,92 +100,113 @@
     {
       "name": "sections",
       "kind": "readonly ListSection[]",
-      "notes": "Required. Each has an id, a title and rows, and each row an id, a title and an optional description. A section without rows is left out."
+      "isRequired": true,
+      "notes": "Each has an id, a title and rows, and each row an id, a title and an optional description. A section without rows is left out."
     },
     {
       "name": "renderRow",
       "kind": "(row: Row) => ReactNode",
+      "isRequired": false,
       "notes": "Optional. Draws a row your way. Without it the row shows its title and description."
     },
     {
       "name": "onRowPress",
       "kind": "(row: Row) => void",
+      "isRequired": false,
       "notes": "Optional. Makes every row a button."
     },
     {
       "name": "rowHeight",
       "kind": "number",
-      "notes": "Default 56. Every row has this height, and grows with the text size of the phone. It makes jumps in very long lists exact."
+      "isRequired": false,
+      "defaultValue": "56",
+      "notes": "Every row has this height, and grows with the text size of the phone. It makes jumps in very long lists exact."
     },
     {
       "name": "indexLetters",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Optional. Shows these letters at the side, to press or to slide over. Letters without a section are pale. A section's letter is the first one of its title, or its own letter."
     },
     {
       "name": "words",
       "kind": "Partial<SectionListWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: letters and refreshing. The others stay English."
     },
     {
       "name": "onSectionChange",
       "kind": "(id: string) => void",
+      "isRequired": false,
       "notes": "Runs with the id of the section that is now at the top."
     },
     {
       "name": "onRefresh",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Optional. Lets people pull the list down on a phone. A browser has no pull."
     },
     {
       "name": "refreshing",
       "kind": "boolean",
-      "notes": "Default false. Shows that new rows are on their way."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows that new rows are on their way."
     },
     {
       "name": "header",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Optional. Scrolls above the first section, such as the large title of a nav bar."
     },
     {
       "name": "footer",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Optional. Under the last row, such as a list footer."
     },
     {
       "name": "empty",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Optional. Shown when no section has a row."
     },
     {
       "name": "onScroll",
       "kind": "(event) => void",
+      "isRequired": false,
       "notes": "Optional. With onLayout and onContentSizeChange it connects useNextPage and useLargeTitle."
     },
     {
       "name": "onLayout",
       "kind": "(event) => void",
+      "isRequired": false,
       "notes": "Optional. The size of the part you see."
     },
     {
       "name": "onContentSizeChange",
       "kind": "(width: number, height: number) => void",
+      "isRequired": false,
       "notes": "Optional. The size of the whole list."
     },
     {
       "name": "ref",
       "kind": "Ref<SectionListControls>",
+      "isRequired": false,
       "notes": "Optional. Its scrollToSection(id) jumps to a section."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. Give it a height, or room to fill."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

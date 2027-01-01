@@ -92,129 +92,234 @@
     {
       "name": "notifications",
       "kind": "readonly AppNotification[]",
-      "notes": "In any order. Each has { id, title, at, read, line?, kind?, person?, icon?, actions?, answer? }. With actions it waits for an answer and stands first until answer is set. Required."
+      "isRequired": true,
+      "notes": "In any order. Each has { id, title, at, read, line?, kind?, person?, icon?, actions?, answer? }. With actions it waits for an answer and stands first until answer is set."
     },
     {
       "name": "now",
       "kind": "Date",
-      "notes": "Decides what is today and yesterday. Required."
+      "isRequired": true,
+      "notes": "Decides what is today and yesterday."
     },
     {
       "name": "onOpen",
       "kind": "(notificationId: string) => void",
-      "notes": "Someone pressed a row. Required."
+      "isRequired": true,
+      "notes": "Someone pressed a row."
     },
     {
       "name": "kinds",
       "kind": "readonly NotificationKind[]",
+      "isRequired": false,
       "notes": "What people can look at alone, after All and Unread. Each has { id, label }."
     },
     {
       "name": "defaultFilter",
       "kind": "string",
-      "notes": "Default all. Also unread, or the id of a kind."
+      "isRequired": false,
+      "defaultValue": "all",
+      "notes": "Also unread, or the id of a kind."
     },
     {
       "name": "status",
       "kind": "'ready' | 'loading' | 'offline' | 'failed'",
-      "notes": "Default ready. Offline keeps the list and closes the answers."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "Offline keeps the list and closes the answers."
     },
     {
       "name": "onReadChange",
       "kind": "(ids: readonly string[], read: boolean) => void",
+      "isRequired": false,
       "notes": "Shows Mark all read, and lets people pull a row forward. Undo calls it again with false."
     },
     {
       "name": "onAnswer",
       "kind": "(notificationId: string, actionId: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows the buttons in the row. Set answer of the notification once it worked, or return { message }."
     },
     {
       "name": "onRemove",
       "kind": "(notificationId: string) => void",
+      "isRequired": false,
       "notes": "Shows Remove when a row is pulled back. Pulling all the way removes at once."
     },
     {
       "name": "onUndoRemove",
       "kind": "(notificationId: string) => void",
+      "isRequired": false,
       "notes": "Shows Undo for six seconds after removing."
     },
     {
       "name": "onSettings",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the gear in the bar."
     },
     {
       "name": "onRetry",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Try again when the status is failed. Return nothing when it worked, or { message }."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "footer",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands under the last one, such as a ListFooter that loads older ones."
     },
     {
       "name": "locale",
       "kind": "string",
-      "notes": "Such as de-DE, for the days and times. Default is the app's language."
+      "isRequired": false,
+      "defaultValue": "the app's language",
+      "notes": "Such as de-DE, for the days and times."
     },
     {
       "name": "words",
       "kind": "Partial<NotificationsWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "back": "The spoken name of the arrow. Default Back.",
-    "title": "Default Notifications.",
-    "settings": "The spoken name of the gear.",
-    "markAllRead": "Default Mark all read.",
-    "markedRead": "Beside Undo, for one.",
-    "markedAllRead": "Beside Undo, for more than one. {count} becomes the number.",
-    "removed": "Beside Undo, after removing.",
-    "undo": "Default Undo.",
-    "filters": "The spoken name of the row of choices.",
-    "all": "Default All.",
-    "unread": "The second choice, and said before a row that is unread. Default Unread.",
-    "waiting": "Over what needs an answer. Default Waiting for you.",
-    "allAnswered": "The same place once everything there has an answer.",
-    "today": "Default Today.",
-    "yesterday": "Default Yesterday.",
-    "markRead": "Default Read.",
-    "markUnread": "Default Unread.",
-    "remove": "Default Remove.",
-    "more": "The spoken name of the three dots. {title} becomes the title of the row.",
-    "loadingNotifications": "What a screen reader says while it loads.",
-    "offline": "Under the title without a connection.",
-    "offlineWaiting": "The same, while something waits for an answer.",
-    "emptyTitle": "When there was never anything. Default Nothing yet.",
-    "emptyLine": "Under it.",
-    "allReadTitle": "With Unread chosen and nothing left.",
-    "allReadLine": "Under it.",
-    "nothingHereTitle": "With a kind chosen that has nothing. {kind} becomes its label.",
-    "nothingHereLine": "Under it.",
-    "showAll": "Goes back to All. Default Show all.",
-    "failedTitle": "Default Your notifications didn't load.",
-    "failedLine": "Under it.",
-    "tryAgain": "Default Try again.",
-    "failed": "When trying again failed.",
-    "answerFailed": "Under the buttons, when your onAnswer throws."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "title": {
+      "defaultValue": "Notifications",
+      "notes": ""
+    },
+    "settings": {
+      "notes": "The spoken name of the gear."
+    },
+    "markAllRead": {
+      "defaultValue": "Mark all read",
+      "notes": ""
+    },
+    "markedRead": {
+      "notes": "Beside Undo, for one."
+    },
+    "markedAllRead": {
+      "notes": "Beside Undo, for more than one. {count} becomes the number."
+    },
+    "removed": {
+      "notes": "Beside Undo, after removing."
+    },
+    "undo": {
+      "defaultValue": "Undo",
+      "notes": ""
+    },
+    "filters": {
+      "notes": "The spoken name of the row of choices."
+    },
+    "all": {
+      "defaultValue": "All",
+      "notes": ""
+    },
+    "unread": {
+      "defaultValue": "Unread",
+      "notes": "The second choice, and said before a row that is unread."
+    },
+    "waiting": {
+      "defaultValue": "Waiting for you",
+      "notes": "Over what needs an answer."
+    },
+    "allAnswered": {
+      "notes": "The same place once everything there has an answer."
+    },
+    "today": {
+      "defaultValue": "Today",
+      "notes": ""
+    },
+    "yesterday": {
+      "defaultValue": "Yesterday",
+      "notes": ""
+    },
+    "markRead": {
+      "defaultValue": "Read",
+      "notes": ""
+    },
+    "markUnread": {
+      "defaultValue": "Unread",
+      "notes": ""
+    },
+    "remove": {
+      "defaultValue": "Remove",
+      "notes": ""
+    },
+    "more": {
+      "notes": "The spoken name of the three dots. {title} becomes the title of the row."
+    },
+    "loadingNotifications": {
+      "notes": "What a screen reader says while it loads."
+    },
+    "offline": {
+      "notes": "Under the title without a connection."
+    },
+    "offlineWaiting": {
+      "notes": "The same, while something waits for an answer."
+    },
+    "emptyTitle": {
+      "defaultValue": "Nothing yet",
+      "notes": "When there was never anything."
+    },
+    "emptyLine": {
+      "notes": "Under it."
+    },
+    "allReadTitle": {
+      "notes": "With Unread chosen and nothing left."
+    },
+    "allReadLine": {
+      "notes": "Under it."
+    },
+    "nothingHereTitle": {
+      "notes": "With a kind chosen that has nothing. {kind} becomes its label."
+    },
+    "nothingHereLine": {
+      "notes": "Under it."
+    },
+    "showAll": {
+      "defaultValue": "Show all",
+      "notes": "Goes back to All."
+    },
+    "failedTitle": {
+      "defaultValue": "Your notifications didn't load",
+      "notes": ""
+    },
+    "failedLine": {
+      "notes": "Under it."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When trying again failed."
+    },
+    "answerFailed": {
+      "notes": "Under the buttons, when your onAnswer throws."
+    }
   },
   "german": {
     "title": "Mitteilungen",

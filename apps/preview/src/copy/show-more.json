@@ -53,52 +53,73 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "A string is drawn as text. Anything else is drawn as it is. Keep buttons and links out of the hidden part: a keyboard can still reach them."
     },
     {
       "name": "lines",
       "kind": "number",
-      "notes": "Default 3. Lines of plain text to show."
+      "isRequired": false,
+      "defaultValue": "3",
+      "notes": "Lines of plain text to show."
     },
     {
       "name": "height",
       "kind": "number",
+      "isRequired": false,
       "notes": "Optional. The height to show, for your own content. Wins over lines."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Optional. Set it when your app decides whether it is open."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Called when the button is pressed."
     },
     {
       "name": "words",
       "kind": "Partial<ShowMoreWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: showMore and showLess. The others stay English."
     },
     {
       "name": "fadeColor",
       "kind": "string",
-      "notes": "Default the page background. The colour behind the content."
+      "isRequired": false,
+      "defaultValue": "the page background",
+      "notes": "The colour behind the content."
+    },
+    {
+      "name": "seemsLong",
+      "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether the content is probably too long, until it is measured. The button is then there from the start and pushes nothing down later."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

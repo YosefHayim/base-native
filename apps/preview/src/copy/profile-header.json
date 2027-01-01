@@ -8,57 +8,69 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "What the card is about. Required."
+      "isRequired": true,
+      "notes": "What the card is about."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A line under the title."
     },
     {
       "name": "detail",
       "kind": "string",
+      "isRequired": false,
       "notes": "Quiet words at the end of the first line, such as a time or a price."
     },
     {
       "name": "states",
       "kind": "readonly ProfileHeaderState[]",
+      "isRequired": false,
       "notes": "Every step in its order: id, label, and if you like a description. nextLabel is on the button that leads to the next one."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The id of the state it is in. Without it the header remembers it by itself."
     },
     {
       "name": "defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "The state it starts in. Default: the first one."
     },
     {
       "name": "onValueChange",
       "kind": "(stateId: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Called when the button or the list changes the state. Return a promise and the button waits. If it fails, the state stays and the card says so."
     },
     {
       "name": "actions",
       "kind": "readonly ProfileHeaderAction[]",
+      "isRequired": false,
       "notes": "Everything else, below the states: id, label, and if you like icon, variant and onPress. Without states they open from three dots."
     },
     {
       "name": "words",
       "kind": "Partial<ProfileHeaderWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: stateAt, moreActions and notChanged. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ],
   "orderTitle": "Maya Stein",

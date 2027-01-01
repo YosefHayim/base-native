@@ -22,81 +22,104 @@
     {
       "name": "HoverCard open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows or hides the card when your code controls it."
     },
     {
       "name": "HoverCard defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "HoverCard onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when the card opens or closes."
     },
     {
       "name": "HoverCard openDelay",
       "kind": "number",
-      "notes": "Milliseconds. Default 700."
+      "isRequired": false,
+      "defaultValue": "700",
+      "notes": "Milliseconds."
     },
     {
       "name": "HoverCard closeDelay",
       "kind": "number",
-      "notes": "Milliseconds. Default 300."
+      "isRequired": false,
+      "defaultValue": "300",
+      "notes": "Milliseconds."
     },
     {
       "name": "HoverCard children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "HoverCard style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "HoverCard entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "HoverCardTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a trigger that shows only an icon, for screen readers."
     },
     {
       "name": "HoverCardTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "HoverCardTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "HoverCardContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "HoverCardContent align",
       "kind": "center | start | end",
-      "notes": "Default center."
+      "isRequired": false,
+      "defaultValue": "center",
+      "notes": ""
     },
     {
       "name": "HoverCardContent side",
       "kind": "top | right | bottom | left",
-      "notes": "Default bottom."
+      "isRequired": false,
+      "defaultValue": "bottom",
+      "notes": ""
     },
     {
       "name": "HoverCardContent sideOffset",
       "kind": "number",
-      "notes": "Default 6."
+      "isRequired": false,
+      "defaultValue": "6",
+      "notes": ""
     },
     {
       "name": "HoverCardContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

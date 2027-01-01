@@ -46,76 +46,94 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The message, such as a Bubble. Required."
+      "isRequired": true,
+      "notes": "The message, such as a Bubble."
     },
     {
       "name": "onReply",
       "kind": "() => void",
-      "notes": "Runs when the message was pulled far enough and let go, or when the button is pressed. Required."
+      "isRequired": true,
+      "notes": "Runs when the message was pulled far enough and let go, or when the button is pressed."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the button and the screen reader say, such as Reply to Noa. Required."
+      "isRequired": true,
+      "notes": "What the button and the screen reader say, such as Reply to Noa."
     },
     {
       "name": "align",
       "kind": "start | end",
-      "notes": "The side the message stands on. The button for mouse and keyboard takes the other one. Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": "The side the message stands on. The button for mouse and keyboard takes the other one."
     },
     {
       "name": "onReady",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when letting go would answer. The place for a small tick in the hand, with selectionAsync from expo-haptics."
     },
     {
       "name": "showButton",
       "kind": "boolean",
-      "notes": "Default true. The button for a mouse and a keyboard. Pass false when your screen has another way to reply."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "The button for a mouse and a keyboard. Pass false when your screen has another way to reply."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the message stays where it is. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "ReplyQuote message",
       "kind": "QuotedMessage | null",
-      "notes": "The name and the text that is answered. null folds the quote away. Required."
+      "isRequired": true,
+      "notes": "The name and the text that is answered. null folds the quote away."
     },
     {
       "name": "ReplyQuote variant",
       "kind": "secondary | primary",
-      "notes": "secondary has its own ground. primary is for inside a primary Bubble. Default secondary."
+      "isRequired": false,
+      "defaultValue": "secondary",
+      "notes": "secondary has its own ground. primary is for inside a primary Bubble."
     },
     {
       "name": "ReplyQuote picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A small picture at the end, when a photo is answered."
     },
     {
       "name": "ReplyQuote onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Makes the quote a button, to go to the message it came from."
     },
     {
       "name": "ReplyQuote onRemove",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a cross, for somebody who doesn’t want to answer it after all."
     },
     {
       "name": "ReplyQuote words",
       "kind": "Partial<SwipeReplyWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: stopReplying. The others stay English."
     },
     {
       "name": "ReplyQuote style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the quote, such as a margin."
     }
   ]

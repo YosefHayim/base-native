@@ -43,21 +43,27 @@
     {
       "name": "children",
       "kind": "string",
-      "notes": "The words. A screen reader says them again when they change. Required."
+      "isRequired": true,
+      "notes": "The words. A screen reader says them again when they change."
     },
     {
       "name": "active",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the light passes. On by default."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

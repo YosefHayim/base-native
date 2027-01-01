@@ -120,46 +120,57 @@
     {
       "name": "steps",
       "kind": "readonly FeatureTourStep[]",
-      "notes": "Required. Each step has a target, a title and a text. The target is the ref of a View. When it is not on the screen, the card stands in the middle."
+      "isRequired": true,
+      "notes": "Each step has a target, a title and a text. The target is the ref of a View. When it is not on the screen, the card stands in the middle."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the tour is shown, when the app holds it."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Default false. Whether it starts open when the tour holds it."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether it starts open when the tour holds it."
     },
     {
       "name": "onOpenChange",
       "kind": "(nextOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with false after the last step, Skip, Escape and the back button of a phone."
     },
     {
       "name": "step",
       "kind": "number",
+      "isRequired": false,
       "notes": "The shown step, from 0, when the app holds it."
     },
     {
       "name": "defaultStep",
       "kind": "number",
-      "notes": "Default 0. The step to start with. The tour returns to it when it closes."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The step to start with. The tour returns to it when it closes."
     },
     {
       "name": "onStepChange",
       "kind": "(nextStep: number) => void",
+      "isRequired": false,
       "notes": "Runs after Next and Back, and when the tour closes and returns to its first step."
     },
     {
       "name": "words",
       "kind": "Partial<FeatureTourWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: next, back, skip, done and progress. The others stay English."
     },
     {
       "name": "style",
       "kind": "ViewStyle",
+      "isRequired": false,
       "notes": "Goes on the card."
     }
   ]

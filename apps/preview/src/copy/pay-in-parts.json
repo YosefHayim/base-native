@@ -67,47 +67,58 @@
     {
       "name": "payments",
       "kind": "PlanPayment[]",
-      "notes": "id, amount in whole cents and dueOn, and if you like status as open, processing, failed, paid or refunded, paidOn, the fee inside the amount, and a note. splitPayments makes them from a total. Required."
+      "isRequired": true,
+      "notes": "id, amount in whole cents and dueOn, and if you like status as open, processing, failed, paid or refunded, paidOn, the fee inside the amount, and a note. splitPayments makes them from a total."
     },
     {
       "name": "currency",
       "kind": "string",
-      "notes": "The three letters of the currency, such as USD. Required."
+      "isRequired": true,
+      "notes": "The three letters of the currency, such as USD."
     },
     {
       "name": "onPay",
       "kind": "(payment: PlanPayment) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Opens your own checkout for the payment that failed, is late or comes next. The button waits for the promise, so end it once the payments have changed. Without it there is no button."
     },
     {
       "name": "today",
       "kind": "Date",
+      "isRequired": false,
       "notes": "Decides which payment is late. The device decides by default."
     },
     {
       "name": "variant",
       "kind": "'outline' | 'ghost'",
-      "notes": "Default outline. Ghost has no frame."
+      "isRequired": false,
+      "defaultValue": "outline",
+      "notes": "Ghost has no frame."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
     },
     {
       "name": "words",
       "kind": "Partial<PayInPartsWords>",
+      "isRequired": false,
       "notes": "Other words for leftToPay, allPaid, paidOf, processing, failed, late, dueIn, pay and the rest."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

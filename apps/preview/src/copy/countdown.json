@@ -47,47 +47,60 @@
     {
       "name": "endsAt",
       "kind": "Date | number",
-      "notes": "Required. The moment it counts to, as a date or in milliseconds. After it, every unit stays at zero."
+      "isRequired": true,
+      "notes": "The moment it counts to, as a date or in milliseconds. After it, every unit stays at zero."
     },
     {
       "name": "variant",
       "kind": "boxes | line",
-      "notes": "Default boxes."
+      "isRequired": false,
+      "defaultValue": "boxes",
+      "notes": ""
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "units",
       "kind": "readonly CountdownUnit[]",
+      "isRequired": false,
       "notes": "Default days, hours, minutes and seconds. Always shown from large to small."
     },
     {
       "name": "words",
       "kind": "Partial<CountdownWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: days, hours, minutes, seconds, shortDays, shortHours, shortMinutes, shortSeconds, countDays, countHours, countMinutes, timeLeft, lastMinute and timeIsUp. The others stay English."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once when time is over, and also when it is over already on the first screen."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the figures move when they change. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the figures move when they change. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "ViewStyle",
+      "isRequired": false,
       "notes": "Goes on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -51,56 +51,70 @@
     {
       "name": "startLabel",
       "kind": "string",
-      "notes": "The name of the first side. Required."
+      "isRequired": true,
+      "notes": "The name of the first side."
     },
     {
       "name": "endLabel",
       "kind": "string",
-      "notes": "The name of the other side. Required."
+      "isRequired": true,
+      "notes": "The name of the other side."
     },
     {
       "name": "weights",
       "kind": "ScaleWeight[]",
+      "isRequired": false,
       "notes": "What lies on the scale, when your app holds it. Each one has id, label, weight and side: start or end. A weight that you add later falls onto its pan."
     },
     {
       "name": "defaultWeights",
       "kind": "ScaleWeight[]",
+      "isRequired": false,
       "notes": "The first weights, when the control holds them. Empty by default."
     },
     {
       "name": "onWeightsChange",
       "kind": "(weights: ScaleWeight[]) => void",
+      "isRequired": false,
       "notes": "Runs with the whole list when somebody moves a weight to the other side. The moved one is last, so it lies on top."
     },
     {
       "name": "formatWeight",
       "kind": "(weight: number) => string",
+      "isRequired": false,
       "notes": "Writes the amounts your own way, such as 250 g. By default the number in the app's language."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The name a screen reader says for the scale. Default Scale."
+      "isRequired": false,
+      "defaultValue": "Scale",
+      "notes": "The name a screen reader says for the scale."
     },
     {
       "name": "emptyLabel",
       "kind": "string",
-      "notes": "The line below an empty scale. Default Nothing on the scale."
+      "isRequired": false,
+      "defaultValue": "Nothing on the scale",
+      "notes": "The line below an empty scale."
     },
     {
       "name": "levelLabel",
       "kind": "string",
-      "notes": "The line below two equal sides. Default Both sides weigh the same."
+      "isRequired": false,
+      "defaultValue": "Both sides weigh the same",
+      "notes": "The line below two equal sides."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Fades it and lets nobody move a weight. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

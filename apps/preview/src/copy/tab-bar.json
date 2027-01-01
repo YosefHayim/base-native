@@ -41,37 +41,51 @@
     {
       "name": "tabs",
       "kind": "TabBarTab[]",
+      "isRequired": true,
       "notes": "Each tab has a name, a label and an icon, and can have a count and a dot: hasDot. Above 99 the count is 99+, and a new count moves in."
     },
     {
       "name": "words",
       "kind": "Partial<UnreadCountWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: unread. The others stay English."
+    },
+    {
+      "name": "drop",
+      "kind": "TabDrop",
+      "isRequired": false,
+      "notes": "A clear drop in front of the tabs, such as GlassDrop from touchmade/glass-drop."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The active tab. Omit it to keep the choice inside the bar."
     },
     {
       "name": "defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Starting tab when value is omitted. Otherwise the first tab."
     },
     {
       "name": "onValueChange",
       "kind": "(nextName: string) => void",
+      "isRequired": false,
       "notes": "Called when a different tab is pressed."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the bar."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

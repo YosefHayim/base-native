@@ -102,51 +102,63 @@
     {
       "name": "rows",
       "kind": "string[][]",
-      "notes": "The text of every row, one string for each column. Letters turn over when it changes. Required."
+      "isRequired": true,
+      "notes": "The text of every row, one string for each column. Letters turn over when it changes."
     },
     {
       "name": "columns",
       "kind": "DepartureBoardColumn[]",
-      "notes": "How many cells each column has. A longer text is cut off. Required."
+      "isRequired": true,
+      "notes": "How many cells each column has. A longer text is cut off."
     },
     {
       "name": "DepartureBoardColumn cells",
       "kind": "number",
-      "notes": "How many letters fit in the column. Required."
+      "isRequired": true,
+      "notes": "How many letters fit in the column."
     },
     {
       "name": "DepartureBoardColumn title",
       "kind": "string",
+      "isRequired": false,
       "notes": "Small words above the column."
     },
     {
       "name": "DepartureBoardColumn label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says before the text, when the title is short. The title by default."
     },
     {
       "name": "DepartureBoardColumn align",
       "kind": "start | end",
-      "notes": "Which side a short text sits on. Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": "Which side a short text sits on."
     },
     {
       "name": "DepartureBoardColumn accent",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Amber letters, for the column that matters. Off by default."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "The name of the board for a screen reader."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How large the cells are. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How large the cells are."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

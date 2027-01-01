@@ -33,101 +33,165 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "What people get. Required."
+      "isRequired": true,
+      "notes": "What people get."
     },
     {
       "name": "line",
       "kind": "string",
+      "isRequired": false,
       "notes": "One sentence under the title."
     },
     {
       "name": "benefits",
       "kind": "readonly string[]",
-      "notes": "What the money buys, one short line each. Required."
+      "isRequired": true,
+      "notes": "What the money buys, one short line each."
     },
     {
       "name": "plans",
       "kind": "readonly PaywallPlan[]",
-      "notes": "{ id, name, price, period, line, trialDays, reminderDaysBefore }. The period is week, month or year. Give reminderDaysBefore only when your app really sends that reminder. While the list is empty, the button waits. Required."
+      "isRequired": true,
+      "notes": "{ id, name, price, period, line, trialDays, reminderDaysBefore }. The period is week, month or year. Give reminderDaysBefore only when your app really sends that reminder. While the list is empty, the button waits."
     },
     {
       "name": "onSubscribe",
       "kind": "(planId: string) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Return nothing when it worked or when someone closed the store's own sheet, or { message }. Your app shows the next screen. Required."
+      "isRequired": true,
+      "notes": "Return nothing when it worked or when someone closed the store's own sheet, or { message }. Your app shows the next screen."
     },
     {
       "name": "onRestore",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Return { message } when there is nothing to restore. Required."
+      "isRequired": true,
+      "notes": "Return { message } when there is nothing to restore."
     },
     {
       "name": "onTerms",
       "kind": "() => void",
-      "notes": "Opens your terms. Required."
+      "isRequired": true,
+      "notes": "Opens your terms."
     },
     {
       "name": "onPrivacy",
       "kind": "() => void",
-      "notes": "Opens your privacy policy. Required."
+      "isRequired": true,
+      "notes": "Opens your privacy policy."
     },
     {
       "name": "onClose",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the cross."
     },
     {
       "name": "defaultPlanId",
       "kind": "string",
+      "isRequired": false,
       "notes": "The plan chosen at the start. The first one without it."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "The language of the days, such as de. The app's language by default, or else the device's."
     },
     {
       "name": "today",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The day the payments count from. The real one without it."
     },
     {
       "name": "words",
       "kind": "Partial<PaywallWords>",
+      "isRequired": false,
       "notes": "Every other text on the screen. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title, such as your logo."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "close": "The spoken name of the cross. Default Close.",
-    "perWeek": "Follows the price. Default a week.",
-    "perMonth": "Default a month.",
-    "perYear": "Default a year.",
-    "today": "The first day on the line. Default Today.",
-    "free": "What a trial costs today. Default Free.",
-    "reminder": "Stands over the bell. {date} becomes the real day. Default {date}: we'll remind you.",
-    "startTrial": "The main button of a plan with a trial. Default Try {days} days for free.",
-    "subscribe": "The main button without a trial. Default Subscribe.",
-    "afterTrial": "Stands under the main button. Default Then {price} {period}, until you cancel.",
-    "renews": "The same without a trial. Default {price} {period}, until you cancel.",
-    "restore": "Default Restore purchase.",
-    "restoring": "While it looks. Default Looking for it….",
-    "terms": "Default Terms.",
-    "privacy": "Default Privacy.",
-    "failed": "When onSubscribe or onRestore throws. Default That didn't go through, and nothing was charged. Try again."
+    "close": {
+      "defaultValue": "Close",
+      "notes": "The spoken name of the cross."
+    },
+    "perWeek": {
+      "defaultValue": "a week",
+      "notes": "Follows the price."
+    },
+    "perMonth": {
+      "defaultValue": "a month",
+      "notes": ""
+    },
+    "perYear": {
+      "defaultValue": "a year",
+      "notes": ""
+    },
+    "today": {
+      "defaultValue": "Today",
+      "notes": "The first day on the line."
+    },
+    "free": {
+      "defaultValue": "Free",
+      "notes": "What a trial costs today."
+    },
+    "reminder": {
+      "defaultValue": "{date}: we'll remind you",
+      "notes": "Stands over the bell. {date} becomes the real day."
+    },
+    "startTrial": {
+      "defaultValue": "Try {days} days for free",
+      "notes": "The main button of a plan with a trial."
+    },
+    "subscribe": {
+      "defaultValue": "Subscribe",
+      "notes": "The main button without a trial."
+    },
+    "afterTrial": {
+      "defaultValue": "Then {price} {period}, until you cancel",
+      "notes": "Stands under the main button."
+    },
+    "renews": {
+      "defaultValue": "{price} {period}, until you cancel",
+      "notes": "The same without a trial."
+    },
+    "restore": {
+      "defaultValue": "Restore purchase",
+      "notes": ""
+    },
+    "restoring": {
+      "defaultValue": "Looking for it…",
+      "notes": "While it looks."
+    },
+    "terms": {
+      "defaultValue": "Terms",
+      "notes": ""
+    },
+    "privacy": {
+      "defaultValue": "Privacy",
+      "notes": ""
+    },
+    "failed": {
+      "defaultValue": "That didn't go through, and nothing was charged. Try again",
+      "notes": "When onSubscribe or onRestore throws."
+    }
   },
   "cardRefused": "Your card was refused, and nothing was charged",
   "offer": "Get Kiln Plus",

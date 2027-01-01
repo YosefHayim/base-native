@@ -28,72 +28,91 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above the field, also read aloud. Required."
+      "isRequired": true,
+      "notes": "The words above the field, also read aloud."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The time, when your app keeps it. Always like 14:30, null for none."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
-      "notes": "The time at the start, when the field keeps it itself. Default null."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The time at the start, when the field keeps it itself."
     },
     {
       "name": "onValueChange",
       "kind": "(time: string | null) => void",
+      "isRequired": false,
       "notes": "Called with a time like 14:30, or null when the field is emptied."
     },
     {
       "name": "minuteStep",
       "kind": "number",
-      "notes": "Default 5. The minutes between two times."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "The minutes between two times."
     },
     {
       "name": "minTime",
       "kind": "string",
+      "isRequired": false,
       "notes": "The earliest time, like 07:00."
     },
     {
       "name": "maxTime",
       "kind": "string",
+      "isRequired": false,
       "notes": "The latest time. Before minTime it means the next morning."
     },
     {
       "name": "clock",
       "kind": "12 | 24",
+      "isRequired": false,
       "notes": "Hours on the clock. The reader’s language decides by default."
     },
     {
       "name": "placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shown while no time is chosen."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. The time can't be changed."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The time can't be changed."
     },
     {
       "name": "invalid",
       "kind": "boolean",
-      "notes": "Default false. Gives the field a red edge."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Gives the field a red edge."
     },
     {
       "name": "words",
       "kind": "Partial<TimePickerWords>",
+      "isRequired": false,
       "notes": "Other words for open, title, cancel, confirm, notATime and movedTime."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

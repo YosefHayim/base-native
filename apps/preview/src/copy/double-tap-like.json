@@ -42,67 +42,84 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The picture. It gives the control its height. Required."
+      "isRequired": true,
+      "notes": "The picture. It gives the control its height."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the picture shows, for a screen reader. Required."
+      "isRequired": true,
+      "notes": "What the picture shows, for a screen reader."
     },
     {
       "name": "liked",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is liked, when your app decides."
     },
     {
       "name": "defaultLiked",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is liked at the start, when the control decides. Off by default."
     },
     {
       "name": "onLikedChange",
       "kind": "(isLiked: boolean) => void",
+      "isRequired": false,
       "notes": "Runs on the first double tap and on a press of the button. More taps only bring more hearts, a double tap never takes a like back."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs on a single tap, after the short moment in which a second one could follow."
     },
     {
       "name": "button",
       "kind": "corner | none",
-      "notes": "Where the like button is. With none it only shows while the keyboard is on it. Default corner."
+      "isRequired": false,
+      "defaultValue": "corner",
+      "notes": "Where the like button is. With none it only shows while the keyboard is on it."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How large the heart under the finger is. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How large the heart under the finger is."
     },
     {
       "name": "color",
       "kind": "string",
-      "notes": "The color of the hearts. Default a warm red."
+      "isRequired": false,
+      "defaultValue": "a warm red",
+      "notes": "The color of the hearts."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Taps do nothing. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<DoubleTapLikeWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: like and unlike. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width or other corners."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

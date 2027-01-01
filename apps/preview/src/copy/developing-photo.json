@@ -37,66 +37,83 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the picture shows, in words for a screen reader. Required."
+      "isRequired": true,
+      "notes": "What the picture shows, in words for a screen reader."
     },
     {
       "name": "source",
       "kind": "ImageSourcePropType",
+      "isRequired": false,
       "notes": "The photo. The print stays grey until it has loaded, and offers another try when it fails. A new source starts from grey again."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Any drawing or view in place of a source. Leave both out while there is nothing to show yet."
     },
     {
       "name": "caption",
       "kind": "string",
+      "isRequired": false,
       "notes": "Words on the wider lower edge."
     },
     {
       "name": "progress",
       "kind": "number",
+      "isRequired": false,
       "notes": "How far your app is, from 0 to 1. The picture never comes up further than this. Without it the print develops by itself. A print that starts at 1 is finished at once."
     },
     {
       "name": "state",
       "kind": "loading | ready | failed",
-      "notes": "Whether the picture can come up. Default ready."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "Whether the picture can come up."
     },
     {
       "name": "seconds",
       "kind": "number",
-      "notes": "How long the whole picture takes to come up. Default 7. Shaking makes it shorter once everything has loaded."
+      "isRequired": false,
+      "defaultValue": "7",
+      "notes": "How long the whole picture takes to come up. Shaking makes it shorter once everything has loaded."
     },
     {
       "name": "onDeveloped",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once when the picture is finished."
     },
     {
       "name": "onRetry",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when Try again is pressed. With state failed the button only shows when you give this."
     },
     {
       "name": "ratio",
       "kind": "number",
-      "notes": "Width of the picture divided by its height. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "Width of the picture divided by its height."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "160, 240 or 320 wide, and never wider than its place. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "160, 240 or 320 wide, and never wider than its place."
     },
     {
       "name": "words",
       "kind": "Partial<DevelopingPhotoWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: shake, developed, failed, tryAgain and developing. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

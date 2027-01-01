@@ -8,61 +8,79 @@
     {
       "name": "options",
       "kind": "CascadeOption[]",
+      "isRequired": true,
       "notes": "The tree of choices: id, label, description, children, hasChildren."
     },
     {
       "name": "value",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The chosen ids from the top down, when your app holds them."
     },
     {
       "name": "defaultValue",
       "kind": "string[]",
-      "notes": "The ids chosen at the start. Default []."
+      "isRequired": false,
+      "defaultValue": "[]",
+      "notes": "The ids chosen at the start."
     },
     {
       "name": "onValueChange",
       "kind": "(value: string[]) => void",
+      "isRequired": false,
       "notes": "Called with the new path after every choice."
     },
     {
       "name": "onLoadChildren",
       "kind": "(option: CascadeOption) => Promise<CascadeOption[]>",
+      "isRequired": false,
       "notes": "Fetches the choices under an option marked hasChildren."
     },
     {
       "name": "layout",
       "kind": "'inline' | 'sheet'",
-      "notes": "On the page, or in a sheet from the bottom. Default 'inline'."
+      "isRequired": false,
+      "defaultValue": "'inline'",
+      "notes": "On the page, or in a sheet from the bottom."
     },
     {
       "name": "search",
       "kind": "boolean",
-      "notes": "Shows a field that finds a choice at any level. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows a field that finds a choice at any level."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Names the list and the sheet. Default 'Choose'."
+      "isRequired": false,
+      "defaultValue": "'Choose'",
+      "notes": "Names the list and the sheet."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Shown before the first choice. Default 'Nothing chosen yet'."
+      "isRequired": false,
+      "defaultValue": "'Nothing chosen yet'",
+      "notes": "Shown before the first choice."
     },
     {
       "name": "words",
       "kind": "Partial<CascadePickerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: search, nothingFound, loading, listFailed and tryAgain. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Stops every choice. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Stops every choice."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ],

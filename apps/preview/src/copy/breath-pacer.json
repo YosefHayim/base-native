@@ -40,61 +40,75 @@
     {
       "name": "pattern",
       "kind": "BreathPattern",
+      "isRequired": false,
       "notes": "Seconds for each part of a round: in, holdFull, out and holdEmpty. A hold that is left out is skipped, in and out last at least 1 second. Default 4, 7 and 8."
     },
     {
       "name": "rounds",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many rounds until it stops by itself. Without it, it goes on until it is paused."
     },
     {
       "name": "running",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it moves, when your app decides. Off means paused: it goes on where it stopped."
     },
     {
       "name": "defaultRunning",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it moves at the start, when the control decides. Off by default."
     },
     {
       "name": "onRunningChange",
       "kind": "(isRunning: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a press starts or pauses it, and when the last round ends."
     },
     {
       "name": "onRoundEnd",
       "kind": "(finishedRounds: number) => void",
+      "isRequired": false,
       "notes": "Runs after each round, with how many are done."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once after the last round."
     },
     {
       "name": "pressable",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the flower is the button that starts and pauses. On by default."
     },
     {
       "name": "quiet",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps a screen reader from saying each part, for when your app plays its own voice. Off by default."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "168, 244 or 304 wide. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "168, 244 or 304 wide."
     },
     {
       "name": "words",
       "kind": "Partial<BreathPacerWords>",
+      "isRequired": false,
       "notes": "One short word each for in, holdFull, out and holdEmpty. Default In, Hold, Out and Hold. Replace only the words you want: start and pause. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

@@ -37,97 +37,125 @@
     {
       "name": "RatingStars value",
       "kind": "number",
+      "isRequired": false,
       "notes": "Score from 0 to 5; part stars show."
     },
     {
       "name": "RatingStars onValueChange",
       "kind": "(rating: number) => void",
+      "isRequired": false,
       "notes": "With this the stars can be tapped, slid over and moved by arrow keys. Called when the finger lets go."
     },
     {
       "name": "RatingStars defaultValue",
       "kind": "number",
-      "notes": "The score at the start, when the stars keep it themselves. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The score at the start, when the stars keep it themselves."
     },
     {
       "name": "RatingStars step",
       "kind": "0.5 | 1",
-      "notes": "Default 1. With 0.5 people can give half stars."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "With 0.5 people can give half stars."
     },
     {
       "name": "RatingStars label",
       "kind": "string",
-      "notes": "Read aloud with the score when the stars can be changed. Default Rating."
+      "isRequired": false,
+      "defaultValue": "Rating",
+      "notes": "Read aloud with the score when the stars can be changed."
     },
     {
-      "name": "RatingStars describeValue",
-      "kind": "(rating: number) => string",
-      "notes": "The score in words, read aloud. Default 3 of 5 stars."
+      "name": "RatingStars words",
+      "kind": "Partial<RatingStarsWords>",
+      "isRequired": false,
+      "notes": "Replace only the words you want: rating and starsGiven. The others stay English."
     },
     {
       "name": "RatingStars disabled",
       "kind": "boolean",
-      "notes": "Default false. The score can't be changed."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The score can't be changed."
     },
     {
       "name": "RatingStars color",
       "kind": "string",
+      "isRequired": false,
       "notes": "Color of the filled stars. Gold with a darker edge by default. A color of your own has no edge."
     },
     {
       "name": "RatingStars size",
       "kind": "sm | md | lg | xl",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "RatingStars style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the stars."
     },
     {
       "name": "RatingStars entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "RatingBadge title",
       "kind": "string",
-      "notes": "What was rated, under the number. Required."
+      "isRequired": true,
+      "notes": "What was rated, under the number."
     },
     {
       "name": "RatingBadge description",
       "kind": "string",
-      "notes": "A quiet line under the title, such as how many people rated it. Required."
+      "isRequired": true,
+      "notes": "A quiet line under the title, such as how many people rated it."
     },
     {
       "name": "RatingBadge value",
       "kind": "number",
-      "notes": "Score from 0 to 5. It is the number in the middle, and it lights the leaves. Required."
+      "isRequired": true,
+      "notes": "Score from 0 to 5. It is the number in the middle, and it lights the leaves."
     },
     {
       "name": "RatingBadge size",
       "kind": "sm | md | lg | xl",
-      "notes": "Default md. Changes the number and the wreath."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "Changes the number and the wreath."
     },
     {
       "name": "RatingBadge variant",
       "kind": "dark | light",
-      "notes": "Default dark. Light is for a background in the color of the text."
+      "isRequired": false,
+      "defaultValue": "dark",
+      "notes": "Light is for a background in the color of the text."
     },
     {
-      "name": "RatingBadge describeValue",
-      "kind": "(rating: string) => string",
-      "notes": "The number in words, read aloud. Default 4.8 of 5."
+      "name": "RatingBadge words",
+      "kind": "Partial<RatingBadgeWords>",
+      "isRequired": false,
+      "notes": "Replace the one sentence a screen reader says: ratingOfFive."
     },
     {
       "name": "RatingBadge style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the badge."
     },
     {
       "name": "RatingBadge entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

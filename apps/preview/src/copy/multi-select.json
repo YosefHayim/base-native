@@ -59,72 +59,92 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above the field, also read aloud. Required."
+      "isRequired": true,
+      "notes": "The words above the field, also read aloud."
     },
     {
       "name": "options",
       "kind": "MultiSelectOption[]",
-      "notes": "The list. Each has a value and a label, and can have a group and disabled. Required."
+      "isRequired": true,
+      "notes": "The list. Each has a value and a label, and can have a group and disabled."
     },
     {
       "name": "value",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The chosen values, when your app keeps them. They come back in the order of the list."
     },
     {
       "name": "defaultValue",
       "kind": "string[]",
-      "notes": "The values chosen at the start, when the field keeps them itself. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The values chosen at the start, when the field keeps them itself."
     },
     {
       "name": "onValueChange",
       "kind": "(values: string[]) => void",
+      "isRequired": false,
       "notes": "Called with all chosen values after every change."
     },
     {
       "name": "placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shown while nothing is chosen."
     },
     {
       "name": "limit",
       "kind": "number",
+      "isRequired": false,
       "notes": "The most that can be chosen. The other rows rest until one is taken back. No limit by default."
     },
     {
       "name": "showSearch",
       "kind": "boolean",
-      "notes": "Default true. Finds words with and without accents. Enter takes the first one."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Finds words with and without accents. Enter takes the first one."
     },
     {
       "name": "showSelectAll",
       "kind": "boolean",
-      "notes": "Default true. Chooses everything the search found. Hidden when the limit has no room for all."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Chooses everything the search found. Hidden when the limit has no room for all."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. The field can't be opened."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The field can't be opened."
     },
     {
       "name": "invalid",
       "kind": "boolean",
-      "notes": "Default false. Gives the field a red edge."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Gives the field a red edge."
     },
     {
       "name": "words",
       "kind": "Partial<MultiSelectWords>",
+      "isRequired": false,
       "notes": "Other words for search, selectAll, clearAll, nothingFound, chosenCount and remove."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

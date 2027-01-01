@@ -81,76 +81,94 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "The question. Required."
+      "isRequired": true,
+      "notes": "The question."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A quiet line under the question."
     },
     {
       "name": "options",
       "kind": "PollOption[]",
-      "notes": "The answers: id, label, votes, and voters with a few people to show as faces: a name, or { name, person }, where person is how they look, as in Avatar. votes counts everybody except the person who holds the phone. Required."
+      "isRequired": true,
+      "notes": "The answers: id, label, votes, and voters with a few people to show as faces: a name, or { name, person }, where person is how they look, as in Avatar. votes counts everybody except the person who holds the phone."
     },
     {
       "name": "value",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The ids of the own answer, when your app holds it. Empty means not voted."
     },
     {
       "name": "defaultValue",
       "kind": "string[]",
-      "notes": "The own answer at the start, when the poll holds it. Default empty."
+      "isRequired": false,
+      "defaultValue": "empty",
+      "notes": "The own answer at the start, when the poll holds it."
     },
     {
       "name": "onValueChange",
       "kind": "(value: string[]) => void",
+      "isRequired": false,
       "notes": "Runs with every vote, change and vote taken back."
     },
     {
       "name": "multiple",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Lets people choose several answers and send them together. Off by default."
     },
     {
       "name": "results",
       "kind": "after-vote | always | at-end",
-      "notes": "When the results show. A closed poll always shows them. Default after-vote."
+      "isRequired": false,
+      "defaultValue": "after-vote",
+      "notes": "When the results show. A closed poll always shows them."
     },
     {
       "name": "changeable",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether a vote can be changed or taken back. On by default."
     },
     {
       "name": "closed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows the results and takes no more votes. Off by default."
     },
     {
       "name": "secondsLeft",
       "kind": "number",
+      "isRequired": false,
       "notes": "The time left. The poll counts down by itself and closes at the end."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once when the time is up."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Dims the poll and blocks it. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<PollWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: vote, changeVote, closed, votes, daysLeft, hoursLeft, minutesLeft, secondsLeft and describeResult. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

@@ -38,42 +38,53 @@
     {
       "name": "store",
       "kind": "google-play | apple-app-store | samsung-galaxy-store | huawei-appgallery",
-      "notes": "Picks which store's logo shows. Required."
+      "isRequired": true,
+      "notes": "Picks which store's logo shows."
     },
     {
       "name": "eyebrow",
       "kind": "string",
+      "isRequired": false,
       "notes": "The small line above the store name. Without it, the English words of the store itself. Apple and Google have their own translations."
     },
     {
       "name": "storeName",
       "kind": "string",
+      "isRequired": false,
       "notes": "The larger store name. Without it, the name the store writes. Apple asks to keep App Store in English."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Open your app's store page here. Without it, the button is only a picture."
     },
     {
       "name": "variant",
       "kind": "default | outline",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "size",
       "kind": "md | lg",
-      "notes": "Default md. 40 or 52 high. The medium one also answers to touches just outside it."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "40 or 52 high. The medium one also answers to touches just outside it."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the button."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

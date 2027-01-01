@@ -8,36 +8,44 @@
     {
       "name": "lines",
       "kind": "ReceiptLine[]",
-      "notes": "What is printed: id, label, amount and kind (heading, item, note, rule, total or code). item by default. A code is drawn as bars for looks and cannot be scanned. Required."
+      "isRequired": true,
+      "notes": "What is printed: id, label, amount and kind (heading, item, note, rule, total or code). item by default. A code is drawn as bars for looks and cannot be scanned."
     },
     {
       "name": "printing",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Prints line by line. Turn off to show it already printed. On by default."
     },
     {
       "name": "speed",
       "kind": "number",
+      "isRequired": false,
       "notes": "Lines per second. 7 by default."
     },
     {
       "name": "onTear",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once when it is torn off, by a pull or the button."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Read by a screen reader before the lines. Receipt by default."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['receiptPrinter']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: tearOff, tornOff and printing. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ],

@@ -311,147 +311,183 @@
     {
       "name": "Chart series",
       "kind": "readonly ChartSeries[]",
-      "notes": "Named sets of labelled amounts. All of them share the labels of the first. Each may have its own color. An amount below zero hangs below a zero line, and NaN leaves a gap. Required."
+      "isRequired": true,
+      "notes": "Named sets of labelled amounts. All of them share the labels of the first. Each may have its own color. An amount below zero hangs below a zero line, and NaN leaves a gap."
     },
     {
       "name": "Chart type",
       "kind": "line | area | bars | stacked | steps | dots",
-      "notes": "Default line. Another type moves from the old drawing to the new one."
+      "isRequired": false,
+      "defaultValue": "line",
+      "notes": "Another type moves from the old drawing to the new one."
     },
     {
       "name": "Chart formatValue",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the amounts in the label and for screen readers, such as a price. Default: the plain number."
     },
     {
       "name": "Chart formatTick",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the numbers beside the plot, up to 5 characters, such as €11k. Default: the plain number."
     },
     {
       "name": "Chart style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root. The chart fills the width it gets here."
     },
     {
       "name": "Chart entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Moves the frame when it mounts. The chart draws itself in either way."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Moves the frame when it mounts. The chart draws itself in either way. Your design can set another one."
     },
     {
       "name": "ChartContainer config",
       "kind": "ChartConfig",
-      "notes": "Label of each series, read by screen readers, and its own color if you like. A chart inside finds it by the name of its series. Required."
+      "isRequired": true,
+      "notes": "Label of each series, read by screen readers, and its own color if you like. A chart inside finds it by the name of its series."
     },
     {
       "name": "ChartContainer children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ChartContainer style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ChartContainer entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ChartTooltip children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ChartTooltip style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the tooltip."
     },
     {
       "name": "ChartTooltipContent label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name shown in the tooltip."
     },
     {
       "name": "ChartTooltipContent value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Amount shown in the tooltip."
     },
     {
       "name": "ChartTooltipContent indicator",
       "kind": "line | dot | dashed",
-      "notes": "Default dot."
+      "isRequired": false,
+      "defaultValue": "dot",
+      "notes": ""
     },
     {
       "name": "ChartTooltipContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ChartLegend children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ChartLegend style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the key."
     },
     {
       "name": "ChartLegendContent names",
       "kind": "readonly string[]",
-      "notes": "Series names listed in the key. Required."
+      "isRequired": true,
+      "notes": "Series names listed in the key."
     },
     {
       "name": "ChartLegendContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ChartLine series",
       "kind": "readonly ChartSeries[]",
-      "notes": "Named sets of labelled amounts to draw as lines. Required."
+      "isRequired": true,
+      "notes": "Named sets of labelled amounts to draw as lines."
     },
     {
       "name": "ChartLine formatValue",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the amounts in the label and for screen readers, such as a price. Default: the plain number."
     },
     {
       "name": "ChartLine style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ChartLine entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ChartBars series",
       "kind": "readonly ChartSeries[]",
-      "notes": "Named sets of labelled amounts to draw as bars. Required."
+      "isRequired": true,
+      "notes": "Named sets of labelled amounts to draw as bars."
     },
     {
       "name": "ChartBars axis",
       "kind": "vertical | horizontal",
-      "notes": "Default vertical."
+      "isRequired": false,
+      "defaultValue": "vertical",
+      "notes": ""
     },
     {
       "name": "ChartBars formatValue",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the amounts in the label and for screen readers, such as a price. Default: the plain number."
     },
     {
       "name": "ChartBars style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ChartBars entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

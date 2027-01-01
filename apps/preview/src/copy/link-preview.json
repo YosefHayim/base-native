@@ -39,57 +39,70 @@
     {
       "name": "url",
       "kind": "string",
-      "notes": "Where the link leads. The site’s name is read from it. Required."
+      "isRequired": true,
+      "notes": "Where the link leads. The site’s name is read from it."
     },
     {
       "name": "title",
       "kind": "string",
+      "isRequired": false,
       "notes": "The title of the page, two lines at most. Your server reads it from the page."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A line about the page: two when wide, one when small."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "The address of a picture, or a picture of your own, such as an Image from expo-image. One that can’t load is left out."
     },
     {
       "name": "layout",
       "kind": "wide | small",
-      "notes": "The picture above the words, or a small one beside them. Default wide."
+      "isRequired": false,
+      "defaultValue": "wide",
+      "notes": "The picture above the words, or a small one beside them."
     },
     {
       "name": "busy",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the page is still being read. Off by default."
     },
     {
       "name": "onPress",
       "kind": "(url: string) => void",
+      "isRequired": false,
       "notes": "Runs instead of opening the link. By default a web page opens in the browser, and any other address does nothing."
     },
     {
       "name": "onRemove",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a cross, for a preview that isn’t sent yet."
     },
     {
       "name": "words",
       "kind": "Partial<LinkPreviewWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: removePreview and loadingPreview. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it comes in. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it comes in. Your design can set another one."
     }
   ]
 }

@@ -51,41 +51,51 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What the light runs around: a card, a field, a button. Required."
+      "isRequired": true,
+      "notes": "What the light runs around: a card, a field, a button."
     },
     {
       "name": "active",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the light runs. On by default. A screen reader doesn't hear the light, so say in words what is going on."
     },
     {
       "name": "once",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "The light goes around one time whenever active turns on. Off by default."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs after that one time."
     },
     {
       "name": "color",
       "kind": "string",
+      "isRequired": false,
       "notes": "The color of the light. Left out, it is the main color of the design."
     },
     {
       "name": "radius",
       "kind": "number",
+      "isRequired": false,
       "notes": "The corners of what is inside. Left out, they are the corners of a card. 999 is a pill or a circle."
     },
     {
       "name": "thickness",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "1.5",
       "notes": "Default 1.5, in points."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

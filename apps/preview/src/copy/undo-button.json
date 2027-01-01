@@ -53,61 +53,77 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the button does. Required."
+      "isRequired": true,
+      "notes": "What the button does."
     },
     {
       "name": "onCommit",
       "kind": "() => void",
-      "notes": "Runs once, when the time is over and nobody took it back. If the button leaves the screen before that, the countdown stops and this never runs. Required."
+      "isRequired": true,
+      "notes": "Runs once, when the time is over and nobody took it back. If the button leaves the screen before that, the countdown stops and this never runs."
     },
     {
       "name": "seconds",
       "kind": "number",
-      "notes": "How long it waits. Default 5. A change during a countdown starts it over."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "How long it waits. A change during a countdown starts it over."
     },
     {
       "name": "counting",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it counts down, when your app decides. After onCommit it shows the word jobDone until your app sets this to false."
     },
     {
       "name": "onCountingChange",
       "kind": "(isCounting: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a press starts the countdown or takes it back, and when the time is over, just before onCommit."
     },
     {
       "name": "paused",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "The time stands still, such as while a finger is on its row. After that it starts again in full."
     },
     {
       "name": "words",
       "kind": "Partial<UndoButtonWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: undo, jobDone, secondsToUndo and undone. The others stay English."
     },
     {
       "name": "variant",
       "kind": "primary | destructive | outline | secondary",
-      "notes": "The color. Default primary."
+      "isRequired": false,
+      "defaultValue": "primary",
+      "notes": "The color."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "The height, the same as Button. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The height, the same as Button."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Blocks the start. A countdown that is already running can still be taken back. Off by default."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the seconds move when they change. Default: the design, or else none. None lets each second rise a little."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the seconds move when they change. None lets each second rise a little. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

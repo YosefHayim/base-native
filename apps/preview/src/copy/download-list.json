@@ -36,52 +36,63 @@
     {
       "name": "downloads",
       "kind": "Download[]",
-      "notes": "Each has id, title, state (waiting, downloading, paused, failed, done or missing), receivedBytes and totalBytes, which is null while nobody knows it. kind picks the file icon, pausedBy and failedBy say why it stands still. Pass a new object for each one that changed. Required."
+      "isRequired": true,
+      "notes": "Each has id, title, state (waiting, downloading, paused, failed, done or missing), receivedBytes and totalBytes, which is null while nobody knows it. kind picks the file icon, pausedBy and failedBy say why it stands still. Pass a new object for each one that changed."
     },
     {
       "name": "onPause",
       "kind": "(downloadId: string) => void",
+      "isRequired": false,
       "notes": "Stop one that runs or waits. Pause all calls it for each of them in one go, so change your list from the latest one: setFiles((files) => ...). Without it there is no such button."
     },
     {
       "name": "onContinue",
       "kind": "(downloadId: string) => void",
+      "isRequired": false,
       "notes": "Go on with a paused one. While it waits for a connection there is no button, because it would not help."
     },
     {
       "name": "onRetry",
       "kind": "(downloadId: string) => void",
+      "isRequired": false,
       "notes": "Start again one that failed, or one whose file is gone from the phone. Runs once until your app changes that download."
     },
     {
       "name": "onRemove",
       "kind": "(downloadId: string) => void",
+      "isRequired": false,
       "notes": "Stop it if it still runs and delete its file. The list asks nothing first."
     },
     {
       "name": "onOpen",
       "kind": "(downloadId: string) => void",
+      "isRequired": false,
       "notes": "Open a file that is on the phone. The others can't be pressed."
     },
     {
       "name": "freeBytes",
       "kind": "number",
+      "isRequired": false,
       "notes": "Free space on the phone, read again as the files grow. With it the list says how much room is missing for the files still to come."
     },
     {
       "name": "words",
       "kind": "Partial<DownloadListAllWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want. formatBytes writes a size, which counts in steps of 1000 like the settings of a phone. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default is the entrance of the design."
+      "isRequired": false,
+      "defaultValue": "the entrance of the design",
+      "notes": "How it appears."
     }
   ]
 }

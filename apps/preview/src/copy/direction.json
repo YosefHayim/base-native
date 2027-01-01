@@ -15,22 +15,28 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "direction",
       "kind": "ltr | rtl",
+      "isRequired": false,
+      "defaultValue": "ltr",
       "notes": "Which way the text reads. Default ltr, left to right. With rtl, an English name or a number stands on the right too, when it is drawn with Text from touchmade/text. On a phone it turns the layout of the views inside, also in a dialog or a sheet. A switch, and other parts that slide sideways, still follow the language of the phone."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ],
   "showcaseEnglish": {

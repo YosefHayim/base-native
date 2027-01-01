@@ -45,52 +45,78 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": true,
       "notes": "What a screen reader calls the carousel."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "One DeepCarouselCard for each card. It takes a label, which is said when the card comes to the front, and anything as its content."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "Optional. The place of the card in front, counted from 0, when your app keeps it."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "Default 0. The card that is in front at the start."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The card that is in front at the start."
     },
     {
       "name": "onValueChange",
       "kind": "(cardNumber: number) => void",
+      "isRequired": false,
       "notes": "Called when another card comes to the front."
     },
     {
       "name": "cardWidth",
       "kind": "number",
-      "notes": "Default 260. At most three quarters of the room there is."
+      "isRequired": false,
+      "defaultValue": "260",
+      "notes": "At most three quarters of the room there is."
     },
     {
       "name": "cardHeight",
       "kind": "number",
-      "notes": "Default 320. All cards are equally high."
+      "isRequired": false,
+      "defaultValue": "320",
+      "notes": "All cards are equally high."
     },
     {
       "name": "words",
       "kind": "Partial<DeepCarouselWords>",
+      "isRequired": false,
       "notes": "Other words for the place and the two buttons."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around it."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
+    },
+    {
+      "name": "DeepCarouselCard label",
+      "kind": "string",
+      "isRequired": true,
+      "notes": "What a screen reader says when the card comes to the front."
+    },
+    {
+      "name": "DeepCarouselCard children",
+      "kind": "ReactNode",
+      "isRequired": true,
+      "notes": "What is on the card."
     }
   ]
 }

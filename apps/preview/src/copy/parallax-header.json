@@ -60,61 +60,75 @@
     {
       "name": "picture",
       "kind": "ReactNode",
-      "notes": "Fills the header. Give an image a width and height of 100%. Required."
+      "isRequired": true,
+      "notes": "Fills the header. Give an image a width and height of 100%."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Large on the picture, small in the bar. Required."
+      "isRequired": true,
+      "notes": "Large on the picture, small in the bar."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "One line under the title. It fades on the way up."
     },
     {
       "name": "leading",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stays at the start of the bar, such as a back button."
     },
     {
       "name": "trailing",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stays at the end of the bar."
     },
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The page under the picture. The control scrolls it. With parallax, your own list. Required."
+      "isRequired": true,
+      "notes": "The page under the picture. The control scrolls it. With parallax, your own list."
     },
     {
       "name": "height",
       "kind": "number",
-      "notes": "How high the picture is at rest. Default 320."
+      "isRequired": false,
+      "defaultValue": "320",
+      "notes": "How high the picture is at rest."
     },
     {
       "name": "topInset",
       "kind": "number",
-      "notes": "The height of the phone's status bar, such as insets.top. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The height of the phone's status bar, such as insets.top."
     },
     {
       "name": "parallax",
       "kind": "Parallax",
+      "isRequired": false,
       "notes": "Optional, from useParallax(). Your own list scrolls and drives the header."
     },
     {
       "name": "onScroll",
       "kind": "(event: NativeSyntheticEvent<NativeScrollEvent>) => void",
+      "isRequired": false,
       "notes": "Runs while the page scrolls. Not needed with parallax, where the list is yours."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. It fills its parent, so give the parent a height."
     },
     {
       "name": "Helper useParallax",
       "kind": "() => Parallax",
+      "isRequired": false,
       "notes": "Give its onScroll to a FlatList or SectionList, with scrollEventThrottle={16}, and itself to the header. Put ParallaxHeaderPicture in ListHeaderComponent."
     }
   ]

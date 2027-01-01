@@ -26,164 +26,247 @@
     {
       "name": "onSearch",
       "kind": "(request: SearchRequest) => Promise<SearchAnswer>",
-      "notes": "request has { text, filterIds, signal }. Answer with { groups, completions?, closest?, waysOn? }. A late answer never replaces a newer one. Required."
+      "isRequired": true,
+      "notes": "request has { text, filterIds, signal }. Answer with { groups, completions?, closest?, waysOn? }. A late answer never replaces a newer one."
     },
     {
       "name": "mostExtraSearches",
       "kind": "number",
-      "notes": "When nothing is found, onSearch is called again with small changes, to offer only those that find something. This is the most extra calls for one empty answer. 0 makes none. Default 3."
+      "isRequired": false,
+      "defaultValue": "3",
+      "notes": "When nothing is found, onSearch is called again with small changes, to offer only those that find something. This is the most extra calls for one empty answer. 0 makes none."
     },
     {
       "name": "SearchAnswer waysOn",
       "kind": "readonly { change, question, filterId?, resultCount }[]",
+      "isRequired": false,
       "notes": "The ways on from your server, sent with the empty answer. Then there are no extra calls. change is closest, filter, all-filters or word, and question is the search it leads to."
     },
     {
       "name": "onOpen",
       "kind": "(resultId: string, groupId: string) => void",
-      "notes": "Someone chose a result. The search joins the recent ones. Required."
+      "isRequired": true,
+      "notes": "Someone chose a result. The search joins the recent ones."
     },
     {
       "name": "filters",
       "kind": "readonly SearchFilter[]",
+      "isRequired": false,
       "notes": "Each has { id, label, set? }. Only one filter of the same set is on at a time."
     },
     {
       "name": "defaultFilterIds",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The filters that are on when it opens."
     },
     {
       "name": "ideas",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Searches worth a try, before anything is typed."
     },
     {
       "name": "recent",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The last searches, when your app keeps them. The screen stores nothing on the phone."
     },
     {
       "name": "defaultRecent",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The last searches when it opens. The screen goes on from there."
     },
     {
       "name": "onRecentChange",
       "kind": "(recent: string[]) => void",
+      "isRequired": false,
       "notes": "The list after a search, a removal or an undo, at most 6. Save it here."
     },
     {
       "name": "defaultSearch",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is already typed when it opens."
     },
     {
       "name": "offline",
       "kind": "boolean",
-      "notes": "No connection. What was found stays, and it searches by itself afterwards. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "No connection. What was found stays, and it searches by itself afterwards."
     },
     {
       "name": "autoFocus",
       "kind": "boolean",
-      "notes": "Opens the keyboard with the screen. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Opens the keyboard with the screen."
     },
     {
       "name": "onAsk",
       "kind": "(text: string) => void",
+      "isRequired": false,
       "notes": "Shows a button when nothing is found, such as to write to you."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Cancel beside the field."
     },
     {
       "name": "words",
       "kind": "Partial<SearchWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "SearchAnswer groups",
       "kind": "readonly SearchGroup[]",
+      "isRequired": true,
       "notes": "Each has { id, title, results }. A result has { id, title, line?, value?, picture?, icon? }."
     },
     {
       "name": "SearchAnswer completions",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Whole searches that begin with what is typed. The first 3 stand over the results."
     },
     {
       "name": "SearchAnswer closest",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Words that come close when nothing is found, such as glaze for galze."
     },
     {
       "name": "SearchWords results",
       "kind": "(count: number) => string",
+      "isRequired": false,
       "notes": "Such as 4 results."
     },
     {
       "name": "SearchWords showAll",
       "kind": "(count: number) => string",
-      "notes": "Opens the rest of a group. Default Show all 4."
+      "isRequired": false,
+      "defaultValue": "Show all 4",
+      "notes": "Opens the rest of a group."
     },
     {
       "name": "SearchWords noResults",
       "kind": "(text: string) => string",
+      "isRequired": false,
       "notes": "When nothing is found, with the typed words in it."
     },
     {
       "name": "SearchWords withoutFilter",
       "kind": "(label: string) => string",
+      "isRequired": false,
       "notes": "A way on that leaves out one filter."
     },
     {
       "name": "SearchWords onlyWords",
       "kind": "(text: string) => string",
+      "isRequired": false,
       "notes": "A way on that leaves out one of the words."
     },
     {
       "name": "SearchWords forget",
       "kind": "(text: string) => string",
+      "isRequired": false,
       "notes": "The spoken name of the cross at a recent search."
     },
     {
       "name": "SearchWords offlineLine",
       "kind": "(text: string) => string",
+      "isRequired": false,
       "notes": "What happens to the search without a connection."
     }
   ],
   "words": {
-    "cancel": "Default Cancel.",
-    "search": "In the empty field. Default Search.",
-    "clearSearch": "The spoken name of the cross. Default Clear search.",
-    "filters": "The spoken name of the row of filters. Default Filters.",
-    "recent": "Default Recent.",
-    "clearRecent": "Default Clear.",
-    "forgotten": "After a recent search is gone. Default Removed.",
-    "undo": "Default Undo.",
-    "ideas": "Default Good to start with.",
-    "startTitle": "Without recent searches and ideas.",
-    "startLine": "Under startTitle.",
-    "waysOn": "Over the changes that do find something. Default Closest matches.",
-    "withoutFilters": "The way that leaves out every filter.",
-    "noWays": "When no change finds anything.",
-    "ask": "Default Ask us.",
-    "failed": "When onSearch throws.",
-    "failedLine": "Under failed.",
-    "tryAgain": "Default Try again.",
-    "offline": "Default You're offline."
+    "cancel": {
+      "defaultValue": "Cancel",
+      "notes": ""
+    },
+    "search": {
+      "defaultValue": "Search",
+      "notes": "In the empty field."
+    },
+    "clearSearch": {
+      "defaultValue": "Clear search",
+      "notes": "The spoken name of the cross."
+    },
+    "filters": {
+      "defaultValue": "Filters",
+      "notes": "The spoken name of the row of filters."
+    },
+    "recent": {
+      "defaultValue": "Recent",
+      "notes": ""
+    },
+    "clearRecent": {
+      "defaultValue": "Clear",
+      "notes": ""
+    },
+    "forgotten": {
+      "defaultValue": "Removed",
+      "notes": "After a recent search is gone."
+    },
+    "undo": {
+      "defaultValue": "Undo",
+      "notes": ""
+    },
+    "ideas": {
+      "defaultValue": "Good to start with",
+      "notes": ""
+    },
+    "startTitle": {
+      "notes": "Without recent searches and ideas."
+    },
+    "startLine": {
+      "notes": "Under startTitle."
+    },
+    "waysOn": {
+      "defaultValue": "Closest matches",
+      "notes": "Over the changes that do find something."
+    },
+    "withoutFilters": {
+      "notes": "The way that leaves out every filter."
+    },
+    "noWays": {
+      "notes": "When no change finds anything."
+    },
+    "ask": {
+      "defaultValue": "Ask us",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When onSearch throws."
+    },
+    "failedLine": {
+      "notes": "Under failed."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    },
+    "offline": {
+      "defaultValue": "You're offline",
+      "notes": ""
+    }
   },
   "answerFinds": "Finds things",
   "answerNothing": "Finds nothing",

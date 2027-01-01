@@ -103,62 +103,76 @@
     {
       "name": "places",
       "kind": "MapPlace[]",
-      "notes": "Each has id, title, latitude and longitude, and may have a description. The same places work in a places map. Required."
+      "isRequired": true,
+      "notes": "Each has id, title, latitude and longitude, and may have a description. The same places work in a places map."
     },
     {
       "name": "arcs",
       "kind": "GlobeArc[]",
+      "isRequired": false,
       "notes": "Such as trips: from and to are the ids of two places. An arc to a place that isn't there is left out. A screen reader hears the places and not the arcs, so say in the description of a place what the trip is about."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the chosen place, when your app decides. The globe turns to it."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The place chosen at the start. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(value: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when a place is chosen on the globe or in the list, and with null when its card closes."
     },
     {
       "name": "defaultCenter",
       "kind": "MapPoint",
+      "isRequired": false,
       "notes": "What faces you at the start, as latitude and longitude. Europe and Africa by default."
     },
     {
       "name": "turnsAlone",
       "kind": "boolean",
-      "notes": "Default true. It turns while nobody touches it, small dots travel along the arcs, and a button stops both. It stands still while a place is open, and when the phone asks for less motion."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "It turns while nobody touches it, small dots travel along the arcs, and a button stops both. It stands still while a place is open, and when the phone asks for less motion."
     },
     {
       "name": "renderPlace",
       "kind": "(place: MapPlace) => ReactNode",
+      "isRequired": false,
       "notes": "More about the chosen place, under its title, such as a button."
     },
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a finger starts to turn the globe sideways and when it lets go. On an iPhone, set scrollEnabled of the ScrollView around the globe to false while it is true. Android and the web need nothing."
     },
     {
       "name": "words",
       "kind": "Partial<DotGlobeWords>",
+      "isRequired": false,
       "notes": "All words: allPlaces, showMore, close, globe, pause and play. English by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. It is 440 high on its own, and the globe fills the shorter side."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

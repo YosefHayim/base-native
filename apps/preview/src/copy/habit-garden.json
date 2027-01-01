@@ -109,41 +109,53 @@
     {
       "name": "habits",
       "kind": "GardenHabit[]",
-      "notes": "One plant each: id, label and days kept. missedDays makes that many leaves droop, plant chooses the kind. Required."
+      "isRequired": true,
+      "notes": "One plant each: id, label and days kept. missedDays makes that many leaves droop, plant chooses the kind."
     },
     {
       "name": "daysToFlower",
       "kind": "number",
-      "notes": "Kept days until the first flower opens. The last ones open at twice as many. Default 12."
+      "isRequired": false,
+      "defaultValue": "12",
+      "notes": "Kept days until the first flower opens. The last ones open at twice as many."
     },
     {
       "name": "onHabitPress",
       "kind": "(habitId: string) => void",
+      "isRequired": false,
       "notes": "Makes every plant a button and runs with the id of the one pressed. Raise its days to see it grow."
     },
     {
       "name": "variant",
       "kind": "natural | ink",
-      "notes": "Colors of real plants, or your design's own ink and brand color. Default natural."
+      "isRequired": false,
+      "defaultValue": "natural",
+      "notes": "Colors of real plants, or your design's own ink and brand color."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How high the garden is. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How high the garden is."
     },
     {
       "name": "words",
       "kind": "Partial<HabitGardenWords>",
+      "isRequired": false,
       "notes": "What a screen reader says for seed, sprout, leaf, bud and flower. Default a seed, sprouting, in leaf, in bud, in flower. Replace only the words you want: days and missedDays. The others stay English."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the days under a plant move when they change. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the days under a plant move when they change. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

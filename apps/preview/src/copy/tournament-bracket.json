@@ -25,67 +25,81 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the bracket. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the bracket."
     },
     {
       "name": "rounds",
       "kind": "BracketRound[]",
-      "notes": "From the first round to the final, each with matches from top to bottom and a name if you want one. createBracket makes them from a list of teams. Required."
+      "isRequired": true,
+      "notes": "From the first round to the final, each with matches from top to bottom and a name if you want one. createBracket makes them from a list of teams."
     },
     {
       "name": "thirdPlaceMatch",
       "kind": "Match",
+      "isRequired": false,
       "notes": "Shown under the final. The losers of the semi-finals go there by themselves."
     },
     {
       "name": "followedTeamId",
       "kind": "string",
+      "isRequired": false,
       "notes": "The id of a team. Its name and its way through the bracket stand out."
     },
     {
       "name": "round",
       "kind": "number",
+      "isRequired": false,
       "notes": "The round that is shown first, counted from 0. For when your app keeps it."
     },
     {
       "name": "defaultRound",
       "kind": "number",
+      "isRequired": false,
       "notes": "The round at the start. Default: the first one that still has a game to play."
     },
     {
       "name": "onRoundChange",
       "kind": "(round: number) => void",
+      "isRequired": false,
       "notes": "Called when somebody goes to another round."
     },
     {
       "name": "onMatchPress",
       "kind": "(matchId: string) => void",
+      "isRequired": false,
       "notes": "Makes every match a button, apart from those without a game."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Such as de-DE. Default: the app's language, or else the phone's."
     },
     {
       "name": "words",
       "kind": "Partial<TournamentBracketWords>",
+      "isRequired": false,
       "notes": "Other words for final, semiFinals, roundOf and the rest."
     },
     {
       "name": "matchWords",
       "kind": "Partial<MatchScoreWords>",
+      "isRequired": false,
       "notes": "Other words for the state of a match, as in the match score."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

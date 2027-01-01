@@ -107,81 +107,102 @@
     {
       "name": "groups",
       "kind": "FloatingToolGroup[]",
-      "notes": "The tools in the row, each group with id and tools. A thin line stands between two groups. A tool has id, label, icon, and optionally disabled and onPress. With onPress it acts at once, without it, it can be chosen. Required."
+      "isRequired": true,
+      "notes": "The tools in the row, each group with id and tools. A thin line stands between two groups. A tool has id, label, icon, and optionally disabled and onPress. With onPress it acts at once, without it, it can be chosen."
     },
     {
       "name": "moreTools",
       "kind": "FloatingTool[]",
+      "isRequired": false,
       "notes": "Tools behind the last button. The bar grows to show them with their names. Tools of the row that find no room go there by themselves."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the chosen tool, held by your app. Null for none."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
-      "notes": "The tool that is chosen first when the toolbar holds the choice itself. Default null."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The tool that is chosen first when the toolbar holds the choice itself."
     },
     {
       "name": "onValueChange",
       "kind": "(toolId: string) => void",
+      "isRequired": false,
       "notes": "Another tool was chosen. The marker can also be dragged there."
     },
     {
       "name": "folded",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Closes the bar around the chosen tool. A press opens it again. useToolbarFold does this while a page scrolls."
     },
     {
       "name": "defaultFolded",
       "kind": "boolean",
-      "notes": "Folded at first when the toolbar holds this itself. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Folded at first when the toolbar holds this itself."
     },
     {
       "name": "onFoldedChange",
       "kind": "(isFolded: boolean) => void",
+      "isRequired": false,
       "notes": "The person pressed the folded toolbar."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the tools behind the last button are shown, held by your app."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Shown at first when the toolbar holds this itself. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shown at first when the toolbar holds this itself."
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "The person opened or closed the tools behind the last button."
     },
     {
       "name": "side",
       "kind": "'top' | 'bottom'",
-      "notes": "The edge of its place that it stands at. It grows away from it. Default 'bottom'."
+      "isRequired": false,
+      "defaultValue": "'bottom'",
+      "notes": "The edge of its place that it stands at. It grows away from it."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The name of the toolbar for a screen reader. Default 'Tools'."
+      "isRequired": false,
+      "defaultValue": "'Tools'",
+      "notes": "The name of the toolbar for a screen reader."
     },
     {
       "name": "words",
       "kind": "Partial<FloatingToolbarWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: showTools, moreTools and fewerTools. The others stay English."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it appears. Without it, the entrance of your design."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Where it stands, such as another distance from the edge. It lies over the place around it."
     }
   ]

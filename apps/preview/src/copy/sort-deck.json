@@ -107,71 +107,89 @@
     {
       "name": "items",
       "kind": "SortDeckItem[]",
-      "notes": "The cards, each with an id, a label for screen readers and content to show. Content is not pressable. Required."
+      "isRequired": true,
+      "notes": "The cards, each with an id, a label for screen readers and content to show. Content is not pressable."
     },
     {
       "name": "sides",
       "kind": "SortDeckSides",
-      "notes": "The word for left, right and, if wanted, up. Required."
+      "isRequired": true,
+      "notes": "The word for left, right and, if wanted, up."
     },
     {
       "name": "value",
       "kind": "SortDeckDecision[]",
+      "isRequired": false,
       "notes": "What has been decided, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "SortDeckDecision[]",
-      "notes": "What is decided at the start. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "What is decided at the start."
     },
     {
       "name": "onValueChange",
       "kind": "(decisions: SortDeckDecision[]) => void",
+      "isRequired": false,
       "notes": "Runs after a decision or an undo."
     },
     {
       "name": "onDecide",
       "kind": "(id: string, side: SortDeckSide) => void",
+      "isRequired": false,
       "notes": "Runs once for each decided card."
     },
     {
       "name": "onUndo",
       "kind": "(id: string, side: SortDeckSide) => void",
+      "isRequired": false,
       "notes": "Runs when a card comes back."
     },
     {
       "name": "empty",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Shown when no card is left."
     },
     {
       "name": "cardHeight",
       "kind": "number",
-      "notes": "Height of a card. Default 220."
+      "isRequired": false,
+      "defaultValue": "220",
+      "notes": "Height of a card."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the deck. Default Cards to sort."
+      "isRequired": false,
+      "defaultValue": "Cards to sort",
+      "notes": "What a screen reader calls the deck."
     },
     {
       "name": "words",
       "kind": "Partial<SortDeckWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: undo and cardsLeft. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Stops every decision and undo. Off by default."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number of cards left moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the number of cards left moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

@@ -62,42 +62,58 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the chart. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the chart."
     },
     {
       "name": "steps",
       "kind": "readonly WaterfallStep[]",
-      "notes": "The steps in order, each with a name and a change above or below zero. A step with total shows the balance so far. Required."
+      "isRequired": true,
+      "notes": "The steps in order, each with a name and a change above or below zero. A step with total shows the balance so far."
     },
     {
       "name": "start",
       "kind": "WaterfallStart",
+      "isRequired": false,
       "notes": "The name and the amount of the balance before the first step. It begins at zero without it."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number) => string",
-      "notes": "Writes an amount. The chart adds the plus or minus of a step. Default is the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes an amount. The chart adds the plus or minus of a step."
     },
     {
       "name": "risingColor",
       "kind": "string",
+      "isRequired": false,
       "notes": "Color of the steps that add something. Default is your main color, lightly filled."
     },
     {
       "name": "fallingColor",
       "kind": "string",
+      "isRequired": false,
       "notes": "Color of the steps that take something away. Default is your main color, as an outline."
     },
     {
       "name": "words",
       "kind": "Partial<WaterfallWords>",
+      "isRequired": false,
       "notes": "Other words, such as the name of the last total."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

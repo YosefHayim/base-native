@@ -102,67 +102,81 @@
     {
       "name": "counts",
       "kind": "ReviewCounts",
-      "notes": "How many people gave each number of stars, from 5 to 1. The average and the bars come from it. With only zeros it says No reviews yet. Required."
+      "isRequired": true,
+      "notes": "How many people gave each number of stars, from 5 to 1. The average and the bars come from it. With only zeros it says No reviews yet."
     },
     {
       "name": "topics",
       "kind": "ReviewTopic[]",
+      "isRequired": false,
       "notes": "Words that people use often: id, label, in how many reviews, and how many of those are happy. None by default."
     },
     {
       "name": "helpfulGood",
       "kind": "Review",
+      "isRequired": false,
       "notes": "The praise that helped most people: id, author, stars and text, and if you like a title, a date, a detail and a helpfulCount."
     },
     {
       "name": "helpfulCritical",
       "kind": "Review",
+      "isRequired": false,
       "notes": "The criticism that helped most people. It gets the same room as the praise."
     },
     {
       "name": "value",
       "kind": "ReviewFilter",
+      "isRequired": false,
       "notes": "What is filtered, when your app holds it: { stars: 2, topicId: null }."
     },
     {
       "name": "defaultValue",
       "kind": "ReviewFilter",
+      "isRequired": false,
       "notes": "The filter at the start. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(filter: ReviewFilter) => void",
+      "isRequired": false,
       "notes": "Runs with the new filter. Load the reviews that fit and show them below."
     },
     {
       "name": "shownCount",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many reviews fit the filter. Only needed for stars and a word together, which only your app can count."
     },
     {
       "name": "color",
       "kind": "string",
+      "isRequired": false,
       "notes": "The color of the stars. Default: gold with a darker edge, like RatingStars."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "How numbers and dates are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "words",
       "kind": "Partial<ReviewSummaryWords>",
+      "isRequired": false,
       "notes": "Other words, such as mentions, helpfulGood and showAll. The app's list of words by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

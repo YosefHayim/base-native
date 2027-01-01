@@ -41,67 +41,83 @@
     {
       "name": "cards",
       "kind": "SavedCard[]",
-      "notes": "id, brand, lastDigits, expiryMonth from 1 to 12, expiryYear with four digits, and the color of the real card. Only the last four digits are ever shown. Required."
+      "isRequired": true,
+      "notes": "id, brand, lastDigits, expiryMonth from 1 to 12, expiryYear with four digits, and the color of the real card. Only the last four digits are ever shown."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the chosen card, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The card that is chosen at the start. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(cardId: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when a card is chosen, and with null when the chosen one is removed, expired or not among the cards. Load the cards before you show them, so nothing gets lost."
     },
     {
       "name": "onAddPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a last row that adds a card. Open the form of your payment service here."
     },
     {
       "name": "onRemove",
       "kind": "(cardId: string) => Promise<void>",
+      "isRequired": false,
       "notes": "Shows Edit. Runs once the time to undo is over, or when the screen is left before. If it fails, the card comes back."
     },
     {
       "name": "onRenewPress",
       "kind": "(cardId: string) => void",
+      "isRequired": false,
       "notes": "Shows a button on expired cards that updates them."
     },
     {
       "name": "undoSeconds",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "8",
       "notes": "How long a removed card can be brought back. Default 8, and ten times as long with a screen reader. It stands still while somebody is on the row."
     },
     {
       "name": "today",
       "kind": "Date",
+      "isRequired": false,
       "notes": "Decides which cards have expired. The device decides by default."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above the cards. Default Pay with."
+      "isRequired": false,
+      "defaultValue": "Pay with",
+      "notes": "The words above the cards."
     },
     {
       "name": "words",
       "kind": "Partial<SavedCardsWords>",
+      "isRequired": false,
       "notes": "Other words for add, edit, done, remove, undo, renew, notRemoved, empty, endingIn, removed, expires, expiresSoon and expired."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }
