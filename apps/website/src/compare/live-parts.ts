@@ -17,60 +17,60 @@ const partLoaders = {
     return (await import('@/docs/example-apps/profile-example')).ProfileExample
   },
   async 'card-wallet'() {
-    return (await import('@/examples/play/card-wallet-showcase'))
+    return (await import('@/components/play/card-wallet/showcase'))
       .CardWalletShowcase
   },
   async 'departure-board'() {
-    return (await import('@/examples/motion/departure-board-showcase'))
+    return (await import('@/components/motion/departure-board/showcase'))
       .DepartureBoardShowcase
   },
   async 'turning-medal'() {
-    return (await import('@/examples/play/turning-medal-showcase'))
+    return (await import('@/components/play/turning-medal/showcase'))
       .TurningMedalShowcase
   },
   async 'live-chart'() {
-    return (await import('@/examples/charts/live-chart-showcase'))
+    return (await import('@/components/charts/live-chart/showcase'))
       .LiveChartShowcase
   },
   async calendar() {
-    return (await import('@/examples/dates-and-times/calendar-showcase'))
+    return (await import('@/components/dates-and-times/calendar/showcase'))
       .CalendarShowcase
   },
   async 'qr-code'() {
-    return (await import('@/examples/media/qr-code-showcase')).QrCodeShowcase
+    return (await import('@/components/media/qr-code/showcase')).QrCodeShowcase
   },
   async slider() {
-    return (await import('@/examples/sliders/slider-showcase')).SliderShowcase
+    return (await import('@/components/sliders/slider/showcase')).SliderShowcase
   },
   async select() {
-    return (await import('@/examples/choices/select-showcase')).SelectShowcase
+    return (await import('@/components/choices/select/showcase')).SelectShowcase
   },
   async 'reorder-list'() {
-    return (await import('@/examples/lists-and-tables/reorder-list-showcase'))
+    return (await import('@/components/lists-and-tables/reorder-list/showcase'))
       .ReorderListShowcase
   },
   async 'signature-pad'() {
-    return (await import('@/examples/fields/signature-pad-showcase'))
+    return (await import('@/components/fields/signature-pad/showcase'))
       .SignaturePadShowcase
   },
   async rating() {
-    return (await import('@/examples/choices/rating-showcase')).RatingShowcase
+    return (await import('@/components/choices/rating/showcase')).RatingShowcase
   },
   async sheet() {
-    return (await import('@/examples/overlays/sheet-showcase')).SheetShowcase
+    return (await import('@/components/overlays/sheet/showcase')).SheetShowcase
   },
   async chart() {
-    return (await import('@/examples/charts/chart-showcase')).ChartShowcase
+    return (await import('@/components/charts/chart/showcase')).ChartShowcase
   },
   async toast() {
-    return (await import('@/examples/feedback/toast-showcase')).ToastShowcase
+    return (await import('@/components/feedback/toast/showcase')).ToastShowcase
   },
   async carousel() {
-    return (await import('@/examples/layout/carousel-showcase'))
+    return (await import('@/components/layout/carousel/showcase'))
       .CarouselShowcase
   },
   async 'input-otp'() {
-    return (await import('@/examples/fields/input-otp-showcase'))
+    return (await import('@/components/fields/input-otp/showcase'))
       .InputOTPShowcase
   },
   async 'own-button'() {

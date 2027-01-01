@@ -4,7 +4,7 @@ import {
   TwoFactorScreen,
 } from 'touchmade/two-factor-screen'
 
-import copy from '@/copy/two-factor-screen.json'
+import copy from '@/components/screens/two-factor-screen/words.json'
 
 import { exampleApp, waitLikeANetwork } from './example-app'
 

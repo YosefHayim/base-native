@@ -7,7 +7,7 @@ import { createLanguage } from 'touchmade/language'
 import { WheelPicker, type WheelPickerWords } from 'touchmade/wheel-picker'
 import { describe, expect, test } from 'vitest'
 
-import viewerCopy from '@/copy/image-viewer.json'
+import viewerCopy from '@/components/media/image-viewer/words.json'
 
 const german = createLanguage({
   locale: 'de-DE',

@@ -84,7 +84,7 @@ function describeCatalogueFiles() {
     }
 
     expect(addWithoutFiles).toThrow(
-      'The component component-without-files needs a file component-without-files-card-picture.tsx in a folder of src/docs/card-pictures.',
+      'The component component-without-files needs a file card-picture.tsx in src/components/<group>/component-without-files.',
     )
   })
 

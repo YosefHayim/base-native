@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/voice-orb.json'
+import { VoiceOrbExamples } from '@/components/ai/voice-orb/examples'
+import { voiceOrbPlayground } from '@/components/ai/voice-orb/playground'
+import { VoiceOrbShowcase } from '@/components/ai/voice-orb/showcase'
+import copy from '@/components/ai/voice-orb/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { voiceOrbPlayground } from '@/docs/playgrounds/ai/voice-orb'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { VoiceOrbExamples } from '@/examples/ai/voice-orb-examples'
-import { VoiceOrbShowcase } from '@/examples/ai/voice-orb-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

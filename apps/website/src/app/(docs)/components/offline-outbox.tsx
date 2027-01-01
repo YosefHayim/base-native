@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/offline-outbox.json'
+import { OfflineOutboxExamples } from '@/components/feedback/offline-outbox/examples'
+import { offlineOutboxPlayground } from '@/components/feedback/offline-outbox/playground'
+import { OfflineOutboxShowcase } from '@/components/feedback/offline-outbox/showcase'
+import copy from '@/components/feedback/offline-outbox/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { offlineOutboxPlayground } from '@/docs/playgrounds/feedback/offline-outbox'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { OfflineOutboxExamples } from '@/examples/feedback/offline-outbox-examples'
-import { OfflineOutboxShowcase } from '@/examples/feedback/offline-outbox-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

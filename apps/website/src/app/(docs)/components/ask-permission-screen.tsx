@@ -1,10 +1,10 @@
-import copy from '@/copy/ask-permission-screen.json'
+import { AskPermissionScreenExamples } from '@/components/screens/ask-permission-screen/examples'
+import { askPermissionScreenPlayground } from '@/components/screens/ask-permission-screen/playground'
+import copy from '@/components/screens/ask-permission-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { askPermissionScreenPlayground } from '@/docs/playgrounds/screens/ask-permission-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { AccountPhone } from '@/docs/stages/account-phone'
-import { AskPermissionScreenExamples } from '@/examples/screens/ask-permission-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

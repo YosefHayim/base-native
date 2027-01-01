@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/bubble.json'
+import { BubbleExamples } from '@/components/chat/bubble/examples'
+import { bubblePlayground } from '@/components/chat/bubble/playground'
+import { BubbleShowcase } from '@/components/chat/bubble/showcase'
+import copy from '@/components/chat/bubble/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { bubblePlayground } from '@/docs/playgrounds/chat/bubble'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { BubbleExamples } from '@/examples/chat/bubble-examples'
-import { BubbleShowcase } from '@/examples/chat/bubble-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

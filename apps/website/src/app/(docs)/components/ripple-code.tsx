@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/ripple-code.json'
+import { RippleCodeExamples } from '@/components/words-and-labels/ripple-code/examples'
+import { rippleCodePlayground } from '@/components/words-and-labels/ripple-code/playground'
+import { RippleCodeShowcase } from '@/components/words-and-labels/ripple-code/showcase'
+import copy from '@/components/words-and-labels/ripple-code/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { rippleCodePlayground } from '@/docs/playgrounds/words-and-labels/ripple-code'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { RippleCodeExamples } from '@/examples/words-and-labels/ripple-code-examples'
-import { RippleCodeShowcase } from '@/examples/words-and-labels/ripple-code-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

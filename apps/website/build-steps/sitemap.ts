@@ -8,6 +8,7 @@ import { siteUrl } from '../src/docs/shell/docs-urls.ts'
 import { listPagesForSearch } from './built-pages.ts'
 import { COMMIT_MARK, readChangeDays } from './change-days.ts'
 import { builtFolder } from './open-built-site.ts'
+import { findWordFile } from './word-files.ts'
 
 const repositoryFolder = fileURLToPath(new URL('../../../', import.meta.url))
 
@@ -64,7 +65,8 @@ function findLastChange(address: string, changeDays: Map<string, string>) {
   const name = address.replace('/components/', '')
   const kitPath = findKitPath(name)
 
-  const ownDays = [changeDays.get(`apps/website/src/copy/${name}.json`)]
+  const wordsPath = relative(repositoryFolder, findWordFile(name))
+  const ownDays = [changeDays.get(wordsPath)]
 
   if (kitPath != null) {
     ownDays.push(changeDays.get(kitPath))

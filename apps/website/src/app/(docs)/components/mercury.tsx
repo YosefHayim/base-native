@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/mercury.json'
+import { MercuryExamples } from '@/components/ai/mercury/examples'
+import { mercuryPlayground } from '@/components/ai/mercury/playground'
+import { MercuryShowcase } from '@/components/ai/mercury/showcase'
+import copy from '@/components/ai/mercury/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { mercuryPlayground } from '@/docs/playgrounds/ai/mercury'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MercuryExamples } from '@/examples/ai/mercury-examples'
-import { MercuryShowcase } from '@/examples/ai/mercury-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/tab-bar.json'
+import { TabBarExamples } from '@/components/navigation/tab-bar/examples'
+import { tabBarPlayground } from '@/components/navigation/tab-bar/playground'
+import { TabBarShowcase } from '@/components/navigation/tab-bar/showcase'
+import copy from '@/components/navigation/tab-bar/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tabBarPlayground } from '@/docs/playgrounds/navigation/tab-bar'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TabBarExamples } from '@/examples/navigation/tab-bar-examples'
-import { TabBarShowcase } from '@/examples/navigation/tab-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

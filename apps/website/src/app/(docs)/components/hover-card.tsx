@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/hover-card.json'
+import { HoverCardExamples } from '@/components/overlays/hover-card/examples'
+import { hoverCardPlayground } from '@/components/overlays/hover-card/playground'
+import { HoverCardShowcase } from '@/components/overlays/hover-card/showcase'
+import copy from '@/components/overlays/hover-card/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { hoverCardPlayground } from '@/docs/playgrounds/overlays/hover-card'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { HoverCardExamples } from '@/examples/overlays/hover-card-examples'
-import { HoverCardShowcase } from '@/examples/overlays/hover-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

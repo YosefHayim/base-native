@@ -21,7 +21,7 @@ pnpm test
 ```sh
 pnpm --filter touchmade exec vitest run src/sliders/slider/slider.test.ts
 pnpm --filter website exec vitest run --project=unit src/docs/catalogue
-pnpm --filter website exec vitest run --project=storybook src/stories/sliders/slider.stories.tsx
+pnpm --filter website exec vitest run --project=storybook src/components/sliders/slider
 ```
 
 - A test that runs out of time in a full run on a busy computer: run it alone before you look for a fault.

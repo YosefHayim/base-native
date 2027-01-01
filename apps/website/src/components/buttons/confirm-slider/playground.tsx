@@ -1,0 +1,23 @@
+import { ConfirmSlider } from 'touchmade/confirm-slider'
+import {
+  changesSettingTo,
+  createPlayground,
+} from '@/docs/playground-section/playground'
+import copy from './words.json'
+
+const sliderWidth = { width: 300, maxWidth: '100%' } as const
+
+export const confirmSliderPlayground = createPlayground({
+  control: ConfirmSlider,
+  apiRows: copy.api,
+  importsByPath: { 'touchmade/confirm-slider': { ConfirmSlider } },
+  start: (
+    <ConfirmSlider
+      confirmed={false}
+      confirmedLabel={copy.showcase.paid}
+      label={copy.showcase.pay}
+      style={sliderWidth}
+      onConfirm={changesSettingTo('confirmed', true, 'handleConfirm')}
+    />
+  ),
+})

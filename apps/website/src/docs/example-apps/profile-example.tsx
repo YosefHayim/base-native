@@ -9,7 +9,7 @@ import {
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { StreakMap } from 'touchmade/streak-map'
 
-import copy from '@/copy/profile-screen.json'
+import copy from '@/components/screens/profile-screen/words.json'
 
 import { noa } from './example-people'
 

@@ -1,10 +1,9 @@
 // The desktop window of a whole screen in the built site: how a headless browser
 // opens it and measures how tall it has to be. The script that writes the
 // heights and the test that checks them both measure with this.
-import { readdirSync } from 'node:fs'
-
 import type { Page } from 'playwright'
 
+import { componentFolders } from '../build-steps/component-folders.ts'
 import {
   SHORTEST_SCREEN,
   TALLEST_SCREEN,
@@ -13,13 +12,13 @@ import {
 export const WRITE_COMMAND = 'pnpm --filter website screen-heights'
 export const DESKTOP_WINDOW = { width: 1190, height: 770 }
 
-// Every page of a whole screen. The guide to a first screen isn't one.
-export const screenNames = readdirSync(new URL('../src/copy', import.meta.url))
-  .filter(function isScreenWords(fileName) {
-    return fileName.endsWith('-screen.json') && fileName != 'first-screen.json'
+// Every page of a whole screen.
+export const screenNames = componentFolders
+  .map(function readName({ name }) {
+    return name
   })
-  .map(function readName(fileName) {
-    return fileName.replace('.json', '')
+  .filter(function isScreen(name) {
+    return name.endsWith('-screen')
   })
 
 // The page has its screen in the window, with all that it shows by itself.

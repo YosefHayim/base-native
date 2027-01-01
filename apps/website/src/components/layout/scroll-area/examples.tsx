@@ -1,0 +1,53 @@
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ScrollArea } from 'touchmade/scroll-area'
+import {
+  ExampleBoard,
+  ExampleCase,
+  ExampleGroup,
+} from '@/docs/component-page/example-case'
+import copy from './words.json'
+
+const frameHeight = 176
+const frameWidth = 240
+
+function showScrollLine(line: string) {
+  return (
+    <Text key={line} style={styles.line}>
+      {line}
+    </Text>
+  )
+}
+
+export function ScrollAreaExamples() {
+  return (
+    <ExampleBoard>
+      <ExampleGroup note={copy.frameNote} title={copy.frameTitle}>
+        <ExampleCase api={copy.frameApi} name={copy.frameName} span="half">
+          <ScrollArea entrance="none" style={styles.frame}>
+            <View style={styles.lines}>{copy.lines.map(showScrollLine)}</View>
+          </ScrollArea>
+        </ExampleCase>
+      </ExampleGroup>
+    </ExampleBoard>
+  )
+}
+
+const styles = StyleSheet.create({
+  frame: {
+    height: frameHeight,
+    width: frameWidth,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+  },
+  lines: {
+    padding: design.dialogGap,
+    gap: design.captionGap,
+  },
+  line: {
+    color: design.foreground,
+    fontSize: design.bodySize,
+  },
+})

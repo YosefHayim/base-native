@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/rotating-words.json'
+import { RotatingWordsExamples } from '@/components/motion/rotating-words/examples'
+import { rotatingWordsPlayground } from '@/components/motion/rotating-words/playground'
+import { RotatingWordsShowcase } from '@/components/motion/rotating-words/showcase'
+import copy from '@/components/motion/rotating-words/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { rotatingWordsPlayground } from '@/docs/playgrounds/motion/rotating-words'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { RotatingWordsExamples } from '@/examples/motion/rotating-words-examples'
-import { RotatingWordsShowcase } from '@/examples/motion/rotating-words-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { openBuiltSite } from '../build-steps/open-built-site.ts'
 
-const CARD_PICTURE_FILES = '**/_expo/static/js/web/*-card-picture-*'
+const CARD_PICTURE_FILES = '**/_expo/static/js/web/card-picture-*'
 // Long enough for a page that never stops asking to be caught.
 const TIME_TO_ASK_AGAIN = 2000
 const SLOW_ANSWER = 2000

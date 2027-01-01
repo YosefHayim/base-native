@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/interval-timer.json'
+import { IntervalTimerExamples } from '@/components/dates-and-times/interval-timer/examples'
+import { intervalTimerPlayground } from '@/components/dates-and-times/interval-timer/playground'
+import { IntervalTimerShowcase } from '@/components/dates-and-times/interval-timer/showcase'
+import copy from '@/components/dates-and-times/interval-timer/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { intervalTimerPlayground } from '@/docs/playgrounds/dates-and-times/interval-timer'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { IntervalTimerExamples } from '@/examples/dates-and-times/interval-timer-examples'
-import { IntervalTimerShowcase } from '@/examples/dates-and-times/interval-timer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

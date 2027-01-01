@@ -3,8 +3,8 @@ import type { InboxConversation } from 'touchmade/inbox-screen'
 import { readMessageWords } from 'touchmade/parts/conversation-lines'
 import type { DrawnPerson } from 'touchmade/people-description'
 
-import inbox from '@/copy/inbox-screen.json'
-import profile from '@/copy/profile-screen.json'
+import inbox from '@/components/screens/inbox-screen/words.json'
+import profile from '@/components/screens/profile-screen/words.json'
 import {
   NoaInHerStudio,
   YouAtHome,

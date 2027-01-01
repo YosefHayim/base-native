@@ -4,7 +4,7 @@ import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 import { useThemeSpread } from 'touchmade/use-theme-spread'
 
-import copy from '@/copy/theme-toggle.json'
+import copy from '@/components/theme/theme-toggle/words.json'
 import { writeClipboardSample } from '@/docs/component-page/copy-code-button'
 import { docsColors } from '@/docs/theme/docs-colors'
 import { storeThemeMode } from '@/docs/theme/theme-document'

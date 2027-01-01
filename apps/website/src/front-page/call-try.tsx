@@ -2,7 +2,7 @@ import { usePathname } from 'expo-router'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { CallScreen, type CallStatus } from 'touchmade/call-screen'
 
-import copy from '@/copy/incoming-call-screen.json'
+import copy from '@/components/screens/incoming-call-screen/words.json'
 import {
   NoaInHerStudio,
   YouAtHome,

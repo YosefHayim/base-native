@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/radio-tuner.json'
+import { RadioTunerExamples } from '@/components/sliders/radio-tuner/examples'
+import { radioTunerPlayground } from '@/components/sliders/radio-tuner/playground'
+import { RadioTunerShowcase } from '@/components/sliders/radio-tuner/showcase'
+import copy from '@/components/sliders/radio-tuner/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { radioTunerPlayground } from '@/docs/playgrounds/sliders/radio-tuner'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { RadioTunerExamples } from '@/examples/sliders/radio-tuner-examples'
-import { RadioTunerShowcase } from '@/examples/sliders/radio-tuner-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

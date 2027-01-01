@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/time-slots.json'
+import { TimeSlotsExamples } from '@/components/dates-and-times/time-slots/examples'
+import { timeSlotsPlayground } from '@/components/dates-and-times/time-slots/playground'
+import { TimeSlotsShowcase } from '@/components/dates-and-times/time-slots/showcase'
+import copy from '@/components/dates-and-times/time-slots/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { timeSlotsPlayground } from '@/docs/playgrounds/dates-and-times/time-slots'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TimeSlotsExamples } from '@/examples/dates-and-times/time-slots-examples'
-import { TimeSlotsShowcase } from '@/examples/dates-and-times/time-slots-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

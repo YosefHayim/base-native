@@ -1,10 +1,10 @@
 import type { ComponentType } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test } from 'vitest'
-import { ModelSelectorShowcase } from '@/examples/ai/model-selector-showcase'
-import { FloatingToolbarShowcase } from '@/examples/buttons/floating-toolbar-showcase'
-import { SortableGridShowcase } from '@/examples/layout/sortable-grid-showcase'
-import { VideoTrimmerShowcase } from '@/examples/media/video-trimmer-showcase'
+import { ModelSelectorShowcase } from '@/components/ai/model-selector/showcase'
+import { FloatingToolbarShowcase } from '@/components/buttons/floating-toolbar/showcase'
+import { SortableGridShowcase } from '@/components/layout/sortable-grid/showcase'
+import { VideoTrimmerShowcase } from '@/components/media/video-trimmer/showcase'
 
 const showcases: [string, ComponentType][] = [
   ['floating toolbar', FloatingToolbarShowcase],

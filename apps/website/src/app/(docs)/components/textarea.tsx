@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/textarea.json'
+import { TextareaExamples } from '@/components/fields/textarea/examples'
+import { textareaPlayground } from '@/components/fields/textarea/playground'
+import { TextareaShowcase } from '@/components/fields/textarea/showcase'
+import copy from '@/components/fields/textarea/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { textareaPlayground } from '@/docs/playgrounds/fields/textarea'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TextareaExamples } from '@/examples/fields/textarea-examples'
-import { TextareaShowcase } from '@/examples/fields/textarea-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

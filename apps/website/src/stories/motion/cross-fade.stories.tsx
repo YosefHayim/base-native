@@ -4,10 +4,9 @@ import { StyleSheet, Text, TextInput, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { CrossFade } from 'touchmade/cross-fade'
-
-import { FormAndThanks } from '@/examples/motion/cross-fade-examples'
 import { holdMovements } from '@/stories/steps/held-movements'
 import { wait } from '@/stories/steps/wait'
+import { FormAndThanks } from './cross-fade-examples'
 
 const meta = {
   title: 'Cross fade',

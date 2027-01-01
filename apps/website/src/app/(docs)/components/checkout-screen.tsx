@@ -1,11 +1,11 @@
-import copy from '@/copy/checkout-screen.json'
+import { CheckoutScreenExamples } from '@/components/screens/checkout-screen/examples'
+import { CheckoutPaymentTable } from '@/components/screens/checkout-screen/payment-table'
+import { checkoutScreenPlayground } from '@/components/screens/checkout-screen/playground'
+import copy from '@/components/screens/checkout-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { checkoutScreenPlayground } from '@/docs/playgrounds/screens/checkout-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { ShopPhone } from '@/docs/stages/shop-phone'
-import { CheckoutPaymentTable } from '@/examples/screens/checkout-payment-table'
-import { CheckoutScreenExamples } from '@/examples/screens/checkout-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

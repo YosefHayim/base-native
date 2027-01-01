@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { THEME_SCENES } from 'touchmade/theme-scenes'
 
-import type copy from '@/copy/theme-toggle.json'
+import type copy from '@/components/theme/theme-toggle/words.json'
 
 import { SHOWN_SCENE_NAMES } from './shown-effects'
 

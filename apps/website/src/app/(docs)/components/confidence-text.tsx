@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/confidence-text.json'
+import { ConfidenceTextExamples } from '@/components/ai/confidence-text/examples'
+import { confidenceTextPlayground } from '@/components/ai/confidence-text/playground'
+import { ConfidenceTextShowcase } from '@/components/ai/confidence-text/showcase'
+import copy from '@/components/ai/confidence-text/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { confidenceTextPlayground } from '@/docs/playgrounds/ai/confidence-text'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ConfidenceTextExamples } from '@/examples/ai/confidence-text-examples'
-import { ConfidenceTextShowcase } from '@/examples/ai/confidence-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -11,15 +11,14 @@ import { ProblemScreen } from 'touchmade/problem-screen'
 import { SearchScreen } from 'touchmade/search-screen'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 import { SuccessScreen } from 'touchmade/success-screen'
-
-import searchCopy from '@/copy/search-screen.json'
-import { exampleApp, waitLikeANetwork } from '@/docs/example-apps/example-app'
-import { exampleConversations } from '@/docs/example-apps/inbox-example'
-import { PotteryPicture } from '@/examples/screens/search-screen-pictures'
+import { PotteryPicture } from '@/components/screens/search-screen/pictures'
 import {
   findTitle,
   searchStudio,
-} from '@/examples/screens/search-screen-studio'
+} from '@/components/screens/search-screen/studio'
+import searchCopy from '@/components/screens/search-screen/words.json'
+import { exampleApp, waitLikeANetwork } from '@/docs/example-apps/example-app'
+import { exampleConversations } from '@/docs/example-apps/inbox-example'
 
 import words from './words.json'
 

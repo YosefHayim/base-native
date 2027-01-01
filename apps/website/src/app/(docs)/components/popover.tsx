@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/popover.json'
+import { PopoverExamples } from '@/components/overlays/popover/examples'
+import { popoverPlayground } from '@/components/overlays/popover/playground'
+import { PopoverShowcase } from '@/components/overlays/popover/showcase'
+import copy from '@/components/overlays/popover/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { popoverPlayground } from '@/docs/playgrounds/overlays/popover'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { PopoverExamples } from '@/examples/overlays/popover-examples'
-import { PopoverShowcase } from '@/examples/overlays/popover-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

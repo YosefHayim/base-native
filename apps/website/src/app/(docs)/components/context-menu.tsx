@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/context-menu.json'
+import { ContextMenuExamples } from '@/components/overlays/context-menu/examples'
+import { contextMenuPlayground } from '@/components/overlays/context-menu/playground'
+import { ContextMenuShowcase } from '@/components/overlays/context-menu/showcase'
+import copy from '@/components/overlays/context-menu/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { contextMenuPlayground } from '@/docs/playgrounds/overlays/context-menu'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ContextMenuExamples } from '@/examples/overlays/context-menu-examples'
-import { ContextMenuShowcase } from '@/examples/overlays/context-menu-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

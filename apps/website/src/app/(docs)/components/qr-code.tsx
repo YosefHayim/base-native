@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/qr-code.json'
+import { QrCodeExamples } from '@/components/media/qr-code/examples'
+import { qrCodePlayground } from '@/components/media/qr-code/playground'
+import { QrCodeShowcase } from '@/components/media/qr-code/showcase'
+import copy from '@/components/media/qr-code/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { qrCodePlayground } from '@/docs/playgrounds/media/qr-code'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { QrCodeExamples } from '@/examples/media/qr-code-examples'
-import { QrCodeShowcase } from '@/examples/media/qr-code-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/signature-pad.json'
+import { SignaturePadExamples } from '@/components/fields/signature-pad/examples'
+import { signaturePadPlayground } from '@/components/fields/signature-pad/playground'
+import { SignaturePadShowcase } from '@/components/fields/signature-pad/showcase'
+import copy from '@/components/fields/signature-pad/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { signaturePadPlayground } from '@/docs/playgrounds/fields/signature-pad'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SignaturePadExamples } from '@/examples/fields/signature-pad-examples'
-import { SignaturePadShowcase } from '@/examples/fields/signature-pad-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

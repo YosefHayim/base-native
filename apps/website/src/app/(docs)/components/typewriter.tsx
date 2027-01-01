@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/typewriter.json'
+import { TypewriterExamples } from '@/components/motion/typewriter/examples'
+import { typewriterPlayground } from '@/components/motion/typewriter/playground'
+import { TypewriterShowcase } from '@/components/motion/typewriter/showcase'
+import copy from '@/components/motion/typewriter/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { typewriterPlayground } from '@/docs/playgrounds/motion/typewriter'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TypewriterExamples } from '@/examples/motion/typewriter-examples'
-import { TypewriterShowcase } from '@/examples/motion/typewriter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

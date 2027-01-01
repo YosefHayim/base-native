@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/rate-app.json'
+import { RateAppExamples } from '@/components/feedback/rate-app/examples'
+import { rateAppPlayground } from '@/components/feedback/rate-app/playground'
+import { RateAppShowcase } from '@/components/feedback/rate-app/showcase'
+import copy from '@/components/feedback/rate-app/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { rateAppPlayground } from '@/docs/playgrounds/feedback/rate-app'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { RateAppExamples } from '@/examples/feedback/rate-app-examples'
-import { RateAppShowcase } from '@/examples/feedback/rate-app-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

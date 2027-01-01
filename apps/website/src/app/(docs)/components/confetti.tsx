@@ -1,8 +1,8 @@
-import copy from '@/copy/confetti.json'
+import { ConfettiExamples } from '@/components/feedback/confetti/examples'
+import { ConfettiShowcase } from '@/components/feedback/confetti/showcase'
+import copy from '@/components/feedback/confetti/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ConfettiExamples } from '@/examples/feedback/confetti-examples'
-import { ConfettiShowcase } from '@/examples/feedback/confetti-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

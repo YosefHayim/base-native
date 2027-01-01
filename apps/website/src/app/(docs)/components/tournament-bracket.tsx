@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/tournament-bracket.json'
+import { TournamentBracketExamples } from '@/components/play/tournament-bracket/examples'
+import { tournamentBracketPlayground } from '@/components/play/tournament-bracket/playground'
+import { TournamentBracketShowcase } from '@/components/play/tournament-bracket/showcase'
+import copy from '@/components/play/tournament-bracket/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tournamentBracketPlayground } from '@/docs/playgrounds/play/tournament-bracket'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TournamentBracketExamples } from '@/examples/play/tournament-bracket-examples'
-import { TournamentBracketShowcase } from '@/examples/play/tournament-bracket-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

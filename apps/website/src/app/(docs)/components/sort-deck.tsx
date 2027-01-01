@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/sort-deck.json'
+import { SortDeckExamples } from '@/components/play/sort-deck/examples'
+import { sortDeckPlayground } from '@/components/play/sort-deck/playground'
+import { SortDeckShowcase } from '@/components/play/sort-deck/showcase'
+import copy from '@/components/play/sort-deck/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { sortDeckPlayground } from '@/docs/playgrounds/play/sort-deck'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SortDeckExamples } from '@/examples/play/sort-deck-examples'
-import { SortDeckShowcase } from '@/examples/play/sort-deck-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

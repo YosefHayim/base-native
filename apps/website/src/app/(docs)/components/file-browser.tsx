@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/file-browser.json'
+import { FileBrowserExamples } from '@/components/lists-and-tables/file-browser/examples'
+import { fileBrowserPlayground } from '@/components/lists-and-tables/file-browser/playground'
+import { FileBrowserShowcase } from '@/components/lists-and-tables/file-browser/showcase'
+import copy from '@/components/lists-and-tables/file-browser/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { fileBrowserPlayground } from '@/docs/playgrounds/lists-and-tables/file-browser'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { FileBrowserExamples } from '@/examples/lists-and-tables/file-browser-examples'
-import { FileBrowserShowcase } from '@/examples/lists-and-tables/file-browser-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

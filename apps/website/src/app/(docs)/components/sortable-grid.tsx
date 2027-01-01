@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/sortable-grid.json'
+import { SortableGridExamples } from '@/components/layout/sortable-grid/examples'
+import { sortableGridPlayground } from '@/components/layout/sortable-grid/playground'
+import { SortableGridShowcase } from '@/components/layout/sortable-grid/showcase'
+import copy from '@/components/layout/sortable-grid/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { sortableGridPlayground } from '@/docs/playgrounds/layout/sortable-grid'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SortableGridExamples } from '@/examples/layout/sortable-grid-examples'
-import { SortableGridShowcase } from '@/examples/layout/sortable-grid-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

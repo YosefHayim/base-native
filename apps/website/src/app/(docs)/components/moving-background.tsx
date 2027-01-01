@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/moving-background.json'
+import { MovingBackgroundExamples } from '@/components/motion/moving-background/examples'
+import { movingBackgroundPlayground } from '@/components/motion/moving-background/playground'
+import { MovingBackgroundShowcase } from '@/components/motion/moving-background/showcase'
+import copy from '@/components/motion/moving-background/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { movingBackgroundPlayground } from '@/docs/playgrounds/motion/moving-background'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MovingBackgroundExamples } from '@/examples/motion/moving-background-examples'
-import { MovingBackgroundShowcase } from '@/examples/motion/moving-background-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

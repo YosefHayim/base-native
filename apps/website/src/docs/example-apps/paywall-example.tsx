@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { type PaywallPlan, PaywallScreen } from 'touchmade/paywall-screen'
 
-import copy from '@/copy/paywall-screen.json'
+import copy from '@/components/screens/paywall-screen/words.json'
 
 import { exampleApp } from './example-app'
 

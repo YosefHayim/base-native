@@ -1,5 +1,4 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import type { Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
@@ -7,8 +6,8 @@ import { listPagesForSearch } from '../build-steps/built-pages.ts'
 import { comparison } from '../build-steps/comparison.ts'
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { builtFolder, openBuiltSite } from '../build-steps/open-built-site.ts'
+import { listWordFiles } from '../build-steps/word-files.ts'
 
-const copyFolder = fileURLToPath(new URL('../src/copy', import.meta.url))
 const NAME_MARK = '`'
 const COUNTED_WORD = ' components'
 
@@ -42,15 +41,15 @@ async function closeSite() {
 function listAnsweredComponents() {
   const answered: AnsweredComponent[] = []
 
-  for (const fileName of readdirSync(copyFolder)) {
+  for (const { pageName, file } of listWordFiles()) {
     const copy: { answers?: ComponentAnswers } = JSON.parse(
-      readFileSync(`${copyFolder}/${fileName}`, 'utf8'),
+      readFileSync(file, 'utf8'),
     )
 
     // Some components have answers of their own, such as those of a chat.
     if (copy.answers?.goodFor != null) {
       answered.push({
-        name: fileName.replace('.json', ''),
+        name: pageName,
         answers: copy.answers,
       })
     }

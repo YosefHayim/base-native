@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/price-range.json'
+import { PriceRangeExamples } from '@/components/sliders/price-range/examples'
+import { priceRangePlayground } from '@/components/sliders/price-range/playground'
+import { PriceRangeShowcase } from '@/components/sliders/price-range/showcase'
+import copy from '@/components/sliders/price-range/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { priceRangePlayground } from '@/docs/playgrounds/sliders/price-range'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { PriceRangeExamples } from '@/examples/sliders/price-range-examples'
-import { PriceRangeShowcase } from '@/examples/sliders/price-range-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -63,8 +63,8 @@ import {
 } from 'touchmade/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from 'touchmade/tooltip'
 
-import { DatePickerShowcase } from '@/examples/dates-and-times/date-picker-showcase'
-import { TimePickerShowcase } from '@/examples/dates-and-times/time-picker-showcase'
+import { DatePickerShowcase } from '@/components/dates-and-times/date-picker/showcase'
+import { TimePickerShowcase } from '@/components/dates-and-times/time-picker/showcase'
 
 const WORDS = {
   before: 'Before',

@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 import { ScreenButton } from 'touchmade/parts/screen-button'
 
-import copy from '@/copy/help-screen.json'
+import copy from '@/components/screens/help-screen/words.json'
 
 const meta = {
   title: 'Screen button',

@@ -7,1116 +7,1116 @@ type LoadCardPicture = () => Promise<ComponentType>
 // Each card picture is a file of its own, so a page loads only the ones it shows.
 export const sampleLoaders: Record<CatalogueHref, LoadCardPicture> = {
   async '/components/accordion'() {
-    return (await import('@/docs/card-pictures/layout/accordion-card-picture')).AccordionCardPicture
+    return (await import('@/components/layout/accordion/card-picture')).AccordionCardPicture
   },
   async '/components/account-switcher'() {
-    return (await import('@/docs/card-pictures/people/account-switcher-card-picture')).AccountSwitcherCardPicture
+    return (await import('@/components/people/account-switcher/card-picture')).AccountSwitcherCardPicture
   },
   async '/components/action-sheet'() {
-    return (await import('@/docs/card-pictures/overlays/action-sheet-card-picture')).ActionSheetCardPicture
+    return (await import('@/components/overlays/action-sheet/card-picture')).ActionSheetCardPicture
   },
   async '/components/activity-feed'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/activity-feed-card-picture')).ActivityFeedCardPicture
+    return (await import('@/components/lists-and-tables/activity-feed/card-picture')).ActivityFeedCardPicture
   },
   async '/components/activity-gauge'() {
-    return (await import('@/docs/card-pictures/charts/activity-gauge-card-picture')).ActivityGaugeCardPicture
+    return (await import('@/components/charts/activity-gauge/card-picture')).ActivityGaugeCardPicture
   },
   async '/components/add-to-calendar'() {
-    return (await import('@/docs/card-pictures/dates-and-times/add-to-calendar-card-picture')).AddToCalendarCardPicture
+    return (await import('@/components/dates-and-times/add-to-calendar/card-picture')).AddToCalendarCardPicture
   },
   async '/components/address-book'() {
-    return (await import('@/docs/card-pictures/maps-and-places/address-book-card-picture')).AddressBookCardPicture
+    return (await import('@/components/maps-and-places/address-book/card-picture')).AddressBookCardPicture
   },
   async '/components/address-search'() {
-    return (await import('@/docs/card-pictures/maps-and-places/address-search-card-picture')).AddressSearchCardPicture
+    return (await import('@/components/maps-and-places/address-search/card-picture')).AddressSearchCardPicture
   },
   async '/components/alert'() {
-    return (await import('@/docs/card-pictures/feedback/alert-card-picture')).AlertCardPicture
+    return (await import('@/components/feedback/alert/card-picture')).AlertCardPicture
   },
   async '/components/alert-dialog'() {
-    return (await import('@/docs/card-pictures/overlays/alert-dialog-card-picture')).AlertDialogCardPicture
+    return (await import('@/components/overlays/alert-dialog/card-picture')).AlertDialogCardPicture
   },
   async '/components/app-bar'() {
-    return (await import('@/docs/card-pictures/navigation/app-bar-card-picture')).AppBarCardPicture
+    return (await import('@/components/navigation/app-bar/card-picture')).AppBarCardPicture
   },
   async '/components/approval-card'() {
-    return (await import('@/docs/card-pictures/ai/approval-card-card-picture')).ApprovalCardCardPicture
+    return (await import('@/components/ai/approval-card/card-picture')).ApprovalCardCardPicture
   },
   async '/components/article-screen'() {
-    return (await import('@/docs/card-pictures/screens/article-screen-card-picture')).ArticleScreenCardPicture
+    return (await import('@/components/screens/article-screen/card-picture')).ArticleScreenCardPicture
   },
   async '/components/ask-permission-screen'() {
-    return (await import('@/docs/card-pictures/screens/ask-permission-screen-card-picture')).AskPermissionScreenCardPicture
+    return (await import('@/components/screens/ask-permission-screen/card-picture')).AskPermissionScreenCardPicture
   },
   async '/components/aspect-ratio'() {
-    return (await import('@/docs/card-pictures/layout/aspect-ratio-card-picture')).AspectRatioCardPicture
+    return (await import('@/components/layout/aspect-ratio/card-picture')).AspectRatioCardPicture
   },
   async '/components/attachment'() {
-    return (await import('@/docs/card-pictures/chat/attachment-card-picture')).AttachmentCardPicture
+    return (await import('@/components/chat/attachment/card-picture')).AttachmentCardPicture
   },
   async '/components/audio-player'() {
-    return (await import('@/docs/card-pictures/media/audio-player-card-picture')).AudioPlayerCardPicture
+    return (await import('@/components/media/audio-player/card-picture')).AudioPlayerCardPicture
   },
   async '/components/avatar'() {
-    return (await import('@/docs/card-pictures/people/avatar-card-picture')).AvatarCardPicture
+    return (await import('@/components/people/avatar/card-picture')).AvatarCardPicture
   },
   async '/components/background-pattern'() {
-    return (await import('@/docs/card-pictures/layout/background-pattern-card-picture')).BackgroundPatternCardPicture
+    return (await import('@/components/layout/background-pattern/card-picture')).BackgroundPatternCardPicture
   },
   async '/components/badge'() {
-    return (await import('@/docs/card-pictures/words-and-labels/badge-card-picture')).BadgeCardPicture
+    return (await import('@/components/words-and-labels/badge/card-picture')).BadgeCardPicture
   },
   async '/components/badge-link'() {
-    return (await import('@/docs/card-pictures/words-and-labels/badge-link-card-picture')).BadgeLinkCardPicture
+    return (await import('@/components/words-and-labels/badge-link/card-picture')).BadgeLinkCardPicture
   },
   async '/components/bars-with-line'() {
-    return (await import('@/docs/card-pictures/charts/bars-with-line-card-picture')).BarsWithLineCardPicture
+    return (await import('@/components/charts/bars-with-line/card-picture')).BarsWithLineCardPicture
   },
   async '/components/bill-splitter'() {
-    return (await import('@/docs/card-pictures/shop/bill-splitter-card-picture')).BillSplitterCardPicture
+    return (await import('@/components/shop/bill-splitter/card-picture')).BillSplitterCardPicture
   },
   async '/components/body-map'() {
-    return (await import('@/docs/card-pictures/choices/body-map-card-picture')).BodyMapCardPicture
+    return (await import('@/components/choices/body-map/card-picture')).BodyMapCardPicture
   },
   async '/components/brand-icon'() {
-    return (await import('@/docs/card-pictures/icons/brand-icon-card-picture')).BrandIconCardPicture
+    return (await import('@/components/icons/brand-icon/card-picture')).BrandIconCardPicture
   },
   async '/components/breadcrumb'() {
-    return (await import('@/docs/card-pictures/navigation/breadcrumb-card-picture')).BreadcrumbCardPicture
+    return (await import('@/components/navigation/breadcrumb/card-picture')).BreadcrumbCardPicture
   },
   async '/components/breath-pacer'() {
-    return (await import('@/docs/card-pictures/play/breath-pacer-card-picture')).BreathPacerCardPicture
+    return (await import('@/components/play/breath-pacer/card-picture')).BreathPacerCardPicture
   },
   async '/components/bubble'() {
-    return (await import('@/docs/card-pictures/chat/bubble-card-picture')).BubbleCardPicture
+    return (await import('@/components/chat/bubble/card-picture')).BubbleCardPicture
   },
   async '/components/bubble-choice'() {
-    return (await import('@/docs/card-pictures/choices/bubble-choice-card-picture')).BubbleChoiceCardPicture
+    return (await import('@/components/choices/bubble-choice/card-picture')).BubbleChoiceCardPicture
   },
   async '/components/button'() {
-    return (await import('@/docs/card-pictures/buttons/button-card-picture')).ButtonCardPicture
+    return (await import('@/components/buttons/button/card-picture')).ButtonCardPicture
   },
   async '/components/button-group'() {
-    return (await import('@/docs/card-pictures/buttons/button-group-card-picture')).ButtonGroupCardPicture
+    return (await import('@/components/buttons/button-group/card-picture')).ButtonGroupCardPicture
   },
   async '/components/buy-bar'() {
-    return (await import('@/docs/card-pictures/shop/buy-bar-card-picture')).BuyBarCardPicture
+    return (await import('@/components/shop/buy-bar/card-picture')).BuyBarCardPicture
   },
   async '/components/calendar'() {
-    return (await import('@/docs/card-pictures/dates-and-times/calendar-card-picture')).CalendarCardPicture
+    return (await import('@/components/dates-and-times/calendar/card-picture')).CalendarCardPicture
   },
   async '/components/call-screen'() {
-    return (await import('@/docs/card-pictures/screens/call-screen-card-picture')).CallScreenCardPicture
+    return (await import('@/components/screens/call-screen/card-picture')).CallScreenCardPicture
   },
   async '/components/camera-capture'() {
-    return (await import('@/docs/card-pictures/media/camera-capture-card-picture')).CameraCaptureCardPicture
+    return (await import('@/components/media/camera-capture/card-picture')).CameraCaptureCardPicture
   },
   async '/components/candle-timer'() {
-    return (await import('@/docs/card-pictures/dates-and-times/candle-timer-card-picture')).CandleTimerCardPicture
+    return (await import('@/components/dates-and-times/candle-timer/card-picture')).CandleTimerCardPicture
   },
   async '/components/candlestick-chart'() {
-    return (await import('@/docs/card-pictures/charts/candlestick-chart-card-picture')).CandlestickChartCardPicture
+    return (await import('@/components/charts/candlestick-chart/card-picture')).CandlestickChartCardPicture
   },
   async '/components/card'() {
-    return (await import('@/docs/card-pictures/layout/card-card-picture')).CardCardPicture
+    return (await import('@/components/layout/card/card-picture')).CardCardPicture
   },
   async '/components/card-wallet'() {
-    return (await import('@/docs/card-pictures/play/card-wallet-card-picture')).CardWalletCardPicture
+    return (await import('@/components/play/card-wallet/card-picture')).CardWalletCardPicture
   },
   async '/components/carousel'() {
-    return (await import('@/docs/card-pictures/layout/carousel-card-picture')).CarouselCardPicture
+    return (await import('@/components/layout/carousel/card-picture')).CarouselCardPicture
   },
   async '/components/cart-screen'() {
-    return (await import('@/docs/card-pictures/screens/cart-screen-card-picture')).CartScreenCardPicture
+    return (await import('@/components/screens/cart-screen/card-picture')).CartScreenCardPicture
   },
   async '/components/cascade-picker'() {
-    return (await import('@/docs/card-pictures/choices/cascade-picker-card-picture')).CascadePickerCardPicture
+    return (await import('@/components/choices/cascade-picker/card-picture')).CascadePickerCardPicture
   },
   async '/components/category-tree'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/category-tree-card-picture')).CategoryTreeCardPicture
+    return (await import('@/components/lists-and-tables/category-tree/card-picture')).CategoryTreeCardPicture
   },
   async '/components/chart'() {
-    return (await import('@/docs/card-pictures/charts/chart-card-picture')).ChartCardPicture
+    return (await import('@/components/charts/chart/card-picture')).ChartCardPicture
   },
   async '/components/chat-input'() {
-    return (await import('@/docs/card-pictures/chat/chat-input-card-picture')).ChatInputCardPicture
+    return (await import('@/components/chat/chat-input/card-picture')).ChatInputCardPicture
   },
   async '/components/check-email-screen'() {
-    return (await import('@/docs/card-pictures/screens/check-email-screen-card-picture')).CheckEmailScreenCardPicture
+    return (await import('@/components/screens/check-email-screen/card-picture')).CheckEmailScreenCardPicture
   },
   async '/components/checkbox'() {
-    return (await import('@/docs/card-pictures/choices/checkbox-card-picture')).CheckboxCardPicture
+    return (await import('@/components/choices/checkbox/card-picture')).CheckboxCardPicture
   },
   async '/components/checkout-screen'() {
-    return (await import('@/docs/card-pictures/screens/checkout-screen-card-picture')).CheckoutScreenCardPicture
+    return (await import('@/components/screens/checkout-screen/card-picture')).CheckoutScreenCardPicture
   },
   async '/components/chip-group'() {
-    return (await import('@/docs/card-pictures/choices/chip-group-card-picture')).ChipGroupCardPicture
+    return (await import('@/components/choices/chip-group/card-picture')).ChipGroupCardPicture
   },
   async '/components/choice-card'() {
-    return (await import('@/docs/card-pictures/choices/choice-card-card-picture')).ChoiceCardCardPicture
+    return (await import('@/components/choices/choice-card/card-picture')).ChoiceCardCardPicture
   },
   async '/components/code-block'() {
-    return (await import('@/docs/card-pictures/words-and-labels/code-block-card-picture')).CodeBlockCardPicture
+    return (await import('@/components/words-and-labels/code-block/card-picture')).CodeBlockCardPicture
   },
   async '/components/code-scanner'() {
-    return (await import('@/docs/card-pictures/media/code-scanner-card-picture')).CodeScannerCardPicture
+    return (await import('@/components/media/code-scanner/card-picture')).CodeScannerCardPicture
   },
   async '/components/collapsible'() {
-    return (await import('@/docs/card-pictures/layout/collapsible-card-picture')).CollapsibleCardPicture
+    return (await import('@/components/layout/collapsible/card-picture')).CollapsibleCardPicture
   },
   async '/components/color-picker'() {
-    return (await import('@/docs/card-pictures/choices/color-picker-card-picture')).ColorPickerCardPicture
+    return (await import('@/components/choices/color-picker/card-picture')).ColorPickerCardPicture
   },
   async '/components/combobox'() {
-    return (await import('@/docs/card-pictures/choices/combobox-card-picture')).ComboboxCardPicture
+    return (await import('@/components/choices/combobox/card-picture')).ComboboxCardPicture
   },
   async '/components/command'() {
-    return (await import('@/docs/card-pictures/overlays/command-card-picture')).CommandCardPicture
+    return (await import('@/components/overlays/command/card-picture')).CommandCardPicture
   },
   async '/components/comment-thread'() {
-    return (await import('@/docs/card-pictures/chat/comment-thread-card-picture')).CommentThreadCardPicture
+    return (await import('@/components/chat/comment-thread/card-picture')).CommentThreadCardPicture
   },
   async '/components/compare-changes'() {
-    return (await import('@/docs/card-pictures/words-and-labels/compare-changes-card-picture')).CompareChangesCardPicture
+    return (await import('@/components/words-and-labels/compare-changes/card-picture')).CompareChangesCardPicture
   },
   async '/components/compass-field'() {
-    return (await import('@/docs/card-pictures/ai/compass-field-card-picture')).CompassFieldCardPicture
+    return (await import('@/components/ai/compass-field/card-picture')).CompassFieldCardPicture
   },
   async '/components/confetti'() {
-    return (await import('@/docs/card-pictures/feedback/confetti-card-picture')).ConfettiCardPicture
+    return (await import('@/components/feedback/confetti/card-picture')).ConfettiCardPicture
   },
   async '/components/confidence-text'() {
-    return (await import('@/docs/card-pictures/ai/confidence-text-card-picture')).ConfidenceTextCardPicture
+    return (await import('@/components/ai/confidence-text/card-picture')).ConfidenceTextCardPicture
   },
   async '/components/confirm-slider'() {
-    return (await import('@/docs/card-pictures/buttons/confirm-slider-card-picture')).ConfirmSliderCardPicture
+    return (await import('@/components/buttons/confirm-slider/card-picture')).ConfirmSliderCardPicture
   },
   async '/components/context-menu'() {
-    return (await import('@/docs/card-pictures/overlays/context-menu-card-picture')).ContextMenuCardPicture
+    return (await import('@/components/overlays/context-menu/card-picture')).ContextMenuCardPicture
   },
   async '/components/conversation-screen'() {
-    return (await import('@/docs/card-pictures/screens/conversation-screen-card-picture')).ConversationScreenCardPicture
+    return (await import('@/components/screens/conversation-screen/card-picture')).ConversationScreenCardPicture
   },
   async '/components/copy-button'() {
-    return (await import('@/docs/card-pictures/buttons/copy-button-card-picture')).CopyButtonCardPicture
+    return (await import('@/components/buttons/copy-button/card-picture')).CopyButtonCardPicture
   },
   async '/components/countdown'() {
-    return (await import('@/docs/card-pictures/dates-and-times/countdown-card-picture')).CountdownCardPicture
+    return (await import('@/components/dates-and-times/countdown/card-picture')).CountdownCardPicture
   },
   async '/components/coupon-field'() {
-    return (await import('@/docs/card-pictures/shop/coupon-field-card-picture')).CouponFieldCardPicture
+    return (await import('@/components/shop/coupon-field/card-picture')).CouponFieldCardPicture
   },
   async '/components/coupon-wallet'() {
-    return (await import('@/docs/card-pictures/shop/coupon-wallet-card-picture')).CouponWalletCardPicture
+    return (await import('@/components/shop/coupon-wallet/card-picture')).CouponWalletCardPicture
   },
   async '/components/credit-card'() {
-    return (await import('@/docs/card-pictures/shop/credit-card-card-picture')).CreditCardCardPicture
+    return (await import('@/components/shop/credit-card/card-picture')).CreditCardCardPicture
   },
   async '/components/dashboard-screen'() {
-    return (await import('@/docs/card-pictures/screens/dashboard-screen-card-picture')).DashboardScreenCardPicture
+    return (await import('@/components/screens/dashboard-screen/card-picture')).DashboardScreenCardPicture
   },
   async '/components/data-table'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/data-table-card-picture')).DataTableCardPicture
+    return (await import('@/components/lists-and-tables/data-table/card-picture')).DataTableCardPicture
   },
   async '/components/date-picker'() {
-    return (await import('@/docs/card-pictures/dates-and-times/date-picker-card-picture')).DatePickerCardPicture
+    return (await import('@/components/dates-and-times/date-picker/card-picture')).DatePickerCardPicture
   },
   async '/components/day-agenda'() {
-    return (await import('@/docs/card-pictures/dates-and-times/day-agenda-card-picture')).DayAgendaCardPicture
+    return (await import('@/components/dates-and-times/day-agenda/card-picture')).DayAgendaCardPicture
   },
   async '/components/day-ring'() {
-    return (await import('@/docs/card-pictures/dates-and-times/day-ring-card-picture')).DayRingCardPicture
+    return (await import('@/components/dates-and-times/day-ring/card-picture')).DayRingCardPicture
   },
   async '/components/deep-carousel'() {
-    return (await import('@/docs/card-pictures/layout/deep-carousel-card-picture')).DeepCarouselCardPicture
+    return (await import('@/components/layout/deep-carousel/card-picture')).DeepCarouselCardPicture
   },
   async '/components/delete-account-screen'() {
-    return (await import('@/docs/card-pictures/screens/delete-account-screen-card-picture')).DeleteAccountScreenCardPicture
+    return (await import('@/components/screens/delete-account-screen/card-picture')).DeleteAccountScreenCardPicture
   },
   async '/components/departure-board'() {
-    return (await import('@/docs/card-pictures/motion/departure-board-card-picture')).DepartureBoardCardPicture
+    return (await import('@/components/motion/departure-board/card-picture')).DepartureBoardCardPicture
   },
   async '/components/detail-list'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/detail-list-card-picture')).DetailListCardPicture
+    return (await import('@/components/lists-and-tables/detail-list/card-picture')).DetailListCardPicture
   },
   async '/components/developing-photo'() {
-    return (await import('@/docs/card-pictures/play/developing-photo-card-picture')).DevelopingPhotoCardPicture
+    return (await import('@/components/play/developing-photo/card-picture')).DevelopingPhotoCardPicture
   },
   async '/components/dial'() {
-    return (await import('@/docs/card-pictures/sliders/dial-card-picture')).DialCardPicture
+    return (await import('@/components/sliders/dial/card-picture')).DialCardPicture
   },
   async '/components/dialog'() {
-    return (await import('@/docs/card-pictures/overlays/dialog-card-picture')).DialogCardPicture
+    return (await import('@/components/overlays/dialog/card-picture')).DialogCardPicture
   },
   async '/components/dictation-button'() {
-    return (await import('@/docs/card-pictures/chat/dictation-button-card-picture')).DictationButtonCardPicture
+    return (await import('@/components/chat/dictation-button/card-picture')).DictationButtonCardPicture
   },
   async '/components/direction'() {
-    return (await import('@/docs/card-pictures/design/direction-card-picture')).DirectionCardPicture
+    return (await import('@/components/design/direction/card-picture')).DirectionCardPicture
   },
   async '/components/document-viewer'() {
-    return (await import('@/docs/card-pictures/media/document-viewer-card-picture')).DocumentViewerCardPicture
+    return (await import('@/components/media/document-viewer/card-picture')).DocumentViewerCardPicture
   },
   async '/components/dot'() {
-    return (await import('@/docs/card-pictures/words-and-labels/dot-card-picture')).DotCardPicture
+    return (await import('@/components/words-and-labels/dot/card-picture')).DotCardPicture
   },
   async '/components/dot-globe'() {
-    return (await import('@/docs/card-pictures/maps-and-places/dot-globe-card-picture')).DotGlobeCardPicture
+    return (await import('@/components/maps-and-places/dot-globe/card-picture')).DotGlobeCardPicture
   },
   async '/components/double-tap-like'() {
-    return (await import('@/docs/card-pictures/media/double-tap-like-card-picture')).DoubleTapLikeCardPicture
+    return (await import('@/components/media/double-tap-like/card-picture')).DoubleTapLikeCardPicture
   },
   async '/components/download-list'() {
-    return (await import('@/docs/card-pictures/feedback/download-list-card-picture')).DownloadListCardPicture
+    return (await import('@/components/feedback/download-list/card-picture')).DownloadListCardPicture
   },
   async '/components/drop-to-add'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/drop-to-add-card-picture')).DropToAddCardPicture
+    return (await import('@/components/lists-and-tables/drop-to-add/card-picture')).DropToAddCardPicture
   },
   async '/components/dropdown-menu'() {
-    return (await import('@/docs/card-pictures/overlays/dropdown-menu-card-picture')).DropdownMenuCardPicture
+    return (await import('@/components/overlays/dropdown-menu/card-picture')).DropdownMenuCardPicture
   },
   async '/components/eclipse'() {
-    return (await import('@/docs/card-pictures/ai/eclipse-card-picture')).EclipseCardPicture
+    return (await import('@/components/ai/eclipse/card-picture')).EclipseCardPicture
   },
   async '/components/edit-profile-screen'() {
-    return (await import('@/docs/card-pictures/screens/edit-profile-screen-card-picture')).EditProfileScreenCardPicture
+    return (await import('@/components/screens/edit-profile-screen/card-picture')).EditProfileScreenCardPicture
   },
   async '/components/editable-text'() {
-    return (await import('@/docs/card-pictures/fields/editable-text-card-picture')).EditableTextCardPicture
+    return (await import('@/components/fields/editable-text/card-picture')).EditableTextCardPicture
   },
   async '/components/email-code-screen'() {
-    return (await import('@/docs/card-pictures/screens/email-code-screen-card-picture')).EmailCodeScreenCardPicture
+    return (await import('@/components/screens/email-code-screen/card-picture')).EmailCodeScreenCardPicture
   },
   async '/components/emoji-picker'() {
-    return (await import('@/docs/card-pictures/choices/emoji-picker-card-picture')).EmojiPickerCardPicture
+    return (await import('@/components/choices/emoji-picker/card-picture')).EmojiPickerCardPicture
   },
   async '/components/empty'() {
-    return (await import('@/docs/card-pictures/feedback/empty-card-picture')).EmptyCardPicture
+    return (await import('@/components/feedback/empty/card-picture')).EmptyCardPicture
   },
   async '/components/entrance'() {
-    return (await import('@/docs/card-pictures/motion/entrance-card-picture')).EntranceCardPicture
+    return (await import('@/components/motion/entrance/card-picture')).EntranceCardPicture
   },
   async '/components/envelope'() {
-    return (await import('@/docs/card-pictures/play/envelope-card-picture')).EnvelopeCardPicture
+    return (await import('@/components/play/envelope/card-picture')).EnvelopeCardPicture
   },
   async '/components/event-calendar'() {
-    return (await import('@/docs/card-pictures/dates-and-times/event-calendar-card-picture')).EventCalendarCardPicture
+    return (await import('@/components/dates-and-times/event-calendar/card-picture')).EventCalendarCardPicture
   },
   async '/components/expanding-card'() {
-    return (await import('@/docs/card-pictures/overlays/expanding-card-card-picture')).ExpandingCardCardPicture
+    return (await import('@/components/overlays/expanding-card/card-picture')).ExpandingCardCardPicture
   },
   async '/components/feature-tour'() {
-    return (await import('@/docs/card-pictures/overlays/feature-tour-card-picture')).FeatureTourCardPicture
+    return (await import('@/components/overlays/feature-tour/card-picture')).FeatureTourCardPicture
   },
   async '/components/featured-icon'() {
-    return (await import('@/docs/card-pictures/icons/featured-icon-card-picture')).FeaturedIconCardPicture
+    return (await import('@/components/icons/featured-icon/card-picture')).FeaturedIconCardPicture
   },
   async '/components/feedback-screen'() {
-    return (await import('@/docs/card-pictures/screens/feedback-screen-card-picture')).FeedbackScreenCardPicture
+    return (await import('@/components/screens/feedback-screen/card-picture')).FeedbackScreenCardPicture
   },
   async '/components/field'() {
-    return (await import('@/docs/card-pictures/fields/field-card-picture')).FieldCardPicture
+    return (await import('@/components/fields/field/card-picture')).FieldCardPicture
   },
   async '/components/file-browser'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/file-browser-card-picture')).FileBrowserCardPicture
+    return (await import('@/components/lists-and-tables/file-browser/card-picture')).FileBrowserCardPicture
   },
   async '/components/file-icon'() {
-    return (await import('@/docs/card-pictures/icons/file-icon-card-picture')).FileIconCardPicture
+    return (await import('@/components/icons/file-icon/card-picture')).FileIconCardPicture
   },
   async '/components/file-upload'() {
-    return (await import('@/docs/card-pictures/media/file-upload-card-picture')).FileUploadCardPicture
+    return (await import('@/components/media/file-upload/card-picture')).FileUploadCardPicture
   },
   async '/components/filter-bar'() {
-    return (await import('@/docs/card-pictures/choices/filter-bar-card-picture')).FilterBarCardPicture
+    return (await import('@/components/choices/filter-bar/card-picture')).FilterBarCardPicture
   },
   async '/components/flag'() {
-    return (await import('@/docs/card-pictures/icons/flag-card-picture')).FlagCardPicture
+    return (await import('@/components/icons/flag/card-picture')).FlagCardPicture
   },
   async '/components/flashcards'() {
-    return (await import('@/docs/card-pictures/play/flashcards-card-picture')).FlashcardsCardPicture
+    return (await import('@/components/play/flashcards/card-picture')).FlashcardsCardPicture
   },
   async '/components/flip-card'() {
-    return (await import('@/docs/card-pictures/motion/flip-card-card-picture')).FlipCardCardPicture
+    return (await import('@/components/motion/flip-card/card-picture')).FlipCardCardPicture
   },
   async '/components/floating-bubble'() {
-    return (await import('@/docs/card-pictures/buttons/floating-bubble-card-picture')).FloatingBubbleCardPicture
+    return (await import('@/components/buttons/floating-bubble/card-picture')).FloatingBubbleCardPicture
   },
   async '/components/floating-button'() {
-    return (await import('@/docs/card-pictures/buttons/floating-button-card-picture')).FloatingButtonCardPicture
+    return (await import('@/components/buttons/floating-button/card-picture')).FloatingButtonCardPicture
   },
   async '/components/floating-toolbar'() {
-    return (await import('@/docs/card-pictures/buttons/floating-toolbar-card-picture')).FloatingToolbarCardPicture
+    return (await import('@/components/buttons/floating-toolbar/card-picture')).FloatingToolbarCardPicture
   },
   async '/components/flock'() {
-    return (await import('@/docs/card-pictures/ai/flock-card-picture')).FlockCardPicture
+    return (await import('@/components/ai/flock/card-picture')).FlockCardPicture
   },
   async '/components/floor-plan'() {
-    return (await import('@/docs/card-pictures/maps-and-places/floor-plan-card-picture')).FloorPlanCardPicture
+    return (await import('@/components/maps-and-places/floor-plan/card-picture')).FloorPlanCardPicture
   },
   async '/components/flying-comments'() {
-    return (await import('@/docs/card-pictures/chat/flying-comments-card-picture')).FlyingCommentsCardPicture
+    return (await import('@/components/chat/flying-comments/card-picture')).FlyingCommentsCardPicture
   },
   async '/components/flying-progress'() {
-    return (await import('@/docs/card-pictures/feedback/flying-progress-card-picture')).FlyingProgressCardPicture
+    return (await import('@/components/feedback/flying-progress/card-picture')).FlyingProgressCardPicture
   },
   async '/components/folded-paper'() {
-    return (await import('@/docs/card-pictures/ai/folded-paper-card-picture')).FoldedPaperCardPicture
+    return (await import('@/components/ai/folded-paper/card-picture')).FoldedPaperCardPicture
   },
   async '/components/forgot-password-screen'() {
-    return (await import('@/docs/card-pictures/screens/forgot-password-screen-card-picture')).ForgotPasswordScreenCardPicture
+    return (await import('@/components/screens/forgot-password-screen/card-picture')).ForgotPasswordScreenCardPicture
   },
   async '/components/form'() {
-    return (await import('@/docs/card-pictures/fields/form-card-picture')).FormCardPicture
+    return (await import('@/components/fields/form/card-picture')).FormCardPicture
   },
   async '/components/frozen-card'() {
-    return (await import('@/docs/card-pictures/play/frozen-card-card-picture')).FrozenCardCardPicture
+    return (await import('@/components/play/frozen-card/card-picture')).FrozenCardCardPicture
   },
   async '/components/funnel-chart'() {
-    return (await import('@/docs/card-pictures/charts/funnel-chart-card-picture')).FunnelChartCardPicture
+    return (await import('@/components/charts/funnel-chart/card-picture')).FunnelChartCardPicture
   },
   async '/components/gauge'() {
-    return (await import('@/docs/card-pictures/charts/gauge-card-picture')).GaugeCardPicture
+    return (await import('@/components/charts/gauge/card-picture')).GaugeCardPicture
   },
   async '/components/gift-card'() {
-    return (await import('@/docs/card-pictures/shop/gift-card-card-picture')).GiftCardCardPicture
+    return (await import('@/components/shop/gift-card/card-picture')).GiftCardCardPicture
   },
   async '/components/glass'() {
-    return (await import('@/docs/card-pictures/layout/glass-card-picture')).GlassCardPicture
+    return (await import('@/components/layout/glass/card-picture')).GlassCardPicture
   },
   async '/components/glow-border'() {
-    return (await import('@/docs/card-pictures/motion/glow-border-card-picture')).GlowBorderCardPicture
+    return (await import('@/components/motion/glow-border/card-picture')).GlowBorderCardPicture
   },
   async '/components/goal-bar'() {
-    return (await import('@/docs/card-pictures/charts/goal-bar-card-picture')).GoalBarCardPicture
+    return (await import('@/components/charts/goal-bar/card-picture')).GoalBarCardPicture
   },
   async '/components/gradient-picker'() {
-    return (await import('@/docs/card-pictures/choices/gradient-picker-card-picture')).GradientPickerCardPicture
+    return (await import('@/components/choices/gradient-picker/card-picture')).GradientPickerCardPicture
   },
   async '/components/grouped-bars'() {
-    return (await import('@/docs/card-pictures/charts/grouped-bars-card-picture')).GroupedBarsCardPicture
+    return (await import('@/components/charts/grouped-bars/card-picture')).GroupedBarsCardPicture
   },
   async '/components/guest-picker'() {
-    return (await import('@/docs/card-pictures/choices/guest-picker-card-picture')).GuestPickerCardPicture
+    return (await import('@/components/choices/guest-picker/card-picture')).GuestPickerCardPicture
   },
   async '/components/habit-garden'() {
-    return (await import('@/docs/card-pictures/play/habit-garden-card-picture')).HabitGardenCardPicture
+    return (await import('@/components/play/habit-garden/card-picture')).HabitGardenCardPicture
   },
   async '/components/header-navigation'() {
-    return (await import('@/docs/card-pictures/navigation/header-navigation-card-picture')).HeaderNavigationCardPicture
+    return (await import('@/components/navigation/header-navigation/card-picture')).HeaderNavigationCardPicture
   },
   async '/components/heat-map'() {
-    return (await import('@/docs/card-pictures/charts/heat-map-card-picture')).HeatMapCardPicture
+    return (await import('@/components/charts/heat-map/card-picture')).HeatMapCardPicture
   },
   async '/components/help-screen'() {
-    return (await import('@/docs/card-pictures/screens/help-screen-card-picture')).HelpScreenCardPicture
+    return (await import('@/components/screens/help-screen/card-picture')).HelpScreenCardPicture
   },
   async '/components/highlight-text'() {
-    return (await import('@/docs/card-pictures/words-and-labels/highlight-text-card-picture')).HighlightTextCardPicture
+    return (await import('@/components/words-and-labels/highlight-text/card-picture')).HighlightTextCardPicture
   },
   async '/components/hint'() {
-    return (await import('@/docs/card-pictures/overlays/hint-card-picture')).HintCardPicture
+    return (await import('@/components/overlays/hint/card-picture')).HintCardPicture
   },
   async '/components/hover-card'() {
-    return (await import('@/docs/card-pictures/overlays/hover-card-card-picture')).HoverCardCardPicture
+    return (await import('@/components/overlays/hover-card/card-picture')).HoverCardCardPicture
   },
   async '/components/hundred-squares'() {
-    return (await import('@/docs/card-pictures/charts/hundred-squares-card-picture')).HundredSquaresCardPicture
+    return (await import('@/components/charts/hundred-squares/card-picture')).HundredSquaresCardPicture
   },
   async '/components/icon'() {
-    return (await import('@/docs/card-pictures/icons/icon-card-picture')).IconCardPicture
+    return (await import('@/components/icons/icon/card-picture')).IconCardPicture
   },
   async '/components/identity-check-screen'() {
-    return (await import('@/docs/card-pictures/screens/identity-check-screen-card-picture')).IdentityCheckScreenCardPicture
+    return (await import('@/components/screens/identity-check-screen/card-picture')).IdentityCheckScreenCardPicture
   },
   async '/components/illustrations'() {
-    return (await import('@/docs/card-pictures/illustrations/illustrations-card-picture')).IllustrationsCardPicture
+    return (await import('@/components/illustrations/illustrations/card-picture')).IllustrationsCardPicture
   },
   async '/components/image-comparison'() {
-    return (await import('@/docs/card-pictures/media/image-comparison-card-picture')).ImageComparisonCardPicture
+    return (await import('@/components/media/image-comparison/card-picture')).ImageComparisonCardPicture
   },
   async '/components/image-cropper'() {
-    return (await import('@/docs/card-pictures/media/image-cropper-card-picture')).ImageCropperCardPicture
+    return (await import('@/components/media/image-cropper/card-picture')).ImageCropperCardPicture
   },
   async '/components/image-picker'() {
-    return (await import('@/docs/card-pictures/media/image-picker-card-picture')).ImagePickerCardPicture
+    return (await import('@/components/media/image-picker/card-picture')).ImagePickerCardPicture
   },
   async '/components/image-viewer'() {
-    return (await import('@/docs/card-pictures/media/image-viewer-card-picture')).ImageViewerCardPicture
+    return (await import('@/components/media/image-viewer/card-picture')).ImageViewerCardPicture
   },
   async '/components/inbox-screen'() {
-    return (await import('@/docs/card-pictures/screens/inbox-screen-card-picture')).InboxScreenCardPicture
+    return (await import('@/components/screens/inbox-screen/card-picture')).InboxScreenCardPicture
   },
   async '/components/incoming-call-screen'() {
-    return (await import('@/docs/card-pictures/screens/incoming-call-screen-card-picture')).IncomingCallScreenCardPicture
+    return (await import('@/components/screens/incoming-call-screen/card-picture')).IncomingCallScreenCardPicture
   },
   async '/components/index-bar'() {
-    return (await import('@/docs/card-pictures/navigation/index-bar-card-picture')).IndexBarCardPicture
+    return (await import('@/components/navigation/index-bar/card-picture')).IndexBarCardPicture
   },
   async '/components/inline-cta'() {
-    return (await import('@/docs/card-pictures/layout/inline-cta-card-picture')).InlineCtaCardPicture
+    return (await import('@/components/layout/inline-cta/card-picture')).InlineCtaCardPicture
   },
   async '/components/input-group'() {
-    return (await import('@/docs/card-pictures/fields/input-group-card-picture')).InputGroupCardPicture
+    return (await import('@/components/fields/input-group/card-picture')).InputGroupCardPicture
   },
   async '/components/input-otp'() {
-    return (await import('@/docs/card-pictures/fields/input-otp-card-picture')).InputOtpCardPicture
+    return (await import('@/components/fields/input-otp/card-picture')).InputOtpCardPicture
   },
   async '/components/interval-timer'() {
-    return (await import('@/docs/card-pictures/dates-and-times/interval-timer-card-picture')).IntervalTimerCardPicture
+    return (await import('@/components/dates-and-times/interval-timer/card-picture')).IntervalTimerCardPicture
   },
   async '/components/invite-screen'() {
-    return (await import('@/docs/card-pictures/screens/invite-screen-card-picture')).InviteScreenCardPicture
+    return (await import('@/components/screens/invite-screen/card-picture')).InviteScreenCardPicture
   },
   async '/components/item'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/item-card-picture')).ItemCardPicture
+    return (await import('@/components/lists-and-tables/item/card-picture')).ItemCardPicture
   },
   async '/components/journey-line'() {
-    return (await import('@/docs/card-pictures/maps-and-places/journey-line-card-picture')).JourneyLineCardPicture
+    return (await import('@/components/maps-and-places/journey-line/card-picture')).JourneyLineCardPicture
   },
   async '/components/kanban-board'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/kanban-board-card-picture')).KanbanBoardCardPicture
+    return (await import('@/components/lists-and-tables/kanban-board/card-picture')).KanbanBoardCardPicture
   },
   async '/components/kbd'() {
-    return (await import('@/docs/card-pictures/words-and-labels/kbd-card-picture')).KbdCardPicture
+    return (await import('@/components/words-and-labels/kbd/card-picture')).KbdCardPicture
   },
   async '/components/keyboard-form'() {
-    return (await import('@/docs/card-pictures/fields/keyboard-form-card-picture')).KeyboardFormCardPicture
+    return (await import('@/components/fields/keyboard-form/card-picture')).KeyboardFormCardPicture
   },
   async '/components/label'() {
-    return (await import('@/docs/card-pictures/fields/label-card-picture')).LabelCardPicture
+    return (await import('@/components/fields/label/card-picture')).LabelCardPicture
   },
   async '/components/language-picker'() {
-    return (await import('@/docs/card-pictures/choices/language-picker-card-picture')).LanguagePickerCardPicture
+    return (await import('@/components/choices/language-picker/card-picture')).LanguagePickerCardPicture
   },
   async '/components/leaderboard'() {
-    return (await import('@/docs/card-pictures/play/leaderboard-card-picture')).LeaderboardCardPicture
+    return (await import('@/components/play/leaderboard/card-picture')).LeaderboardCardPicture
   },
   async '/components/legal-screen'() {
-    return (await import('@/docs/card-pictures/screens/legal-screen-card-picture')).LegalScreenCardPicture
+    return (await import('@/components/screens/legal-screen/card-picture')).LegalScreenCardPicture
   },
   async '/components/lesson-path'() {
-    return (await import('@/docs/card-pictures/play/lesson-path-card-picture')).LessonPathCardPicture
+    return (await import('@/components/play/lesson-path/card-picture')).LessonPathCardPicture
   },
   async '/components/link-preview'() {
-    return (await import('@/docs/card-pictures/chat/link-preview-card-picture')).LinkPreviewCardPicture
+    return (await import('@/components/chat/link-preview/card-picture')).LinkPreviewCardPicture
   },
   async '/components/list-footer'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/list-footer-card-picture')).ListFooterCardPicture
+    return (await import('@/components/lists-and-tables/list-footer/card-picture')).ListFooterCardPicture
   },
   async '/components/listener'() {
-    return (await import('@/docs/card-pictures/ai/listener-card-picture')).ListenerCardPicture
+    return (await import('@/components/ai/listener/card-picture')).ListenerCardPicture
   },
   async '/components/live-chart'() {
-    return (await import('@/docs/card-pictures/charts/live-chart-card-picture')).LiveChartCardPicture
+    return (await import('@/components/charts/live-chart/card-picture')).LiveChartCardPicture
   },
   async '/components/live-pill'() {
-    return (await import('@/docs/card-pictures/feedback/live-pill-card-picture')).LivePillCardPicture
+    return (await import('@/components/feedback/live-pill/card-picture')).LivePillCardPicture
   },
   async '/components/loading-cover'() {
-    return (await import('@/docs/card-pictures/feedback/loading-cover-card-picture')).LoadingCoverCardPicture
+    return (await import('@/components/feedback/loading-cover/card-picture')).LoadingCoverCardPicture
   },
   async '/components/location-picker'() {
-    return (await import('@/docs/card-pictures/maps-and-places/location-picker-card-picture')).LocationPickerCardPicture
+    return (await import('@/components/maps-and-places/location-picker/card-picture')).LocationPickerCardPicture
   },
   async '/components/lyrics'() {
-    return (await import('@/docs/card-pictures/media/lyrics-card-picture')).LyricsCardPicture
+    return (await import('@/components/media/lyrics/card-picture')).LyricsCardPicture
   },
   async '/components/map-stops'() {
-    return (await import('@/docs/card-pictures/maps-and-places/map-stops-card-picture')).MapStopsCardPicture
+    return (await import('@/components/maps-and-places/map-stops/card-picture')).MapStopsCardPicture
   },
   async '/components/markdown'() {
-    return (await import('@/docs/card-pictures/words-and-labels/markdown-card-picture')).MarkdownCardPicture
+    return (await import('@/components/words-and-labels/markdown/card-picture')).MarkdownCardPicture
   },
   async '/components/marker'() {
-    return (await import('@/docs/card-pictures/words-and-labels/marker-card-picture')).MarkerCardPicture
+    return (await import('@/components/words-and-labels/marker/card-picture')).MarkerCardPicture
   },
   async '/components/marquee'() {
-    return (await import('@/docs/card-pictures/motion/marquee-card-picture')).MarqueeCardPicture
+    return (await import('@/components/motion/marquee/card-picture')).MarqueeCardPicture
   },
   async '/components/masked-field'() {
-    return (await import('@/docs/card-pictures/fields/masked-field-card-picture')).MaskedFieldCardPicture
+    return (await import('@/components/fields/masked-field/card-picture')).MaskedFieldCardPicture
   },
   async '/components/masonry'() {
-    return (await import('@/docs/card-pictures/layout/masonry-card-picture')).MasonryCardPicture
+    return (await import('@/components/layout/masonry/card-picture')).MasonryCardPicture
   },
   async '/components/match-score'() {
-    return (await import('@/docs/card-pictures/play/match-score-card-picture')).MatchScoreCardPicture
+    return (await import('@/components/play/match-score/card-picture')).MatchScoreCardPicture
   },
   async '/components/memory-shelf'() {
-    return (await import('@/docs/card-pictures/ai/memory-shelf-card-picture')).MemoryShelfCardPicture
+    return (await import('@/components/ai/memory-shelf/card-picture')).MemoryShelfCardPicture
   },
   async '/components/mention-input'() {
-    return (await import('@/docs/card-pictures/chat/mention-input-card-picture')).MentionInputCardPicture
+    return (await import('@/components/chat/mention-input/card-picture')).MentionInputCardPicture
   },
   async '/components/menu-button'() {
-    return (await import('@/docs/card-pictures/navigation/menu-button-card-picture')).MenuButtonCardPicture
+    return (await import('@/components/navigation/menu-button/card-picture')).MenuButtonCardPicture
   },
   async '/components/menubar'() {
-    return (await import('@/docs/card-pictures/navigation/menubar-card-picture')).MenubarCardPicture
+    return (await import('@/components/navigation/menubar/card-picture')).MenubarCardPicture
   },
   async '/components/mercury'() {
-    return (await import('@/docs/card-pictures/ai/mercury-card-picture')).MercuryCardPicture
+    return (await import('@/components/ai/mercury/card-picture')).MercuryCardPicture
   },
   async '/components/message'() {
-    return (await import('@/docs/card-pictures/chat/message-card-picture')).MessageCardPicture
+    return (await import('@/components/chat/message/card-picture')).MessageCardPicture
   },
   async '/components/message-scroller'() {
-    return (await import('@/docs/card-pictures/chat/message-scroller-card-picture')).MessageScrollerCardPicture
+    return (await import('@/components/chat/message-scroller/card-picture')).MessageScrollerCardPicture
   },
   async '/components/metric'() {
-    return (await import('@/docs/card-pictures/charts/metric-card-picture')).MetricCardPicture
+    return (await import('@/components/charts/metric/card-picture')).MetricCardPicture
   },
   async '/components/mini-player'() {
-    return (await import('@/docs/card-pictures/media/mini-player-card-picture')).MiniPlayerCardPicture
+    return (await import('@/components/media/mini-player/card-picture')).MiniPlayerCardPicture
   },
   async '/components/mobile-app-store-buttons'() {
-    return (await import('@/docs/card-pictures/buttons/mobile-app-store-buttons-card-picture')).MobileAppStoreButtonsCardPicture
+    return (await import('@/components/buttons/mobile-app-store-buttons/card-picture')).MobileAppStoreButtonsCardPicture
   },
   async '/components/model-selector'() {
-    return (await import('@/docs/card-pictures/ai/model-selector-card-picture')).ModelSelectorCardPicture
+    return (await import('@/components/ai/model-selector/card-picture')).ModelSelectorCardPicture
   },
   async '/components/money-field'() {
-    return (await import('@/docs/card-pictures/fields/money-field-card-picture')).MoneyFieldCardPicture
+    return (await import('@/components/fields/money-field/card-picture')).MoneyFieldCardPicture
   },
   async '/components/money-flow'() {
-    return (await import('@/docs/card-pictures/charts/money-flow-card-picture')).MoneyFlowCardPicture
+    return (await import('@/components/charts/money-flow/card-picture')).MoneyFlowCardPicture
   },
   async '/components/month-picker'() {
-    return (await import('@/docs/card-pictures/dates-and-times/month-picker-card-picture')).MonthPickerCardPicture
+    return (await import('@/components/dates-and-times/month-picker/card-picture')).MonthPickerCardPicture
   },
   async '/components/mood-slider'() {
-    return (await import('@/docs/card-pictures/sliders/mood-slider-card-picture')).MoodSliderCardPicture
+    return (await import('@/components/sliders/mood-slider/card-picture')).MoodSliderCardPicture
   },
   async '/components/moon-dial'() {
-    return (await import('@/docs/card-pictures/dates-and-times/moon-dial-card-picture')).MoonDialCardPicture
+    return (await import('@/components/dates-and-times/moon-dial/card-picture')).MoonDialCardPicture
   },
   async '/components/morph-button'() {
-    return (await import('@/docs/card-pictures/buttons/morph-button-card-picture')).MorphButtonCardPicture
+    return (await import('@/components/buttons/morph-button/card-picture')).MorphButtonCardPicture
   },
   async '/components/moving-background'() {
-    return (await import('@/docs/card-pictures/motion/moving-background-card-picture')).MovingBackgroundCardPicture
+    return (await import('@/components/motion/moving-background/card-picture')).MovingBackgroundCardPicture
   },
   async '/components/multi-select'() {
-    return (await import('@/docs/card-pictures/choices/multi-select-card-picture')).MultiSelectCardPicture
+    return (await import('@/components/choices/multi-select/card-picture')).MultiSelectCardPicture
   },
   async '/components/native-select'() {
-    return (await import('@/docs/card-pictures/choices/native-select-card-picture')).NativeSelectCardPicture
+    return (await import('@/components/choices/native-select/card-picture')).NativeSelectCardPicture
   },
   async '/components/nav-bar'() {
-    return (await import('@/docs/card-pictures/navigation/nav-bar-card-picture')).NavBarCardPicture
+    return (await import('@/components/navigation/nav-bar/card-picture')).NavBarCardPicture
   },
   async '/components/navigation-menu'() {
-    return (await import('@/docs/card-pictures/navigation/navigation-menu-card-picture')).NavigationMenuCardPicture
+    return (await import('@/components/navigation/navigation-menu/card-picture')).NavigationMenuCardPicture
   },
   async '/components/new-password-screen'() {
-    return (await import('@/docs/card-pictures/screens/new-password-screen-card-picture')).NewPasswordScreenCardPicture
+    return (await import('@/components/screens/new-password-screen/card-picture')).NewPasswordScreenCardPicture
   },
   async '/components/notice-bar'() {
-    return (await import('@/docs/card-pictures/feedback/notice-bar-card-picture')).NoticeBarCardPicture
+    return (await import('@/components/feedback/notice-bar/card-picture')).NoticeBarCardPicture
   },
   async '/components/notification-stack'() {
-    return (await import('@/docs/card-pictures/feedback/notification-stack-card-picture')).NotificationStackCardPicture
+    return (await import('@/components/feedback/notification-stack/card-picture')).NotificationStackCardPicture
   },
   async '/components/notifications-screen'() {
-    return (await import('@/docs/card-pictures/screens/notifications-screen-card-picture')).NotificationsScreenCardPicture
+    return (await import('@/components/screens/notifications-screen/card-picture')).NotificationsScreenCardPicture
   },
   async '/components/number-field'() {
-    return (await import('@/docs/card-pictures/fields/number-field-card-picture')).NumberFieldCardPicture
+    return (await import('@/components/fields/number-field/card-picture')).NumberFieldCardPicture
   },
   async '/components/number-keypad'() {
-    return (await import('@/docs/card-pictures/fields/number-keypad-card-picture')).NumberKeypadCardPicture
+    return (await import('@/components/fields/number-keypad/card-picture')).NumberKeypadCardPicture
   },
   async '/components/number-ticker'() {
-    return (await import('@/docs/card-pictures/motion/number-ticker-card-picture')).NumberTickerCardPicture
+    return (await import('@/components/motion/number-ticker/card-picture')).NumberTickerCardPicture
   },
   async '/components/offline-outbox'() {
-    return (await import('@/docs/card-pictures/feedback/offline-outbox-card-picture')).OfflineOutboxCardPicture
+    return (await import('@/components/feedback/offline-outbox/card-picture')).OfflineOutboxCardPicture
   },
   async '/components/one-line'() {
-    return (await import('@/docs/card-pictures/ai/one-line-card-picture')).OneLineCardPicture
+    return (await import('@/components/ai/one-line/card-picture')).OneLineCardPicture
   },
   async '/components/order-summary'() {
-    return (await import('@/docs/card-pictures/shop/order-summary-card-picture')).OrderSummaryCardPicture
+    return (await import('@/components/shop/order-summary/card-picture')).OrderSummaryCardPicture
   },
   async '/components/order-tracking-screen'() {
-    return (await import('@/docs/card-pictures/screens/order-tracking-screen-card-picture')).OrderTrackingScreenCardPicture
+    return (await import('@/components/screens/order-tracking-screen/card-picture')).OrderTrackingScreenCardPicture
   },
   async '/components/page-header'() {
-    return (await import('@/docs/card-pictures/navigation/page-header-card-picture')).PageHeaderCardPicture
+    return (await import('@/components/navigation/page-header/card-picture')).PageHeaderCardPicture
   },
   async '/components/pagination'() {
-    return (await import('@/docs/card-pictures/navigation/pagination-card-picture')).PaginationCardPicture
+    return (await import('@/components/navigation/pagination/card-picture')).PaginationCardPicture
   },
   async '/components/parallax-header'() {
-    return (await import('@/docs/card-pictures/motion/parallax-header-card-picture')).ParallaxHeaderCardPicture
+    return (await import('@/components/motion/parallax-header/card-picture')).ParallaxHeaderCardPicture
   },
   async '/components/passport-stamps'() {
-    return (await import('@/docs/card-pictures/play/passport-stamps-card-picture')).PassportStampsCardPicture
+    return (await import('@/components/play/passport-stamps/card-picture')).PassportStampsCardPicture
   },
   async '/components/password-field'() {
-    return (await import('@/docs/card-pictures/fields/password-field-card-picture')).PasswordFieldCardPicture
+    return (await import('@/components/fields/password-field/card-picture')).PasswordFieldCardPicture
   },
   async '/components/pay-in-parts'() {
-    return (await import('@/docs/card-pictures/shop/pay-in-parts-card-picture')).PayInPartsCardPicture
+    return (await import('@/components/shop/pay-in-parts/card-picture')).PayInPartsCardPicture
   },
   async '/components/paywall-screen'() {
-    return (await import('@/docs/card-pictures/screens/paywall-screen-card-picture')).PaywallScreenCardPicture
+    return (await import('@/components/screens/paywall-screen/card-picture')).PaywallScreenCardPicture
   },
   async '/components/peek'() {
-    return (await import('@/docs/card-pictures/overlays/peek-card-picture')).PeekCardPicture
+    return (await import('@/components/overlays/peek/card-picture')).PeekCardPicture
   },
   async '/components/permission-preview'() {
-    return (await import('@/docs/card-pictures/feedback/permission-preview-card-picture')).PermissionPreviewCardPicture
+    return (await import('@/components/feedback/permission-preview/card-picture')).PermissionPreviewCardPicture
   },
   async '/components/phone-field'() {
-    return (await import('@/docs/card-pictures/fields/phone-field-card-picture')).PhoneFieldCardPicture
+    return (await import('@/components/fields/phone-field/card-picture')).PhoneFieldCardPicture
   },
   async '/components/photo-grid'() {
-    return (await import('@/docs/card-pictures/media/photo-grid-card-picture')).PhotoGridCardPicture
+    return (await import('@/components/media/photo-grid/card-picture')).PhotoGridCardPicture
   },
   async '/components/photo-pile'() {
-    return (await import('@/docs/card-pictures/play/photo-pile-card-picture')).PhotoPileCardPicture
+    return (await import('@/components/play/photo-pile/card-picture')).PhotoPileCardPicture
   },
   async '/components/picture'() {
-    return (await import('@/docs/card-pictures/media/picture-card-picture')).PictureCardPicture
+    return (await import('@/components/media/picture/card-picture')).PictureCardPicture
   },
   async '/components/pie-chart'() {
-    return (await import('@/docs/card-pictures/charts/pie-chart-card-picture')).PieChartCardPicture
+    return (await import('@/components/charts/pie-chart/card-picture')).PieChartCardPicture
   },
   async '/components/pill-pack'() {
-    return (await import('@/docs/card-pictures/play/pill-pack-card-picture')).PillPackCardPicture
+    return (await import('@/components/play/pill-pack/card-picture')).PillPackCardPicture
   },
   async '/components/places-map'() {
-    return (await import('@/docs/card-pictures/maps-and-places/places-map-card-picture')).PlacesMapCardPicture
+    return (await import('@/components/maps-and-places/places-map/card-picture')).PlacesMapCardPicture
   },
   async '/components/plan-comparison'() {
-    return (await import('@/docs/card-pictures/shop/plan-comparison-card-picture')).PlanComparisonCardPicture
+    return (await import('@/components/shop/plan-comparison/card-picture')).PlanComparisonCardPicture
   },
   async '/components/play-button'() {
-    return (await import('@/docs/card-pictures/media/play-button-card-picture')).PlayButtonCardPicture
+    return (await import('@/components/media/play-button/card-picture')).PlayButtonCardPicture
   },
   async '/components/poll'() {
-    return (await import('@/docs/card-pictures/choices/poll-card-picture')).PollCardPicture
+    return (await import('@/components/choices/poll/card-picture')).PollCardPicture
   },
   async '/components/popover'() {
-    return (await import('@/docs/card-pictures/overlays/popover-card-picture')).PopoverCardPicture
+    return (await import('@/components/overlays/popover/card-picture')).PopoverCardPicture
   },
   async '/components/price-range'() {
-    return (await import('@/docs/card-pictures/sliders/price-range-card-picture')).PriceRangeCardPicture
+    return (await import('@/components/sliders/price-range/card-picture')).PriceRangeCardPicture
   },
   async '/components/price-tug'() {
-    return (await import('@/docs/card-pictures/sliders/price-tug-card-picture')).PriceTugCardPicture
+    return (await import('@/components/sliders/price-tug/card-picture')).PriceTugCardPicture
   },
   async '/components/privacy-choices-screen'() {
-    return (await import('@/docs/card-pictures/screens/privacy-choices-screen-card-picture')).PrivacyChoicesScreenCardPicture
+    return (await import('@/components/screens/privacy-choices-screen/card-picture')).PrivacyChoicesScreenCardPicture
   },
   async '/components/problem-screen'() {
-    return (await import('@/docs/card-pictures/screens/problem-screen-card-picture')).ProblemScreenCardPicture
+    return (await import('@/components/screens/problem-screen/card-picture')).ProblemScreenCardPicture
   },
   async '/components/product-options'() {
-    return (await import('@/docs/card-pictures/shop/product-options-card-picture')).ProductOptionsCardPicture
+    return (await import('@/components/shop/product-options/card-picture')).ProductOptionsCardPicture
   },
   async '/components/profile-header'() {
-    return (await import('@/docs/card-pictures/layout/profile-header-card-picture')).ProfileHeaderCardPicture
+    return (await import('@/components/layout/profile-header/card-picture')).ProfileHeaderCardPicture
   },
   async '/components/profile-screen'() {
-    return (await import('@/docs/card-pictures/screens/profile-screen-card-picture')).ProfileScreenCardPicture
+    return (await import('@/components/screens/profile-screen/card-picture')).ProfileScreenCardPicture
   },
   async '/components/progress'() {
-    return (await import('@/docs/card-pictures/feedback/progress-card-picture')).ProgressCardPicture
+    return (await import('@/components/feedback/progress/card-picture')).ProgressCardPicture
   },
   async '/components/progress-steps'() {
-    return (await import('@/docs/card-pictures/navigation/progress-steps-card-picture')).ProgressStepsCardPicture
+    return (await import('@/components/navigation/progress-steps/card-picture')).ProgressStepsCardPicture
   },
   async '/components/project-timeline'() {
-    return (await import('@/docs/card-pictures/dates-and-times/project-timeline-card-picture')).ProjectTimelineCardPicture
+    return (await import('@/components/dates-and-times/project-timeline/card-picture')).ProjectTimelineCardPicture
   },
   async '/components/prompt-suggestions'() {
-    return (await import('@/docs/card-pictures/ai/prompt-suggestions-card-picture')).PromptSuggestionsCardPicture
+    return (await import('@/components/ai/prompt-suggestions/card-picture')).PromptSuggestionsCardPicture
   },
   async '/components/pull-to-refresh'() {
-    return (await import('@/docs/card-pictures/feedback/pull-to-refresh-card-picture')).PullToRefreshCardPicture
+    return (await import('@/components/feedback/pull-to-refresh/card-picture')).PullToRefreshCardPicture
   },
   async '/components/punch-card'() {
-    return (await import('@/docs/card-pictures/play/punch-card-card-picture')).PunchCardCardPicture
+    return (await import('@/components/play/punch-card/card-picture')).PunchCardCardPicture
   },
   async '/components/qr-code'() {
-    return (await import('@/docs/card-pictures/media/qr-code-card-picture')).QrCodeCardPicture
+    return (await import('@/components/media/qr-code/card-picture')).QrCodeCardPicture
   },
   async '/components/questionnaire'() {
-    return (await import('@/docs/card-pictures/choices/questionnaire-card-picture')).QuestionnaireCardPicture
+    return (await import('@/components/choices/questionnaire/card-picture')).QuestionnaireCardPicture
   },
   async '/components/questions-screen'() {
-    return (await import('@/docs/card-pictures/screens/questions-screen-card-picture')).QuestionsScreenCardPicture
+    return (await import('@/components/screens/questions-screen/card-picture')).QuestionsScreenCardPicture
   },
   async '/components/radar-chart'() {
-    return (await import('@/docs/card-pictures/charts/radar-chart-card-picture')).RadarChartCardPicture
+    return (await import('@/components/charts/radar-chart/card-picture')).RadarChartCardPicture
   },
   async '/components/radio-group'() {
-    return (await import('@/docs/card-pictures/choices/radio-group-card-picture')).RadioGroupCardPicture
+    return (await import('@/components/choices/radio-group/card-picture')).RadioGroupCardPicture
   },
   async '/components/radio-tuner'() {
-    return (await import('@/docs/card-pictures/sliders/radio-tuner-card-picture')).RadioTunerCardPicture
+    return (await import('@/components/sliders/radio-tuner/card-picture')).RadioTunerCardPicture
   },
   async '/components/ranked-list'() {
-    return (await import('@/docs/card-pictures/charts/ranked-list-card-picture')).RankedListCardPicture
+    return (await import('@/components/charts/ranked-list/card-picture')).RankedListCardPicture
   },
   async '/components/rate-app'() {
-    return (await import('@/docs/card-pictures/feedback/rate-app-card-picture')).RateAppCardPicture
+    return (await import('@/components/feedback/rate-app/card-picture')).RateAppCardPicture
   },
   async '/components/rating'() {
-    return (await import('@/docs/card-pictures/choices/rating-card-picture')).RatingCardPicture
+    return (await import('@/components/choices/rating/card-picture')).RatingCardPicture
   },
   async '/components/reaction-picker'() {
-    return (await import('@/docs/card-pictures/chat/reaction-picker-card-picture')).ReactionPickerCardPicture
+    return (await import('@/components/chat/reaction-picker/card-picture')).ReactionPickerCardPicture
   },
   async '/components/receipt-printer'() {
-    return (await import('@/docs/card-pictures/play/receipt-printer-card-picture')).ReceiptPrinterCardPicture
+    return (await import('@/components/play/receipt-printer/card-picture')).ReceiptPrinterCardPicture
   },
   async '/components/reorder-list'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/reorder-list-card-picture')).ReorderListCardPicture
+    return (await import('@/components/lists-and-tables/reorder-list/card-picture')).ReorderListCardPicture
   },
   async '/components/repeat-picker'() {
-    return (await import('@/docs/card-pictures/dates-and-times/repeat-picker-card-picture')).RepeatPickerCardPicture
+    return (await import('@/components/dates-and-times/repeat-picker/card-picture')).RepeatPickerCardPicture
   },
   async '/components/reply-actions'() {
-    return (await import('@/docs/card-pictures/ai/reply-actions-card-picture')).ReplyActionsCardPicture
+    return (await import('@/components/ai/reply-actions/card-picture')).ReplyActionsCardPicture
   },
   async '/components/resizable'() {
-    return (await import('@/docs/card-pictures/layout/resizable-card-picture')).ResizableCardPicture
+    return (await import('@/components/layout/resizable/card-picture')).ResizableCardPicture
   },
   async '/components/return-items'() {
-    return (await import('@/docs/card-pictures/shop/return-items-card-picture')).ReturnItemsCardPicture
+    return (await import('@/components/shop/return-items/card-picture')).ReturnItemsCardPicture
   },
   async '/components/review-summary'() {
-    return (await import('@/docs/card-pictures/shop/review-summary-card-picture')).ReviewSummaryCardPicture
+    return (await import('@/components/shop/review-summary/card-picture')).ReviewSummaryCardPicture
   },
   async '/components/ripple-code'() {
-    return (await import('@/docs/card-pictures/words-and-labels/ripple-code-card-picture')).RippleCodeCardPicture
+    return (await import('@/components/words-and-labels/ripple-code/card-picture')).RippleCodeCardPicture
   },
   async '/components/rotating-words'() {
-    return (await import('@/docs/card-pictures/motion/rotating-words-card-picture')).RotatingWordsCardPicture
+    return (await import('@/components/motion/rotating-words/card-picture')).RotatingWordsCardPicture
   },
   async '/components/run-splits'() {
-    return (await import('@/docs/card-pictures/maps-and-places/run-splits-card-picture')).RunSplitsCardPicture
+    return (await import('@/components/maps-and-places/run-splits/card-picture')).RunSplitsCardPicture
   },
   async '/components/sand-plate'() {
-    return (await import('@/docs/card-pictures/ai/sand-plate-card-picture')).SandPlateCardPicture
+    return (await import('@/components/ai/sand-plate/card-picture')).SandPlateCardPicture
   },
   async '/components/saved-cards'() {
-    return (await import('@/docs/card-pictures/shop/saved-cards-card-picture')).SavedCardsCardPicture
+    return (await import('@/components/shop/saved-cards/card-picture')).SavedCardsCardPicture
   },
   async '/components/savings-jar'() {
-    return (await import('@/docs/card-pictures/play/savings-jar-card-picture')).SavingsJarCardPicture
+    return (await import('@/components/play/savings-jar/card-picture')).SavingsJarCardPicture
   },
   async '/components/scatter-chart'() {
-    return (await import('@/docs/card-pictures/charts/scatter-chart-card-picture')).ScatterChartCardPicture
+    return (await import('@/components/charts/scatter-chart/card-picture')).ScatterChartCardPicture
   },
   async '/components/scratch-card'() {
-    return (await import('@/docs/card-pictures/play/scratch-card-card-picture')).ScratchCardCardPicture
+    return (await import('@/components/play/scratch-card/card-picture')).ScratchCardCardPicture
   },
   async '/components/scroll-area'() {
-    return (await import('@/docs/card-pictures/layout/scroll-area-card-picture')).ScrollAreaCardPicture
+    return (await import('@/components/layout/scroll-area/card-picture')).ScrollAreaCardPicture
   },
   async '/components/scroll-fade'() {
-    return (await import('@/docs/card-pictures/layout/scroll-fade-card-picture')).ScrollFadeCardPicture
+    return (await import('@/components/layout/scroll-fade/card-picture')).ScrollFadeCardPicture
   },
   async '/components/scroll-progress'() {
-    return (await import('@/docs/card-pictures/navigation/scroll-progress-card-picture')).ScrollProgressCardPicture
+    return (await import('@/components/navigation/scroll-progress/card-picture')).ScrollProgressCardPicture
   },
   async '/components/search-bar'() {
-    return (await import('@/docs/card-pictures/fields/search-bar-card-picture')).SearchBarCardPicture
+    return (await import('@/components/fields/search-bar/card-picture')).SearchBarCardPicture
   },
   async '/components/search-screen'() {
-    return (await import('@/docs/card-pictures/screens/search-screen-card-picture')).SearchScreenCardPicture
+    return (await import('@/components/screens/search-screen/card-picture')).SearchScreenCardPicture
   },
   async '/components/seat-map'() {
-    return (await import('@/docs/card-pictures/maps-and-places/seat-map-card-picture')).SeatMapCardPicture
+    return (await import('@/components/maps-and-places/seat-map/card-picture')).SeatMapCardPicture
   },
   async '/components/section-footer'() {
-    return (await import('@/docs/card-pictures/layout/section-footer-card-picture')).SectionFooterCardPicture
+    return (await import('@/components/layout/section-footer/card-picture')).SectionFooterCardPicture
   },
   async '/components/section-header'() {
-    return (await import('@/docs/card-pictures/layout/section-header-card-picture')).SectionHeaderCardPicture
+    return (await import('@/components/layout/section-header/card-picture')).SectionHeaderCardPicture
   },
   async '/components/section-list'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/section-list-card-picture')).SectionListCardPicture
+    return (await import('@/components/lists-and-tables/section-list/card-picture')).SectionListCardPicture
   },
   async '/components/select'() {
-    return (await import('@/docs/card-pictures/choices/select-card-picture')).SelectCardPicture
+    return (await import('@/components/choices/select/card-picture')).SelectCardPicture
   },
   async '/components/selection-bar'() {
-    return (await import('@/docs/card-pictures/buttons/selection-bar-card-picture')).SelectionBarCardPicture
+    return (await import('@/components/buttons/selection-bar/card-picture')).SelectionBarCardPicture
   },
   async '/components/separator'() {
-    return (await import('@/docs/card-pictures/layout/separator-card-picture')).SeparatorCardPicture
+    return (await import('@/components/layout/separator/card-picture')).SeparatorCardPicture
   },
   async '/components/settings-screen'() {
-    return (await import('@/docs/card-pictures/screens/settings-screen-card-picture')).SettingsScreenCardPicture
+    return (await import('@/components/screens/settings-screen/card-picture')).SettingsScreenCardPicture
   },
   async '/components/shape-loader'() {
-    return (await import('@/docs/card-pictures/feedback/shape-loader-card-picture')).ShapeLoaderCardPicture
+    return (await import('@/components/feedback/shape-loader/card-picture')).ShapeLoaderCardPicture
   },
   async '/components/share-sheet'() {
-    return (await import('@/docs/card-pictures/overlays/share-sheet-card-picture')).ShareSheetCardPicture
+    return (await import('@/components/overlays/share-sheet/card-picture')).ShareSheetCardPicture
   },
   async '/components/sheet'() {
-    return (await import('@/docs/card-pictures/overlays/sheet-card-picture')).SheetCardPicture
+    return (await import('@/components/overlays/sheet/card-picture')).SheetCardPicture
   },
   async '/components/shimmer-text'() {
-    return (await import('@/docs/card-pictures/motion/shimmer-text-card-picture')).ShimmerTextCardPicture
+    return (await import('@/components/motion/shimmer-text/card-picture')).ShimmerTextCardPicture
   },
   async '/components/show-more'() {
-    return (await import('@/docs/card-pictures/words-and-labels/show-more-card-picture')).ShowMoreCardPicture
+    return (await import('@/components/words-and-labels/show-more/card-picture')).ShowMoreCardPicture
   },
   async '/components/shredder'() {
-    return (await import('@/docs/card-pictures/play/shredder-card-picture')).ShredderCardPicture
+    return (await import('@/components/play/shredder/card-picture')).ShredderCardPicture
   },
   async '/components/shutter-wheel'() {
-    return (await import('@/docs/card-pictures/dates-and-times/shutter-wheel-card-picture')).ShutterWheelCardPicture
+    return (await import('@/components/dates-and-times/shutter-wheel/card-picture')).ShutterWheelCardPicture
   },
   async '/components/sidebar'() {
-    return (await import('@/docs/card-pictures/navigation/sidebar-card-picture')).SidebarCardPicture
+    return (await import('@/components/navigation/sidebar/card-picture')).SidebarCardPicture
   },
   async '/components/sign-in-screen'() {
-    return (await import('@/docs/card-pictures/screens/sign-in-screen-card-picture')).SignInScreenCardPicture
+    return (await import('@/components/screens/sign-in-screen/card-picture')).SignInScreenCardPicture
   },
   async '/components/sign-up-screen'() {
-    return (await import('@/docs/card-pictures/screens/sign-up-screen-card-picture')).SignUpScreenCardPicture
+    return (await import('@/components/screens/sign-up-screen/card-picture')).SignUpScreenCardPicture
   },
   async '/components/signature-pad'() {
-    return (await import('@/docs/card-pictures/fields/signature-pad-card-picture')).SignaturePadCardPicture
+    return (await import('@/components/fields/signature-pad/card-picture')).SignaturePadCardPicture
   },
   async '/components/signed-in-devices'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/signed-in-devices-card-picture')).SignedInDevicesCardPicture
+    return (await import('@/components/lists-and-tables/signed-in-devices/card-picture')).SignedInDevicesCardPicture
   },
   async '/components/size-guide'() {
-    return (await import('@/docs/card-pictures/shop/size-guide-card-picture')).SizeGuideCardPicture
+    return (await import('@/components/shop/size-guide/card-picture')).SizeGuideCardPicture
   },
   async '/components/skeleton'() {
-    return (await import('@/docs/card-pictures/feedback/skeleton-card-picture')).SkeletonCardPicture
+    return (await import('@/components/feedback/skeleton/card-picture')).SkeletonCardPicture
   },
   async '/components/slider'() {
-    return (await import('@/docs/card-pictures/sliders/slider-card-picture')).SliderCardPicture
+    return (await import('@/components/sliders/slider/card-picture')).SliderCardPicture
   },
   async '/components/social-button'() {
-    return (await import('@/docs/card-pictures/buttons/social-button-card-picture')).SocialButtonCardPicture
+    return (await import('@/components/buttons/social-button/card-picture')).SocialButtonCardPicture
   },
   async '/components/sort-deck'() {
-    return (await import('@/docs/card-pictures/play/sort-deck-card-picture')).SortDeckCardPicture
+    return (await import('@/components/play/sort-deck/card-picture')).SortDeckCardPicture
   },
   async '/components/sortable-grid'() {
-    return (await import('@/docs/card-pictures/layout/sortable-grid-card-picture')).SortableGridCardPicture
+    return (await import('@/components/layout/sortable-grid/card-picture')).SortableGridCardPicture
   },
   async '/components/source-peek'() {
-    return (await import('@/docs/card-pictures/ai/source-peek-card-picture')).SourcePeekCardPicture
+    return (await import('@/components/ai/source-peek/card-picture')).SourcePeekCardPicture
   },
   async '/components/speed-dial'() {
-    return (await import('@/docs/card-pictures/buttons/speed-dial-card-picture')).SpeedDialCardPicture
+    return (await import('@/components/buttons/speed-dial/card-picture')).SpeedDialCardPicture
   },
   async '/components/spinner'() {
-    return (await import('@/docs/card-pictures/feedback/spinner-card-picture')).SpinnerCardPicture
+    return (await import('@/components/feedback/spinner/card-picture')).SpinnerCardPicture
   },
   async '/components/split-button'() {
-    return (await import('@/docs/card-pictures/buttons/split-button-card-picture')).SplitButtonCardPicture
+    return (await import('@/components/buttons/split-button/card-picture')).SplitButtonCardPicture
   },
   async '/components/split-view'() {
-    return (await import('@/docs/card-pictures/layout/split-view-card-picture')).SplitViewCardPicture
+    return (await import('@/components/layout/split-view/card-picture')).SplitViewCardPicture
   },
   async '/components/stacked-meter'() {
-    return (await import('@/docs/card-pictures/charts/stacked-meter-card-picture')).StackedMeterCardPicture
+    return (await import('@/components/charts/stacked-meter/card-picture')).StackedMeterCardPicture
   },
   async '/components/step-tray'() {
-    return (await import('@/docs/card-pictures/overlays/step-tray-card-picture')).StepTrayCardPicture
+    return (await import('@/components/overlays/step-tray/card-picture')).StepTrayCardPicture
   },
   async '/components/stepper'() {
-    return (await import('@/docs/card-pictures/navigation/stepper-card-picture')).StepperCardPicture
+    return (await import('@/components/navigation/stepper/card-picture')).StepperCardPicture
   },
   async '/components/sticker-peel'() {
-    return (await import('@/docs/card-pictures/play/sticker-peel-card-picture')).StickerPeelCardPicture
+    return (await import('@/components/play/sticker-peel/card-picture')).StickerPeelCardPicture
   },
   async '/components/story-viewer'() {
-    return (await import('@/docs/card-pictures/media/story-viewer-card-picture')).StoryViewerCardPicture
+    return (await import('@/components/media/story-viewer/card-picture')).StoryViewerCardPicture
   },
   async '/components/streak-map'() {
-    return (await import('@/docs/card-pictures/charts/streak-map-card-picture')).StreakMapCardPicture
+    return (await import('@/components/charts/streak-map/card-picture')).StreakMapCardPicture
   },
   async '/components/streaming-text'() {
-    return (await import('@/docs/card-pictures/ai/streaming-text-card-picture')).StreamingTextCardPicture
+    return (await import('@/components/ai/streaming-text/card-picture')).StreamingTextCardPicture
   },
   async '/components/success-screen'() {
-    return (await import('@/docs/card-pictures/screens/success-screen-card-picture')).SuccessScreenCardPicture
+    return (await import('@/components/screens/success-screen/card-picture')).SuccessScreenCardPicture
   },
   async '/components/sun-path'() {
-    return (await import('@/docs/card-pictures/maps-and-places/sun-path-card-picture')).SunPathCardPicture
+    return (await import('@/components/maps-and-places/sun-path/card-picture')).SunPathCardPicture
   },
   async '/components/swipe-action'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/swipe-action-card-picture')).SwipeActionCardPicture
+    return (await import('@/components/lists-and-tables/swipe-action/card-picture')).SwipeActionCardPicture
   },
   async '/components/swipe-reply'() {
-    return (await import('@/docs/card-pictures/chat/swipe-reply-card-picture')).SwipeReplyCardPicture
+    return (await import('@/components/chat/swipe-reply/card-picture')).SwipeReplyCardPicture
   },
   async '/components/switch'() {
-    return (await import('@/docs/card-pictures/choices/switch-card-picture')).SwitchCardPicture
+    return (await import('@/components/choices/switch/card-picture')).SwitchCardPicture
   },
   async '/components/tab-bar'() {
-    return (await import('@/docs/card-pictures/navigation/tab-bar-card-picture')).TabBarCardPicture
+    return (await import('@/components/navigation/tab-bar/card-picture')).TabBarCardPicture
   },
   async '/components/table'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/table-card-picture')).TableCardPicture
+    return (await import('@/components/lists-and-tables/table/card-picture')).TableCardPicture
   },
   async '/components/tabs'() {
-    return (await import('@/docs/card-pictures/navigation/tabs-card-picture')).TabsCardPicture
+    return (await import('@/components/navigation/tabs/card-picture')).TabsCardPicture
   },
   async '/components/tag'() {
-    return (await import('@/docs/card-pictures/words-and-labels/tag-card-picture')).TagCardPicture
+    return (await import('@/components/words-and-labels/tag/card-picture')).TagCardPicture
   },
   async '/components/tags-input'() {
-    return (await import('@/docs/card-pictures/fields/tags-input-card-picture')).TagsInputCardPicture
+    return (await import('@/components/fields/tags-input/card-picture')).TagsInputCardPicture
   },
   async '/components/tape-measure'() {
-    return (await import('@/docs/card-pictures/sliders/tape-measure-card-picture')).TapeMeasureCardPicture
+    return (await import('@/components/sliders/tape-measure/card-picture')).TapeMeasureCardPicture
   },
   async '/components/task-to-hour'() {
-    return (await import('@/docs/card-pictures/dates-and-times/task-to-hour-card-picture')).TaskToHourCardPicture
+    return (await import('@/components/dates-and-times/task-to-hour/card-picture')).TaskToHourCardPicture
   },
   async '/components/tear-ticket'() {
-    return (await import('@/docs/card-pictures/play/tear-ticket-card-picture')).TearTicketCardPicture
+    return (await import('@/components/play/tear-ticket/card-picture')).TearTicketCardPicture
   },
   async '/components/teleprompter'() {
-    return (await import('@/docs/card-pictures/media/teleprompter-card-picture')).TeleprompterCardPicture
+    return (await import('@/components/media/teleprompter/card-picture')).TeleprompterCardPicture
   },
   async '/components/text-editors'() {
-    return (await import('@/docs/card-pictures/fields/text-editors-card-picture')).TextEditorsCardPicture
+    return (await import('@/components/fields/text-editors/card-picture')).TextEditorsCardPicture
   },
   async '/components/text-field'() {
-    return (await import('@/docs/card-pictures/fields/text-field-card-picture')).TextFieldCardPicture
+    return (await import('@/components/fields/text-field/card-picture')).TextFieldCardPicture
   },
   async '/components/text-link'() {
-    return (await import('@/docs/card-pictures/words-and-labels/text-link-card-picture')).TextLinkCardPicture
+    return (await import('@/components/words-and-labels/text-link/card-picture')).TextLinkCardPicture
   },
   async '/components/textarea'() {
-    return (await import('@/docs/card-pictures/fields/textarea-card-picture')).TextareaCardPicture
+    return (await import('@/components/fields/textarea/card-picture')).TextareaCardPicture
   },
   async '/components/theme-toggle'() {
-    return (await import('@/docs/card-pictures/theme/theme-toggle-card-picture')).ThemeToggleCardPicture
+    return (await import('@/components/theme/theme-toggle/card-picture')).ThemeToggleCardPicture
   },
   async '/components/thinking-trail'() {
-    return (await import('@/docs/card-pictures/ai/thinking-trail-card-picture')).ThinkingTrailCardPicture
+    return (await import('@/components/ai/thinking-trail/card-picture')).ThinkingTrailCardPicture
   },
   async '/components/thumb-menu'() {
-    return (await import('@/docs/card-pictures/buttons/thumb-menu-card-picture')).ThumbMenuCardPicture
+    return (await import('@/components/buttons/thumb-menu/card-picture')).ThumbMenuCardPicture
   },
   async '/components/tide-chart'() {
-    return (await import('@/docs/card-pictures/charts/tide-chart-card-picture')).TideChartCardPicture
+    return (await import('@/components/charts/tide-chart/card-picture')).TideChartCardPicture
   },
   async '/components/tilt-card'() {
-    return (await import('@/docs/card-pictures/motion/tilt-card-card-picture')).TiltCardCardPicture
+    return (await import('@/components/motion/tilt-card/card-picture')).TiltCardCardPicture
   },
   async '/components/time-picker'() {
-    return (await import('@/docs/card-pictures/dates-and-times/time-picker-card-picture')).TimePickerCardPicture
+    return (await import('@/components/dates-and-times/time-picker/card-picture')).TimePickerCardPicture
   },
   async '/components/time-slots'() {
-    return (await import('@/docs/card-pictures/dates-and-times/time-slots-card-picture')).TimeSlotsCardPicture
+    return (await import('@/components/dates-and-times/time-slots/card-picture')).TimeSlotsCardPicture
   },
   async '/components/time-zone-ribbon'() {
-    return (await import('@/docs/card-pictures/dates-and-times/time-zone-ribbon-card-picture')).TimeZoneRibbonCardPicture
+    return (await import('@/components/dates-and-times/time-zone-ribbon/card-picture')).TimeZoneRibbonCardPicture
   },
   async '/components/timeline'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/timeline-card-picture')).TimelineCardPicture
+    return (await import('@/components/lists-and-tables/timeline/card-picture')).TimelineCardPicture
   },
   async '/components/toast'() {
-    return (await import('@/docs/card-pictures/feedback/toast-card-picture')).ToastCardPicture
+    return (await import('@/components/feedback/toast/card-picture')).ToastCardPicture
   },
   async '/components/toggle'() {
-    return (await import('@/docs/card-pictures/choices/toggle-card-picture')).ToggleCardPicture
+    return (await import('@/components/choices/toggle/card-picture')).ToggleCardPicture
   },
   async '/components/toggle-group'() {
-    return (await import('@/docs/card-pictures/choices/toggle-group-card-picture')).ToggleGroupCardPicture
+    return (await import('@/components/choices/toggle-group/card-picture')).ToggleGroupCardPicture
   },
   async '/components/tooltip'() {
-    return (await import('@/docs/card-pictures/overlays/tooltip-card-picture')).TooltipCardPicture
+    return (await import('@/components/overlays/tooltip/card-picture')).TooltipCardPicture
   },
   async '/components/toss-bin'() {
-    return (await import('@/docs/card-pictures/play/toss-bin-card-picture')).TossBinCardPicture
+    return (await import('@/components/play/toss-bin/card-picture')).TossBinCardPicture
   },
   async '/components/tournament-bracket'() {
-    return (await import('@/docs/card-pictures/play/tournament-bracket-card-picture')).TournamentBracketCardPicture
+    return (await import('@/components/play/tournament-bracket/card-picture')).TournamentBracketCardPicture
   },
   async '/components/trace'() {
-    return (await import('@/docs/card-pictures/ai/trace-card-picture')).TraceCardPicture
+    return (await import('@/components/ai/trace/card-picture')).TraceCardPicture
   },
   async '/components/tree-view'() {
-    return (await import('@/docs/card-pictures/lists-and-tables/tree-view-card-picture')).TreeViewCardPicture
+    return (await import('@/components/lists-and-tables/tree-view/card-picture')).TreeViewCardPicture
   },
   async '/components/treemap'() {
-    return (await import('@/docs/card-pictures/charts/treemap-card-picture')).TreemapCardPicture
+    return (await import('@/components/charts/treemap/card-picture')).TreemapCardPicture
   },
   async '/components/trend-line'() {
-    return (await import('@/docs/card-pictures/charts/trend-line-card-picture')).TrendLineCardPicture
+    return (await import('@/components/charts/trend-line/card-picture')).TrendLineCardPicture
   },
   async '/components/turning-medal'() {
-    return (await import('@/docs/card-pictures/play/turning-medal-card-picture')).TurningMedalCardPicture
+    return (await import('@/components/play/turning-medal/card-picture')).TurningMedalCardPicture
   },
   async '/components/two-factor-screen'() {
-    return (await import('@/docs/card-pictures/screens/two-factor-screen-card-picture')).TwoFactorScreenCardPicture
+    return (await import('@/components/screens/two-factor-screen/card-picture')).TwoFactorScreenCardPicture
   },
   async '/components/typewriter'() {
-    return (await import('@/docs/card-pictures/motion/typewriter-card-picture')).TypewriterCardPicture
+    return (await import('@/components/motion/typewriter/card-picture')).TypewriterCardPicture
   },
   async '/components/typing-dots'() {
-    return (await import('@/docs/card-pictures/chat/typing-dots-card-picture')).TypingDotsCardPicture
+    return (await import('@/components/chat/typing-dots/card-picture')).TypingDotsCardPicture
   },
   async '/components/undo-button'() {
-    return (await import('@/docs/card-pictures/buttons/undo-button-card-picture')).UndoButtonCardPicture
+    return (await import('@/components/buttons/undo-button/card-picture')).UndoButtonCardPicture
   },
   async '/components/unlock-screen'() {
-    return (await import('@/docs/card-pictures/screens/unlock-screen-card-picture')).UnlockScreenCardPicture
+    return (await import('@/components/screens/unlock-screen/card-picture')).UnlockScreenCardPicture
   },
   async '/components/utility-buttons'() {
-    return (await import('@/docs/card-pictures/buttons/utility-buttons-card-picture')).UtilityButtonsCardPicture
+    return (await import('@/components/buttons/utility-buttons/card-picture')).UtilityButtonsCardPicture
   },
   async '/components/video-feed'() {
-    return (await import('@/docs/card-pictures/media/video-feed-card-picture')).VideoFeedCardPicture
+    return (await import('@/components/media/video-feed/card-picture')).VideoFeedCardPicture
   },
   async '/components/video-player'() {
-    return (await import('@/docs/card-pictures/media/video-player-card-picture')).VideoPlayerCardPicture
+    return (await import('@/components/media/video-player/card-picture')).VideoPlayerCardPicture
   },
   async '/components/video-trimmer'() {
-    return (await import('@/docs/card-pictures/media/video-trimmer-card-picture')).VideoTrimmerCardPicture
+    return (await import('@/components/media/video-trimmer/card-picture')).VideoTrimmerCardPicture
   },
   async '/components/voice-note'() {
-    return (await import('@/docs/card-pictures/chat/voice-note-card-picture')).VoiceNoteCardPicture
+    return (await import('@/components/chat/voice-note/card-picture')).VoiceNoteCardPicture
   },
   async '/components/voice-orb'() {
-    return (await import('@/docs/card-pictures/ai/voice-orb-card-picture')).VoiceOrbCardPicture
+    return (await import('@/components/ai/voice-orb/card-picture')).VoiceOrbCardPicture
   },
   async '/components/waiting-shutter'() {
-    return (await import('@/docs/card-pictures/play/waiting-shutter-card-picture')).WaitingShutterCardPicture
+    return (await import('@/components/play/waiting-shutter/card-picture')).WaitingShutterCardPicture
   },
   async '/components/waterfall-chart'() {
-    return (await import('@/docs/card-pictures/charts/waterfall-chart-card-picture')).WaterfallChartCardPicture
+    return (await import('@/components/charts/waterfall-chart/card-picture')).WaterfallChartCardPicture
   },
   async '/components/wave-progress'() {
-    return (await import('@/docs/card-pictures/feedback/wave-progress-card-picture')).WaveProgressCardPicture
+    return (await import('@/components/feedback/wave-progress/card-picture')).WaveProgressCardPicture
   },
   async '/components/week-strip'() {
-    return (await import('@/docs/card-pictures/dates-and-times/week-strip-card-picture')).WeekStripCardPicture
+    return (await import('@/components/dates-and-times/week-strip/card-picture')).WeekStripCardPicture
   },
   async '/components/weekly-hours'() {
-    return (await import('@/docs/card-pictures/dates-and-times/weekly-hours-card-picture')).WeeklyHoursCardPicture
+    return (await import('@/components/dates-and-times/weekly-hours/card-picture')).WeeklyHoursCardPicture
   },
   async '/components/weighing-scale'() {
-    return (await import('@/docs/card-pictures/play/weighing-scale-card-picture')).WeighingScaleCardPicture
+    return (await import('@/components/play/weighing-scale/card-picture')).WeighingScaleCardPicture
   },
   async '/components/welcome-screen'() {
-    return (await import('@/docs/card-pictures/screens/welcome-screen-card-picture')).WelcomeScreenCardPicture
+    return (await import('@/components/screens/welcome-screen/card-picture')).WelcomeScreenCardPicture
   },
   async '/components/whats-new-screen'() {
-    return (await import('@/docs/card-pictures/screens/whats-new-screen-card-picture')).WhatsNewScreenCardPicture
+    return (await import('@/components/screens/whats-new-screen/card-picture')).WhatsNewScreenCardPicture
   },
   async '/components/wheel-picker'() {
-    return (await import('@/docs/card-pictures/sliders/wheel-picker-card-picture')).WheelPickerCardPicture
+    return (await import('@/components/sliders/wheel-picker/card-picture')).WheelPickerCardPicture
   },
 }

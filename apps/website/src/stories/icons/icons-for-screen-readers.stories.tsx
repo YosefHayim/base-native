@@ -8,7 +8,7 @@ import { FileIcon } from 'touchmade/file-icon'
 import { Flag } from 'touchmade/flag'
 import { Icon } from 'touchmade/icon'
 
-import { movingIcons } from '@/examples/icons/moving-icon-list'
+import { movingIcons } from '@/components/icons/icon/moving-icon-list'
 
 const look = { size: 24 }
 

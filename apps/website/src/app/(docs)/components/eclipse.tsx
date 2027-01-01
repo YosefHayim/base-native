@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/eclipse.json'
+import { EclipseExamples } from '@/components/ai/eclipse/examples'
+import { eclipsePlayground } from '@/components/ai/eclipse/playground'
+import { EclipseShowcase } from '@/components/ai/eclipse/showcase'
+import copy from '@/components/ai/eclipse/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { eclipsePlayground } from '@/docs/playgrounds/ai/eclipse'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { EclipseExamples } from '@/examples/ai/eclipse-examples'
-import { EclipseShowcase } from '@/examples/ai/eclipse-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

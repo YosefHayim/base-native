@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/project-timeline.json'
+import { ProjectTimelineExamples } from '@/components/dates-and-times/project-timeline/examples'
+import { projectTimelinePlayground } from '@/components/dates-and-times/project-timeline/playground'
+import { ProjectTimelineShowcase } from '@/components/dates-and-times/project-timeline/showcase'
+import copy from '@/components/dates-and-times/project-timeline/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { projectTimelinePlayground } from '@/docs/playgrounds/dates-and-times/project-timeline'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ProjectTimelineExamples } from '@/examples/dates-and-times/project-timeline-examples'
-import { ProjectTimelineShowcase } from '@/examples/dates-and-times/project-timeline-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

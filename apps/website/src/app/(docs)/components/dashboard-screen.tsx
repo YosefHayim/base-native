@@ -1,10 +1,10 @@
-import copy from '@/copy/dashboard-screen.json'
+import { DashboardScreenExamples } from '@/components/screens/dashboard-screen/examples'
+import { dashboardScreenPlayground } from '@/components/screens/dashboard-screen/playground'
+import { DashboardScreenShowcase } from '@/components/screens/dashboard-screen/showcase'
+import copy from '@/components/screens/dashboard-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { dashboardScreenPlayground } from '@/docs/playgrounds/screens/dashboard-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { DashboardScreenExamples } from '@/examples/screens/dashboard-screen-examples'
-import { DashboardScreenShowcase } from '@/examples/screens/dashboard-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

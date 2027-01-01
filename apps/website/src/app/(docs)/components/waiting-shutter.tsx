@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/waiting-shutter.json'
+import { WaitingShutterExamples } from '@/components/play/waiting-shutter/examples'
+import { waitingShutterPlayground } from '@/components/play/waiting-shutter/playground'
+import { WaitingShutterShowcase } from '@/components/play/waiting-shutter/showcase'
+import copy from '@/components/play/waiting-shutter/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { waitingShutterPlayground } from '@/docs/playgrounds/play/waiting-shutter'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { WaitingShutterExamples } from '@/examples/play/waiting-shutter-examples'
-import { WaitingShutterShowcase } from '@/examples/play/waiting-shutter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

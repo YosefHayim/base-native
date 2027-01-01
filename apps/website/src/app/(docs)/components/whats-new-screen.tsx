@@ -1,10 +1,10 @@
-import copy from '@/copy/whats-new-screen.json'
+import { WhatsNewScreenExamples } from '@/components/screens/whats-new-screen/examples'
+import { whatsNewScreenPlayground } from '@/components/screens/whats-new-screen/playground'
+import { WhatsNewScreenShowcase } from '@/components/screens/whats-new-screen/showcase'
+import copy from '@/components/screens/whats-new-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { whatsNewScreenPlayground } from '@/docs/playgrounds/screens/whats-new-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { WhatsNewScreenExamples } from '@/examples/screens/whats-new-screen-examples'
-import { WhatsNewScreenShowcase } from '@/examples/screens/whats-new-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

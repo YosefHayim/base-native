@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/month-picker.json'
+import { MonthPickerExamples } from '@/components/dates-and-times/month-picker/examples'
+import { monthPickerPlayground } from '@/components/dates-and-times/month-picker/playground'
+import { MonthPickerShowcase } from '@/components/dates-and-times/month-picker/showcase'
+import copy from '@/components/dates-and-times/month-picker/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { monthPickerPlayground } from '@/docs/playgrounds/dates-and-times/month-picker'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MonthPickerExamples } from '@/examples/dates-and-times/month-picker-examples'
-import { MonthPickerShowcase } from '@/examples/dates-and-times/month-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

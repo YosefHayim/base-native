@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { AccessibilityInfo } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
-
-import copy from '@/copy/theme-toggle.json'
-import { ThemeToggleShowcase } from '@/examples/theme/theme-toggle-showcase'
+import { ThemeToggleShowcase } from '@/components/theme/theme-toggle/showcase'
+import copy from '@/components/theme/theme-toggle/words.json'
 import { wait } from '@/stories/steps/wait'
 
 const longerThanOneMovement = 2000

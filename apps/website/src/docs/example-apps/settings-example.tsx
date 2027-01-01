@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { type SettingsRow, SettingsScreen } from 'touchmade/settings-screen'
 
-import copy from '@/copy/settings-screen.json'
+import copy from '@/components/screens/settings-screen/words.json'
 
 import { exampleApp } from './example-app'
 import { noa } from './example-people'

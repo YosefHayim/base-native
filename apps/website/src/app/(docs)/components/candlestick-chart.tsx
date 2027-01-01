@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/candlestick-chart.json'
+import { CandlestickChartExamples } from '@/components/charts/candlestick-chart/examples'
+import { candlestickChartPlayground } from '@/components/charts/candlestick-chart/playground'
+import { CandlestickChartShowcase } from '@/components/charts/candlestick-chart/showcase'
+import copy from '@/components/charts/candlestick-chart/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { candlestickChartPlayground } from '@/docs/playgrounds/charts/candlestick-chart'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CandlestickChartExamples } from '@/examples/charts/candlestick-chart-examples'
-import { CandlestickChartShowcase } from '@/examples/charts/candlestick-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

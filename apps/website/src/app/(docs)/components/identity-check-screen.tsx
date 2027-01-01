@@ -1,10 +1,10 @@
-import copy from '@/copy/identity-check-screen.json'
+import { IdentityCheckScreenExamples } from '@/components/screens/identity-check-screen/examples'
+import { identityCheckScreenPlayground } from '@/components/screens/identity-check-screen/playground'
+import { IdentityCheckScreenShowcase } from '@/components/screens/identity-check-screen/showcase'
+import copy from '@/components/screens/identity-check-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { identityCheckScreenPlayground } from '@/docs/playgrounds/screens/identity-check-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { IdentityCheckScreenExamples } from '@/examples/screens/identity-check-screen-examples'
-import { IdentityCheckScreenShowcase } from '@/examples/screens/identity-check-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

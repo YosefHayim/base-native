@@ -6,8 +6,8 @@ import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
 import type { IconName } from 'touchmade/icon'
 
-import { MovingIconBoard } from '@/examples/icons/moving-icon-board'
-import { movingIcons } from '@/examples/icons/moving-icon-list'
+import { MovingIconBoard } from '@/components/icons/icon/moving-icon-board'
+import { movingIcons } from '@/components/icons/icon/moving-icon-list'
 import {
   ICON_SIZES,
   MovingIconRows,

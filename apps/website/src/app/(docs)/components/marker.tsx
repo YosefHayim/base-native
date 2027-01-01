@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/marker.json'
+import { MarkerExamples } from '@/components/words-and-labels/marker/examples'
+import { markerPlayground } from '@/components/words-and-labels/marker/playground'
+import { MarkerShowcase } from '@/components/words-and-labels/marker/showcase'
+import copy from '@/components/words-and-labels/marker/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { markerPlayground } from '@/docs/playgrounds/words-and-labels/marker'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MarkerExamples } from '@/examples/words-and-labels/marker-examples'
-import { MarkerShowcase } from '@/examples/words-and-labels/marker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

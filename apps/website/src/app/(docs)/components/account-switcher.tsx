@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/account-switcher.json'
+import { AccountSwitcherExamples } from '@/components/people/account-switcher/examples'
+import { accountSwitcherPlayground } from '@/components/people/account-switcher/playground'
+import { AccountSwitcherShowcase } from '@/components/people/account-switcher/showcase'
+import copy from '@/components/people/account-switcher/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { accountSwitcherPlayground } from '@/docs/playgrounds/people/account-switcher'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { AccountSwitcherExamples } from '@/examples/people/account-switcher-examples'
-import { AccountSwitcherShowcase } from '@/examples/people/account-switcher-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

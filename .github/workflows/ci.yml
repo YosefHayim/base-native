@@ -36,9 +36,10 @@ jobs:
           while read -r changed_file; do
             case "$changed_file" in
               # Tests of the kit and of a new app read these texts.
-              apps/website/src/copy/checkout-screen.json) only_texts=false ;;
+              apps/website/src/components/screens/checkout-screen/words.json) only_texts=false ;;
               apps/website/src/copy/getting-started.json) only_texts=false ;;
               apps/website/src/copy/*) ;;
+              apps/website/src/components/*/words.json) ;;
               *) only_texts=false ;;
             esac
           done <<< "$changed_files"

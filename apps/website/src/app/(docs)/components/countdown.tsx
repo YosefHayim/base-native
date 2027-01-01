@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/countdown.json'
+import { CountdownExamples } from '@/components/dates-and-times/countdown/examples'
+import { countdownPlayground } from '@/components/dates-and-times/countdown/playground'
+import { CountdownShowcase } from '@/components/dates-and-times/countdown/showcase'
+import copy from '@/components/dates-and-times/countdown/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { countdownPlayground } from '@/docs/playgrounds/dates-and-times/countdown'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CountdownExamples } from '@/examples/dates-and-times/countdown-examples'
-import { CountdownShowcase } from '@/examples/dates-and-times/countdown-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

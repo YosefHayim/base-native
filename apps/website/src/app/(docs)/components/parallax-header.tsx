@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/parallax-header.json'
+import { ParallaxHeaderExamples } from '@/components/motion/parallax-header/examples'
+import { parallaxHeaderPlayground } from '@/components/motion/parallax-header/playground'
+import { ParallaxHeaderShowcase } from '@/components/motion/parallax-header/showcase'
+import copy from '@/components/motion/parallax-header/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { parallaxHeaderPlayground } from '@/docs/playgrounds/motion/parallax-header'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ParallaxHeaderExamples } from '@/examples/motion/parallax-header-examples'
-import { ParallaxHeaderShowcase } from '@/examples/motion/parallax-header-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

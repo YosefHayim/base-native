@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/heat-map.json'
+import { HeatMapExamples } from '@/components/charts/heat-map/examples'
+import { heatMapPlayground } from '@/components/charts/heat-map/playground'
+import { HeatMapShowcase } from '@/components/charts/heat-map/showcase'
+import copy from '@/components/charts/heat-map/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { heatMapPlayground } from '@/docs/playgrounds/charts/heat-map'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { HeatMapExamples } from '@/examples/charts/heat-map-examples'
-import { HeatMapShowcase } from '@/examples/charts/heat-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

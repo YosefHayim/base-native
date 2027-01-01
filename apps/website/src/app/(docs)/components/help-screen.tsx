@@ -1,10 +1,10 @@
-import copy from '@/copy/help-screen.json'
+import { HelpScreenExamples } from '@/components/screens/help-screen/examples'
+import { helpScreenPlayground } from '@/components/screens/help-screen/playground'
+import copy from '@/components/screens/help-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { helpScreenPlayground } from '@/docs/playgrounds/screens/help-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { SettingsPhone } from '@/docs/stages/settings-phone'
-import { HelpScreenExamples } from '@/examples/screens/help-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

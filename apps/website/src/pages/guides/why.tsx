@@ -1,9 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { TapeMeasure } from 'touchmade/tape-measure'
-
+import { TearTicketCardPicture } from '@/components/play/tear-ticket/card-picture'
 import copy from '@/copy/why.json'
-import { TearTicketCardPicture } from '@/docs/card-pictures/play/tear-ticket-card-picture'
 import { writeWithComponentCount } from '@/docs/catalogue/catalogue'
 import componentFacts from '@/docs/catalogue/component-facts.json'
 import { GuidePage } from '@/docs/guide/guide-page'

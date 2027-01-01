@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/shutter-wheel.json'
+import { ShutterWheelExamples } from '@/components/dates-and-times/shutter-wheel/examples'
+import { shutterWheelPlayground } from '@/components/dates-and-times/shutter-wheel/playground'
+import { ShutterWheelShowcase } from '@/components/dates-and-times/shutter-wheel/showcase'
+import copy from '@/components/dates-and-times/shutter-wheel/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { shutterWheelPlayground } from '@/docs/playgrounds/dates-and-times/shutter-wheel'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ShutterWheelExamples } from '@/examples/dates-and-times/shutter-wheel-examples'
-import { ShutterWheelShowcase } from '@/examples/dates-and-times/shutter-wheel-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

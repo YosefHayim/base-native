@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/streak-map.json'
+import { StreakMapExamples } from '@/components/charts/streak-map/examples'
+import { streakMapPlayground } from '@/components/charts/streak-map/playground'
+import { StreakMapShowcase } from '@/components/charts/streak-map/showcase'
+import copy from '@/components/charts/streak-map/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { streakMapPlayground } from '@/docs/playgrounds/charts/streak-map'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { StreakMapExamples } from '@/examples/charts/streak-map-examples'
-import { StreakMapShowcase } from '@/examples/charts/streak-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

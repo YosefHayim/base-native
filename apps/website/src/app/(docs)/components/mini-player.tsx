@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/mini-player.json'
+import { MiniPlayerExamples } from '@/components/media/mini-player/examples'
+import { miniPlayerPlayground } from '@/components/media/mini-player/playground'
+import { MiniPlayerShowcase } from '@/components/media/mini-player/showcase'
+import copy from '@/components/media/mini-player/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { miniPlayerPlayground } from '@/docs/playgrounds/media/mini-player'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MiniPlayerExamples } from '@/examples/media/mini-player-examples'
-import { MiniPlayerShowcase } from '@/examples/media/mini-player-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

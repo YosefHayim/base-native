@@ -1,10 +1,10 @@
-import copy from '@/copy/order-tracking-screen.json'
+import { OrderTrackingScreenExamples } from '@/components/screens/order-tracking-screen/examples'
+import { orderTrackingScreenPlayground } from '@/components/screens/order-tracking-screen/playground'
+import copy from '@/components/screens/order-tracking-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { orderTrackingScreenPlayground } from '@/docs/playgrounds/screens/order-tracking-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { ShopPhone } from '@/docs/stages/shop-phone'
-import { OrderTrackingScreenExamples } from '@/examples/screens/order-tracking-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

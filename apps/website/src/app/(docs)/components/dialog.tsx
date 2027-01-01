@@ -1,9 +1,9 @@
-import copy from '@/copy/dialog.json'
+import { DialogExamples } from '@/components/overlays/dialog/examples'
+import { dialogPlayground } from '@/components/overlays/dialog/playground'
+import { DialogShowcase } from '@/components/overlays/dialog/showcase'
+import copy from '@/components/overlays/dialog/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { dialogPlayground } from '@/docs/playgrounds/overlays/dialog'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { DialogExamples } from '@/examples/overlays/dialog-examples'
-import { DialogShowcase } from '@/examples/overlays/dialog-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

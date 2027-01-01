@@ -1,24 +1,19 @@
-import { readdirSync } from 'node:fs'
-import { basename, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { existsSync } from 'node:fs'
 
-export const websiteFolder = fileURLToPath(new URL('../src', import.meta.url))
+import {
+  componentFolders,
+  websiteFolder,
+} from '../build-steps/component-folders.ts'
 
-const FILE_ENDING = '-showcase.tsx'
-
-// One example of every component, as { folder, name }: buttons, split-button.
+// One example of every component. "folder" is its group, such as buttons, and
+// "path" is its file without the ending.
 export function listShowcases() {
-  const examplePaths = readdirSync(`${websiteFolder}/examples`, {
-    encoding: 'utf8',
-    recursive: true,
-  })
-
-  return examplePaths
-    .filter(function isShowcase(path) {
-      return path.endsWith(FILE_ENDING)
+  return componentFolders
+    .map(function describeShowcase({ group, name, folder }) {
+      return { folder: group, name, path: `${folder}/showcase` }
     })
-    .map(function describeShowcase(path) {
-      return { folder: dirname(path), name: basename(path, FILE_ENDING) }
+    .filter(function isThere({ path }) {
+      return existsSync(`${websiteFolder}/${path}.tsx`)
     })
 }
 

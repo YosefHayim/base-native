@@ -1,15 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, screen, waitFor, within } from 'storybook/test'
-
-import copy from '@/copy/dialog.json'
-import { buttonPlayground } from '@/docs/playgrounds/buttons/button'
-import { switchPlayground } from '@/docs/playgrounds/choices/switch'
-import { tagsInputPlayground } from '@/docs/playgrounds/fields/tags-input'
-import { dialogPlayground } from '@/docs/playgrounds/overlays/dialog'
+import { buttonPlayground } from '@/components/buttons/button/playground'
+import { switchPlayground } from '@/components/choices/switch/playground'
+import { SwitchShowcase } from '@/components/choices/switch/showcase'
+import { tagsInputPlayground } from '@/components/fields/tags-input/playground'
+import { TagsInputShowcase } from '@/components/fields/tags-input/showcase'
+import { dialogPlayground } from '@/components/overlays/dialog/playground'
+import { DialogShowcase } from '@/components/overlays/dialog/showcase'
+import copy from '@/components/overlays/dialog/words.json'
 import en from '@/en.json'
-import { SwitchShowcase } from '@/examples/choices/switch-showcase'
-import { TagsInputShowcase } from '@/examples/fields/tags-input-showcase'
-import { DialogShowcase } from '@/examples/overlays/dialog-showcase'
 import {
   StageWithSettings,
   showWithoutPhones,

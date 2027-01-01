@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/shape-loader.json'
+import { ShapeLoaderExamples } from '@/components/feedback/shape-loader/examples'
+import { shapeLoaderPlayground } from '@/components/feedback/shape-loader/playground'
+import { ShapeLoaderShowcase } from '@/components/feedback/shape-loader/showcase'
+import copy from '@/components/feedback/shape-loader/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { shapeLoaderPlayground } from '@/docs/playgrounds/feedback/shape-loader'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ShapeLoaderExamples } from '@/examples/feedback/shape-loader-examples'
-import { ShapeLoaderShowcase } from '@/examples/feedback/shape-loader-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

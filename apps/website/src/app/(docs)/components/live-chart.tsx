@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/live-chart.json'
+import { LiveChartExamples } from '@/components/charts/live-chart/examples'
+import { liveChartPlayground } from '@/components/charts/live-chart/playground'
+import { LiveChartShowcase } from '@/components/charts/live-chart/showcase'
+import copy from '@/components/charts/live-chart/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { liveChartPlayground } from '@/docs/playgrounds/charts/live-chart'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { LiveChartExamples } from '@/examples/charts/live-chart-examples'
-import { LiveChartShowcase } from '@/examples/charts/live-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

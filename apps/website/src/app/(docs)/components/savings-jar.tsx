@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/savings-jar.json'
+import { SavingsJarExamples } from '@/components/play/savings-jar/examples'
+import { savingsJarPlayground } from '@/components/play/savings-jar/playground'
+import { SavingsJarShowcase } from '@/components/play/savings-jar/showcase'
+import copy from '@/components/play/savings-jar/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { savingsJarPlayground } from '@/docs/playgrounds/play/savings-jar'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SavingsJarExamples } from '@/examples/play/savings-jar-examples'
-import { SavingsJarShowcase } from '@/examples/play/savings-jar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

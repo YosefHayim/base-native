@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/swipe-reply.json'
+import { SwipeReplyExamples } from '@/components/chat/swipe-reply/examples'
+import { swipeReplyPlayground } from '@/components/chat/swipe-reply/playground'
+import { SwipeReplyShowcase } from '@/components/chat/swipe-reply/showcase'
+import copy from '@/components/chat/swipe-reply/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { swipeReplyPlayground } from '@/docs/playgrounds/chat/swipe-reply'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SwipeReplyExamples } from '@/examples/chat/swipe-reply-examples'
-import { SwipeReplyShowcase } from '@/examples/chat/swipe-reply-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

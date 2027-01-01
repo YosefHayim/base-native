@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/sand-plate.json'
+import { SandPlateExamples } from '@/components/ai/sand-plate/examples'
+import { sandPlatePlayground } from '@/components/ai/sand-plate/playground'
+import { SandPlateShowcase } from '@/components/ai/sand-plate/showcase'
+import copy from '@/components/ai/sand-plate/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { sandPlatePlayground } from '@/docs/playgrounds/ai/sand-plate'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SandPlateExamples } from '@/examples/ai/sand-plate-examples'
-import { SandPlateShowcase } from '@/examples/ai/sand-plate-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

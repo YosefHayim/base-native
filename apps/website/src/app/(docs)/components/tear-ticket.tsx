@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/tear-ticket.json'
+import { TearTicketExamples } from '@/components/play/tear-ticket/examples'
+import { tearTicketPlayground } from '@/components/play/tear-ticket/playground'
+import { TearTicketShowcase } from '@/components/play/tear-ticket/showcase'
+import copy from '@/components/play/tear-ticket/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tearTicketPlayground } from '@/docs/playgrounds/play/tear-ticket'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TearTicketExamples } from '@/examples/play/tear-ticket-examples'
-import { TearTicketShowcase } from '@/examples/play/tear-ticket-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

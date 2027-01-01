@@ -5,7 +5,7 @@ import {
   settingsOfEmptyCode,
   writeKitCode,
 } from '../../../packages/ui/command/kit-code.ts'
-import type illustrationWords from '../src/copy/illustrations.json'
+import type illustrationWords from '../src/components/illustrations/illustrations/words.json'
 import {
   type ComponentGroup,
   componentGroups,
@@ -13,6 +13,7 @@ import {
 import { comparison } from './comparison.ts'
 import { ADD_COMMAND } from './component-facts.ts'
 import type { ComponentPageWords } from './component-list.ts'
+import { findWordFile } from './word-files.ts'
 
 const WEBSITE = 'https://touchmade.dev'
 
@@ -36,8 +37,8 @@ function readText(path: string) {
   return readFileSync(new URL(path, import.meta.url), 'utf8')
 }
 
-function readJson(path: string) {
-  return JSON.parse(readText(path))
+function readWords(page: string) {
+  return JSON.parse(readFileSync(findWordFile(page), 'utf8'))
 }
 
 const PICTURES =
@@ -83,9 +84,7 @@ function writeGroupRow({ id, title, components }: ComponentGroup) {
 // The page of the ratings, for example, shows two components.
 function writeNamesOfPage({ href }: { href: string }) {
   const page = href.replace('/components/', '')
-  const { installCommand }: ComponentPageWords = readJson(
-    `../src/copy/${page}.json`,
-  )
+  const { installCommand }: ComponentPageWords = readWords(page)
   const commands = installCommand.split('\n')
 
   return commands.map(function writeLink(command) {
@@ -111,9 +110,7 @@ function writeStacks() {
 }
 
 export function writeReadme() {
-  const illustrations: typeof illustrationWords = readJson(
-    '../src/copy/illustrations.json',
-  )
+  const illustrations: typeof illustrationWords = readWords('illustrations')
 
   const componentCount = componentGroups.flatMap(function listPages(group) {
     return group.components

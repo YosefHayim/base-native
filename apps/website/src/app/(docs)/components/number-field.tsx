@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/number-field.json'
+import { NumberFieldExamples } from '@/components/fields/number-field/examples'
+import { numberFieldPlayground } from '@/components/fields/number-field/playground'
+import { NumberFieldShowcase } from '@/components/fields/number-field/showcase'
+import copy from '@/components/fields/number-field/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { numberFieldPlayground } from '@/docs/playgrounds/fields/number-field'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { NumberFieldExamples } from '@/examples/fields/number-field-examples'
-import { NumberFieldShowcase } from '@/examples/fields/number-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/video-trimmer.json'
+import { VideoTrimmerExamples } from '@/components/media/video-trimmer/examples'
+import { videoTrimmerPlayground } from '@/components/media/video-trimmer/playground'
+import { VideoTrimmerShowcase } from '@/components/media/video-trimmer/showcase'
+import copy from '@/components/media/video-trimmer/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { videoTrimmerPlayground } from '@/docs/playgrounds/media/video-trimmer'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { VideoTrimmerExamples } from '@/examples/media/video-trimmer-examples'
-import { VideoTrimmerShowcase } from '@/examples/media/video-trimmer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

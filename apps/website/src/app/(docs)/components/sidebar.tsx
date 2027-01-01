@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/sidebar.json'
+import { SidebarExamples } from '@/components/navigation/sidebar/examples'
+import { sidebarPlayground } from '@/components/navigation/sidebar/playground'
+import { SidebarShowcase } from '@/components/navigation/sidebar/showcase'
+import copy from '@/components/navigation/sidebar/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { sidebarPlayground } from '@/docs/playgrounds/navigation/sidebar'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SidebarExamples } from '@/examples/navigation/sidebar-examples'
-import { SidebarShowcase } from '@/examples/navigation/sidebar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/code-scanner.json'
+import { CodeScannerExamples } from '@/components/media/code-scanner/examples'
+import { codeScannerPlayground } from '@/components/media/code-scanner/playground'
+import { CodeScannerShowcase } from '@/components/media/code-scanner/showcase'
+import copy from '@/components/media/code-scanner/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { codeScannerPlayground } from '@/docs/playgrounds/media/code-scanner'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CodeScannerExamples } from '@/examples/media/code-scanner-examples'
-import { CodeScannerShowcase } from '@/examples/media/code-scanner-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

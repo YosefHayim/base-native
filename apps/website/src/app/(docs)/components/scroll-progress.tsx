@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/scroll-progress.json'
+import { ScrollProgressExamples } from '@/components/navigation/scroll-progress/examples'
+import { scrollProgressPlayground } from '@/components/navigation/scroll-progress/playground'
+import { ScrollProgressShowcase } from '@/components/navigation/scroll-progress/showcase'
+import copy from '@/components/navigation/scroll-progress/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { scrollProgressPlayground } from '@/docs/playgrounds/navigation/scroll-progress'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ScrollProgressExamples } from '@/examples/navigation/scroll-progress-examples'
-import { ScrollProgressShowcase } from '@/examples/navigation/scroll-progress-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

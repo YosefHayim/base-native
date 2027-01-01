@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/coupon-field.json'
+import { CouponFieldExamples } from '@/components/shop/coupon-field/examples'
+import { couponFieldPlayground } from '@/components/shop/coupon-field/playground'
+import { CouponFieldShowcase } from '@/components/shop/coupon-field/showcase'
+import copy from '@/components/shop/coupon-field/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { couponFieldPlayground } from '@/docs/playgrounds/shop/coupon-field'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CouponFieldExamples } from '@/examples/shop/coupon-field-examples'
-import { CouponFieldShowcase } from '@/examples/shop/coupon-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

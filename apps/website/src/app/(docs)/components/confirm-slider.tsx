@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/confirm-slider.json'
+import { ConfirmSliderExamples } from '@/components/buttons/confirm-slider/examples'
+import { confirmSliderPlayground } from '@/components/buttons/confirm-slider/playground'
+import { ConfirmSliderShowcase } from '@/components/buttons/confirm-slider/showcase'
+import copy from '@/components/buttons/confirm-slider/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { confirmSliderPlayground } from '@/docs/playgrounds/buttons/confirm-slider'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ConfirmSliderExamples } from '@/examples/buttons/confirm-slider-examples'
-import { ConfirmSliderShowcase } from '@/examples/buttons/confirm-slider-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

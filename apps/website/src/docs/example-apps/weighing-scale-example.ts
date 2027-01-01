@@ -1,6 +1,6 @@
 import type { ScaleWeight } from 'touchmade/weighing-scale'
 
-import copy from '@/copy/weighing-scale.json'
+import copy from '@/components/play/weighing-scale/words.json'
 
 const { reasons } = copy
 

@@ -1,10 +1,10 @@
-import copy from '@/copy/forgot-password-screen.json'
+import { ForgotPasswordScreenExamples } from '@/components/screens/forgot-password-screen/examples'
+import { forgotPasswordScreenPlayground } from '@/components/screens/forgot-password-screen/playground'
+import copy from '@/components/screens/forgot-password-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { forgotPasswordScreenPlayground } from '@/docs/playgrounds/screens/forgot-password-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { AccountPhone } from '@/docs/stages/account-phone'
-import { ForgotPasswordScreenExamples } from '@/examples/screens/forgot-password-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

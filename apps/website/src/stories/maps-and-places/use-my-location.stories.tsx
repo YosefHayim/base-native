@@ -1,10 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
-
-import stopsCopy from '@/copy/map-stops.json'
+import { CompassFieldPlaces } from '@/components/ai/compass-field/places'
+import { MapStopsShowcase } from '@/components/maps-and-places/map-stops/showcase'
+import stopsCopy from '@/components/maps-and-places/map-stops/words.json'
 import copy from '@/copy/my-place.json'
-import { CompassFieldPlaces } from '@/examples/ai/compass-field-places'
-import { MapStopsShowcase } from '@/examples/maps-and-places/map-stops-showcase'
 
 import {
   pretendToBeInLisbon,

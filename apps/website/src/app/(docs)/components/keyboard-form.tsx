@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/keyboard-form.json'
+import { KeyboardFormExamples } from '@/components/fields/keyboard-form/examples'
+import { keyboardFormPlayground } from '@/components/fields/keyboard-form/playground'
+import { KeyboardFormShowcase } from '@/components/fields/keyboard-form/showcase'
+import copy from '@/components/fields/keyboard-form/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { keyboardFormPlayground } from '@/docs/playgrounds/fields/keyboard-form'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { KeyboardFormExamples } from '@/examples/fields/keyboard-form-examples'
-import { KeyboardFormShowcase } from '@/examples/fields/keyboard-form-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

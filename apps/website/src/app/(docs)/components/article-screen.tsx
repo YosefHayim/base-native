@@ -1,10 +1,10 @@
-import copy from '@/copy/article-screen.json'
+import { ArticleScreenExamples } from '@/components/screens/article-screen/examples'
+import { articleScreenPlayground } from '@/components/screens/article-screen/playground'
+import { ArticleScreenShowcase } from '@/components/screens/article-screen/showcase'
+import copy from '@/components/screens/article-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { articleScreenPlayground } from '@/docs/playgrounds/screens/article-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ArticleScreenExamples } from '@/examples/screens/article-screen-examples'
-import { ArticleScreenShowcase } from '@/examples/screens/article-screen-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

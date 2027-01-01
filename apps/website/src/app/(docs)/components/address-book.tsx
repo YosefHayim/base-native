@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/address-book.json'
+import { AddressBookExamples } from '@/components/maps-and-places/address-book/examples'
+import { addressBookPlayground } from '@/components/maps-and-places/address-book/playground'
+import { AddressBookShowcase } from '@/components/maps-and-places/address-book/showcase'
+import copy from '@/components/maps-and-places/address-book/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { addressBookPlayground } from '@/docs/playgrounds/maps-and-places/address-book'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { AddressBookExamples } from '@/examples/maps-and-places/address-book-examples'
-import { AddressBookShowcase } from '@/examples/maps-and-places/address-book-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

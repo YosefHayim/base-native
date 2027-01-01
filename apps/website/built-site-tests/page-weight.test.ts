@@ -82,8 +82,8 @@ function pickLimit(componentName: string) {
   return MOST_KILOBYTES_OF_SCRIPTS
 }
 
-// A script is named after the page or the card picture it starts with, and ends with
-// letters and numbers that change with every build.
+// A script is named after the file it starts with, such as the page "button", and
+// ends with letters and numbers that change with every build.
 function readScriptName(address: string) {
   const fileName = address.split('/').at(-1)
 
@@ -93,7 +93,7 @@ function readScriptName(address: string) {
 
   const nameParts = fileName.split('-').slice(0, -1)
 
-  return nameParts.join('-').replace('-card-picture', '')
+  return nameParts.join('-')
 }
 
 async function openPage(path: string) {
@@ -174,8 +174,13 @@ function describePageWeight() {
       const { page, loadedNames } = await openPage(
         `/components/${componentName}`,
       )
+      // The page has its own picture and showcase inside its own script, so a
+      // script with one of these names belongs to another component.
       const namesOfOthers = loadedNames.filter(function isOther(name) {
-        return name != componentName && componentNames.includes(name)
+        const isOtherPage =
+          name != componentName && componentNames.includes(name)
+
+        return isOtherPage || name == 'card-picture' || name == 'showcase'
       })
 
       expect(loadedNames).toContain(componentName)

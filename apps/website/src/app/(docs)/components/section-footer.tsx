@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/section-footer.json'
+import { SectionFooterExamples } from '@/components/layout/section-footer/examples'
+import { sectionFooterPlayground } from '@/components/layout/section-footer/playground'
+import { SectionFooterShowcase } from '@/components/layout/section-footer/showcase'
+import copy from '@/components/layout/section-footer/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { sectionFooterPlayground } from '@/docs/playgrounds/layout/section-footer'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SectionFooterExamples } from '@/examples/layout/section-footer-examples'
-import { SectionFooterShowcase } from '@/examples/layout/section-footer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

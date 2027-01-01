@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/mobile-app-store-buttons.json'
+import { MobileAppStoreButtonsExamples } from '@/components/buttons/mobile-app-store-buttons/examples'
+import { mobileAppStoreButtonsPlayground } from '@/components/buttons/mobile-app-store-buttons/playground'
+import { MobileAppStoreButtonsShowcase } from '@/components/buttons/mobile-app-store-buttons/showcase'
+import copy from '@/components/buttons/mobile-app-store-buttons/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { mobileAppStoreButtonsPlayground } from '@/docs/playgrounds/buttons/mobile-app-store-buttons'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MobileAppStoreButtonsExamples } from '@/examples/buttons/mobile-app-store-buttons-examples'
-import { MobileAppStoreButtonsShowcase } from '@/examples/buttons/mobile-app-store-buttons-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

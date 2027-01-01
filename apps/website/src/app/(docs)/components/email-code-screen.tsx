@@ -1,10 +1,10 @@
-import copy from '@/copy/email-code-screen.json'
+import { EmailCodeScreenExamples } from '@/components/screens/email-code-screen/examples'
+import { emailCodeScreenPlayground } from '@/components/screens/email-code-screen/playground'
+import copy from '@/components/screens/email-code-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { emailCodeScreenPlayground } from '@/docs/playgrounds/screens/email-code-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { AccountPhone } from '@/docs/stages/account-phone'
-import { EmailCodeScreenExamples } from '@/examples/screens/email-code-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

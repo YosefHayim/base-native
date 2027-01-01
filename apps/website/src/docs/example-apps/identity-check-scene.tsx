@@ -5,7 +5,7 @@ import type {
   IdentityShot,
 } from 'touchmade/identity-check-screen'
 
-import copy from '@/copy/identity-check-screen.json'
+import copy from '@/components/screens/identity-check-screen/words.json'
 
 interface IdentitySceneProps {
   shot: IdentityShot

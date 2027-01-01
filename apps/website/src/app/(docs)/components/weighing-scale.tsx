@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/weighing-scale.json'
+import { WeighingScaleExamples } from '@/components/play/weighing-scale/examples'
+import { weighingScalePlayground } from '@/components/play/weighing-scale/playground'
+import { WeighingScaleShowcase } from '@/components/play/weighing-scale/showcase'
+import copy from '@/components/play/weighing-scale/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { weighingScalePlayground } from '@/docs/playgrounds/play/weighing-scale'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { WeighingScaleExamples } from '@/examples/play/weighing-scale-examples'
-import { WeighingScaleShowcase } from '@/examples/play/weighing-scale-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

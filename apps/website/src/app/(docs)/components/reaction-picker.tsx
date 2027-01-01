@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/reaction-picker.json'
+import { ReactionPickerExamples } from '@/components/chat/reaction-picker/examples'
+import { reactionPickerPlayground } from '@/components/chat/reaction-picker/playground'
+import { ReactionPickerShowcase } from '@/components/chat/reaction-picker/showcase'
+import copy from '@/components/chat/reaction-picker/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { reactionPickerPlayground } from '@/docs/playgrounds/chat/reaction-picker'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ReactionPickerExamples } from '@/examples/chat/reaction-picker-examples'
-import { ReactionPickerShowcase } from '@/examples/chat/reaction-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

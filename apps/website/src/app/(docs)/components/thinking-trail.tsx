@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/thinking-trail.json'
+import { ThinkingTrailExamples } from '@/components/ai/thinking-trail/examples'
+import { thinkingTrailPlayground } from '@/components/ai/thinking-trail/playground'
+import { ThinkingTrailShowcase } from '@/components/ai/thinking-trail/showcase'
+import copy from '@/components/ai/thinking-trail/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { thinkingTrailPlayground } from '@/docs/playgrounds/ai/thinking-trail'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ThinkingTrailExamples } from '@/examples/ai/thinking-trail-examples'
-import { ThinkingTrailShowcase } from '@/examples/ai/thinking-trail-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

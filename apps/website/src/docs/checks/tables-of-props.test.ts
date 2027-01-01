@@ -1,17 +1,16 @@
 // @vitest-environment node
 
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 import type { ApiRow } from '@/docs/component-page/api-parts'
 import { describeWords } from '@/docs/component-page/screen-words'
+import { findWordFile, listWordFiles } from '../../../build-steps/word-files.ts'
 import { type KitParts, readKitParts } from './kit-props'
 import { listPropDifferences, type PropsTable } from './list-prop-differences'
 
 // TypeScript reads the whole kit once.
 const READING_TIME = 120_000
-
-const wordsFolder = new URL('../../copy/', import.meta.url)
 
 interface PageWords {
   manualImport: string
@@ -22,7 +21,7 @@ interface PageWords {
 let kitParts: KitParts = new Map()
 
 function readTable(pageName: string): PropsTable | null {
-  const file = new URL(`${pageName}.json`, wordsFolder)
+  const file = findWordFile(pageName)
   const pageWords: PageWords = JSON.parse(readFileSync(file, 'utf8'))
 
   if (pageWords.api == null) {
@@ -72,13 +71,9 @@ function findTable(pageName: string) {
 }
 
 function listTables() {
-  const pageNames = readdirSync(wordsFolder)
-    .filter(function holdsWords(fileName) {
-      return fileName.endsWith('.json')
-    })
-    .map(function removeEnding(fileName) {
-      return fileName.replace('.json', '')
-    })
+  const pageNames = listWordFiles().map(function readName({ pageName }) {
+    return pageName
+  })
 
   return pageNames.map(readTable).filter(function hasTable(table) {
     return table != null

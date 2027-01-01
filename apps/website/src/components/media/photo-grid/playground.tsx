@@ -1,0 +1,40 @@
+import { PhotoGrid } from 'touchmade/photo-grid'
+import {
+  changesSetting,
+  createPlayground,
+} from '@/docs/playground-section/playground'
+import copy from './words.json'
+
+const gridWidth = { width: 300 }
+
+export const photoGridPlayground = createPlayground({
+  control: PhotoGrid,
+  apiRows: copy.api,
+  importsByPath: { 'touchmade/photo-grid': { PhotoGrid } },
+  start: (
+    <PhotoGrid
+      columns={3}
+      height={320}
+      label={copy.sampleLabel}
+      photos={copy.playgroundPhotos}
+      selecting={false}
+      style={gridWidth}
+      value={[]}
+      onColumnsChange={changesSetting('columns')}
+      onSelectingChange={changesSetting('selecting')}
+      onValueChange={changesSetting('value')}
+    />
+  ),
+  kinds: {
+    columns: { type: 'number', least: 2, most: 8, step: 1 },
+    height: { type: 'number', least: 200, most: 480, step: 20 },
+  },
+  dataTypes: { value: 'string[]' },
+  leavesOut: [
+    'value',
+    'defaultValue',
+    'defaultSelecting',
+    'defaultColumns',
+    'columnChoices',
+  ],
+})

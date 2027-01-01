@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/undo-button.json'
+import { UndoButtonExamples } from '@/components/buttons/undo-button/examples'
+import { undoButtonPlayground } from '@/components/buttons/undo-button/playground'
+import { UndoButtonShowcase } from '@/components/buttons/undo-button/showcase'
+import copy from '@/components/buttons/undo-button/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { undoButtonPlayground } from '@/docs/playgrounds/buttons/undo-button'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { UndoButtonExamples } from '@/examples/buttons/undo-button-examples'
-import { UndoButtonShowcase } from '@/examples/buttons/undo-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

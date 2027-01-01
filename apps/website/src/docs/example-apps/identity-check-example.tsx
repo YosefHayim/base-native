@@ -9,7 +9,7 @@ import {
 import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 import type { ScreenAnswer } from 'touchmade/parts/use-screen-send'
 
-import copy from '@/copy/identity-check-screen.json'
+import copy from '@/components/screens/identity-check-screen/words.json'
 
 import { exampleApp } from './example-app'
 import { IdentityScene } from './identity-check-scene'

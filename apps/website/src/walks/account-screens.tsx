@@ -14,7 +14,7 @@ import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 import type { QuestionAnswers } from 'touchmade/questions-screen'
 import { type SettingsGroup, SettingsScreen } from 'touchmade/settings-screen'
 
-import legal from '@/copy/legal-screen.json'
+import legal from '@/components/screens/legal-screen/words.json'
 import board from '@/copy/team-board.json'
 import { giveFace } from '@/docs/example-apps/example-people'
 import { TeamBoard } from '@/docs/example-apps/team-board-example'

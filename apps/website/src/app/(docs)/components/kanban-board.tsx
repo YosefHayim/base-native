@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/kanban-board.json'
+import { KanbanBoardExamples } from '@/components/lists-and-tables/kanban-board/examples'
+import { kanbanBoardPlayground } from '@/components/lists-and-tables/kanban-board/playground'
+import { KanbanBoardShowcase } from '@/components/lists-and-tables/kanban-board/showcase'
+import copy from '@/components/lists-and-tables/kanban-board/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { kanbanBoardPlayground } from '@/docs/playgrounds/lists-and-tables/kanban-board'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { KanbanBoardExamples } from '@/examples/lists-and-tables/kanban-board-examples'
-import { KanbanBoardShowcase } from '@/examples/lists-and-tables/kanban-board-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

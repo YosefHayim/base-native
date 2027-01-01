@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/candle-timer.json'
+import { CandleTimerExamples } from '@/components/dates-and-times/candle-timer/examples'
+import { candleTimerPlayground } from '@/components/dates-and-times/candle-timer/playground'
+import { CandleTimerShowcase } from '@/components/dates-and-times/candle-timer/showcase'
+import copy from '@/components/dates-and-times/candle-timer/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { candleTimerPlayground } from '@/docs/playgrounds/dates-and-times/candle-timer'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CandleTimerExamples } from '@/examples/dates-and-times/candle-timer-examples'
-import { CandleTimerShowcase } from '@/examples/dates-and-times/candle-timer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

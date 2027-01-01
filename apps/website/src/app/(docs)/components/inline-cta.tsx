@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/inline-cta.json'
+import { InlineCtaExamples } from '@/components/layout/inline-cta/examples'
+import { inlineCtaPlayground } from '@/components/layout/inline-cta/playground'
+import { InlineCtaShowcase } from '@/components/layout/inline-cta/showcase'
+import copy from '@/components/layout/inline-cta/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { inlineCtaPlayground } from '@/docs/playgrounds/layout/inline-cta'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { InlineCtaExamples } from '@/examples/layout/inline-cta-examples'
-import { InlineCtaShowcase } from '@/examples/layout/inline-cta-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/spinner.json'
+import { SpinnerExamples } from '@/components/feedback/spinner/examples'
+import { spinnerPlayground } from '@/components/feedback/spinner/playground'
+import { SpinnerShowcase } from '@/components/feedback/spinner/showcase'
+import copy from '@/components/feedback/spinner/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { spinnerPlayground } from '@/docs/playgrounds/feedback/spinner'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SpinnerExamples } from '@/examples/feedback/spinner-examples'
-import { SpinnerShowcase } from '@/examples/feedback/spinner-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

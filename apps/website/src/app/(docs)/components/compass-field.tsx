@@ -1,10 +1,10 @@
-import copy from '@/copy/compass-field.json'
+import { CompassFieldExamples } from '@/components/ai/compass-field/examples'
+import { compassFieldPlayground } from '@/components/ai/compass-field/playground'
+import { CompassFieldShowcase } from '@/components/ai/compass-field/showcase'
+import copy from '@/components/ai/compass-field/words.json'
 import placeCopy from '@/copy/my-place.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { compassFieldPlayground } from '@/docs/playgrounds/ai/compass-field'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CompassFieldExamples } from '@/examples/ai/compass-field-examples'
-import { CompassFieldShowcase } from '@/examples/ai/compass-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

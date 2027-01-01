@@ -1,10 +1,10 @@
-import copy from '@/copy/sign-in-screen.json'
+import { SignInScreenExamples } from '@/components/screens/sign-in-screen/examples'
+import { signInScreenPlayground } from '@/components/screens/sign-in-screen/playground'
+import copy from '@/components/screens/sign-in-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { signInScreenPlayground } from '@/docs/playgrounds/screens/sign-in-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { AccountPhone } from '@/docs/stages/account-phone'
-import { SignInScreenExamples } from '@/examples/screens/sign-in-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

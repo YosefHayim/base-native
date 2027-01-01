@@ -7,7 +7,7 @@ import {
 } from 'touchmade/conversation-screen'
 import { copyText } from 'touchmade/parts/copy-text'
 
-import copy from '@/copy/conversation-screen.json'
+import copy from '@/components/screens/conversation-screen/words.json'
 
 import { exampleApp } from './example-app'
 import { facesByName } from './example-people'

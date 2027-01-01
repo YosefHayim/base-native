@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/streaming-text.json'
+import { StreamingTextExamples } from '@/components/ai/streaming-text/examples'
+import { streamingTextPlayground } from '@/components/ai/streaming-text/playground'
+import { StreamingTextShowcase } from '@/components/ai/streaming-text/showcase'
+import copy from '@/components/ai/streaming-text/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { streamingTextPlayground } from '@/docs/playgrounds/ai/streaming-text'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { StreamingTextExamples } from '@/examples/ai/streaming-text-examples'
-import { StreamingTextShowcase } from '@/examples/ai/streaming-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

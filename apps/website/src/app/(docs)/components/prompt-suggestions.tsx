@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/prompt-suggestions.json'
+import { PromptSuggestionsExamples } from '@/components/ai/prompt-suggestions/examples'
+import { promptSuggestionsPlayground } from '@/components/ai/prompt-suggestions/playground'
+import { PromptSuggestionsShowcase } from '@/components/ai/prompt-suggestions/showcase'
+import copy from '@/components/ai/prompt-suggestions/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { promptSuggestionsPlayground } from '@/docs/playgrounds/ai/prompt-suggestions'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { PromptSuggestionsExamples } from '@/examples/ai/prompt-suggestions-examples'
-import { PromptSuggestionsShowcase } from '@/examples/ai/prompt-suggestions-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/folded-paper.json'
+import { FoldedPaperExamples } from '@/components/ai/folded-paper/examples'
+import { foldedPaperPlayground } from '@/components/ai/folded-paper/playground'
+import { FoldedPaperShowcase } from '@/components/ai/folded-paper/showcase'
+import copy from '@/components/ai/folded-paper/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { foldedPaperPlayground } from '@/docs/playgrounds/ai/folded-paper'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { FoldedPaperExamples } from '@/examples/ai/folded-paper-examples'
-import { FoldedPaperShowcase } from '@/examples/ai/folded-paper-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

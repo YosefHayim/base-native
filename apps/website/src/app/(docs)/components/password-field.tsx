@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/password-field.json'
+import { PasswordFieldExamples } from '@/components/fields/password-field/examples'
+import { passwordFieldPlayground } from '@/components/fields/password-field/playground'
+import { PasswordFieldShowcase } from '@/components/fields/password-field/showcase'
+import copy from '@/components/fields/password-field/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { passwordFieldPlayground } from '@/docs/playgrounds/fields/password-field'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { PasswordFieldExamples } from '@/examples/fields/password-field-examples'
-import { PasswordFieldShowcase } from '@/examples/fields/password-field-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

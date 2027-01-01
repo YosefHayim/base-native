@@ -6,6 +6,7 @@ import {
   componentGroups,
 } from '../src/docs/catalogue/component-groups.ts'
 import { ADD_COMMAND } from './component-facts.ts'
+import { findWordFile } from './word-files.ts'
 
 // A part that stands around the component of a page.
 interface ComponentWords {
@@ -31,9 +32,8 @@ export const componentListFile = fileURLToPath(
 
 function readWordsOfPage(href: string): ComponentPageWords {
   const page = href.replace('/components/', '')
-  const file = new URL(`../src/copy/${page}.json`, import.meta.url)
 
-  return JSON.parse(readFileSync(file, 'utf8'))
+  return JSON.parse(readFileSync(findWordFile(page), 'utf8'))
 }
 
 // The page of the ratings, for example, shows two components. The page of the

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/lyrics.json'
+import { LyricsExamples } from '@/components/media/lyrics/examples'
+import { lyricsPlayground } from '@/components/media/lyrics/playground'
+import { LyricsShowcase } from '@/components/media/lyrics/showcase'
+import copy from '@/components/media/lyrics/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { lyricsPlayground } from '@/docs/playgrounds/media/lyrics'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { LyricsExamples } from '@/examples/media/lyrics-examples'
-import { LyricsShowcase } from '@/examples/media/lyrics-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

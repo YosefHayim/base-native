@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/floating-button.json'
+import { FloatingButtonExamples } from '@/components/buttons/floating-button/examples'
+import { floatingButtonPlayground } from '@/components/buttons/floating-button/playground'
+import { FloatingButtonShowcase } from '@/components/buttons/floating-button/showcase'
+import copy from '@/components/buttons/floating-button/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { floatingButtonPlayground } from '@/docs/playgrounds/buttons/floating-button'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { FloatingButtonExamples } from '@/examples/buttons/floating-button-examples'
-import { FloatingButtonShowcase } from '@/examples/buttons/floating-button-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

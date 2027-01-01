@@ -1,10 +1,10 @@
-import copy from '@/copy/two-factor-screen.json'
+import { TwoFactorScreenExamples } from '@/components/screens/two-factor-screen/examples'
+import { twoFactorScreenPlayground } from '@/components/screens/two-factor-screen/playground'
+import copy from '@/components/screens/two-factor-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { twoFactorScreenPlayground } from '@/docs/playgrounds/screens/two-factor-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { AccountPhone } from '@/docs/stages/account-phone'
-import { TwoFactorScreenExamples } from '@/examples/screens/two-factor-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

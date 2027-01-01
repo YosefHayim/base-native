@@ -21,7 +21,7 @@ import {
   SidebarTrigger,
 } from 'touchmade/sidebar'
 
-import copy from '@/copy/dialog.json'
+import copy from '@/components/overlays/dialog/words.json'
 
 const TITLE = 'Where do you live?'
 

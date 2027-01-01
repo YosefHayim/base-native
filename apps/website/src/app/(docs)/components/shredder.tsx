@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/shredder.json'
+import { ShredderExamples } from '@/components/play/shredder/examples'
+import { shredderPlayground } from '@/components/play/shredder/playground'
+import { ShredderShowcase } from '@/components/play/shredder/showcase'
+import copy from '@/components/play/shredder/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { shredderPlayground } from '@/docs/playgrounds/play/shredder'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ShredderExamples } from '@/examples/play/shredder-examples'
-import { ShredderShowcase } from '@/examples/play/shredder-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

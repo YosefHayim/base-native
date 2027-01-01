@@ -1,12 +1,11 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { readFileSync } from 'node:fs'
 import type { Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import type { BuiltSite } from '../build-steps/open-built-site.ts'
 import { builtFolder, openBuiltSite } from '../build-steps/open-built-site.ts'
+import { listWordFiles } from '../build-steps/word-files.ts'
 
-const copyFolder = fileURLToPath(new URL('../src/copy', import.meta.url))
 const NAME_MARK = '`'
 
 interface Question {
@@ -38,14 +37,14 @@ async function closeSite() {
 function listAskedComponents() {
   const asked: AskedComponent[] = []
 
-  for (const fileName of readdirSync(copyFolder)) {
+  for (const { pageName, file } of listWordFiles()) {
     const copy: { askedQuestions?: Question[] } = JSON.parse(
-      readFileSync(`${copyFolder}/${fileName}`, 'utf8'),
+      readFileSync(file, 'utf8'),
     )
 
     if (copy.askedQuestions != null) {
       asked.push({
-        name: fileName.replace('.json', ''),
+        name: pageName,
         questions: copy.askedQuestions,
       })
     }

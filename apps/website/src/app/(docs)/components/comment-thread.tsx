@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/comment-thread.json'
+import { CommentThreadExamples } from '@/components/chat/comment-thread/examples'
+import { commentThreadPlayground } from '@/components/chat/comment-thread/playground'
+import { CommentThreadShowcase } from '@/components/chat/comment-thread/showcase'
+import copy from '@/components/chat/comment-thread/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { commentThreadPlayground } from '@/docs/playgrounds/chat/comment-thread'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CommentThreadExamples } from '@/examples/chat/comment-thread-examples'
-import { CommentThreadShowcase } from '@/examples/chat/comment-thread-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

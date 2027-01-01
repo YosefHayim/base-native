@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/source-peek.json'
+import { SourcePeekExamples } from '@/components/ai/source-peek/examples'
+import { sourcePeekPlayground } from '@/components/ai/source-peek/playground'
+import { SourcePeekShowcase } from '@/components/ai/source-peek/showcase'
+import copy from '@/components/ai/source-peek/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { sourcePeekPlayground } from '@/docs/playgrounds/ai/source-peek'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SourcePeekExamples } from '@/examples/ai/source-peek-examples'
-import { SourcePeekShowcase } from '@/examples/ai/source-peek-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

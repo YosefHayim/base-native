@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/breadcrumb.json'
+import { BreadcrumbExamples } from '@/components/navigation/breadcrumb/examples'
+import { breadcrumbPlayground } from '@/components/navigation/breadcrumb/playground'
+import { BreadcrumbShowcase } from '@/components/navigation/breadcrumb/showcase'
+import copy from '@/components/navigation/breadcrumb/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { breadcrumbPlayground } from '@/docs/playgrounds/navigation/breadcrumb'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { BreadcrumbExamples } from '@/examples/navigation/breadcrumb-examples'
-import { BreadcrumbShowcase } from '@/examples/navigation/breadcrumb-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

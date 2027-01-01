@@ -5,10 +5,9 @@ import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
 import { hebrew } from 'touchmade/kit/languages/hebrew'
 import { createLanguage } from 'touchmade/language'
-
+import { PotteryPicture } from '@/components/screens/search-screen/pictures'
 import { waitLikeANetwork } from '@/docs/example-apps/example-app'
 import { PhoneStage } from '@/docs/stages/phone-stage'
-import { PotteryPicture } from '@/examples/screens/search-screen-pictures'
 
 import cartWords from './cart-words.json'
 import { Choices } from './choices'

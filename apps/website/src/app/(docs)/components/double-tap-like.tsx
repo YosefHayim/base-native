@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/double-tap-like.json'
+import { DoubleTapLikeExamples } from '@/components/media/double-tap-like/examples'
+import { doubleTapLikePlayground } from '@/components/media/double-tap-like/playground'
+import { DoubleTapLikeShowcase } from '@/components/media/double-tap-like/showcase'
+import copy from '@/components/media/double-tap-like/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { doubleTapLikePlayground } from '@/docs/playgrounds/media/double-tap-like'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { DoubleTapLikeExamples } from '@/examples/media/double-tap-like-examples'
-import { DoubleTapLikeShowcase } from '@/examples/media/double-tap-like-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

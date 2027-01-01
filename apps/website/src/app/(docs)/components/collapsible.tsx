@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/collapsible.json'
+import { CollapsibleExamples } from '@/components/layout/collapsible/examples'
+import { collapsiblePlayground } from '@/components/layout/collapsible/playground'
+import { CollapsibleShowcase } from '@/components/layout/collapsible/showcase'
+import copy from '@/components/layout/collapsible/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { collapsiblePlayground } from '@/docs/playgrounds/layout/collapsible'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CollapsibleExamples } from '@/examples/layout/collapsible-examples'
-import { CollapsibleShowcase } from '@/examples/layout/collapsible-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

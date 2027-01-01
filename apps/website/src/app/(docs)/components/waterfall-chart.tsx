@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/waterfall-chart.json'
+import { WaterfallChartExamples } from '@/components/charts/waterfall-chart/examples'
+import { waterfallChartPlayground } from '@/components/charts/waterfall-chart/playground'
+import { WaterfallChartShowcase } from '@/components/charts/waterfall-chart/showcase'
+import copy from '@/components/charts/waterfall-chart/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { waterfallChartPlayground } from '@/docs/playgrounds/charts/waterfall-chart'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { WaterfallChartExamples } from '@/examples/charts/waterfall-chart-examples'
-import { WaterfallChartShowcase } from '@/examples/charts/waterfall-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

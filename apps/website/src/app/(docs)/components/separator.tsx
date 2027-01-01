@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/separator.json'
+import { SeparatorExamples } from '@/components/layout/separator/examples'
+import { separatorPlayground } from '@/components/layout/separator/playground'
+import { SeparatorShowcase } from '@/components/layout/separator/showcase'
+import copy from '@/components/layout/separator/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { separatorPlayground } from '@/docs/playgrounds/layout/separator'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SeparatorExamples } from '@/examples/layout/separator-examples'
-import { SeparatorShowcase } from '@/examples/layout/separator-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

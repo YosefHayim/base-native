@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { AccessibilityInfo } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
-
-import copy from '@/copy/chart.json'
-import { ChartShowcase } from '@/examples/charts/chart-showcase'
-import { FormAndThanks } from '@/examples/motion/cross-fade-examples'
+import { ChartShowcase } from '@/components/charts/chart/showcase'
+import copy from '@/components/charts/chart/words.json'
 import { holdMovements } from '@/stories/steps/held-movements'
 import { wait } from '@/stories/steps/wait'
+import { FormAndThanks } from './cross-fade-examples'
 
 const settingArrivesWithin = 100
 

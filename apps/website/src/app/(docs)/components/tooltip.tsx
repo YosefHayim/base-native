@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/tooltip.json'
+import { TooltipExamples } from '@/components/overlays/tooltip/examples'
+import { tooltipPlayground } from '@/components/overlays/tooltip/playground'
+import { TooltipShowcase } from '@/components/overlays/tooltip/showcase'
+import copy from '@/components/overlays/tooltip/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tooltipPlayground } from '@/docs/playgrounds/overlays/tooltip'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TooltipExamples } from '@/examples/overlays/tooltip-examples'
-import { TooltipShowcase } from '@/examples/overlays/tooltip-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

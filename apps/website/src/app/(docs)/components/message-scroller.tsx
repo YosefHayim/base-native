@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/message-scroller.json'
+import { MessageScrollerExamples } from '@/components/chat/message-scroller/examples'
+import { messageScrollerPlayground } from '@/components/chat/message-scroller/playground'
+import { MessageScrollerShowcase } from '@/components/chat/message-scroller/showcase'
+import copy from '@/components/chat/message-scroller/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { messageScrollerPlayground } from '@/docs/playgrounds/chat/message-scroller'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MessageScrollerExamples } from '@/examples/chat/message-scroller-examples'
-import { MessageScrollerShowcase } from '@/examples/chat/message-scroller-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

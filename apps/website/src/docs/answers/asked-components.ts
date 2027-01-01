@@ -14,15 +14,20 @@ interface AskedComponent {
   questions: Question[]
 }
 
-const copyFolder = `${appFolder}/src/copy`
+// "src/components/buttons/button/words.json" holds the words of the button.
+const wordsEnding = '/words.json'
+const componentsFolder = `${appFolder}/src/components`
 
 export function readCopies() {
   return ts.sys
-    .readDirectory(copyFolder, ['.json'])
+    .readDirectory(componentsFolder, ['.json'])
+    .filter(function holdsWords(filePath) {
+      return filePath.endsWith(wordsEnding)
+    })
     .map(function readOne(filePath) {
       const written = ts.sys.readFile(filePath) ?? '{}'
       const copy: Copy = JSON.parse(written)
-      const name = filePath.replace(`${copyFolder}/`, '').replace('.json', '')
+      const name = filePath.replace(wordsEnding, '').split('/').at(-1) ?? ''
 
       return { name, copy }
     })

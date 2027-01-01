@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/profile-header.json'
+import { ProfileHeaderExamples } from '@/components/layout/profile-header/examples'
+import { profileHeaderPlayground } from '@/components/layout/profile-header/playground'
+import { ProfileHeaderShowcase } from '@/components/layout/profile-header/showcase'
+import copy from '@/components/layout/profile-header/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { profileHeaderPlayground } from '@/docs/playgrounds/layout/profile-header'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ProfileHeaderExamples } from '@/examples/layout/profile-header-examples'
-import { ProfileHeaderShowcase } from '@/examples/layout/profile-header-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

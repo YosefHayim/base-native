@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/radar-chart.json'
+import { RadarChartExamples } from '@/components/charts/radar-chart/examples'
+import { radarChartPlayground } from '@/components/charts/radar-chart/playground'
+import { RadarChartShowcase } from '@/components/charts/radar-chart/showcase'
+import copy from '@/components/charts/radar-chart/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { radarChartPlayground } from '@/docs/playgrounds/charts/radar-chart'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { RadarChartExamples } from '@/examples/charts/radar-chart-examples'
-import { RadarChartShowcase } from '@/examples/charts/radar-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

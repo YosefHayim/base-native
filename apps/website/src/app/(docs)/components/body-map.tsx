@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/body-map.json'
+import { BodyMapExamples } from '@/components/choices/body-map/examples'
+import { bodyMapPlayground } from '@/components/choices/body-map/playground'
+import { BodyMapShowcase } from '@/components/choices/body-map/showcase'
+import copy from '@/components/choices/body-map/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { bodyMapPlayground } from '@/docs/playgrounds/choices/body-map'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { BodyMapExamples } from '@/examples/choices/body-map-examples'
-import { BodyMapShowcase } from '@/examples/choices/body-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

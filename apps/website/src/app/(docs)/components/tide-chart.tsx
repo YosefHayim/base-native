@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/tide-chart.json'
+import { TideChartExamples } from '@/components/charts/tide-chart/examples'
+import { tideChartPlayground } from '@/components/charts/tide-chart/playground'
+import { TideChartShowcase } from '@/components/charts/tide-chart/showcase'
+import copy from '@/components/charts/tide-chart/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tideChartPlayground } from '@/docs/playgrounds/charts/tide-chart'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TideChartExamples } from '@/examples/charts/tide-chart-examples'
-import { TideChartShowcase } from '@/examples/charts/tide-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,4 +1,4 @@
-import copy from '@/copy/edit-profile-screen.json'
+import copy from '@/components/screens/edit-profile-screen/words.json'
 
 const USER_NAME_MILLISECONDS = 350
 

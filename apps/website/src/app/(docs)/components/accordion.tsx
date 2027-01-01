@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/accordion.json'
+import { AccordionExamples } from '@/components/layout/accordion/examples'
+import { accordionPlayground } from '@/components/layout/accordion/playground'
+import { AccordionShowcase } from '@/components/layout/accordion/showcase'
+import copy from '@/components/layout/accordion/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { accordionPlayground } from '@/docs/playgrounds/layout/accordion'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { AccordionExamples } from '@/examples/layout/accordion-examples'
-import { AccordionShowcase } from '@/examples/layout/accordion-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

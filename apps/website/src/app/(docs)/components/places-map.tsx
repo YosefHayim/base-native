@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/places-map.json'
+import { PlacesMapExamples } from '@/components/maps-and-places/places-map/examples'
+import { placesMapPlayground } from '@/components/maps-and-places/places-map/playground'
+import { PlacesMapShowcase } from '@/components/maps-and-places/places-map/showcase'
+import copy from '@/components/maps-and-places/places-map/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { placesMapPlayground } from '@/docs/playgrounds/maps-and-places/places-map'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { PlacesMapExamples } from '@/examples/maps-and-places/places-map-examples'
-import { PlacesMapShowcase } from '@/examples/maps-and-places/places-map-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

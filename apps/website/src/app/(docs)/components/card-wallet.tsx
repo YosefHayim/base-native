@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/card-wallet.json'
+import { CardWalletExamples } from '@/components/play/card-wallet/examples'
+import { cardWalletPlayground } from '@/components/play/card-wallet/playground'
+import { CardWalletShowcase } from '@/components/play/card-wallet/showcase'
+import copy from '@/components/play/card-wallet/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { cardWalletPlayground } from '@/docs/playgrounds/play/card-wallet'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CardWalletExamples } from '@/examples/play/card-wallet-examples'
-import { CardWalletShowcase } from '@/examples/play/card-wallet-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

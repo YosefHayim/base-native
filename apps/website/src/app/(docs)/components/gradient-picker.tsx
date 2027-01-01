@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/gradient-picker.json'
+import { GradientPickerExamples } from '@/components/choices/gradient-picker/examples'
+import { gradientPickerPlayground } from '@/components/choices/gradient-picker/playground'
+import { GradientPickerShowcase } from '@/components/choices/gradient-picker/showcase'
+import copy from '@/components/choices/gradient-picker/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { gradientPickerPlayground } from '@/docs/playgrounds/choices/gradient-picker'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { GradientPickerExamples } from '@/examples/choices/gradient-picker-examples'
-import { GradientPickerShowcase } from '@/examples/choices/gradient-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

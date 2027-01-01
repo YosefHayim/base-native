@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/metric.json'
+import { MetricExamples } from '@/components/charts/metric/examples'
+import { metricPlayground } from '@/components/charts/metric/playground'
+import { MetricShowcase } from '@/components/charts/metric/showcase'
+import copy from '@/components/charts/metric/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { metricPlayground } from '@/docs/playgrounds/charts/metric'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MetricExamples } from '@/examples/charts/metric-examples'
-import { MetricShowcase } from '@/examples/charts/metric-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

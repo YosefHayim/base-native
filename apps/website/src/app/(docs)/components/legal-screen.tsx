@@ -1,10 +1,10 @@
-import copy from '@/copy/legal-screen.json'
+import { LegalScreenExamples } from '@/components/screens/legal-screen/examples'
+import { legalScreenPlayground } from '@/components/screens/legal-screen/playground'
+import copy from '@/components/screens/legal-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { legalScreenPlayground } from '@/docs/playgrounds/screens/legal-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { SettingsPhone } from '@/docs/stages/settings-phone'
-import { LegalScreenExamples } from '@/examples/screens/legal-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

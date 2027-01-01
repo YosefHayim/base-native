@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/background-pattern.json'
+import { BackgroundPatternExamples } from '@/components/layout/background-pattern/examples'
+import { backgroundPatternPlayground } from '@/components/layout/background-pattern/playground'
+import { BackgroundPatternShowcase } from '@/components/layout/background-pattern/showcase'
+import copy from '@/components/layout/background-pattern/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { backgroundPatternPlayground } from '@/docs/playgrounds/layout/background-pattern'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { BackgroundPatternExamples } from '@/examples/layout/background-pattern-examples'
-import { BackgroundPatternShowcase } from '@/examples/layout/background-pattern-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

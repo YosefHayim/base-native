@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/editable-text.json'
+import { EditableTextExamples } from '@/components/fields/editable-text/examples'
+import { editableTextPlayground } from '@/components/fields/editable-text/playground'
+import { EditableTextShowcase } from '@/components/fields/editable-text/showcase'
+import copy from '@/components/fields/editable-text/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { editableTextPlayground } from '@/docs/playgrounds/fields/editable-text'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { EditableTextExamples } from '@/examples/fields/editable-text-examples'
-import { EditableTextShowcase } from '@/examples/fields/editable-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

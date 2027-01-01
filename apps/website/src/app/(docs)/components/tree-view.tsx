@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/tree-view.json'
+import { TreeViewExamples } from '@/components/lists-and-tables/tree-view/examples'
+import { treeViewPlayground } from '@/components/lists-and-tables/tree-view/playground'
+import { TreeViewShowcase } from '@/components/lists-and-tables/tree-view/showcase'
+import copy from '@/components/lists-and-tables/tree-view/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { treeViewPlayground } from '@/docs/playgrounds/lists-and-tables/tree-view'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TreeViewExamples } from '@/examples/lists-and-tables/tree-view-examples'
-import { TreeViewShowcase } from '@/examples/lists-and-tables/tree-view-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

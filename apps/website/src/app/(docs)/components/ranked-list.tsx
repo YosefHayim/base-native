@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/ranked-list.json'
+import { RankedListExamples } from '@/components/charts/ranked-list/examples'
+import { rankedListPlayground } from '@/components/charts/ranked-list/playground'
+import { RankedListShowcase } from '@/components/charts/ranked-list/showcase'
+import copy from '@/components/charts/ranked-list/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { rankedListPlayground } from '@/docs/playgrounds/charts/ranked-list'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { RankedListExamples } from '@/examples/charts/ranked-list-examples'
-import { RankedListShowcase } from '@/examples/charts/ranked-list-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

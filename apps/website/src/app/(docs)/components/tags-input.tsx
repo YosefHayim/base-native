@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/tags-input.json'
+import { TagsInputExamples } from '@/components/fields/tags-input/examples'
+import { tagsInputPlayground } from '@/components/fields/tags-input/playground'
+import { TagsInputShowcase } from '@/components/fields/tags-input/showcase'
+import copy from '@/components/fields/tags-input/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tagsInputPlayground } from '@/docs/playgrounds/fields/tags-input'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TagsInputExamples } from '@/examples/fields/tags-input-examples'
-import { TagsInputShowcase } from '@/examples/fields/tags-input-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

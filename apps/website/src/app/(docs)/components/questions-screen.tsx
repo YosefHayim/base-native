@@ -1,10 +1,10 @@
-import copy from '@/copy/questions-screen.json'
+import { QuestionsScreenExamples } from '@/components/screens/questions-screen/examples'
+import { questionsScreenPlayground } from '@/components/screens/questions-screen/playground'
+import copy from '@/components/screens/questions-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { questionsScreenPlayground } from '@/docs/playgrounds/screens/questions-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { AccountPhone } from '@/docs/stages/account-phone'
-import { QuestionsScreenExamples } from '@/examples/screens/questions-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

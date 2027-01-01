@@ -11,7 +11,7 @@ import {
 } from 'touchmade/flying-picture'
 import { InboxScreen } from 'touchmade/inbox-screen'
 
-import inbox from '@/copy/inbox-screen.json'
+import inbox from '@/components/screens/inbox-screen/words.json'
 import { exampleMessages, noa } from '@/docs/example-apps/conversation-example'
 
 const NOA = 'noa'

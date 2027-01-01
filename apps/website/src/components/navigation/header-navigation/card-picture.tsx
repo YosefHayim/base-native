@@ -1,0 +1,49 @@
+import { StyleSheet, View } from 'react-native'
+import { HeaderNavigation } from 'touchmade/header-navigation'
+import { FittedCardPicture } from '@/docs/card-pictures/card-picture-frame'
+import copy from './words.json'
+
+interface HeaderLink {
+  name: string
+  sublinks: readonly string[]
+}
+
+export function HeaderNavigationCardPicture() {
+  return (
+    <FittedCardPicture
+      cardPictureHeight={headerCardPictureHeight}
+      cardPictureWidth={headerCardPictureWidth}
+    >
+      <View style={styles.page}>
+        <HeaderNavigation
+          entrance="none"
+          links={harborLinks}
+          primaryAction="New"
+          productName={copy.productName}
+          secondaryAction={copy.invite}
+        />
+      </View>
+    </FittedCardPicture>
+  )
+}
+
+const headerCardPictureWidth = 340
+const headerCardPictureHeight = 168
+
+const styles = StyleSheet.create({
+  page: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+})
+
+const harborLinks: readonly HeaderLink[] = [
+  {
+    name: copy.desk,
+    sublinks: [copy.inbox, copy.drafts, copy.sent],
+  },
+  {
+    name: copy.tasks,
+    sublinks: [copy.openTasks, copy.doneTasks, copy.laterTasks],
+  },
+]

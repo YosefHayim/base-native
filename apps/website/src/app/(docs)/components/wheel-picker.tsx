@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/wheel-picker.json'
+import { WheelPickerExamples } from '@/components/sliders/wheel-picker/examples'
+import { wheelPickerPlayground } from '@/components/sliders/wheel-picker/playground'
+import { WheelPickerShowcase } from '@/components/sliders/wheel-picker/showcase'
+import copy from '@/components/sliders/wheel-picker/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { wheelPickerPlayground } from '@/docs/playgrounds/sliders/wheel-picker'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { WheelPickerExamples } from '@/examples/sliders/wheel-picker-examples'
-import { WheelPickerShowcase } from '@/examples/sliders/wheel-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

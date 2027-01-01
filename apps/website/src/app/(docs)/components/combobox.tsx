@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/combobox.json'
+import { ComboboxExamples } from '@/components/choices/combobox/examples'
+import { comboboxPlayground } from '@/components/choices/combobox/playground'
+import { ComboboxShowcase } from '@/components/choices/combobox/showcase'
+import copy from '@/components/choices/combobox/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { comboboxPlayground } from '@/docs/playgrounds/choices/combobox'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ComboboxExamples } from '@/examples/choices/combobox-examples'
-import { ComboboxShowcase } from '@/examples/choices/combobox-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

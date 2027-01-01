@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/emoji-picker.json'
+import { EmojiPickerExamples } from '@/components/choices/emoji-picker/examples'
+import { emojiPickerPlayground } from '@/components/choices/emoji-picker/playground'
+import { EmojiPickerShowcase } from '@/components/choices/emoji-picker/showcase'
+import copy from '@/components/choices/emoji-picker/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { emojiPickerPlayground } from '@/docs/playgrounds/choices/emoji-picker'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { EmojiPickerExamples } from '@/examples/choices/emoji-picker-examples'
-import { EmojiPickerShowcase } from '@/examples/choices/emoji-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

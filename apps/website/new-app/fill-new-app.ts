@@ -4,7 +4,8 @@ import { copyFileSync, cpSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { listShowcases, websiteFolder } from './showcase-files.ts'
+import { websiteFolder } from '../build-steps/component-folders.ts'
+import { listShowcases } from './showcase-files.ts'
 
 const [appFolder] = process.argv.slice(2)
 
@@ -28,9 +29,7 @@ function readComponentName(path: string) {
 
 function writeShowcaseList() {
   const showcases = listShowcases().map(function addComponentName(showcase) {
-    const path = `examples/${showcase.folder}/${showcase.name}-showcase`
-
-    return { ...showcase, path, componentName: readComponentName(path) }
+    return { ...showcase, componentName: readComponentName(showcase.path) }
   })
 
   const imports = showcases.map(function writeImport(showcase) {

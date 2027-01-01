@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/teleprompter.json'
+import { TeleprompterExamples } from '@/components/media/teleprompter/examples'
+import { teleprompterPlayground } from '@/components/media/teleprompter/playground'
+import { TeleprompterShowcase } from '@/components/media/teleprompter/showcase'
+import copy from '@/components/media/teleprompter/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { teleprompterPlayground } from '@/docs/playgrounds/media/teleprompter'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TeleprompterExamples } from '@/examples/media/teleprompter-examples'
-import { TeleprompterShowcase } from '@/examples/media/teleprompter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

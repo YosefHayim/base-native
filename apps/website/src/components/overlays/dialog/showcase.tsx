@@ -1,0 +1,121 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Dialog } from 'touchmade/dialog'
+import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
+import copy from './words.json'
+
+export function DialogShowcase() {
+  const [isAsking, setIsAsking] = useState(false)
+  const [isPublished, setIsPublished] = useState(false)
+
+  function handlePublishPress() {
+    setIsAsking(true)
+  }
+
+  function handleConfirmPress() {
+    setIsPublished(true)
+    setIsAsking(false)
+  }
+
+  function handleCancelPress() {
+    setIsAsking(false)
+  }
+
+  function handleUnpublishPress() {
+    setIsPublished(false)
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={styles.words}>
+        <ShowcaseTitle>{copy.showcase.menu}</ShowcaseTitle>
+        <MenuState isPublished={isPublished} />
+      </View>
+
+      {/* Grouped, so the closed dialog adds no gap of its own. */}
+      <View>
+        <MenuButton
+          isPublished={isPublished}
+          onPublish={handlePublishPress}
+          onUnpublish={handleUnpublishPress}
+        />
+
+        <Dialog
+          closeLabel={copy.close}
+          entrance="none"
+          open={isAsking}
+          description={copy.showcase.message}
+          title={copy.showcase.question}
+          onOpenChange={setIsAsking}
+        >
+          <Button
+            entrance="none"
+            label={copy.cancel}
+            variant="outline"
+            onPress={handleCancelPress}
+          />
+          <Button
+            entrance="none"
+            label={copy.showcase.publish}
+            variant="primary"
+            onPress={handleConfirmPress}
+          />
+        </Dialog>
+      </View>
+    </ShowcaseSheet>
+  )
+}
+
+interface MenuStateProps {
+  isPublished: boolean
+}
+
+function MenuState({ isPublished }: MenuStateProps) {
+  if (isPublished) {
+    return <Text style={styles.line}>{copy.showcase.published}</Text>
+  }
+
+  return <Text style={styles.line}>{copy.showcase.draft}</Text>
+}
+
+interface MenuButtonProps {
+  isPublished: boolean
+  onPublish: () => void
+  onUnpublish: () => void
+}
+
+function MenuButton({ isPublished, onPublish, onUnpublish }: MenuButtonProps) {
+  if (isPublished) {
+    return (
+      <Button
+        entrance="none"
+        label={copy.showcase.unpublish}
+        variant="outline"
+        onPress={onUnpublish}
+      />
+    )
+  }
+
+  return (
+    <Button
+      entrance="none"
+      label={copy.showcase.publish}
+      variant="primary"
+      onPress={onPublish}
+    />
+  )
+}
+
+const styles = StyleSheet.create({
+  words: {
+    gap: 4,
+  },
+  line: {
+    color: design.mutedForeground,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+})

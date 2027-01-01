@@ -1,0 +1,39 @@
+import { PriceTug } from 'touchmade/price-tug'
+import {
+  changesSetting,
+  createPlayground,
+} from '@/docs/playground-section/playground'
+import copy from './words.json'
+
+const ropeWidth = { width: 300, maxWidth: '100%' } as const
+
+export const priceTugPlayground = createPlayground({
+  control: PriceTug,
+  apiRows: copy.api,
+  importsByPath: {
+    'touchmade/price-tug': { PriceTug },
+  },
+  start: (
+    <PriceTug
+      currency="€"
+      label={copy.offerLabel}
+      likelyFrom={375}
+      likelyTo={395}
+      step={5}
+      style={ropeWidth}
+      theirPrice={420}
+      value={385}
+      yourPrice={340}
+      onValueChange={changesSetting('value')}
+    />
+  ),
+  kinds: {
+    yourPrice: { type: 'number', least: 300, most: 380, step: 5 },
+    theirPrice: { type: 'number', least: 400, most: 500, step: 5 },
+    value: { type: 'number', least: 300, most: 500, step: 5 },
+    step: { type: 'number', least: 1, most: 20, step: 1 },
+    likelyFrom: { type: 'number', least: 340, most: 390, step: 5 },
+    likelyTo: { type: 'number', least: 390, most: 440, step: 5 },
+  },
+  leavesOut: ['defaultValue'],
+})

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/language-picker.json'
+import { LanguagePickerExamples } from '@/components/choices/language-picker/examples'
+import { languagePickerPlayground } from '@/components/choices/language-picker/playground'
+import { LanguagePickerShowcase } from '@/components/choices/language-picker/showcase'
+import copy from '@/components/choices/language-picker/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { languagePickerPlayground } from '@/docs/playgrounds/choices/language-picker'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { LanguagePickerExamples } from '@/examples/choices/language-picker-examples'
-import { LanguagePickerShowcase } from '@/examples/choices/language-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

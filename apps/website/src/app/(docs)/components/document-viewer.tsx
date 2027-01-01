@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/document-viewer.json'
+import { DocumentViewerExamples } from '@/components/media/document-viewer/examples'
+import { documentViewerPlayground } from '@/components/media/document-viewer/playground'
+import { DocumentViewerShowcase } from '@/components/media/document-viewer/showcase'
+import copy from '@/components/media/document-viewer/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { documentViewerPlayground } from '@/docs/playgrounds/media/document-viewer'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { DocumentViewerExamples } from '@/examples/media/document-viewer-examples'
-import { DocumentViewerShowcase } from '@/examples/media/document-viewer-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

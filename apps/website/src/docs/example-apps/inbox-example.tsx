@@ -6,7 +6,7 @@ import {
 } from 'touchmade/inbox-screen'
 import type { ScreenInsets } from 'touchmade/parts/screen-insets'
 
-import copy from '@/copy/inbox-screen.json'
+import copy from '@/components/screens/inbox-screen/words.json'
 
 import { exampleApp } from './example-app'
 import { giveFace } from './example-people'

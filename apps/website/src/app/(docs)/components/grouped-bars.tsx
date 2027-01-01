@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/grouped-bars.json'
+import { GroupedBarsExamples } from '@/components/charts/grouped-bars/examples'
+import { groupedBarsPlayground } from '@/components/charts/grouped-bars/playground'
+import { GroupedBarsShowcase } from '@/components/charts/grouped-bars/showcase'
+import copy from '@/components/charts/grouped-bars/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { groupedBarsPlayground } from '@/docs/playgrounds/charts/grouped-bars'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { GroupedBarsExamples } from '@/examples/charts/grouped-bars-examples'
-import { GroupedBarsShowcase } from '@/examples/charts/grouped-bars-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

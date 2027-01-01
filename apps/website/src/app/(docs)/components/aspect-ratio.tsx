@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/aspect-ratio.json'
+import { AspectRatioExamples } from '@/components/layout/aspect-ratio/examples'
+import { aspectRatioPlayground } from '@/components/layout/aspect-ratio/playground'
+import { AspectRatioShowcase } from '@/components/layout/aspect-ratio/showcase'
+import copy from '@/components/layout/aspect-ratio/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { aspectRatioPlayground } from '@/docs/playgrounds/layout/aspect-ratio'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { AspectRatioExamples } from '@/examples/layout/aspect-ratio-examples'
-import { AspectRatioShowcase } from '@/examples/layout/aspect-ratio-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

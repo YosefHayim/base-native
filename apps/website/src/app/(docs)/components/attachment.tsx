@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/attachment.json'
+import { AttachmentExamples } from '@/components/chat/attachment/examples'
+import { attachmentPlayground } from '@/components/chat/attachment/playground'
+import { AttachmentShowcase } from '@/components/chat/attachment/showcase'
+import copy from '@/components/chat/attachment/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { attachmentPlayground } from '@/docs/playgrounds/chat/attachment'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { AttachmentExamples } from '@/examples/chat/attachment-examples'
-import { AttachmentShowcase } from '@/examples/chat/attachment-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

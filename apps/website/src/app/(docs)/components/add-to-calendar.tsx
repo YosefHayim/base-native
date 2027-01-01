@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/add-to-calendar.json'
+import { AddToCalendarExamples } from '@/components/dates-and-times/add-to-calendar/examples'
+import { addToCalendarPlayground } from '@/components/dates-and-times/add-to-calendar/playground'
+import { AddToCalendarShowcase } from '@/components/dates-and-times/add-to-calendar/showcase'
+import copy from '@/components/dates-and-times/add-to-calendar/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { addToCalendarPlayground } from '@/docs/playgrounds/dates-and-times/add-to-calendar'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { AddToCalendarExamples } from '@/examples/dates-and-times/add-to-calendar-examples'
-import { AddToCalendarShowcase } from '@/examples/dates-and-times/add-to-calendar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/toss-bin.json'
+import { TossBinExamples } from '@/components/play/toss-bin/examples'
+import { tossBinPlayground } from '@/components/play/toss-bin/playground'
+import { TossBinShowcase } from '@/components/play/toss-bin/showcase'
+import copy from '@/components/play/toss-bin/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tossBinPlayground } from '@/docs/playgrounds/play/toss-bin'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TossBinExamples } from '@/examples/play/toss-bin-examples'
-import { TossBinShowcase } from '@/examples/play/toss-bin-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

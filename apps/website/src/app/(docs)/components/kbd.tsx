@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/kbd.json'
+import { KbdExamples } from '@/components/words-and-labels/kbd/examples'
+import { kbdPlayground } from '@/components/words-and-labels/kbd/playground'
+import { KbdShowcase } from '@/components/words-and-labels/kbd/showcase'
+import copy from '@/components/words-and-labels/kbd/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { kbdPlayground } from '@/docs/playgrounds/words-and-labels/kbd'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { KbdExamples } from '@/examples/words-and-labels/kbd-examples'
-import { KbdShowcase } from '@/examples/words-and-labels/kbd-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/kbd', copy.description)

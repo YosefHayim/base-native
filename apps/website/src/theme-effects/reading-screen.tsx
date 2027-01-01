@@ -4,7 +4,7 @@ import { design } from 'touchmade/design'
 import { drawSunAndMoon } from 'touchmade/parts/sun-and-moon'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
-import copy from '@/copy/theme-toggle.json'
+import copy from '@/components/theme/theme-toggle/words.json'
 
 import {
   READING_SCREEN,

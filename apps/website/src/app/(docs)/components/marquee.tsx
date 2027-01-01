@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/marquee.json'
+import { MarqueeExamples } from '@/components/motion/marquee/examples'
+import { marqueePlayground } from '@/components/motion/marquee/playground'
+import { MarqueeShowcase } from '@/components/motion/marquee/showcase'
+import copy from '@/components/motion/marquee/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { marqueePlayground } from '@/docs/playgrounds/motion/marquee'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MarqueeExamples } from '@/examples/motion/marquee-examples'
-import { MarqueeShowcase } from '@/examples/motion/marquee-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

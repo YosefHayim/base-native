@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/index-bar.json'
+import { IndexBarExamples } from '@/components/navigation/index-bar/examples'
+import { indexBarPlayground } from '@/components/navigation/index-bar/playground'
+import { IndexBarShowcase } from '@/components/navigation/index-bar/showcase'
+import copy from '@/components/navigation/index-bar/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { indexBarPlayground } from '@/docs/playgrounds/navigation/index-bar'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { IndexBarExamples } from '@/examples/navigation/index-bar-examples'
-import { IndexBarShowcase } from '@/examples/navigation/index-bar-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

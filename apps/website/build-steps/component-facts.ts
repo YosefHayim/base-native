@@ -1,5 +1,5 @@
 import { Buffer } from 'node:buffer'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -9,6 +9,7 @@ import {
   pickComponentFile,
 } from '../../../packages/ui/command/component-files.ts'
 import type kitPackage from '../../../packages/ui/package.json'
+import { listWordFiles } from './word-files.ts'
 
 export const ADD_COMMAND = 'npx touchmade add '
 const BYTES_IN_A_KILOBYTE = 1024
@@ -24,7 +25,6 @@ const kit: typeof kitPackage = JSON.parse(
     'utf8',
   ),
 )
-const wordsFolder = new URL('../src/copy/', import.meta.url)
 
 export const factsFile = fileURLToPath(
   new URL('../src/docs/catalogue/component-facts.json', import.meta.url),
@@ -32,16 +32,10 @@ export const factsFile = fileURLToPath(
 
 // Every command that a page of the website tells people to run.
 export function listAddCommands() {
-  const copyFiles = readdirSync(wordsFolder).filter(
-    function holdsWords(fileName) {
-      return fileName.endsWith('.json')
-    },
-  )
-
   const files = [
-    new URL('../src/en.json', import.meta.url),
-    ...copyFiles.map(function addFolder(fileName) {
-      return new URL(fileName, wordsFolder)
+    fileURLToPath(new URL('../src/en.json', import.meta.url)),
+    ...listWordFiles().map(function readPlace({ file }) {
+      return file
     }),
   ]
 

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/speed-dial.json'
+import { SpeedDialExamples } from '@/components/buttons/speed-dial/examples'
+import { speedDialPlayground } from '@/components/buttons/speed-dial/playground'
+import { SpeedDialShowcase } from '@/components/buttons/speed-dial/showcase'
+import copy from '@/components/buttons/speed-dial/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { speedDialPlayground } from '@/docs/playgrounds/buttons/speed-dial'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { SpeedDialExamples } from '@/examples/buttons/speed-dial-examples'
-import { SpeedDialShowcase } from '@/examples/buttons/speed-dial-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

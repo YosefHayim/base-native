@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/stacked-meter.json'
+import { StackedMeterExamples } from '@/components/charts/stacked-meter/examples'
+import { stackedMeterPlayground } from '@/components/charts/stacked-meter/playground'
+import { StackedMeterShowcase } from '@/components/charts/stacked-meter/showcase'
+import copy from '@/components/charts/stacked-meter/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { stackedMeterPlayground } from '@/docs/playgrounds/charts/stacked-meter'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { StackedMeterExamples } from '@/examples/charts/stacked-meter-examples'
-import { StackedMeterShowcase } from '@/examples/charts/stacked-meter-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -7,7 +7,7 @@ import {
 } from 'touchmade/notifications-screen'
 import type { ScreenAnswer } from 'touchmade/parts/use-screen-send'
 
-import copy from '@/copy/notifications-screen.json'
+import copy from '@/components/screens/notifications-screen/words.json'
 
 import { exampleApp } from './example-app'
 

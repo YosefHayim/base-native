@@ -1,10 +1,10 @@
-import copy from '@/copy/map-stops.json'
+import { MapStopsExamples } from '@/components/maps-and-places/map-stops/examples'
+import { mapStopsPlayground } from '@/components/maps-and-places/map-stops/playground'
+import { MapStopsShowcase } from '@/components/maps-and-places/map-stops/showcase'
+import copy from '@/components/maps-and-places/map-stops/words.json'
 import placeCopy from '@/copy/my-place.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { mapStopsPlayground } from '@/docs/playgrounds/maps-and-places/map-stops'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MapStopsExamples } from '@/examples/maps-and-places/map-stops-examples'
-import { MapStopsShowcase } from '@/examples/maps-and-places/map-stops-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

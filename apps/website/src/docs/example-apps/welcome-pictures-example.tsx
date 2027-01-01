@@ -1,9 +1,8 @@
 import { StyleSheet, View } from 'react-native'
 import { Avatar } from 'touchmade/avatar'
 import { OfflineOutbox, type OutboxItem } from 'touchmade/offline-outbox'
-
+import copy from '@/components/screens/welcome-screen/words.json'
 import boardCopy from '@/copy/team-board.json'
-import copy from '@/copy/welcome-screen.json'
 import { facesByName } from '@/docs/example-apps/example-people'
 import { TeamBoard } from '@/docs/example-apps/team-board-example'
 

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/scatter-chart.json'
+import { ScatterChartExamples } from '@/components/charts/scatter-chart/examples'
+import { scatterChartPlayground } from '@/components/charts/scatter-chart/playground'
+import { ScatterChartShowcase } from '@/components/charts/scatter-chart/showcase'
+import copy from '@/components/charts/scatter-chart/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { scatterChartPlayground } from '@/docs/playgrounds/charts/scatter-chart'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ScatterChartExamples } from '@/examples/charts/scatter-chart-examples'
-import { ScatterChartShowcase } from '@/examples/charts/scatter-chart-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

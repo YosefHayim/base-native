@@ -1,10 +1,10 @@
-import copy from '@/copy/cart-screen.json'
+import { CartScreenExamples } from '@/components/screens/cart-screen/examples'
+import { cartScreenPlayground } from '@/components/screens/cart-screen/playground'
+import copy from '@/components/screens/cart-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { cartScreenPlayground } from '@/docs/playgrounds/screens/cart-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { ShopPhone } from '@/docs/stages/shop-phone'
-import { CartScreenExamples } from '@/examples/screens/cart-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

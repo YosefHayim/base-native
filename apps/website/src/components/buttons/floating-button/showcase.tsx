@@ -1,0 +1,115 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Entrance } from 'touchmade/entrance'
+import { FloatingButton } from 'touchmade/floating-button'
+import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
+import { docsColors } from '@/docs/theme/docs-colors'
+import copy from './words.json'
+
+type Answer = 'open' | 'coming' | 'away'
+
+export function FloatingButtonShowcase() {
+  const [answer, setAnswer] = useState<Answer>('open')
+
+  function handleAccept() {
+    setAnswer('coming')
+  }
+
+  function handleDecline() {
+    setAnswer('away')
+  }
+
+  function handleChange() {
+    setAnswer('open')
+  }
+
+  return (
+    <View style={styles.screen}>
+      <View style={styles.words}>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
+        <Text style={styles.line}>{copy.showcaseWhen}</Text>
+        <Text style={styles.line}>{copy.showcaseBring}</Text>
+      </View>
+
+      <AnswerBar
+        answer={answer}
+        onAccept={handleAccept}
+        onChange={handleChange}
+        onDecline={handleDecline}
+      />
+    </View>
+  )
+}
+
+interface AnswerBarProps {
+  answer: Answer
+  onAccept: () => void
+  onChange: () => void
+  onDecline: () => void
+}
+
+function AnswerBar({ answer, onAccept, onChange, onDecline }: AnswerBarProps) {
+  if (answer == 'open') {
+    return (
+      <FloatingButton
+        entrance="none"
+        label={copy.showcaseAccept}
+        secondaryLabel={copy.showcaseDecline}
+        onPress={onAccept}
+        onSecondaryPress={onDecline}
+      />
+    )
+  }
+
+  return (
+    <>
+      <Entrance key={answer} preset="fade">
+        <Text style={styles.reply}>{readReply(answer)}</Text>
+      </Entrance>
+      <FloatingButton
+        entrance="none"
+        label={copy.showcaseChange}
+        onPress={onChange}
+      />
+    </>
+  )
+}
+
+function readReply(answer: Answer): string {
+  if (answer == 'coming') {
+    return copy.showcaseComing
+  }
+
+  return copy.showcaseAway
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    width: '100%',
+    maxWidth: 340,
+    height: 300,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 24,
+    borderCurve: 'continuous',
+    backgroundColor: design.background,
+    boxShadow: docsColors.sheetShadow,
+  },
+  words: {
+    gap: 6,
+    padding: 24,
+  },
+  line: {
+    color: design.mutedForeground,
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  reply: {
+    paddingHorizontal: 24,
+    color: design.foreground,
+    fontSize: 15,
+    fontWeight: '500',
+  },
+})

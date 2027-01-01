@@ -1,0 +1,56 @@
+import { StyleSheet, Text } from 'react-native'
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from 'touchmade/collapsible'
+import { design } from 'touchmade/design'
+import {
+  ExampleBoard,
+  ExampleCase,
+  ExampleGroup,
+} from '@/docs/component-page/example-case'
+import copy from './words.json'
+
+export function CollapsibleExamples() {
+  return (
+    <ExampleBoard>
+      <ExampleGroup note={copy.partsNote} title={copy.partsTitle}>
+        <ExampleCase api={copy.closedApi} name={copy.closedName} span="half">
+          <Collapsible entrance="none" style={styles.panel}>
+            <CollapsibleTrigger style={styles.trigger}>
+              <Text style={styles.triggerLabel}>{copy.trigger}</Text>
+            </CollapsibleTrigger>
+
+            <CollapsibleContent>
+              <Text style={styles.line}>{copy.line}</Text>
+            </CollapsibleContent>
+          </Collapsible>
+        </ExampleCase>
+      </ExampleGroup>
+    </ExampleBoard>
+  )
+}
+
+const styles = StyleSheet.create({
+  panel: {
+    width: '100%',
+    maxWidth: design.dialogMaxWidth,
+  },
+  trigger: {
+    backgroundColor: design.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    borderWidth: 1,
+    paddingHorizontal: design.buttonPaddingSmall,
+  },
+  triggerLabel: {
+    color: design.foreground,
+    fontSize: design.labelSize,
+    fontWeight: '500',
+  },
+  line: {
+    color: design.foreground,
+    fontSize: design.bodySize,
+  },
+})

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/bubble-choice.json'
+import { BubbleChoiceExamples } from '@/components/choices/bubble-choice/examples'
+import { bubbleChoicePlayground } from '@/components/choices/bubble-choice/playground'
+import { BubbleChoiceShowcase } from '@/components/choices/bubble-choice/showcase'
+import copy from '@/components/choices/bubble-choice/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { bubbleChoicePlayground } from '@/docs/playgrounds/choices/bubble-choice'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { BubbleChoiceExamples } from '@/examples/choices/bubble-choice-examples'
-import { BubbleChoiceShowcase } from '@/examples/choices/bubble-choice-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

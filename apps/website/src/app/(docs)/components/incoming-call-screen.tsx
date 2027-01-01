@@ -1,10 +1,10 @@
-import copy from '@/copy/incoming-call-screen.json'
+import { IncomingCallScreenExamples } from '@/components/screens/incoming-call-screen/examples'
+import { incomingCallScreenPlayground } from '@/components/screens/incoming-call-screen/playground'
+import copy from '@/components/screens/incoming-call-screen/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
 import { describeWords } from '@/docs/component-page/screen-words'
-import { incomingCallScreenPlayground } from '@/docs/playgrounds/screens/incoming-call-screen'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
 import { MessagesPhone } from '@/docs/stages/messages-phone'
-import { IncomingCallScreenExamples } from '@/examples/screens/incoming-call-screen-examples'
 
 export function generateMetadata() {
   return writeControlMetadata(

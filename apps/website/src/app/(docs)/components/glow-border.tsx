@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/glow-border.json'
+import { GlowBorderExamples } from '@/components/motion/glow-border/examples'
+import { glowBorderPlayground } from '@/components/motion/glow-border/playground'
+import { GlowBorderShowcase } from '@/components/motion/glow-border/showcase'
+import copy from '@/components/motion/glow-border/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { glowBorderPlayground } from '@/docs/playgrounds/motion/glow-border'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { GlowBorderExamples } from '@/examples/motion/glow-border-examples'
-import { GlowBorderShowcase } from '@/examples/motion/glow-border-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

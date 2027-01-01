@@ -8,9 +8,9 @@ import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { type SettingsGroup, SettingsScreen } from 'touchmade/settings-screen'
 import type { PaywallPeriod } from 'touchmade-source/screens/paywall-dates'
 
-import legal from '@/copy/legal-screen.json'
-import profileCopy from '@/copy/profile-screen.json'
-import settingsCopy from '@/copy/settings-screen.json'
+import legal from '@/components/screens/legal-screen/words.json'
+import profileCopy from '@/components/screens/profile-screen/words.json'
+import settingsCopy from '@/components/screens/settings-screen/words.json'
 import { noa } from '@/docs/example-apps/example-people'
 import { listSettingRows } from '@/docs/example-apps/settings-example'
 

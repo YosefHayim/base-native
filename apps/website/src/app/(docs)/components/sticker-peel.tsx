@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/sticker-peel.json'
+import { StickerPeelExamples } from '@/components/play/sticker-peel/examples'
+import { stickerPeelPlayground } from '@/components/play/sticker-peel/playground'
+import { StickerPeelShowcase } from '@/components/play/sticker-peel/showcase'
+import copy from '@/components/play/sticker-peel/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { stickerPeelPlayground } from '@/docs/playgrounds/play/sticker-peel'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { StickerPeelExamples } from '@/examples/play/sticker-peel-examples'
-import { StickerPeelShowcase } from '@/examples/play/sticker-peel-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/share-sheet.json'
+import { ShareSheetExamples } from '@/components/overlays/share-sheet/examples'
+import { shareSheetPlayground } from '@/components/overlays/share-sheet/playground'
+import { ShareSheetShowcase } from '@/components/overlays/share-sheet/showcase'
+import copy from '@/components/overlays/share-sheet/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { shareSheetPlayground } from '@/docs/playgrounds/overlays/share-sheet'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ShareSheetExamples } from '@/examples/overlays/share-sheet-examples'
-import { ShareSheetShowcase } from '@/examples/overlays/share-sheet-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

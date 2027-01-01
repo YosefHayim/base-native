@@ -27,12 +27,12 @@ import {
   TooltipTrigger,
 } from 'touchmade/tooltip'
 
-import { AlertDialogCardPicture } from '@/docs/card-pictures/overlays/alert-dialog-card-picture'
-import { CommandCardPicture } from '@/docs/card-pictures/overlays/command-card-picture'
-import { ContextMenuCardPicture } from '@/docs/card-pictures/overlays/context-menu-card-picture'
-import { DialogCardPicture } from '@/docs/card-pictures/overlays/dialog-card-picture'
-import { DropdownMenuCardPicture } from '@/docs/card-pictures/overlays/dropdown-menu-card-picture'
-import { TooltipCardPicture } from '@/docs/card-pictures/overlays/tooltip-card-picture'
+import { AlertDialogCardPicture } from '@/components/overlays/alert-dialog/card-picture'
+import { CommandCardPicture } from '@/components/overlays/command/card-picture'
+import { ContextMenuCardPicture } from '@/components/overlays/context-menu/card-picture'
+import { DialogCardPicture } from '@/components/overlays/dialog/card-picture'
+import { DropdownMenuCardPicture } from '@/components/overlays/dropdown-menu/card-picture'
+import { TooltipCardPicture } from '@/components/overlays/tooltip/card-picture'
 
 const REAL_WORDS = 'The real one'
 

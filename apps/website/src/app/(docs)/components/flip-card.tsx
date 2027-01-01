@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/flip-card.json'
+import { FlipCardExamples } from '@/components/motion/flip-card/examples'
+import { flipCardPlayground } from '@/components/motion/flip-card/playground'
+import { FlipCardShowcase } from '@/components/motion/flip-card/showcase'
+import copy from '@/components/motion/flip-card/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { flipCardPlayground } from '@/docs/playgrounds/motion/flip-card'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { FlipCardExamples } from '@/examples/motion/flip-card-examples'
-import { FlipCardShowcase } from '@/examples/motion/flip-card-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

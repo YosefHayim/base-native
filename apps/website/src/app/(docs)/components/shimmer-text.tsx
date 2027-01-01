@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/shimmer-text.json'
+import { ShimmerTextExamples } from '@/components/motion/shimmer-text/examples'
+import { shimmerTextPlayground } from '@/components/motion/shimmer-text/playground'
+import { ShimmerTextShowcase } from '@/components/motion/shimmer-text/showcase'
+import copy from '@/components/motion/shimmer-text/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { shimmerTextPlayground } from '@/docs/playgrounds/motion/shimmer-text'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ShimmerTextExamples } from '@/examples/motion/shimmer-text-examples'
-import { ShimmerTextShowcase } from '@/examples/motion/shimmer-text-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/brand-icon.json'
+import { BrandIconExamples } from '@/components/icons/brand-icon/examples'
+import { brandIconPlayground } from '@/components/icons/brand-icon/playground'
+import { BrandIconShowcase } from '@/components/icons/brand-icon/showcase'
+import copy from '@/components/icons/brand-icon/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { brandIconPlayground } from '@/docs/playgrounds/icons/brand-icon'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { BrandIconExamples } from '@/examples/icons/brand-icon-examples'
-import { BrandIconShowcase } from '@/examples/icons/brand-icon-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

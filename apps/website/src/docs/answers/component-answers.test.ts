@@ -3,25 +3,24 @@ import { describe, expect, test } from 'vitest'
 
 import { catalogueEntries } from '@/docs/catalogue/catalogue'
 import { appFolder, listTypeProblems } from '@/docs/checks/list-type-problems'
+import { listWordFiles } from '../../../build-steps/word-files.ts'
 import { readAnswerPieces } from './answer-pieces'
 import type { Answers } from './component-answers'
 
 const TYPE_CHECK_MILLISECONDS = 60_000
 
-const copyFolder = `${appFolder}/src/copy`
 const answered = listAnsweredComponents()
 
 function listAnsweredComponents() {
   const found: [name: string, answers: Answers][] = []
 
-  for (const filePath of ts.sys.readDirectory(copyFolder, ['.json'])) {
-    const written = ts.sys.readFile(filePath) ?? '{}'
+  for (const { pageName, file } of listWordFiles()) {
+    const written = ts.sys.readFile(file) ?? '{}'
     const copy: { answers?: Answers } = JSON.parse(written)
-    const name = filePath.replace(`${copyFolder}/`, '').replace('.json', '')
 
     // Some components have answers of their own, such as those of a chat.
     if (copy.answers?.goodFor != null) {
-      found.push([name, copy.answers])
+      found.push([pageName, copy.answers])
     }
   }
 

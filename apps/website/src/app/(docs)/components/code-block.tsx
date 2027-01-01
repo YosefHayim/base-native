@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/code-block.json'
+import { CodeBlockExamples } from '@/components/words-and-labels/code-block/examples'
+import { codeBlockPlayground } from '@/components/words-and-labels/code-block/playground'
+import { CodeBlockShowcase } from '@/components/words-and-labels/code-block/showcase'
+import copy from '@/components/words-and-labels/code-block/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { codeBlockPlayground } from '@/docs/playgrounds/words-and-labels/code-block'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CodeBlockExamples } from '@/examples/words-and-labels/code-block-examples'
-import { CodeBlockShowcase } from '@/examples/words-and-labels/code-block-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

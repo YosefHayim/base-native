@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/run-splits.json'
+import { RunSplitsExamples } from '@/components/maps-and-places/run-splits/examples'
+import { runSplitsPlayground } from '@/components/maps-and-places/run-splits/playground'
+import { RunSplitsShowcase } from '@/components/maps-and-places/run-splits/showcase'
+import copy from '@/components/maps-and-places/run-splits/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { runSplitsPlayground } from '@/docs/playgrounds/maps-and-places/run-splits'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { RunSplitsExamples } from '@/examples/maps-and-places/run-splits-examples'
-import { RunSplitsShowcase } from '@/examples/maps-and-places/run-splits-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

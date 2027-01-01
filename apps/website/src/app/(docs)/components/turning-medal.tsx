@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/turning-medal.json'
+import { TurningMedalExamples } from '@/components/play/turning-medal/examples'
+import { turningMedalPlayground } from '@/components/play/turning-medal/playground'
+import { TurningMedalShowcase } from '@/components/play/turning-medal/showcase'
+import copy from '@/components/play/turning-medal/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { turningMedalPlayground } from '@/docs/playgrounds/play/turning-medal'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TurningMedalExamples } from '@/examples/play/turning-medal-examples'
-import { TurningMedalShowcase } from '@/examples/play/turning-medal-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

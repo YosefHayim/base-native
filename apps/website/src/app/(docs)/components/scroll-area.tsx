@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/scroll-area.json'
+import { ScrollAreaExamples } from '@/components/layout/scroll-area/examples'
+import { scrollAreaPlayground } from '@/components/layout/scroll-area/playground'
+import { ScrollAreaShowcase } from '@/components/layout/scroll-area/showcase'
+import copy from '@/components/layout/scroll-area/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { scrollAreaPlayground } from '@/docs/playgrounds/layout/scroll-area'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { ScrollAreaExamples } from '@/examples/layout/scroll-area-examples'
-import { ScrollAreaShowcase } from '@/examples/layout/scroll-area-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

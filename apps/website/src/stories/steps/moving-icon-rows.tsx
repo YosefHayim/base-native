@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useDesign } from 'touchmade/design-provider'
 import { Icon, type IconName } from 'touchmade/icon'
 
-import { movingIcons } from '@/examples/icons/moving-icon-list'
+import { movingIcons } from '@/components/icons/icon/moving-icon-list'
 
 export const ICON_SIZES = [16, 24, 48]
 

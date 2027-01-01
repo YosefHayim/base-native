@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/memory-shelf.json'
+import { MemoryShelfExamples } from '@/components/ai/memory-shelf/examples'
+import { memoryShelfPlayground } from '@/components/ai/memory-shelf/playground'
+import { MemoryShelfShowcase } from '@/components/ai/memory-shelf/showcase'
+import copy from '@/components/ai/memory-shelf/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { memoryShelfPlayground } from '@/docs/playgrounds/ai/memory-shelf'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { MemoryShelfExamples } from '@/examples/ai/memory-shelf-examples'
-import { MemoryShelfShowcase } from '@/examples/ai/memory-shelf-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

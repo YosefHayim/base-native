@@ -6,7 +6,7 @@ import { expect, test } from 'vitest'
 import { kitFiles } from './kit-files.ts'
 
 const examplesFolder = fileURLToPath(
-  new URL('../../../apps/website/src/examples/', import.meta.url),
+  new URL('../../../apps/website/src/components/', import.meta.url),
 )
 
 function listExampleFiles() {

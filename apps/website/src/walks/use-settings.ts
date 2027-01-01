@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { InvitedFriend } from 'touchmade/invite-screen'
 
-import profileCopy from '@/copy/edit-profile-screen.json'
-import inviteCopy from '@/copy/invite-screen.json'
+import profileCopy from '@/components/screens/edit-profile-screen/words.json'
+import inviteCopy from '@/components/screens/invite-screen/words.json'
 import { exampleApp } from '@/docs/example-apps/example-app'
 import { useExampleNotifications } from '@/docs/example-apps/notifications-example'
 import { useExampleSettings } from '@/docs/example-apps/settings-example'

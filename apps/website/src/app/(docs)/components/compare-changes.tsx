@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/compare-changes.json'
+import { CompareChangesExamples } from '@/components/words-and-labels/compare-changes/examples'
+import { compareChangesPlayground } from '@/components/words-and-labels/compare-changes/playground'
+import { CompareChangesShowcase } from '@/components/words-and-labels/compare-changes/showcase'
+import copy from '@/components/words-and-labels/compare-changes/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { compareChangesPlayground } from '@/docs/playgrounds/words-and-labels/compare-changes'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { CompareChangesExamples } from '@/examples/words-and-labels/compare-changes-examples'
-import { CompareChangesShowcase } from '@/examples/words-and-labels/compare-changes-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/native-select.json'
+import { NativeSelectExamples } from '@/components/choices/native-select/examples'
+import { nativeSelectPlayground } from '@/components/choices/native-select/playground'
+import { NativeSelectShowcase } from '@/components/choices/native-select/showcase'
+import copy from '@/components/choices/native-select/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { nativeSelectPlayground } from '@/docs/playgrounds/choices/native-select'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { NativeSelectExamples } from '@/examples/choices/native-select-examples'
-import { NativeSelectShowcase } from '@/examples/choices/native-select-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

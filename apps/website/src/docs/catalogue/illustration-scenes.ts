@@ -31,7 +31,7 @@ import { trophyScene } from 'touchmade/illustration-trophy'
 import { videoScene } from 'touchmade/illustration-video'
 import { walletScene } from 'touchmade/illustration-wallet'
 
-import copy from '@/copy/illustrations.json'
+import copy from '@/components/illustrations/illustrations/words.json'
 
 export type SceneName = keyof typeof copy.scenes
 

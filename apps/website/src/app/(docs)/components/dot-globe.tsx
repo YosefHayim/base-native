@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/dot-globe.json'
+import { DotGlobeExamples } from '@/components/maps-and-places/dot-globe/examples'
+import { dotGlobePlayground } from '@/components/maps-and-places/dot-globe/playground'
+import { DotGlobeShowcase } from '@/components/maps-and-places/dot-globe/showcase'
+import copy from '@/components/maps-and-places/dot-globe/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { dotGlobePlayground } from '@/docs/playgrounds/maps-and-places/dot-globe'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { DotGlobeExamples } from '@/examples/maps-and-places/dot-globe-examples'
-import { DotGlobeShowcase } from '@/examples/maps-and-places/dot-globe-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

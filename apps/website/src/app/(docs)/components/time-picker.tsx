@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/time-picker.json'
+import { TimePickerExamples } from '@/components/dates-and-times/time-picker/examples'
+import { timePickerPlayground } from '@/components/dates-and-times/time-picker/playground'
+import { TimePickerShowcase } from '@/components/dates-and-times/time-picker/showcase'
+import copy from '@/components/dates-and-times/time-picker/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { timePickerPlayground } from '@/docs/playgrounds/dates-and-times/time-picker'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TimePickerExamples } from '@/examples/dates-and-times/time-picker-examples'
-import { TimePickerShowcase } from '@/examples/dates-and-times/time-picker-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

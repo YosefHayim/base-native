@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/trace.json'
+import { TraceExamples } from '@/components/ai/trace/examples'
+import { tracePlayground } from '@/components/ai/trace/playground'
+import { TraceShowcase } from '@/components/ai/trace/showcase'
+import copy from '@/components/ai/trace/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tracePlayground } from '@/docs/playgrounds/ai/trace'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TraceExamples } from '@/examples/ai/trace-examples'
-import { TraceShowcase } from '@/examples/ai/trace-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(copy.title, '/components/trace', copy.description)

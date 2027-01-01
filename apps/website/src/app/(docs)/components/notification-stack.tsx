@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/notification-stack.json'
+import { NotificationStackExamples } from '@/components/feedback/notification-stack/examples'
+import { notificationStackPlayground } from '@/components/feedback/notification-stack/playground'
+import { NotificationStackShowcase } from '@/components/feedback/notification-stack/showcase'
+import copy from '@/components/feedback/notification-stack/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { notificationStackPlayground } from '@/docs/playgrounds/feedback/notification-stack'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { NotificationStackExamples } from '@/examples/feedback/notification-stack-examples'
-import { NotificationStackShowcase } from '@/examples/feedback/notification-stack-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

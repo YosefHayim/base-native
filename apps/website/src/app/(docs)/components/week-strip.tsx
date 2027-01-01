@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/week-strip.json'
+import { WeekStripExamples } from '@/components/dates-and-times/week-strip/examples'
+import { weekStripPlayground } from '@/components/dates-and-times/week-strip/playground'
+import { WeekStripShowcase } from '@/components/dates-and-times/week-strip/showcase'
+import copy from '@/components/dates-and-times/week-strip/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { weekStripPlayground } from '@/docs/playgrounds/dates-and-times/week-strip'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { WeekStripExamples } from '@/examples/dates-and-times/week-strip-examples'
-import { WeekStripShowcase } from '@/examples/dates-and-times/week-strip-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

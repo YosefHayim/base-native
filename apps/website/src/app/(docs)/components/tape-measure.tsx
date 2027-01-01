@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/tape-measure.json'
+import { TapeMeasureExamples } from '@/components/sliders/tape-measure/examples'
+import { tapeMeasurePlayground } from '@/components/sliders/tape-measure/playground'
+import { TapeMeasureShowcase } from '@/components/sliders/tape-measure/showcase'
+import copy from '@/components/sliders/tape-measure/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { tapeMeasurePlayground } from '@/docs/playgrounds/sliders/tape-measure'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { TapeMeasureExamples } from '@/examples/sliders/tape-measure-examples'
-import { TapeMeasureShowcase } from '@/examples/sliders/tape-measure-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

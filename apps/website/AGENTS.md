@@ -4,22 +4,25 @@
 
 - `src/app` holds addresses only. The pages themselves are in folders beside it, such as `src/pricing`.
 - The main folders and files of `src` are listed in `src/docs/checks/main-folders.test.ts`, and a test refuses any other.
-- Words that people read are in JSON: `src/copy/<page>.json`, or a `words.json` beside the page.
+- `src/components` has one folder for each component, with everything that its page shows. `src/stories` holds only the stories that belong to no component page.
+- Words that people read are in JSON: `src/copy/<page>.json`, or a `words.json` beside the page or the component.
 - `build-steps/` runs in a build, `built-site-tests/` tests the finished website, `scripts/` is run by hand.
 - The components are in `packages/ui`. Import one as `touchmade/slider`, without its folder, and a part of one as `touchmade/parts/slider-parts`. Only what the package doesn't publish comes from `touchmade-source/<group>/…`. A fault you see here is repaired there, not covered up on the page.
 
 ## The page of a component
 
-One line in `src/docs/catalogue/component-groups.ts` puts a component in the menu. It needs these files, in the same group folder as in the kit:
+One line in `src/docs/catalogue/component-groups.ts` puts a component in the menu. It needs a folder with these files, in the same group as in the kit, such as `src/components/sliders/slider/`:
 
-| File                                                     | What it is                                                     |
-| -------------------------------------------------------- | -------------------------------------------------------------- |
-| `src/copy/slider.json`                                   | Every word of the page, its code sample and the table of props |
-| `src/examples/sliders/slider-showcase.tsx`               | The one to play with at the top                                |
-| `src/examples/sliders/slider-examples.tsx`               | The other examples                                             |
-| `src/docs/playgrounds/sliders/slider.tsx`                | Its settings to try                                            |
-| `src/docs/card-pictures/sliders/slider-card-picture.tsx` | Its small picture in the list                                  |
-| `src/stories/sliders/slider.stories.tsx`                 | What a person does with it, as tests                           |
+| File                 | What it is                                                     |
+| -------------------- | -------------------------------------------------------------- |
+| `words.json`         | Every word of the page, its code sample and the table of props |
+| `showcase.tsx`       | The one to play with at the top                                |
+| `examples.tsx`       | The other examples                                             |
+| `playground.tsx`     | Its settings to try                                            |
+| `card-picture.tsx`   | Its small picture in the list                                  |
+| `slider.stories.tsx` | What a person does with it, as tests                           |
+
+Anything else that only this component needs lies there too, such as `people.ts` with its sample people. No file repeats the folder's name, except the main story.
 
 Three more places are changed by hand:
 

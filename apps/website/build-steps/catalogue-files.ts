@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 import { componentGroups } from '../src/docs/catalogue/component-groups.ts'
 import { writeAnswerProps } from './answer-props.ts'
+import { websiteFolder } from './component-folders.ts'
 import {
   cardPictures,
   examples,
@@ -9,7 +10,6 @@ import {
   findPart,
   playgrounds,
   showcases,
-  websiteFolder,
 } from './component-parts.ts'
 
 // How a written file imports a part of a component.
@@ -195,16 +195,17 @@ function writePage(componentName: string) {
   const showcase = findNeededPart(showcases, componentName)
   const example = findNeededPart(examples, componentName)
   const pageName = example.exportName.replace(examples.exportEnding, 'Page')
+  const wordsPath = example.importPath.replace('/examples', '/words.json')
 
   const answerProps = writeAnswerProps(componentName)
 
   return `${PAGE_MARK}
-import copy from '@/copy/${componentName}.json'
-import { ComponentPage } from '@/docs/component-page/component-page'
-${writeImport(playground)}
-import { writeControlMetadata } from '@/docs/shell/page-metadata'
 ${writeImport(example)}
+${writeImport(playground)}
 ${writeImport(showcase)}
+import copy from '${wordsPath}'
+import { ComponentPage } from '@/docs/component-page/component-page'
+import { writeControlMetadata } from '@/docs/shell/page-metadata'
 
 export function generateMetadata() {
 ${writeMetadata(componentName)}

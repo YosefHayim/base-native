@@ -5,7 +5,7 @@ import {
   type PrivacyPurpose,
 } from 'touchmade/privacy-choices-screen'
 
-import copy from '@/copy/privacy-choices-screen.json'
+import copy from '@/components/screens/privacy-choices-screen/words.json'
 
 import { exampleApp } from './example-app'
 

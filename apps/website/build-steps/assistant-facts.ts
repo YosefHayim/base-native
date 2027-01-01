@@ -4,6 +4,7 @@ import type gettingStartedWords from '../src/copy/getting-started.json'
 import type yourCodeWords from '../src/copy/your-code.json'
 import type { DocsGroup } from '../src/docs/shell/docs-groups.ts'
 import type { ComponentPageWords } from './component-list.ts'
+import { findWordFile } from './word-files.ts'
 
 // A point of a list, under whichever names its page gives its two halves.
 interface Point {
@@ -18,19 +19,15 @@ interface Point {
 
 type Words = string | Point | Words[]
 
-function readCopy(fileName: string) {
-  const file = new URL(`../src/copy/${fileName}`, import.meta.url)
-
-  return JSON.parse(readFileSync(file, 'utf8'))
+function readCopy(pageName: string) {
+  return JSON.parse(readFileSync(findWordFile(pageName), 'utf8'))
 }
 
 function listComponents(componentGroups: DocsGroup[]) {
   return componentGroups.flatMap(function listGroup(group) {
     return group.links.map(function describeComponent(link) {
       const name = link.href.replace('/components/', '')
-      const { description, installCommand }: ComponentPageWords = readCopy(
-        `${name}.json`,
-      )
+      const { description, installCommand }: ComponentPageWords = readCopy(name)
 
       return {
         name,
@@ -61,7 +58,7 @@ function writeLines(words: Words): string[] {
 }
 
 function readGettingStartedPage() {
-  const start: typeof gettingStartedWords = readCopy('getting-started.json')
+  const start: typeof gettingStartedWords = readCopy('getting-started')
 
   return {
     address: '/getting-started',
@@ -79,7 +76,7 @@ function readGettingStartedPage() {
 }
 
 function readYourCodePage() {
-  const yourCode: typeof yourCodeWords = readCopy('your-code.json')
+  const yourCode: typeof yourCodeWords = readCopy('your-code')
 
   return {
     address: '/your-code',

@@ -1,10 +1,10 @@
 // Written by `pnpm --filter website facts`. Take this line out to change the page by hand.
-import copy from '@/copy/voice-note.json'
+import { VoiceNoteExamples } from '@/components/chat/voice-note/examples'
+import { voiceNotePlayground } from '@/components/chat/voice-note/playground'
+import { VoiceNoteShowcase } from '@/components/chat/voice-note/showcase'
+import copy from '@/components/chat/voice-note/words.json'
 import { ComponentPage } from '@/docs/component-page/component-page'
-import { voiceNotePlayground } from '@/docs/playgrounds/chat/voice-note'
 import { writeControlMetadata } from '@/docs/shell/page-metadata'
-import { VoiceNoteExamples } from '@/examples/chat/voice-note-examples'
-import { VoiceNoteShowcase } from '@/examples/chat/voice-note-showcase'
 
 export function generateMetadata() {
   return writeControlMetadata(

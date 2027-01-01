@@ -2,10 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
-
-import copy from '@/copy/theme-toggle.json'
+import { ThemeToggleShowcase } from '@/components/theme/theme-toggle/showcase'
+import copy from '@/components/theme/theme-toggle/words.json'
 import { storeThemeMode } from '@/docs/theme/theme-document'
-import { ThemeToggleShowcase } from '@/examples/theme/theme-toggle-showcase'
 import { wait } from '@/stories/steps/wait'
 
 const longerThanOneRound = 4000
