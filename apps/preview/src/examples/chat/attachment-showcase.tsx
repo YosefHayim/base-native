@@ -72,7 +72,7 @@ function Draft({ isAttached, onAttach, onRemove }: DraftProps) {
       </AttachmentContent>
 
       <AttachmentActions>
-        <AttachmentAction onPress={onRemove}>
+        <AttachmentAction label={copy.showcaseRemove} onPress={onRemove}>
           <Icon color="mutedForeground" name="close" width={16} />
         </AttachmentAction>
       </AttachmentActions>

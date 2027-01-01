@@ -120,6 +120,7 @@ export function WeeklyHoursDay({
           onPress={handleTitlePress}
         >
           <Text
+            adjustsFontSizeToFit={true}
             numberOfLines={1}
             style={[styles.dayName, disabled && styles.disabled]}
           >
@@ -294,7 +295,8 @@ function createStyles(design: Design) {
       color: design.foreground,
       fontSize: design.labelSize,
       fontWeight: '500',
-      lineHeight: ROW_HEIGHT,
+      lineHeight: hoursLineHeight,
+      paddingVertical: (ROW_HEIGHT - hoursLineHeight) / 2,
     },
     hours: {
       alignItems: 'flex-end',

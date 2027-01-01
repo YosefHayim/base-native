@@ -76,41 +76,51 @@
     {
       "name": "things",
       "kind": "readonly TossBinThing[]",
-      "notes": "What can be tossed, each with an id, a name and, if you like, a detail. Leave a thing out and it is gone for good, also from the bin. Required."
+      "isRequired": true,
+      "notes": "What can be tossed, each with an id, a name and, if you like, a detail. Leave a thing out and it is gone for good, also from the bin."
     },
     {
       "name": "tossedIds",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The ids of what lies in the bin, when your app keeps them. The last one is on top."
     },
     {
       "name": "defaultTossedIds",
       "kind": "readonly string[]",
-      "notes": "What lies in the bin at the start, when the bin keeps it. Default nothing."
+      "isRequired": false,
+      "defaultValue": "nothing",
+      "notes": "What lies in the bin at the start, when the bin keeps it."
     },
     {
       "name": "onTossedIdsChange",
       "kind": "(tossedIds: string[]) => void",
+      "isRequired": false,
       "notes": "Runs when a thing goes in or comes back out. Delete nothing here: people pull things back out."
     },
     {
       "name": "renderThing",
       "kind": "(thing: TossBinThing) => ReactNode",
-      "notes": "Draws a thing your way, such as a photo. Default a small note with the name and the detail."
+      "isRequired": false,
+      "defaultValue": "a small note with the name and the detail",
+      "notes": "Draws a thing your way, such as a photo."
     },
     {
       "name": "words",
       "kind": "object",
+      "isRequired": false,
       "notes": "Your own words: emptyBin, countInBin, toss, takeBack, tossedNews and backNews. The ones you leave out follow the language of the app."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Nothing goes in or comes out. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

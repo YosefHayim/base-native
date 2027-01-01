@@ -35,8 +35,6 @@ export type SettingValues = Readonly<Record<string, unknown>>
 const CHOICE_SEPARATOR = ' | '
 const TYPE_NAMES = ['string', 'number', 'boolean', 'null', 'undefined']
 const LOWERCASE_LETTERS = 'abcdefghijklmnopqrstuvwxyz'
-const DEFAULT_WORD = 'Default '
-const DESIGN_DEFAULT_WORDS = 'Default: the design, or else '
 const USUAL_NUMBERS = { type: 'number', least: 0, most: 100, step: 1 } as const
 
 export function createSettingId(partName: string, settingName: string) {
@@ -95,8 +93,8 @@ export function readSettings({
       name,
       label: writeLabel(id, name, partName == controlName),
       kind,
-      isRequired: row.notes.includes('Required'),
-      defaultValue: readDefault(kind, row.notes),
+      isRequired: row.isRequired,
+      defaultValue: readDefault(kind, row.defaultValue),
     })
   }
 
@@ -161,12 +159,13 @@ function joinChoices(
   return knownKind
 }
 
-function readDefault(kind: SettingKind | null, notes: string): unknown {
-  const writtenDefault = readWrittenDefault(notes)
-
+function readDefault(
+  kind: SettingKind | null,
+  writtenDefault: string | undefined,
+): unknown {
   switch (kind?.type) {
     case 'yes-no':
-      return writtenDefault == 'true' || notes.includes('On by default')
+      return writtenDefault == 'true'
 
     case 'number':
       return readNumberDefault(writtenDefault)
@@ -177,36 +176,10 @@ function readDefault(kind: SettingKind | null, notes: string): unknown {
     case 'entrance':
       return readChoiceDefault(entrancePresets, writtenDefault)
 
-    // Notes on words often name another setting: "Default proofLabel."
+    // The default of words is often another setting, such as proofLabel.
     default:
       return undefined
   }
-}
-
-// "Default medium. Icon sizes are square.", "Default 24, or the height." and
-// "Default: the design, or else rise."
-function readWrittenDefault(notes: string): string | undefined {
-  const sentences = notes
-    .replace(DESIGN_DEFAULT_WORDS, DEFAULT_WORD)
-    .split('. ')
-
-  const defaultSentence = sentences.find(function namesTheDefault(sentence) {
-    return sentence.startsWith(DEFAULT_WORD)
-  })
-
-  if (defaultSentence == null) {
-    return undefined
-  }
-
-  const [writtenDefault = ''] = defaultSentence
-    .slice(DEFAULT_WORD.length)
-    .split(',')
-
-  if (writtenDefault.endsWith('.')) {
-    return writtenDefault.slice(0, -1)
-  }
-
-  return writtenDefault
 }
 
 function readNumberDefault(writtenDefault: string | undefined) {

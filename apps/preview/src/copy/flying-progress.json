@@ -47,32 +47,89 @@
     {
       "name": "jobs",
       "kind": "ProgressJob[]",
-      "notes": "Everything that runs, is ready or failed: id, name, status (running, done or failed), progress from 0 to 1 or null, and startId for the button it flies from. Take a job out once somebody has seen it. Required."
+      "isRequired": true,
+      "notes": "Everything that runs, is ready or failed: id, name, status (running, done or failed), progress from 0 to 1 or null, and startId for the button it flies from. Take a job out once somebody has seen it."
     },
     {
       "name": "onRetry",
       "kind": "(jobId: string) => void",
+      "isRequired": false,
       "notes": "Runs for each failed job when somebody presses the target and only failed jobs are left. While another job runs or is ready, a press opens the target. Without onRetry it always does."
     },
     {
       "name": "icon",
       "kind": "IconName",
-      "notes": "What the ring carries on its way. Default file."
+      "isRequired": false,
+      "defaultValue": "file",
+      "notes": "What the ring carries on its way."
     },
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The screen it flies over. FlyingProgressStart with an id goes around each button. FlyingProgressTarget takes a label, an icon, onPress and showsLabel. Required."
+      "isRequired": true,
+      "notes": "The screen it flies over. FlyingProgressStart with an id goes around each button. FlyingProgressTarget takes a label, an icon, onPress and showsLabel."
     },
     {
       "name": "words",
       "kind": "Partial<FlyingProgressWords>",
-      "notes": "Your own words for what a screen reader says. Default in English."
+      "isRequired": false,
+      "defaultValue": "in English",
+      "notes": "Your own words for what a screen reader says."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout for the screen, such as flex: 1."
+    },
+    {
+      "name": "FlyingProgressStart id",
+      "kind": "string",
+      "isRequired": true,
+      "notes": "The same as the startId of the jobs that leave from here."
+    },
+    {
+      "name": "FlyingProgressStart children",
+      "kind": "ReactNode",
+      "isRequired": true,
+      "notes": "The button."
+    },
+    {
+      "name": "FlyingProgressStart style",
+      "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
+      "notes": "Extra layout around the button."
+    },
+    {
+      "name": "FlyingProgressTarget label",
+      "kind": "string",
+      "isRequired": true,
+      "notes": "Where the result will be, such as Downloads."
+    },
+    {
+      "name": "FlyingProgressTarget icon",
+      "kind": "IconName",
+      "isRequired": true,
+      "notes": "The drawing of that place."
+    },
+    {
+      "name": "FlyingProgressTarget onPress",
+      "kind": "() => void",
+      "isRequired": false,
+      "notes": "Opens that place. When only failed jobs are left, a press tries them again."
+    },
+    {
+      "name": "FlyingProgressTarget showsLabel",
+      "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Writes the label under the icon, like in a tab bar."
+    },
+    {
+      "name": "FlyingProgressTarget style",
+      "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
+      "notes": "Extra layout on the outside."
     }
   ]
 }

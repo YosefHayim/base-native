@@ -58,72 +58,96 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the prices are for, above the bars. Required."
+      "isRequired": true,
+      "notes": "What the prices are for, above the bars."
     },
     {
       "name": "counts",
       "kind": "readonly number[]",
-      "notes": "How many there are at each price, one number for each bar from min to max. Required."
+      "isRequired": true,
+      "notes": "How many there are at each price, one number for each bar from min to max."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "The price at the start. Required."
+      "isRequired": true,
+      "notes": "The price at the start."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "The price at the end. Required."
+      "isRequired": true,
+      "notes": "The price at the end."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "What a handle settles on. A typed price stays as it is. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "What a handle settles on. A typed price stays as it is."
     },
     {
       "name": "value",
       "kind": "readonly [number, number]",
+      "isRequired": false,
       "notes": "The lowest and the highest price, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "readonly [number, number]",
-      "notes": "The prices at the start, when the control decides. Default is everything."
+      "isRequired": false,
+      "defaultValue": "everything",
+      "notes": "The prices at the start, when the control decides."
     },
     {
       "name": "onValueChange",
       "kind": "(nextRange: PriceRangeValue) => void",
+      "isRequired": false,
       "notes": "Runs with both prices at every step of a drag, a key or a typed price."
     },
     {
       "name": "formatValue",
       "kind": "(price: number) => string",
-      "notes": "Writes a price, such as with a currency. Default is the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes a price, such as with a currency."
     },
     {
       "name": "openEnded",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Adds a plus to the highest price while it stands at max. Off by default."
     },
     {
       "name": "countLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shows how many are in the range, with this word after the number."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['priceRange']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: lowestPrice and highestPrice. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Nothing can be moved or typed. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

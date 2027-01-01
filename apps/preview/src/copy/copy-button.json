@@ -34,52 +34,67 @@
     {
       "name": "text",
       "kind": "string",
+      "isRequired": true,
       "notes": "What gets copied."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Default Copy. On an icon only button, a screen reader says it."
+      "isRequired": false,
+      "defaultValue": "Copy",
+      "notes": "On an icon only button, a screen reader says it."
     },
     {
       "name": "words",
       "kind": "Partial<SharedWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: copied. The others stay English."
     },
     {
       "name": "variant",
       "kind": "words | icon",
-      "notes": "Default words."
+      "isRequired": false,
+      "defaultValue": "words",
+      "notes": ""
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "onCopy",
       "kind": "(text: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Copies on a phone, with a clipboard package of your choice. On the web it runs only when the browser cannot copy. Throw when it did not work."
     },
     {
       "name": "onCopyFailed",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when nothing was copied, also on a phone without onCopy. The button then does not say Copied."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

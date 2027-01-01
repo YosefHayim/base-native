@@ -259,7 +259,7 @@ export function CopyGlyph({
 
 function TwoSheets({ color, side }: { color: string; side: number }) {
   return (
-    <Svg fill="none" height={side} viewBox="0 0 16 16" width={side}>
+    <Svg aria-hidden fill="none" height={side} viewBox="0 0 16 16" width={side}>
       <Rect
         height="8.5"
         rx="2"

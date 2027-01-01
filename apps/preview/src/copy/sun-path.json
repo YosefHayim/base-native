@@ -40,71 +40,91 @@
     {
       "name": "sunrise",
       "kind": "number",
-      "notes": "When the sun comes up, in minutes after midnight: 06:11 is 371. Required."
+      "isRequired": true,
+      "notes": "When the sun comes up, in minutes after midnight: 06:11 is 371."
     },
     {
       "name": "sunset",
       "kind": "number",
-      "notes": "When it goes down, in minutes after midnight. May be past midnight, such as 20 for 00:20. Required."
+      "isRequired": true,
+      "notes": "When it goes down, in minutes after midnight. May be past midnight, such as 20 for 00:20."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "The minute of the day the sun stands at, 0 to 1439, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "720",
       "notes": "The minute at the start, when the control decides. Default 720, noon."
     },
     {
       "name": "onValueChange",
       "kind": "(minute: number) => void",
+      "isRequired": false,
       "notes": "Runs while a person moves the sun by finger, mouse, key or screen reader."
     },
     {
       "name": "marks",
       "kind": "readonly SunPathMark[]",
+      "isRequired": false,
       "notes": "Moments on the curve besides sunrise and sunset. Each has a minute and a label. Up to three fit a phone well."
     },
     {
       "name": "draggable",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether a person can move the sun. On by default. Off makes it a picture."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "How many minutes a drag or an arrow key moves by. Default 5. Page Up and Page Down move by an hour."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "How many minutes a drag or an arrow key moves by. Page Up and Page Down move by an hour."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How high the sky is. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How high the sky is."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls it. Default Time of day."
+      "isRequired": false,
+      "defaultValue": "Time of day",
+      "notes": "What a screen reader calls it."
     },
     {
       "name": "words",
       "kind": "Partial<SunPathWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: sunrise and sunset. The others stay English."
     },
     {
       "name": "formatTime",
       "kind": "(minute: number) => string",
+      "isRequired": false,
       "notes": "Writes a minute of the day as a time. By default 24 hours, such as 18:25."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the time over the sun moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the time over the sun moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

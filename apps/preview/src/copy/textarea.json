@@ -24,47 +24,59 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. Nothing is shown."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Text in the field. Leave out to let it manage itself."
     },
     {
       "name": "defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Text in the field at first."
     },
     {
       "name": "onChangeText",
       "kind": "(typedText: string) => void",
+      "isRequired": false,
       "notes": "Runs with the typed text after each change."
     },
     {
       "name": "placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Hint shown while the field is empty."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "invalid",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

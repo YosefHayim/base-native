@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
   },
   stopTime: {
-    width: 42,
+    minWidth: 42,
     color: design.foreground,
     fontSize: 14,
     fontWeight: '600',

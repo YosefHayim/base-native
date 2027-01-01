@@ -48,62 +48,76 @@
     {
       "name": "text",
       "kind": "string",
-      "notes": "What the field holds now. Required."
+      "isRequired": true,
+      "notes": "What the field holds now."
     },
     {
       "name": "onChangeText",
       "kind": "(text: string) => void",
-      "notes": "Gets the text with the heard words behind it. Escape gives back the text from before. Required."
+      "isRequired": true,
+      "notes": "Gets the text with the heard words behind it. Escape gives back the text from before."
     },
     {
       "name": "heardWords",
       "kind": "string",
-      "notes": "Everything heard since it started listening. The words may still change. Required."
+      "isRequired": true,
+      "notes": "Everything heard since it started listening. The words may still change."
     },
     {
       "name": "level",
       "kind": "number",
-      "notes": "How loud the voice is now, from 0 to 1. Required."
+      "isRequired": true,
+      "notes": "How loud the voice is now, from 0 to 1."
     },
     {
       "name": "listening",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it listens, when your app decides."
     },
     {
       "name": "onListeningChange",
       "kind": "(isListening: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when it starts and stops. Start and stop your speech recognition here."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says before it listens. Default Dictate."
+      "isRequired": false,
+      "defaultValue": "Dictate",
+      "notes": "What a screen reader says before it listens."
     },
     {
       "name": "words",
       "kind": "Partial<DictationWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: stopDictating and listening. The others stay English."
     },
     {
       "name": "hidesWhileTyping",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "For a message field: stands closer to the text, and gives its room away while somebody types by hand. Back when the field is empty. Off by default."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it can’t be used, for example without permission. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it comes in. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it comes in. Your design can set another one."
     }
   ]
 }

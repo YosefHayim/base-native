@@ -37,76 +37,94 @@
     {
       "name": "rooms",
       "kind": "FloorRoom[]",
-      "notes": "Each room has an id, a label and points: its corners in order, as [left, top] in meters or any other unit. Optional: description for a short text such as 21.5°, state (free, busy or closed) and lamp, the place of its light. Rooms side by side share the same wall line. Required."
+      "isRequired": true,
+      "notes": "Each room has an id, a label and points: its corners in order, as [left, top] in meters or any other unit. Optional: description for a short text such as 21.5°, state (free, busy or closed) and lamp, the place of its light. Rooms side by side share the same wall line."
     },
     {
       "name": "doors",
       "kind": "FloorDoor[]",
-      "notes": "Openings in the walls, from the hinge to the other end. swing is left or right, seen from the hinge, or none for an open passage. Default right."
+      "isRequired": false,
+      "defaultValue": "right",
+      "notes": "Openings in the walls, from the hinge to the other end. swing is left or right, seen from the hinge, or none for an open passage."
     },
     {
       "name": "windows",
       "kind": "FloorOpening[]",
+      "isRequired": false,
       "notes": "Windows in the walls, each with from and to."
     },
     {
       "name": "items",
       "kind": "FloorItem[]",
+      "isRequired": false,
       "notes": "Tables to choose: id, label, shape (round or long), center, width, height, and optional seats and state."
     },
     {
       "name": "value",
       "kind": "Record<string, number>",
+      "isRequired": false,
       "notes": "How bright each room is by its id, from 0 to 1, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "Record<string, number>",
+      "isRequired": false,
       "notes": "How bright each room is at the start, when the plan holds it. Dark by default."
     },
     {
       "name": "onValueChange",
       "kind": "(lights: Record<string, number>) => void",
+      "isRequired": false,
       "notes": "Runs when a press turns a light on or off. A room comes back as bright as it was."
     },
     {
       "name": "selected",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the chosen room or table, when your app holds it."
     },
     {
       "name": "defaultSelected",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The room or table that is chosen at the start. None by default."
     },
     {
       "name": "onSelectedChange",
       "kind": "(id: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when another room or table is chosen, and with null when a press takes the choice back."
     },
     {
       "name": "switchable",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether a press on a room turns its light on and off. On by default. Turned off, the lamps go away and a press only chooses."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows the plan without letting anything be pressed. Off by default."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the whole plan. Default Floor plan."
+      "isRequired": false,
+      "defaultValue": "Floor plan",
+      "notes": "What a screen reader calls the whole plan."
     },
     {
       "name": "words",
       "kind": "Partial<FloorPlanWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: chosen, busy, closed and light. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width. The height follows."
     }
   ]

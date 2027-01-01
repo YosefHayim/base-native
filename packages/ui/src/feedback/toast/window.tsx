@@ -63,7 +63,7 @@ interface ToastFloorProps {
 
 function ignoreToastsReach() {}
 
-const PAGE_FLOOR: ToastFloorPlace = {
+export const PAGE_FLOOR: ToastFloorPlace = {
   height: 0,
   isUnderStatusBar: true,
   keepsToastsAtBottom: false,
@@ -72,7 +72,7 @@ const PAGE_FLOOR: ToastFloorPlace = {
 
 const SharedToastWindowContext = createContext<ToastWindowHost | null>(null)
 const SharedDialogPlaces = createContext<DialogPlaces | null>(null)
-const SharedToastFloor = createContext(PAGE_FLOOR)
+export const SharedToastFloor = createContext(PAGE_FLOOR)
 const SharedToastRoom = createContext(0)
 
 export function useToastFloor(): ToastFloorPlace {

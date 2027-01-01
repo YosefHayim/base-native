@@ -7,20 +7,55 @@ import {
   readSlideOffset,
   readSnapInterval,
   readStepLength,
+  readStepsToEnd,
 } from './places'
 
-const fourSlides = { stepLength: 300, lastIndex: 3 }
+const fourSlides = { stepLength: 300, stepsToEnd: 3 }
+// Five slides of 300, with 1.2 in view: the last one stops at 3.8 steps.
+const peekingSlides = { stepLength: 300, stepsToEnd: readStepsToEnd(5, 1.2) }
+
+const directions = [
+  { name: 'left to right', isRightToLeft: false, isBrowser: true },
+  {
+    name: 'right to left in a browser',
+    isRightToLeft: true,
+    isBrowser: true,
+  },
+  { name: 'right to left on a phone', isRightToLeft: true, isBrowser: false },
+]
+
+function describePeekingSlides() {
+  test.each(directions)(
+    '$name, the last slide is the open one at the end',
+    function opensTheLast({ isRightToLeft, isBrowser }) {
+      const scrollCount = pickScrollCount(isRightToLeft, isBrowser)
+      const track = { ...peekingSlides, scrollCount }
+
+      const foundSlides = [0, 1, 2, 3, 4].map(function openAndLook(slideIndex) {
+        return readSlideAt(readSlideOffset(slideIndex, track), track)
+      })
+
+      expect(foundSlides).toEqual([0, 1, 2, 3, 4])
+    },
+  )
+
+  test('the last slide can be reached when half a slide peeks in', function reachesTheLast() {
+    expect(readLastIndex(5, 2.5)).toBe(3)
+    expect(readLastIndex(5, 1.2)).toBe(4)
+  })
+
+  test('nothing is scrolled past the last slide', function stopsAtTheEnd() {
+    const track = {
+      ...peekingSlides,
+      scrollCount: pickScrollCount(false, true),
+    }
+
+    expect(readSlideOffset(4, track)).toBeCloseTo(1140, 5)
+  })
+}
 
 function describeCarousel() {
-  test.each([
-    { name: 'left to right', isRightToLeft: false, isBrowser: true },
-    {
-      name: 'right to left in a browser',
-      isRightToLeft: true,
-      isBrowser: true,
-    },
-    { name: 'right to left on a phone', isRightToLeft: true, isBrowser: false },
-  ])(
+  test.each(directions)(
     '$name, a slide is found where it was opened',
     function comesBack({ isRightToLeft, isBrowser }) {
       const scrollCount = pickScrollCount(isRightToLeft, isBrowser)
@@ -92,3 +127,4 @@ function describeCarousel() {
 }
 
 describe('the slides of a carousel', describeCarousel)
+describe('a carousel where the next slide peeks in', describePeekingSlides)

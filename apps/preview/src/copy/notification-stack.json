@@ -101,47 +101,63 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "Name of the group. It stands above the open stack. Required."
+      "isRequired": true,
+      "notes": "Name of the group. It stands above the open stack."
     },
     {
       "name": "notifications",
       "kind": "readonly StackedNotification[]",
-      "notes": "Newest first: name, title and description, and if you like a time and media such as an avatar. Required."
+      "isRequired": true,
+      "notes": "Newest first: name, title and description, and if you like a time and media such as an avatar."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is fanned out, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it starts fanned out. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when somebody fans it out or piles it up."
     },
     {
       "name": "onPress",
       "kind": "(notificationName: string) => void",
+      "isRequired": false,
       "notes": "Runs when somebody presses one notification. A press on the pile fans it out."
     },
     {
       "name": "onRemove",
       "kind": "(notificationNames: readonly string[]) => void",
+      "isRequired": false,
       "notes": "Runs with the names that were swiped away. Take them out of the list. Without it nothing can be swiped."
     },
     {
       "name": "words",
       "kind": "Partial<NotificationStackWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: countNotifications, showLess, clearAll and remove. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -65,51 +65,64 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What is under the cover. A screen reader finds it only once it is revealed. Required."
+      "isRequired": true,
+      "notes": "What is under the cover. A screen reader finds it only once it is revealed."
     },
     {
       "name": "revealed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the cover is gone, when your app decides. Turn it off again for a new cover."
     },
     {
       "name": "defaultRevealed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the cover is gone at the start, when the card decides. Off by default."
     },
     {
       "name": "onReveal",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once enough is scratched away, or when the button is pressed."
     },
     {
       "name": "revealAt",
       "kind": "number",
-      "notes": "The share to scratch before the rest fades away, from 0 to 1. Default 0.55."
+      "isRequired": false,
+      "defaultValue": "0.55",
+      "notes": "The share to scratch before the rest fades away, from 0 to 1."
     },
     {
       "name": "defaultScratch",
       "kind": "readonly ScratchPoint[]",
+      "isRequired": false,
       "notes": "A first stroke that is there from the start, to show how it works. Each x and y is a share of the card, from 0 to 1. It does not count for revealAt. None by default."
     },
     {
       "name": "variant",
       "kind": "secondary | primary",
-      "notes": "The foil: a quiet metal, or your main color. Default secondary."
+      "isRequired": false,
+      "defaultValue": "secondary",
+      "notes": "The foil: a quiet metal, or your main color."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words printed on the foil, also read aloud. Up to about 14 letters fit inside the ring. Default Scratch here."
+      "isRequired": false,
+      "defaultValue": "Scratch here",
+      "notes": "The words printed on the foil, also read aloud. Up to about 14 letters fit inside the ring."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['scratchCard']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: reveal. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width or a height."
     }
   ]

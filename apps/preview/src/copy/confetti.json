@@ -39,41 +39,52 @@
     {
       "name": "ref",
       "kind": "Ref<ConfettiHandle>",
+      "isRequired": false,
       "notes": "Call fire() on it to send one shower. A second call joins the first."
     },
     {
       "name": "pattern",
       "kind": "burst | cannons | rain",
-      "notes": "Default burst. Burst starts from one point, cannons from both lower corners, rain from the top."
+      "isRequired": false,
+      "defaultValue": "burst",
+      "notes": "Burst starts from one point, cannons from both lower corners, rain from the top."
     },
     {
       "name": "count",
       "kind": "number",
-      "notes": "Default 70. Pieces in one shower, up to 200."
+      "isRequired": false,
+      "defaultValue": "70",
+      "notes": "Pieces in one shower, up to 200."
     },
     {
       "name": "colors",
       "kind": "string[]",
-      "notes": "Default six festive colours. The pieces take them in turn."
+      "isRequired": false,
+      "defaultValue": "six festive colours",
+      "notes": "The pieces take them in turn."
     },
     {
       "name": "emoji",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "Flies these instead of paper, in turn."
     },
     {
       "name": "origin",
       "kind": "{ across: number, down: number }",
+      "isRequired": false,
       "notes": "Default { across: 0.5, down: 0.65 }. Where a burst starts, from 0 to 1 of the view. Other patterns ignore it."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when a shower is over and its pieces are gone. With reduced motion nothing flies, and it still runs after the same time."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the area the pieces fly in. It fills the view around it, and lets every touch through."
     }
   ]

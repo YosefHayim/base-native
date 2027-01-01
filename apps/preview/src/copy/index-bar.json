@@ -51,52 +51,65 @@
     {
       "name": "groups",
       "kind": "readonly IndexBarGroup[]",
-      "notes": "Required. Each group has a letter and names."
+      "isRequired": true,
+      "notes": "Each group has a letter and names."
     },
     {
       "name": "layout",
       "kind": "list | rail",
-      "notes": "Default list. Rail shows only the letters, to stand beside a list of your own. Section list has it built in: indexLetters."
+      "isRequired": false,
+      "defaultValue": "list",
+      "notes": "Rail shows only the letters, to stand beside a list of your own. Section list has it built in: indexLetters."
     },
     {
       "name": "letters",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Optional, for the rail. All letters to show. Those without a group are pale and lead to the next one."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Default Letters. What a screen reader calls the rail."
+      "isRequired": false,
+      "defaultValue": "Letters",
+      "notes": "What a screen reader calls the rail."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. Marks this letter and brings its group to the top."
     },
     {
       "name": "defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. Used on the first render when value is absent."
     },
     {
       "name": "onValueChange",
       "kind": "(letter: string) => void",
+      "isRequired": false,
       "notes": "Called when a letter is pressed or dragged."
     },
     {
       "name": "words",
       "kind": "Partial<IndexBarWords>",
+      "isRequired": false,
       "notes": "Replace the word: letters."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

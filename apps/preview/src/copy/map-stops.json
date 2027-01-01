@@ -61,96 +61,117 @@
     {
       "name": "children",
       "kind": "ReactNode | ((view: MapStopsView) => ReactNode)",
+      "isRequired": false,
       "notes": "Your map. As a function it gets the stops in the order shown now, also while one is dragged, the chosen id, a way to choose one, and coveredBottom for the padding of the map."
     },
     {
       "name": "startsAt",
       "kind": "number",
-      "notes": "When the first stop is reached, in minutes after midnight: 9:30 is 570. Required."
+      "isRequired": true,
+      "notes": "When the first stop is reached, in minutes after midnight: 9:30 is 570."
     },
     {
       "name": "stops",
       "kind": "MapStop[]",
+      "isRequired": false,
       "notes": "The stops in order, when your app holds them. Each has id and label, and may have stay and closes in minutes, disabled for a fixed place, and a description for a stop without a way to it, such as the first."
     },
     {
       "name": "defaultStops",
       "kind": "MapStop[]",
+      "isRequired": false,
       "notes": "The stops at the start, when the control holds them."
     },
     {
       "name": "onStopsChange",
       "kind": "(stops: MapStop[]) => void",
+      "isRequired": false,
       "notes": "Runs with the new order when a stop is put down."
     },
     {
       "name": "readTravelMinutes",
       "kind": "(from: MapStop, to: MapStop) => number",
+      "isRequired": false,
       "notes": "How long the way between two stops takes. Asked again for every order. No time by default."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the chosen stop, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The stop chosen at the start. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(value: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when a stop is chosen in the list or on the map. Pressing it again in the list chooses none."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the list is open, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is open at the start. Closed by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the sheet is dragged or pressed open or closed."
     },
     {
       "name": "formatTime",
       "kind": "(minutes: number) => string",
-      "notes": "Writes a time of the day. Default 14:05."
+      "isRequired": false,
+      "defaultValue": "14:05",
+      "notes": "Writes a time of the day."
     },
     {
       "name": "words",
       "kind": "Partial<MapStopsWords>",
+      "isRequired": false,
       "notes": "All other words: count, ends, tooLate, closes, away, list, showList, hideList, moveUp, moveDown and describeMove. English by default."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the order is fixed. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. It is 480 high on its own."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     },
     {
       "name": "MapStopPin number",
       "kind": "number",
-      "notes": "The pin of the list, for your own map. Its number. Required."
+      "isRequired": true,
+      "notes": "The pin of the list, for your own map. Its number."
     },
     {
       "name": "MapStopPin chosen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it stands out. Off by default."
     }
   ]

@@ -119,37 +119,46 @@
     {
       "name": "items",
       "kind": "readonly ActivityItem[]",
-      "notes": "One entry for each thing: id, title and changes, the newest first. A change has id, personName, action and timeLabel, and if you like photo, person (how the drawn face looks, as in Avatar), note and unread. An item can also have content, any view below its words, such as an Attachment with a file. Required."
+      "isRequired": true,
+      "notes": "One entry for each thing: id, title and changes, the newest first. A change has id, personName, action and timeLabel, and if you like photo, person (how the drawn face looks, as in Avatar), note and unread. An item can also have content, any view below its words, such as an Attachment with a file."
     },
     {
       "name": "onItemPress",
       "kind": "(itemId: string) => void",
+      "isRequired": false,
       "notes": "Goes to the thing. Without it a press on the entry opens its history."
     },
     {
       "name": "onItemOpen",
       "kind": "(itemId: string) => void",
+      "isRequired": false,
       "notes": "Called when a history opens. The place to keep its changes as read."
     },
     {
       "name": "defaultOpenItemIds",
       "kind": "readonly string[]",
-      "notes": "Entries that are open at the start. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "Entries that are open at the start."
     },
     {
       "name": "words",
       "kind": "Partial<ActivityFeedWords>",
+      "isRequired": false,
       "notes": "Other words for 3 earlier, 2 new, Show less, and New, which only a screen reader says."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the feed."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -55,41 +55,50 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "What is on the letter. It can hold buttons, which are out of reach while the envelope is sealed. Required."
+      "isRequired": true,
+      "notes": "What is on the letter. It can hold buttons, which are out of reach while the envelope is sealed."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the letter is out, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the letter is out at the start, when the envelope decides. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a press opens or closes the envelope."
     },
     {
       "name": "sealLetter",
       "kind": "string",
+      "isRequired": false,
       "notes": "One letter pressed into the seal. Without it the seal is plain."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says for the sealed envelope. Default Open the letter."
+      "isRequired": false,
+      "defaultValue": "Open the letter",
+      "notes": "What a screen reader says for the sealed envelope."
     },
     {
       "name": "words",
       "kind": "Partial<EnvelopeWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: putBack. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width. The envelope is at most 380 wide, and keeps the room it needs to open."
     }
   ]

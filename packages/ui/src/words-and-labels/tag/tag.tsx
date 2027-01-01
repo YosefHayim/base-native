@@ -29,7 +29,12 @@ export function Tag({ label, onRemove, words, style, entrance }: TagProps) {
             style={styles.close}
             pressedStyle={styles.closePressed}
           >
-            <Svg height={CROSS_SIZE} viewBox="0 0 12 12" width={CROSS_SIZE}>
+            <Svg
+              aria-hidden
+              height={CROSS_SIZE}
+              viewBox="0 0 12 12"
+              width={CROSS_SIZE}
+            >
               <Path
                 d="M3 3 L9 9 M9 3 L3 9"
                 stroke={design.mutedForeground}

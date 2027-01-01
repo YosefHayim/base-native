@@ -198,7 +198,12 @@ export function TunerStrip({
           }
 
           return (
-            <Text key={line} numberOfLines={1} style={[styles.number, place]}>
+            <Text
+              key={line}
+              maxFontSizeMultiplier={1}
+              numberOfLines={1}
+              style={[styles.number, place]}
+            >
               {formatMark(lineValue)}
             </Text>
           )
@@ -221,7 +226,11 @@ export function NoisyName({
 
   if (isMotionReduced || signal > 0.985) {
     return (
-      <Text numberOfLines={1} style={[styles.name, clearness]}>
+      <Text
+        maxFontSizeMultiplier={1}
+        numberOfLines={1}
+        style={[styles.name, clearness]}
+      >
         {name}
       </Text>
     )
@@ -242,7 +251,11 @@ export function NoisyName({
 
         return (
           <View key={band} style={[styles.band, bandPlace]}>
-            <Text numberOfLines={1} style={[styles.name, nameShift]}>
+            <Text
+              maxFontSizeMultiplier={1}
+              numberOfLines={1}
+              style={[styles.name, nameShift]}
+            >
               {name}
             </Text>
           </View>

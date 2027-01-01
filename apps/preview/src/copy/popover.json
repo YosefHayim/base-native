@@ -22,116 +22,144 @@
     {
       "name": "Popover open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "Popover defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "Popover onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when it should open or close."
     },
     {
       "name": "Popover children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Popover style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Popover entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "PopoverTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a trigger that shows only an icon, for screen readers."
     },
     {
       "name": "PopoverTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "PopoverTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PopoverAnchor children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "PopoverAnchor style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PopoverContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "PopoverContent label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says for the window. Default: its title, or else its button."
     },
     {
       "name": "PopoverContent align",
       "kind": "center | start | end",
-      "notes": "Default center."
+      "isRequired": false,
+      "defaultValue": "center",
+      "notes": ""
     },
     {
       "name": "PopoverContent side",
       "kind": "top | right | bottom | left",
-      "notes": "Default bottom."
+      "isRequired": false,
+      "defaultValue": "bottom",
+      "notes": ""
     },
     {
       "name": "PopoverContent sideOffset",
       "kind": "number",
-      "notes": "Default 6."
+      "isRequired": false,
+      "defaultValue": "6",
+      "notes": ""
     },
     {
       "name": "PopoverContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PopoverHeader children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "PopoverHeader style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PopoverTitle children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "PopoverTitle style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PopoverDescription children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "PopoverDescription style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

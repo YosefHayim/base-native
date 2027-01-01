@@ -29,6 +29,8 @@ Three more places are changed by hand:
 
 Then `pnpm --filter preview facts` writes the page and the lists. It names a file that is missing, and the unit tests name the rest. A page without the line `Written by` at its top is written by hand and stays as it is. The page of a whole screen, `<name>-screen`, is always one of these.
 
+A prop that you add, remove or make required changes its row under `api` too. `isRequired` and `defaultValue` are facts, `notes` is only text, and `src/docs/checks/tables-of-props.test.ts` names a row that says something else than the code.
+
 ## Checks
 
 - Look at a change in the browser: light and dark, 390 and 1440 wide, and right to left when the layout changes.

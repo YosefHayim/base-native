@@ -14,61 +14,78 @@
     {
       "name": "ResizablePanelGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ResizablePanelGroup orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": ""
     },
     {
       "name": "ResizablePanelGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ResizablePanelGroup entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ResizablePanel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ResizablePanel defaultSize",
       "kind": "number",
+      "isRequired": false,
       "notes": "Starting size in percent. Otherwise it shares the space."
     },
     {
       "name": "ResizablePanel minSize",
       "kind": "number",
-      "notes": "Smallest size in percent. Default 10."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "Smallest size in percent."
     },
     {
       "name": "ResizablePanel style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ResizableHandle withHandle",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ResizableHandle label",
       "kind": "string",
-      "notes": "What a screen reader calls it. Default Panel size."
+      "isRequired": false,
+      "defaultValue": "Panel size",
+      "notes": "What a screen reader calls it."
     },
     {
       "name": "ResizableHandle words",
       "kind": "Partial<ResizableWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: panelSize, smaller and larger. The others stay English."
     },
     {
       "name": "ResizableHandle style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ],

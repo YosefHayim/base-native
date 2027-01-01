@@ -106,42 +106,60 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the chart. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the chart."
     },
     {
       "name": "bars",
       "kind": "ChartSeries",
-      "notes": "The name and the readings of the bars, each with a label and an amount. Required."
+      "isRequired": true,
+      "notes": "The name and the readings of the bars, each with a label and an amount."
     },
     {
       "name": "line",
       "kind": "ChartSeries",
-      "notes": "The same for the line. A reading belongs to the bar with its label, and a missing one leaves a gap. Required."
+      "isRequired": true,
+      "notes": "The same for the line. A reading belongs to the bar with its label, and a missing one leaves a gap."
     },
     {
       "name": "scale",
       "kind": "'own' | 'shared'",
-      "notes": "Use own for two units, which gives the line a field of its own. Use shared for one unit, which draws the line over the bars. Default own."
+      "isRequired": false,
+      "defaultValue": "own",
+      "notes": "Use own for two units, which gives the line a field of its own. Use shared for one unit, which draws the line over the bars."
     },
     {
       "name": "formatBars",
       "kind": "(amount: number) => string",
-      "notes": "Writes an amount of the bars. Default is the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes an amount of the bars."
     },
     {
       "name": "formatLine",
       "kind": "(amount: number) => string",
-      "notes": "Writes an amount of the line. Default is the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes an amount of the line."
     },
     {
       "name": "words",
       "kind": "Partial<BarsWithLineWords>",
+      "isRequired": false,
       "notes": "Other words for an empty chart and for a place without a number."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

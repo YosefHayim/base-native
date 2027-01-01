@@ -7,6 +7,7 @@ import {
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
+  useWindowDimensions,
   View,
 } from 'react-native'
 import type { Design } from '../../design/design/design'
@@ -45,7 +46,9 @@ export function SmallPages({
   const [offset, setOffset] = useState(0)
 
   const isVertical = orientation == 'vertical'
-  const slotLength = readSlotLength(pages, isVertical)
+  const { fontScale } = useWindowDimensions()
+  const numberRoom = NUMBER_ROOM * fontScale
+  const slotLength = readSlotLength({ pages, isVertical, numberRoom })
   const hitCounts = countHitsByPage(hits)
   const firstDrawn = Math.floor(offset / slotLength) - SPARE_PAGES
   const lastDrawn = Math.ceil((offset + room) / slotLength) + SPARE_PAGES
@@ -221,8 +224,14 @@ function fitSmallPage(page: DocumentPage) {
   return { width: page.width * scale, height: page.height * scale }
 }
 
+interface SlotLengthRequest {
+  pages: readonly DocumentPage[]
+  isVertical: boolean
+  numberRoom: number
+}
+
 // Every slot is equally long, so the place of page 700 is known at once.
-function readSlotLength(pages: readonly DocumentPage[], isVertical: boolean) {
+function readSlotLength({ pages, isVertical, numberRoom }: SlotLengthRequest) {
   if (isVertical == false) {
     return SMALL_WIDTH + RING_ROOM + SLOT_GAP
   }
@@ -231,7 +240,7 @@ function readSlotLength(pages: readonly DocumentPage[], isVertical: boolean) {
     return fitSmallPage(page).height
   })
 
-  return Math.max(...heights, 0) + RING_ROOM + NUMBER_ROOM + SLOT_GAP
+  return Math.max(...heights, 0) + RING_ROOM + numberRoom + SLOT_GAP
 }
 
 function createStyles(design: Design) {
@@ -284,7 +293,7 @@ function createStyles(design: Design) {
       fontVariant: ['tabular-nums'],
     },
     number: {
-      height: NUMBER_ROOM - 2,
+      minHeight: NUMBER_ROOM - 2,
       color: design.mutedForeground,
       fontSize: 11,
       lineHeight: NUMBER_ROOM - 2,

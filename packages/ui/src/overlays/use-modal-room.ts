@@ -1,8 +1,5 @@
-import { useEffect, useState } from 'react'
 import {
   Dimensions,
-  Keyboard,
-  type KeyboardEvent,
   Platform,
   StatusBar,
   type StyleProp,
@@ -11,6 +8,7 @@ import {
 } from 'react-native'
 
 import { readPhoneBars } from '../device/status-bar-height'
+import { useKeyboardTop } from '../hooks/use-keyboard-top'
 
 // How much of a modal lies under something else at its edges.
 interface ModalRoom {
@@ -33,29 +31,7 @@ const BESIDE_THE_BARS: ModalRoom = {
 export function useModalRoom(): ModalRoom {
   // Draws again when the phone turns or a bar comes or goes.
   const window = useWindowDimensions()
-  const [keyboardTop, setKeyboardTop] = useState<number | null>(null)
-
-  useEffect(function followKeyboard() {
-    if (Platform.OS != 'android') {
-      return
-    }
-
-    function rememberKeyboard(event: KeyboardEvent) {
-      setKeyboardTop(event.endCoordinates.screenY)
-    }
-
-    function forgetKeyboard() {
-      setKeyboardTop(null)
-    }
-
-    const shown = Keyboard.addListener('keyboardDidShow', rememberKeyboard)
-    const hidden = Keyboard.addListener('keyboardDidHide', forgetKeyboard)
-
-    return function stopFollowing() {
-      shown.remove()
-      hidden.remove()
-    }
-  }, [])
+  const keyboardTop = useKeyboardTop()
 
   if (Platform.OS != 'android') {
     return BESIDE_THE_BARS

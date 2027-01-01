@@ -53,57 +53,72 @@
     {
       "name": "pictures",
       "kind": "readonly ViewerPicture[]",
-      "notes": "Required. Each picture has an address and a label. Give it a drawing to show something that your app draws itself, in the place of the address."
+      "isRequired": true,
+      "notes": "Each picture has an address and a label. Give it a drawing to show something that your app draws itself, in the place of the address."
     },
     {
       "name": "words",
       "kind": "Partial<ImageViewerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: close, earlier, later, zoomIn, zoomOut, joinWord and zoomMark. The others stay English."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Optional. When set, the parent owns whether it is open."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Called when it opens or closes."
     },
     {
       "name": "index",
       "kind": "number",
+      "isRequired": false,
       "notes": "Optional. The picture that is showing, starting at 0."
     },
     {
       "name": "defaultIndex",
       "kind": "number",
-      "notes": "Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": ""
     },
     {
       "name": "onIndexChange",
       "kind": "(index: number) => void",
+      "isRequired": false,
       "notes": "Called when the picture changes."
     },
     {
       "name": "stage",
       "kind": "screen | frame | parent",
-      "notes": "Default screen. frame draws inside the page, and parent fills the box around it, such as a screen of your own."
+      "isRequired": false,
+      "defaultValue": "screen",
+      "notes": "frame draws inside the page, and parent fills the box around it, such as a screen of your own."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the viewer, whether it covers the screen or sits in the page."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

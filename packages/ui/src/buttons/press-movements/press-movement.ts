@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react'
+import { type ComponentType, createContext, type ReactNode } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 import type { ButtonTouch } from '../button/touch'
 
@@ -19,6 +19,11 @@ export interface PressMovementProps {
 }
 
 export type PressMovement = ComponentType<PressMovementProps>
+
+// Whether the color has left the plate of a button that turns off. A movement
+// that takes its time for it says so around its children, so the words change
+// their color together with the plate. Null is a plate that changes at once.
+export const SharedIsPlateDrained = createContext<boolean | null>(null)
 
 export interface ButtonPlate {
   // Ready to use on a view: its size, its corners and its color at rest.

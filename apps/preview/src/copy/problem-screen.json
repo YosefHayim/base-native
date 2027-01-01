@@ -25,96 +25,143 @@
     {
       "name": "kind",
       "kind": "offline | update | maintenance | not-found | broken",
-      "notes": "Decides the words, the drawing and the main button. Required."
+      "isRequired": true,
+      "notes": "Decides the words, the drawing and the main button."
     },
     {
       "name": "onRetry",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Return nothing when it works again, or { message }. Offline runs it by itself after 5, 10, 20, 40 and then every 60 seconds."
     },
     {
       "name": "onUpdate",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The main button of update. Open your app in the store."
     },
     {
       "name": "onGoBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The main button of not-found, and a second one everywhere else."
     },
     {
       "name": "onReport",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the way to tell you what happened."
     },
     {
       "name": "onDone",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The button under the good news, once onRetry worked."
     },
     {
       "name": "backAt",
       "kind": "Date",
+      "isRequired": false,
       "notes": "When the maintenance ends. The screen checks by itself at that time."
     },
     {
       "name": "reference",
       "kind": "string",
+      "isRequired": false,
       "notes": "What support needs to find this problem. A press copies it."
     },
     {
       "name": "onCopyReference",
       "kind": "(reference: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Copies on a phone, for example with expo-clipboard. A browser copies by itself."
     },
     {
       "name": "words",
       "kind": "Partial<ProblemWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default, different for each kind."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Takes the place of the drawing."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "ProblemWords tryingIn",
       "kind": "(secondsLeft: number) => string",
+      "isRequired": false,
       "notes": "Stands over the button while offline waits for the next try."
     },
     {
       "name": "ProblemWords backAt",
       "kind": "(time: string) => string",
+      "isRequired": false,
       "notes": "Gets the time as the phone writes it, such as 14:30."
     },
     {
       "name": "ProblemWords minutesLeft",
       "kind": "(minutes: number) => string",
+      "isRequired": false,
       "notes": "Stands under the time."
     }
   ],
   "words": {
-    "title": "What happened, such as You're offline.",
-    "line": "One sentence that helps.",
-    "main": "The main button, such as Try again.",
-    "goBack": "Default Go back, and Not now for update.",
-    "report": "Default Tell us what happened.",
-    "fixedTitle": "When onRetry worked, such as You're back online.",
-    "fixedLine": "Default You can go on where you were.",
-    "goOn": "Default Continue.",
-    "reference": "Stands before the reference. Default Reference.",
-    "copyReference": "The spoken help of the reference. Default Copy the reference.",
-    "copied": "Default Copied.",
-    "failed": "When onRetry throws, such as Still no connection."
+    "title": {
+      "notes": "What happened, such as You're offline."
+    },
+    "line": {
+      "notes": "One sentence that helps."
+    },
+    "main": {
+      "notes": "The main button, such as Try again."
+    },
+    "goBack": {
+      "defaultValue": "Go back, and Not now for update",
+      "notes": ""
+    },
+    "report": {
+      "defaultValue": "Tell us what happened",
+      "notes": ""
+    },
+    "fixedTitle": {
+      "notes": "When onRetry worked, such as You're back online."
+    },
+    "fixedLine": {
+      "defaultValue": "You can go on where you were",
+      "notes": ""
+    },
+    "goOn": {
+      "defaultValue": "Continue",
+      "notes": ""
+    },
+    "reference": {
+      "defaultValue": "Reference",
+      "notes": "Stands before the reference."
+    },
+    "copyReference": {
+      "defaultValue": "Copy the reference",
+      "notes": "The spoken help of the reference."
+    },
+    "copied": {
+      "defaultValue": "Copied",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When onRetry throws, such as Still no connection."
+    }
   }
 }

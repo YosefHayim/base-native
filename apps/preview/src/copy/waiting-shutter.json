@@ -54,41 +54,51 @@
     {
       "name": "name",
       "kind": "string",
-      "notes": "What waits behind the shutter, such as an app or a feed. Required."
+      "isRequired": true,
+      "notes": "What waits behind the shutter, such as an app or a feed."
     },
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The thing itself. It can't be pressed or heard until the shutter is open. Required."
+      "isRequired": true,
+      "notes": "The thing itself. It can't be pressed or heard until the shutter is open."
     },
     {
       "name": "seconds",
       "kind": "number",
-      "notes": "How long the shutter takes to open. It only counts while the app is in front. Default 10."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "How long the shutter takes to open. It only counts while the app is in front."
     },
     {
       "name": "status",
       "kind": "waiting | open | shut",
+      "isRequired": false,
       "notes": "Where the shutter is, when your app keeps it."
     },
     {
       "name": "defaultStatus",
       "kind": "waiting | open | shut",
-      "notes": "Where it starts, when the shutter keeps it. Default waiting."
+      "isRequired": false,
+      "defaultValue": "waiting",
+      "notes": "Where it starts, when the shutter keeps it."
     },
     {
       "name": "onStatusChange",
       "kind": "(status: WaitingShutterStatus) => void",
+      "isRequired": false,
       "notes": "Runs when the wait is over, when somebody shuts it, and when they start a new wait."
     },
     {
       "name": "words",
       "kind": "object",
+      "isRequired": false,
       "notes": "Your own words: question, opensIn, notNow, pullHint, pushHint, staysClosed, closedNote, waitAgain and openNews. The ones you leave out follow the language of the app."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a height. It is at least 340 high."
     }
   ]

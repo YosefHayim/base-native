@@ -103,97 +103,119 @@
     {
       "name": "photos",
       "kind": "PhotoGridPhoto[]",
-      "notes": "Each photo has an id, a label, and if you like an address and a day. Photos that follow each other with the same day stand under one header. Required."
+      "isRequired": true,
+      "notes": "Each photo has an id, a label, and if you like an address and a day. Photos that follow each other with the same day stand under one header."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the photos are, for a screen reader. Required."
+      "isRequired": true,
+      "notes": "What the photos are, for a screen reader."
     },
     {
       "name": "renderPhoto",
       "kind": "(photo: Photo) => ReactNode",
+      "isRequired": false,
       "notes": "Draws a photo yourself, such as with expo-image. Without it the address is shown. Declare it outside your component, so photos are drawn once."
     },
     {
       "name": "onPhotoPress",
       "kind": "(photo: Photo) => void",
+      "isRequired": false,
       "notes": "Runs when a photo is pressed. Without it a press chooses the photo."
     },
     {
       "name": "value",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The ids of the chosen photos, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The photos chosen at the start, when the grid decides. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(photoIds: string[]) => void",
+      "isRequired": false,
       "notes": "Runs on every change, also while a finger slides."
     },
     {
       "name": "selecting",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether photos can be chosen now, when your app decides."
     },
     {
       "name": "defaultSelecting",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether photos can be chosen at the start. Off by default."
     },
     {
       "name": "onSelectingChange",
       "kind": "(isSelecting: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when choosing starts or ends."
     },
     {
       "name": "columns",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many photos stand in a row, when your app decides."
     },
     {
       "name": "defaultColumns",
       "kind": "number",
-      "notes": "The same at the start, when the grid decides. Default 3."
+      "isRequired": false,
+      "defaultValue": "3",
+      "notes": "The same at the start, when the grid decides."
     },
     {
       "name": "onColumnsChange",
       "kind": "(columns: number) => void",
+      "isRequired": false,
       "notes": "Runs when a pinch, a button or a key changes the columns."
     },
     {
       "name": "columnChoices",
       "kind": "number[]",
+      "isRequired": false,
       "notes": "The numbers of columns a pinch goes through. Default 2, 3, 5 and 8."
     },
     {
       "name": "height",
       "kind": "number",
+      "isRequired": false,
       "notes": "The height of the part that scrolls. Without it the grid fills its parent."
     },
     {
       "name": "tools",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the bar with the day, the two size buttons and Choose shows. On by default."
     },
     {
       "name": "words",
       "kind": "Partial<PhotoGridWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: choose, done, chooseDay, largerPhotos, smallerPhotos, noPhotos and chosenCount. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

@@ -15,6 +15,7 @@ export function WebsiteMark({ name, width }: WebsiteMarkProps) {
 
   return (
     <SvgXml
+      aria-hidden
       fill={design.foreground}
       height={width}
       width={width}

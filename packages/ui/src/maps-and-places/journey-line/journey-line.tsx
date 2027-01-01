@@ -4,6 +4,7 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -202,6 +203,7 @@ interface VerticalLineProps {
 
 function VerticalLine({ route, words }: VerticalLineProps) {
   const styles = useStyles(createStyles)
+  const { fontScale } = useWindowDimensions()
   const length = useJourneyGlide(route.length, route.stopsKey)
   const travelled = useJourneyGlide(route.travelled, route.stopsKey)
   const trackSize = { height: length }
@@ -212,7 +214,9 @@ function VerticalLine({ route, words }: VerticalLineProps) {
     return words.formatTime(readArrival(row.stop)).length
   })
   const longestTime = Math.max(CLOCK_LETTERS, ...timeLengths)
-  const extraTimeWidth = (longestTime - CLOCK_LETTERS) * LETTER_WIDTH
+  const moreLetters = longestTime - CLOCK_LETTERS
+  const wholeTimeWidth = (TIME_WIDTH + moreLetters * LETTER_WIDTH) * fontScale
+  const extraTimeWidth = Math.max(wholeTimeWidth - TIME_WIDTH, 0)
   const timeRoom = { paddingStart: extraTimeWidth }
 
   return (

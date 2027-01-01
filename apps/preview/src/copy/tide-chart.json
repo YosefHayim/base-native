@@ -36,71 +36,91 @@
     {
       "name": "readings",
       "kind": "readonly TideReading[]",
-      "notes": "How high the water stands and when: a minute after midnight and a height, from a tide table or a gauge. The last tide of yesterday, with a minute below 0, and the first of tomorrow, above 1439, carry the line over midnight. A reading may say turn: 'high' or 'low'. Without it, the chart finds the turns between other readings. In the night the clock goes back, the hour that comes twice is drawn the first time only. Required."
+      "isRequired": true,
+      "notes": "How high the water stands and when: a minute after midnight and a height, from a tide table or a gauge. The last tide of yesterday, with a minute below 0, and the first of tomorrow, above 1439, carry the line over midnight. A reading may say turn: 'high' or 'low'. Without it, the chart finds the turns between other readings. In the night the clock goes back, the hour that comes twice is drawn the first time only."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "The minute of the day the buoy stands at, 0 to 1439, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "720",
       "notes": "The minute at the start, when the control decides. Default 720, noon."
     },
     {
       "name": "onValueChange",
       "kind": "(minute: number) => void",
+      "isRequired": false,
       "notes": "Runs while a person slides through the day by finger, mouse, key or screen reader, or presses a tide."
     },
     {
       "name": "sunrise",
       "kind": "number",
+      "isRequired": false,
       "notes": "When the sun comes up, in minutes after midnight. With sunset it gives the sky its light. Without both, the sky stays day."
     },
     {
       "name": "sunset",
       "kind": "number",
+      "isRequired": false,
       "notes": "When the sun goes down, in minutes after midnight."
     },
     {
       "name": "longestGap",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "420",
       "notes": "How many minutes may lie between two readings that are joined by a line. A longer gap stays open and says so. Default 420, seven hours, which fits two high tides a day. With one high tide a day, use 780."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "How many minutes a drag or an arrow key moves by. Default 10. Page Up and Page Down move by an hour."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "How many minutes a drag or an arrow key moves by. Page Up and Page Down move by an hour."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How high the sea is. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How high the sea is."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls it. Default Tide of the day."
+      "isRequired": false,
+      "defaultValue": "Tide of the day",
+      "notes": "What a screen reader calls it."
     },
     {
       "name": "words",
       "kind": "Partial<TideChartWords>",
-      "notes": "Your own words for high tide, low tide, rising, falling and a time without a reading. Default in English."
+      "isRequired": false,
+      "defaultValue": "in English",
+      "notes": "Your own words for high tide, low tide, rising, falling and a time without a reading."
     },
     {
       "name": "formatTime",
       "kind": "(minute: number) => string",
+      "isRequired": false,
       "notes": "Writes a minute of the day as a time. By default 24 hours, such as 18:25."
     },
     {
       "name": "formatHeight",
       "kind": "(height: number) => string",
+      "isRequired": false,
       "notes": "Writes a height. By default meters with one decimal in the language of the app, such as 1.9 m."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

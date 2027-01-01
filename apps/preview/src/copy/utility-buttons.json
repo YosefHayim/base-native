@@ -52,62 +52,101 @@
     {
       "name": "action",
       "kind": "copy | edit | expand | more | settings | dismiss",
-      "notes": "Required. Picks the icon."
+      "isRequired": true,
+      "notes": "Picks the icon."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names the icon button for screen readers. Default: the name of its action, such as \"Copy\". Write your own when the same button stands there more than once: \"Edit\" on every row sounds the same, \"Edit the bread order\" does not."
     },
     {
       "name": "variant",
       "kind": "secondary | ghost",
-      "notes": "Default secondary. Secondary has a gray plate, ghost has none."
+      "isRequired": false,
+      "defaultValue": "secondary",
+      "notes": "Secondary has a gray plate, ghost has none."
     },
     {
       "name": "size",
       "kind": "xs | sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Fades the button and blocks presses."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Fades the button and blocks presses."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the button."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the button."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "UtilityCloseButton variant",
       "kind": "light | dark",
-      "notes": "Default light. Sets the plate and icon colors."
+      "isRequired": false,
+      "defaultValue": "light",
+      "notes": "Sets the plate and icon colors."
     },
     {
       "name": "UtilityCloseButton label",
       "kind": "string",
-      "notes": "Names the close button for screen readers. Default \"Close\"."
+      "isRequired": false,
+      "defaultValue": "\"Close\"",
+      "notes": "Names the close button for screen readers."
     },
     {
       "name": "UtilityCloseButton size",
       "kind": "xs | sm | md | lg",
-      "notes": "Default md. Shared with UtilityButton."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "Shared with UtilityButton."
+    },
+    {
+      "name": "UtilityCloseButton disabled",
+      "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Fades the button and blocks presses."
+    },
+    {
+      "name": "UtilityCloseButton onPress",
+      "kind": "() => void",
+      "isRequired": false,
+      "notes": "Runs when someone presses the button."
     },
     {
       "name": "UtilityCloseButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the close button."
+    },
+    {
+      "name": "UtilityCloseButton entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

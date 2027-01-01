@@ -52,86 +52,104 @@
     {
       "name": "ImagePicker source",
       "kind": "ImageSourcePropType | null",
+      "isRequired": false,
       "notes": "The photo. Without one, the empty frame asks for it."
     },
     {
       "name": "ImagePicker label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is on the photo, for a screen reader."
     },
     {
       "name": "ImagePicker onChoosePhoto",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Open the photos of the phone here. Without it, the photo can't be changed."
     },
     {
       "name": "ImagePicker value",
       "kind": "Partial<PhotoAmounts>",
+      "isRequired": false,
       "notes": "Light, contrast, color and warmth from -100 to 100, held by your app. A missing one is 0."
     },
     {
       "name": "ImagePicker defaultValue",
       "kind": "Partial<PhotoAmounts>",
+      "isRequired": false,
       "notes": "Default: all 0. The first amounts, when the control holds them itself. Give each photo its own key to start again."
     },
     {
       "name": "ImagePicker onValueChange",
       "kind": "(amounts: PhotoAmounts) => void",
+      "isRequired": false,
       "notes": "Called with all four amounts, also while the finger slides."
     },
     {
       "name": "ImagePicker defaultTool",
       "kind": "light | contrast | color | warmth",
+      "isRequired": false,
       "notes": "Starts with the strip of this tool open. Without it, the whole photo shows first."
     },
     {
       "name": "ImagePicker ratio",
       "kind": "number",
+      "isRequired": false,
       "notes": "Default: 4 / 3. Width divided by height. The photo fills it."
     },
     {
       "name": "ImagePicker disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Default: false. Shows the photo, but nothing can be changed."
     },
     {
       "name": "ImagePicker words",
       "kind": "Partial<ImagePickerWords>",
+      "isRequired": false,
       "notes": "The words for this one. Words for the whole app go into its list of words."
     },
     {
       "name": "ImagePicker style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the picker."
     },
     {
       "name": "ImagePicker entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "AdjustedPhoto source",
       "kind": "ImageSourcePropType",
-      "notes": "The same photo, anywhere in the app. Required."
+      "isRequired": true,
+      "notes": "The same photo, anywhere in the app."
     },
     {
       "name": "AdjustedPhoto value",
       "kind": "Partial<PhotoAmounts>",
-      "notes": "The amounts to draw it with. Required. On Android it needs version 10 or newer, older phones show the plain photo."
+      "isRequired": true,
+      "notes": "The amounts to draw it with. On Android it needs version 10 or newer, older phones show the plain photo."
     },
     {
       "name": "AdjustedPhoto label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is on the photo. Without it, a screen reader passes over it."
     },
     {
       "name": "AdjustedPhoto onError",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when the photo doesn't load."
     },
     {
       "name": "AdjustedPhoto style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Give it a size here."
     }
   ]

@@ -27,7 +27,6 @@ const SPRING_NAMES = [
   'swell',
   'flat',
   'fill',
-  'label',
 ] as const
 
 type SpringName = (typeof SPRING_NAMES)[number]
@@ -35,8 +34,6 @@ type SpringName = (typeof SPRING_NAMES)[number]
 export interface LiquidPose {
   springs: Record<SpringName, Spring>
   isDisabled: boolean
-  // Since the button was disabled or enabled.
-  secondsSinceChange: number
   nudgeNumber: number
 }
 
@@ -55,9 +52,7 @@ interface SpringAim {
 // The movement was drawn at this height. Smaller buttons move by smaller steps.
 const DRAWN_HEIGHT = 44
 const FLAT_BY = 6
-const LONGEST_WAIT_SECONDS = 0.16
 const LONGEST_FRAME_SECONDS = 1 / 20
-const LONG_AGO_SECONDS = 60
 
 const NOD_FEEL = {
   start: { stiffness: 620, damping: 0.42 },
@@ -82,15 +77,13 @@ export function createRestingPose(goal: LiquidGoal): LiquidPose {
       swell: standAt(0),
       flat: standAt(0),
       fill: standAt(0),
-      label: standAt(0),
     },
     isDisabled: goal.isDisabled,
-    secondsSinceChange: LONG_AGO_SECONDS,
     nudgeNumber: goal.nudge.number,
   }
 
   for (const name of SPRING_NAMES) {
-    pose.springs[name] = standAt(aimSpring(name, pose, goal).goal)
+    pose.springs[name] = standAt(aimSpring(name, goal).goal)
   }
 
   return pose
@@ -100,21 +93,17 @@ export function moveLiquid({ pose, goal, seconds }: LiquidFrame): LiquidPose {
   const frameSeconds = Math.min(seconds, LONGEST_FRAME_SECONDS)
   const changed = startChange(pose, goal)
   const nudged = nudgeLiquid(changed, goal)
-  const current = {
-    ...nudged,
-    secondsSinceChange: nudged.secondsSinceChange + frameSeconds,
-  }
   const springs = { ...nudged.springs }
 
   for (const name of SPRING_NAMES) {
     springs[name] = moveSpring({
       spring: springs[name],
-      ...aimSpring(name, current, goal),
+      ...aimSpring(name, goal),
       seconds: frameSeconds,
     })
   }
 
-  return { ...current, springs }
+  return { ...nudged, springs }
 }
 
 export function isLiquidStill(pose: LiquidPose, goal: LiquidGoal): boolean {
@@ -126,12 +115,8 @@ export function isLiquidStill(pose: LiquidPose, goal: LiquidGoal): boolean {
     return false
   }
 
-  if (pose.secondsSinceChange < LONGEST_WAIT_SECONDS) {
-    return false
-  }
-
   return SPRING_NAMES.every(function isThere(name) {
-    return isSpringThere(pose.springs[name], aimSpring(name, pose, goal).goal)
+    return isSpringThere(pose.springs[name], aimSpring(name, goal).goal)
   })
 }
 
@@ -164,24 +149,23 @@ export function readLiquidBody(pose: LiquidPose, box: ButtonBox): LiquidBox {
   }
 }
 
-// The label takes its new color while nobody sees it.
+// The surface of the color is halfway down, in the middle of the words.
+export function isPlateDrained({ springs }: LiquidPose): boolean {
+  return springs.fill.at < 0.5
+}
+
 function startChange(pose: LiquidPose, goal: LiquidGoal): LiquidPose {
   if (pose.isDisabled == goal.isDisabled) {
     return pose
   }
 
-  const springs = { ...pose.springs, label: standAt(0) }
+  const springs = { ...pose.springs }
 
   if (goal.isDisabled == false) {
     springs.flat = kick(springs.flat, -90 * readSize(goal.height))
   }
 
-  return {
-    ...pose,
-    springs,
-    isDisabled: goal.isDisabled,
-    secondsSinceChange: 0,
-  }
+  return { ...pose, springs, isDisabled: goal.isDisabled }
 }
 
 function nudgeLiquid(pose: LiquidPose, goal: LiquidGoal): LiquidPose {
@@ -210,11 +194,7 @@ function nudgeLiquid(pose: LiquidPose, goal: LiquidGoal): LiquidPose {
   return { ...pose, springs, nudgeNumber: goal.nudge.number }
 }
 
-function aimSpring(
-  name: SpringName,
-  pose: LiquidPose,
-  goal: LiquidGoal,
-): SpringAim {
+function aimSpring(name: SpringName, goal: LiquidGoal): SpringAim {
   switch (name) {
     case 'press':
       if (goal.isPressed) {
@@ -246,13 +226,6 @@ function aimSpring(
       }
 
       return { goal: 1, ...LIQUID_FEEL.following }
-
-    case 'label':
-      if (goal.isDisabled) {
-        return showAfter(0.13, pose.secondsSinceChange)
-      }
-
-      return showAfter(0.05, pose.secondsSinceChange)
   }
 }
 

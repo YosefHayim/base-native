@@ -62,106 +62,135 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words on the button. A form or a question keeps them as its title. Required."
+      "isRequired": true,
+      "notes": "The words on the button. A form or a question keeps them as its title."
     },
     {
       "name": "icon",
       "kind": "IconName",
+      "isRequired": false,
       "notes": "Before the words, or alone with layout 'icon'."
     },
     {
       "name": "items",
       "kind": "MorphButtonItem[]",
+      "isRequired": false,
       "notes": "Makes it a menu. Each item has id, label, and optionally icon, variant 'destructive', disabled and onPress."
     },
     {
       "name": "title",
       "kind": "string",
+      "isRequired": false,
       "notes": "Another title than the words of the button. A menu shows a title only with this."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A line under the title, such as what a question is about."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the open button shows, such as one or two fields."
     },
     {
       "name": "confirmLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shows Cancel and this button at the end. Not shown on a menu."
     },
     {
       "name": "confirmDisabled",
       "kind": "boolean",
-      "notes": "Keeps the last button from being pressed. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Keeps the last button from being pressed."
     },
     {
       "name": "onConfirm",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The person pressed the last button. It closes then. To keep it open, hold open in your app."
     },
     {
       "name": "words",
       "kind": "Partial<SharedWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: cancel. The others stay English."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is open, held by your app."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Open at first when the button holds this itself. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Open at first when the button holds this itself."
     },
     {
       "name": "onOpenChange",
       "kind": "(isOpen: boolean) => void",
+      "isRequired": false,
       "notes": "It opens or closes, also by a press beside it, Escape or the back button."
     },
     {
       "name": "align",
       "kind": "'start' | 'center' | 'end'",
-      "notes": "The side of the button that stays where it is while it grows. Default 'start'."
+      "isRequired": false,
+      "defaultValue": "'start'",
+      "notes": "The side of the button that stays where it is while it grows."
     },
     {
       "name": "panelWidth",
       "kind": "number",
-      "notes": "How wide it is when it's open, never wider than the window. Default 220 for a menu and 300 for the rest."
+      "isRequired": false,
+      "defaultValue": "220 for a menu and 300 for the rest",
+      "notes": "How wide it is when it's open, never wider than the window."
     },
     {
       "name": "layout",
       "kind": "'label' | 'icon'",
-      "notes": "Icon shows only the icon. The label is then said. Default 'label'."
+      "isRequired": false,
+      "defaultValue": "'label'",
+      "notes": "Icon shows only the icon. The label is then said."
     },
     {
       "name": "variant",
       "kind": "'primary' | 'secondary' | 'outline' | 'destructive'",
-      "notes": "The color of the button. Destructive also makes the last button red. Default 'primary'."
+      "isRequired": false,
+      "defaultValue": "'primary'",
+      "notes": "The color of the button. Destructive also makes the last button red."
     },
     {
       "name": "size",
       "kind": "'sm' | 'md' | 'lg'",
-      "notes": "How high the button is. Default 'md'."
+      "isRequired": false,
+      "defaultValue": "'md'",
+      "notes": "How high the button is."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Dims the button and keeps it closed. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Dims the button and keeps it closed."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it appears. Without it, the entrance of your design."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

@@ -48,36 +48,44 @@
     {
       "name": "items",
       "kind": "OutboxItem[]",
-      "notes": "What the person did: id, title, description and state (waiting, sending, sent or failed). Required."
+      "isRequired": true,
+      "notes": "What the person did: id, title, description and state (waiting, sending, sent or failed)."
     },
     {
       "name": "online",
       "kind": "boolean",
-      "notes": "Whether there is a connection. The line closes when it is on. Required."
+      "isRequired": true,
+      "notes": "Whether there is a connection. The line closes when it is on."
     },
     {
       "name": "layout",
       "kind": "list | bar",
-      "notes": "Every change, or one small row for the top of a screen. Default list."
+      "isRequired": false,
+      "defaultValue": "list",
+      "notes": "Every change, or one small row for the top of a screen."
     },
     {
       "name": "onRetry",
       "kind": "(id: string) => void",
+      "isRequired": false,
       "notes": "Runs once for a failed change. Without it there is no retry button."
     },
     {
       "name": "onRemove",
       "kind": "(id: string) => void",
+      "isRequired": false,
       "notes": "Drops a waiting or failed change in the list. Without it there is no remove button."
     },
     {
       "name": "words",
       "kind": "Partial<OutboxWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: offline, sending, waiting, sent, notSent, tryAgain, remove, nothingToSend, waitingCount, notSentCount and allSent. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

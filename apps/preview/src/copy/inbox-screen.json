@@ -29,148 +29,251 @@
     {
       "name": "conversations",
       "kind": "readonly InboxConversation[]",
-      "notes": "The newest first. Each has { id, name, lastMessage, time, photo?, person?, group?, presence?, lastAuthor?, mine?, status?, unreadCount?, pinned?, muted?, typingNames?, draft? }. person is how their drawn face looks, as in Avatar. The pinned ones move to the top by themselves. Required."
+      "isRequired": true,
+      "notes": "The newest first. Each has { id, name, lastMessage, time, photo?, person?, group?, presence?, lastAuthor?, mine?, status?, unreadCount?, pinned?, muted?, typingNames?, draft? }. person is how their drawn face looks, as in Avatar. The pinned ones move to the top by themselves."
     },
     {
       "name": "onOpen",
       "kind": "(conversationId: string) => void",
-      "notes": "Someone pressed a conversation, or the line about who waits the longest. Required."
+      "isRequired": true,
+      "notes": "Someone pressed a conversation, or the line about who waits the longest."
     },
     {
       "name": "status",
       "kind": "'ready' | 'loading' | 'offline' | 'failed'",
-      "notes": "Default ready. Offline keeps the conversations and says why nothing new comes."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "Offline keeps the conversations and says why nothing new comes."
     },
     {
       "name": "onReadChange",
       "kind": "(conversationId: string, read: boolean) => void",
+      "isRequired": false,
       "notes": "Lets people pull a row forward to mark it as read or unread."
     },
     {
       "name": "onPinnedChange",
       "kind": "(conversationId: string, pinned: boolean) => void",
+      "isRequired": false,
       "notes": "Shows Pin when a row is pulled back."
     },
     {
       "name": "onArchive",
       "kind": "(conversationId: string) => void",
+      "isRequired": false,
       "notes": "Shows Archive when a row is pulled back. Pulling all the way archives at once."
     },
     {
       "name": "onUndoArchive",
       "kind": "(conversationId: string) => void",
+      "isRequired": false,
       "notes": "Shows Undo for six seconds, once the conversation is gone from conversations."
     },
     {
       "name": "onCompose",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the pencil in the bar, and the button when there is no message yet."
     },
     {
       "name": "onRetry",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Try again when the status is failed. Return nothing when it worked, or { message }."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "defaultSearch",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is already typed when it opens."
     },
     {
       "name": "footer",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands under the last conversation, such as a ListFooter that loads older ones."
     },
     {
       "name": "flyingPictures",
       "kind": "boolean",
-      "notes": "The picture of a row flies to the screen that opens, under the id of the conversation. Default false. The conversation screen says how to set it up."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The picture of a row flies to the screen that opens, under the id of the conversation. The conversation screen says how to set it up."
     },
     {
       "name": "words",
       "kind": "Partial<InboxWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "InboxWords unread",
       "kind": "(count: number) => string",
+      "isRequired": false,
       "notes": "On the button that shows only what is unread."
     },
     {
       "name": "InboxWords waitedLongest",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "Beside it, with the name of whoever wrote the oldest unread message."
     },
     {
       "name": "InboxWords typing",
       "kind": "(names: readonly string[]) => string",
+      "isRequired": false,
       "notes": "In a row while someone writes."
     },
     {
       "name": "InboxWords unreadMessages",
       "kind": "(count: number) => string",
+      "isRequired": false,
       "notes": "What a screen reader says about the count."
     },
     {
       "name": "InboxWords more",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "The spoken name of the three dots that open the buttons of a row with a mouse or keys."
     },
     {
       "name": "InboxWords archived",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "Beside Undo."
     },
     {
       "name": "InboxWords nothingFound",
       "kind": "(search: string) => string",
+      "isRequired": false,
       "notes": "When nothing is found, with the typed words in it."
     }
   ],
   "words": {
-    "back": "The spoken name of the arrow. Default Back.",
-    "title": "Default Messages.",
-    "compose": "Default New message.",
-    "search": "Default Search.",
-    "clearSearch": "The spoken name of the cross. Default Clear search.",
-    "cancel": "Default Cancel.",
-    "allRead": "When nobody waits. Default You're all caught up.",
-    "you": "Before a last message of your own. Default You:",
-    "draft": "Before what you never sent. Default Draft.",
-    "notSent": "Before a message that failed. Default Not sent.",
-    "markRead": "Default Read.",
-    "markUnread": "Default Unread.",
-    "pin": "Default Pin.",
-    "unpin": "Default Unpin.",
-    "archive": "Default Archive.",
-    "undo": "Default Undo.",
-    "loadingMessages": "What a screen reader says while it loads.",
-    "offline": "Over the conversations without a connection.",
-    "emptyTitle": "Default No messages yet.",
-    "emptyLine": "What to do when nobody wrote yet.",
-    "nothingFoundLine": "What to do when nothing is found.",
-    "allReadTitle": "With the unread filter on and nothing left. Default You're all caught up.",
-    "allReadLine": "Under it.",
-    "showAll": "Leaves the search or the filter. Default Show everything.",
-    "failedTitle": "Default Your messages didn't load.",
-    "failedLine": "Says that nothing is lost.",
-    "tryAgain": "Default Try again.",
-    "stillFailed": "When trying again failed. Default Still not working."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "title": {
+      "defaultValue": "Messages",
+      "notes": ""
+    },
+    "compose": {
+      "defaultValue": "New message",
+      "notes": ""
+    },
+    "search": {
+      "defaultValue": "Search",
+      "notes": ""
+    },
+    "clearSearch": {
+      "defaultValue": "Clear search",
+      "notes": "The spoken name of the cross."
+    },
+    "cancel": {
+      "defaultValue": "Cancel",
+      "notes": ""
+    },
+    "allRead": {
+      "defaultValue": "You're all caught up",
+      "notes": "When nobody waits."
+    },
+    "you": {
+      "defaultValue": "You:",
+      "notes": "Before a last message of your own."
+    },
+    "draft": {
+      "defaultValue": "Draft",
+      "notes": "Before what you never sent."
+    },
+    "notSent": {
+      "defaultValue": "Not sent",
+      "notes": "Before a message that failed."
+    },
+    "markRead": {
+      "defaultValue": "Read",
+      "notes": ""
+    },
+    "markUnread": {
+      "defaultValue": "Unread",
+      "notes": ""
+    },
+    "pin": {
+      "defaultValue": "Pin",
+      "notes": ""
+    },
+    "unpin": {
+      "defaultValue": "Unpin",
+      "notes": ""
+    },
+    "archive": {
+      "defaultValue": "Archive",
+      "notes": ""
+    },
+    "undo": {
+      "defaultValue": "Undo",
+      "notes": ""
+    },
+    "loadingMessages": {
+      "notes": "What a screen reader says while it loads."
+    },
+    "offline": {
+      "notes": "Over the conversations without a connection."
+    },
+    "emptyTitle": {
+      "defaultValue": "No messages yet",
+      "notes": ""
+    },
+    "emptyLine": {
+      "notes": "What to do when nobody wrote yet."
+    },
+    "nothingFoundLine": {
+      "notes": "What to do when nothing is found."
+    },
+    "allReadTitle": {
+      "defaultValue": "You're all caught up",
+      "notes": "With the unread filter on and nothing left."
+    },
+    "allReadLine": {
+      "notes": "Under it."
+    },
+    "showAll": {
+      "defaultValue": "Show everything",
+      "notes": "Leaves the search or the filter."
+    },
+    "failedTitle": {
+      "defaultValue": "Your messages didn't load",
+      "notes": ""
+    },
+    "failedLine": {
+      "notes": "Says that nothing is lost."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    },
+    "stillFailed": {
+      "defaultValue": "Still not working",
+      "notes": "When trying again failed."
+    }
   },
   "stillClosed": "The messages are being repaired. Try again at 10:00.",
   "search": "glaze",

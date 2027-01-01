@@ -147,52 +147,63 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the chart shows, for screen readers. Required."
+      "isRequired": true,
+      "notes": "What the chart shows, for screen readers."
     },
     {
       "name": "days",
       "kind": "readonly CandleDay[]",
-      "notes": "Every day you have, from the oldest to the latest: label, open, high, low, close and, if you have it, volume. A day added at the end slides in. Required."
+      "isRequired": true,
+      "notes": "Every day you have, from the oldest to the latest: label, open, high, low, close and, if you have it, volume. A day added at the end slides in."
     },
     {
       "name": "span",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many of the latest days are shown. Another number zooms. Default: all of them. When there is no room for a hollow candle per day, several days share one: the open of the first, the close of the last, the highest and the lowest of all and their volume together. A line below the chart says how many."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the prices above the chart and for screen readers. Default: the plain number."
     },
     {
       "name": "formatVolume",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the volume. Default: short, such as 452K."
     },
     {
       "name": "risingColor",
       "kind": "string",
+      "isRequired": false,
       "notes": "Color of the days that ended higher. Default: the accent of the design."
     },
     {
       "name": "fallingColor",
       "kind": "string",
+      "isRequired": false,
       "notes": "Color of the days that ended lower. Default: the quiet text color of the design."
     },
     {
       "name": "words",
       "kind": "Partial<CandlestickWords>",
+      "isRequired": false,
       "notes": "Replaces the English words: open, high, low, close, volume, empty and joinedDays, a function that gets the number of days in one candle."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Moves the frame when it mounts. The candles open in either way."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Moves the frame when it mounts. The candles open in either way. Your design can set another one."
     }
   ]
 }

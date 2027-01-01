@@ -119,42 +119,59 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the chart. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the chart."
     },
     {
       "name": "sources",
       "kind": "readonly FlowPart[]",
-      "notes": "Where the money comes from, each with a name, an amount and, if you like, a color. Required."
+      "isRequired": true,
+      "notes": "Where the money comes from, each with a name, an amount and, if you like, a color."
     },
     {
       "name": "uses",
       "kind": "readonly FlowPart[]",
-      "notes": "Where it goes, written the same way. An amount below zero moves to the other side. Required."
+      "isRequired": true,
+      "notes": "Where it goes, written the same way. An amount below zero moves to the other side."
     },
     {
       "name": "onPartPress",
       "kind": "(name: string, side: 'in' | 'out') => void",
+      "isRequired": false,
       "notes": "Runs with the name and the side of the band somebody presses."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number) => string",
-      "notes": "Writes an amount. Default is the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes an amount."
     },
     {
       "name": "mostBands",
       "kind": "number",
-      "notes": "How many entries a side shows. The smallest above it become one band. Default 7."
+      "isRequired": false,
+      "defaultValue": "7",
+      "notes": "How many entries a side shows. The smallest above it become one band."
     },
     {
       "name": "words",
       "kind": "Partial<MoneyFlowWords>",
+      "isRequired": false,
       "notes": "The words on the chart, such as Left over and Missing. Each one you leave out stays English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

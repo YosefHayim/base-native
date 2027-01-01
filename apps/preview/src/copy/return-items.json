@@ -102,87 +102,105 @@
     {
       "name": "items",
       "kind": "ReturnableItem[]",
-      "notes": "id, title and price in cents for one, and if you like description, picture, quantity, returned, returnUntil and blockedReason. The last day counts in full. Required."
+      "isRequired": true,
+      "notes": "id, title and price in cents for one, and if you like description, picture, quantity, returned, returnUntil and blockedReason. The last day counts in full."
     },
     {
       "name": "reasons",
       "kind": "ReturnReason[]",
-      "notes": "id and label. needsPhoto asks for a photo, needsNote for a few words. Required."
+      "isRequired": true,
+      "notes": "id and label. needsPhoto asks for a photo, needsNote for a few words."
     },
     {
       "name": "refunds",
       "kind": "RefundChoice[]",
-      "notes": "id and title, and if you like description, bonusPercent and fee in cents. A single one is chosen by itself, and an empty list asks nothing. Required."
+      "isRequired": true,
+      "notes": "id and title, and if you like description, bonusPercent and fee in cents. A single one is chosen by itself, and an empty list asks nothing."
     },
     {
       "name": "currency",
       "kind": "string",
-      "notes": "The three letters of the currency, such as USD. Required."
+      "isRequired": true,
+      "notes": "The three letters of the currency, such as USD."
     },
     {
       "name": "onSend",
       "kind": "(request: ReturnRequest) => Promise<void>",
-      "notes": "Runs once every answer is there. The form waits for it. When it fails, all answers stay and it can be sent again. After it worked the form stays closed, so give the next order another key. Required."
+      "isRequired": true,
+      "notes": "Runs once every answer is there. The form waits for it. When it fails, all answers stay and it can be sent again. After it worked the form stays closed, so give the next order another key."
     },
     {
       "name": "value",
       "kind": "ReturnRequest",
+      "isRequired": false,
       "notes": "The answers, when your app keeps them: lines with itemId, quantity, reasonId and note, and refundId."
     },
     {
       "name": "defaultValue",
       "kind": "ReturnRequest",
+      "isRequired": false,
       "notes": "The answers at the start. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(request: ReturnRequest) => void",
+      "isRequired": false,
       "notes": "Runs with every answer."
     },
     {
       "name": "photos",
       "kind": "ReturnPhoto[]",
+      "isRequired": false,
       "notes": "The photos your app is sending or has sent: a file of the file upload, and the itemId it belongs to."
     },
     {
       "name": "onAddPhoto",
       "kind": "(itemId: string) => void",
+      "isRequired": false,
       "notes": "Opens the photos of the phone. Without it nobody is asked for a photo."
     },
     {
       "name": "onRemovePhoto",
       "kind": "(photoId: string) => void",
+      "isRequired": false,
       "notes": "Runs when a photo is taken off the list. Needed with onAddPhoto."
     },
     {
       "name": "onRetryPhoto",
       "kind": "(photoId: string) => void",
+      "isRequired": false,
       "notes": "Runs when a failed photo is tried again. Needed with onAddPhoto."
     },
     {
       "name": "today",
       "kind": "Date",
+      "isRequired": false,
       "notes": "Decides which items can still go back. The device decides by default. Your server has the last word."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "The language of dates and amounts, such as de-DE. The app or the phone decides by default."
     },
     {
       "name": "words",
       "kind": "Partial<ReturnItemsWords>",
+      "isRequired": false,
       "notes": "Other words for pickItems, reason, refund, total, sendRequest, sent and the rest."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

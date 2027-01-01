@@ -32,27 +32,33 @@
     {
       "name": "badge",
       "kind": "string",
-      "notes": "Short word inside the badge. Required."
+      "isRequired": true,
+      "notes": "Short word inside the badge."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Line of words beside the badge. Required."
+      "isRequired": true,
+      "notes": "Line of words beside the badge."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the row."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the row."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

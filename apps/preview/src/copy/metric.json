@@ -52,57 +52,71 @@
     {
       "name": "change",
       "kind": "MetricChange | null",
+      "isRequired": false,
       "notes": "Rise or fall under the number. Without it, nothing shows there."
     },
     {
       "name": "figure",
       "kind": "string",
-      "notes": "The large number shown. Required."
+      "isRequired": true,
+      "notes": "The large number shown."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Name of what the number counts. Required."
+      "isRequired": true,
+      "notes": "Name of what the number counts."
     },
     {
       "name": "line",
       "kind": "MetricLine | null",
+      "isRequired": false,
       "notes": "Amounts of the small drawing beside the number. Without it, there is none."
     },
     {
       "name": "chartType",
       "kind": "line | area | bars | steps | dots",
-      "notes": "Default line. How the small drawing looks. It runs from the lowest amount to the highest, so bars don't start at zero."
+      "isRequired": false,
+      "defaultValue": "line",
+      "notes": "How the small drawing looks. It runs from the lowest amount to the highest, so bars don't start at zero."
     },
     {
       "name": "mark",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "Short symbol in an icon box. Without it, there is no box."
     },
     {
       "name": "menu",
       "kind": "MetricMenu | null",
+      "isRequired": false,
       "notes": "Extra actions in a menu. Without it, there is no menu."
     },
     {
       "name": "menu.onActionPress",
       "kind": "(actionId: string) => void",
+      "isRequired": false,
       "notes": "Optional. Runs after a menu action is chosen."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the large number moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the large number moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

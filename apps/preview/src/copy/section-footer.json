@@ -8,37 +8,45 @@
     {
       "name": "changes",
       "kind": "readonly SectionFooterChange[]",
-      "notes": "What isn't saved yet: id, label, to, and from unless it is new. The bar is up while there is one. Required."
+      "isRequired": true,
+      "notes": "What isn't saved yet: id, label, to, and from unless it is new. The bar is up while there is one."
     },
     {
       "name": "onUndo",
       "kind": "(changeIds: readonly string[]) => void",
-      "notes": "Called with the changes to take back: one, or all of them. Required."
+      "isRequired": true,
+      "notes": "Called with the changes to take back: one, or all of them."
     },
     {
       "name": "onSave",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Saves everything. The button waits for it. Return { message } when it didn't work. Required."
+      "isRequired": true,
+      "notes": "Saves everything. The button waits for it. Return { message } when it didn't work."
     },
     {
       "name": "note",
       "kind": "string",
+      "isRequired": false,
       "notes": "Stands there while nothing is changed, such as who saved last."
     },
     {
       "name": "words",
       "kind": "Partial<SectionFooterWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: save and saved. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ],
   "bakeTitle": "Bake for Saturday",

@@ -73,7 +73,7 @@ export function DetailList({
 
     return (
       <View style={styles.sign}>
-        <Svg fill="none" height={14} viewBox="0 0 16 16" width={14}>
+        <Svg aria-hidden fill="none" height={14} viewBox="0 0 16 16" width={14}>
           <Rect
             height="8.5"
             rx="2"

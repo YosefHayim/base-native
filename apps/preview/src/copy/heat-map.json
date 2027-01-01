@@ -92,57 +92,70 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the map shows, for screen readers. Required."
+      "isRequired": true,
+      "notes": "What the map shows, for screen readers."
     },
     {
       "name": "rows",
       "kind": "readonly string[]",
-      "notes": "Names of the rows, from top to bottom. Each one only once. Required."
+      "isRequired": true,
+      "notes": "Names of the rows, from top to bottom. Each one only once."
     },
     {
       "name": "columns",
       "kind": "readonly string[]",
-      "notes": "Names of the columns, from start to end. Required."
+      "isRequired": true,
+      "notes": "Names of the columns, from start to end."
     },
     {
       "name": "values",
       "kind": "readonly (readonly (number | null)[])[]",
-      "notes": "One list per row, with one value per column. null is a place without a value. New values move softly. Required."
+      "isRequired": true,
+      "notes": "One list per row, with one value per column. null is a place without a value. New values move softly."
     },
     {
       "name": "min",
       "kind": "number",
+      "isRequired": false,
       "notes": "The value without heat. Default: 0, and with values below zero both sides are measured from 0."
     },
     {
       "name": "max",
       "kind": "number",
+      "isRequired": false,
       "notes": "The value with the most heat. Default: the highest value."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the values in the label, the legend and for screen readers. Default: the plain number."
     },
     {
       "name": "words",
       "kind": "Partial<HeatMapWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: noData. The others stay English."
     },
     {
       "name": "legend",
       "kind": "boolean",
-      "notes": "Default true. Shows what the marks mean, and where the touched value stands."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Shows what the marks mean, and where the touched value stands."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Moves the frame when it mounts. The marks grow in either way."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Moves the frame when it mounts. The marks grow in either way. Your design can set another one."
     }
   ]
 }

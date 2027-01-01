@@ -87,67 +87,86 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": true,
       "notes": "What will happen, and how: Slide to pay €64.00."
     },
     {
       "name": "confirmedLabel",
       "kind": "string",
+      "isRequired": true,
       "notes": "What it says once it is confirmed."
     },
     {
       "name": "onConfirm",
       "kind": "() => void",
+      "isRequired": true,
       "notes": "Runs once, when it is slid to the end, held long enough, or pressed a second time after it asked."
     },
     {
       "name": "gesture",
       "kind": "slide | hold",
-      "notes": "Default slide. Hold fills in 1.2 seconds while it is pressed. Without sliding, a slide is confirmed with two presses: the first one asks, the second one confirms."
+      "isRequired": false,
+      "defaultValue": "slide",
+      "notes": "Hold fills in 1.2 seconds while it is pressed. Without sliding, a slide is confirmed with two presses: the first one asks, the second one confirms."
     },
     {
       "name": "variant",
       "kind": "primary | destructive",
-      "notes": "Default primary. Use destructive when something will be gone."
+      "isRequired": false,
+      "defaultValue": "primary",
+      "notes": "Use destructive when something will be gone."
     },
     {
       "name": "confirmed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is confirmed. Set it to false to send it back, after an error for example. Without it, it stays confirmed."
     },
     {
       "name": "busy",
       "kind": "boolean",
-      "notes": "Default false. Stays at the end with a turning mark while the app works."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Stays at the end with a turning mark while the app works."
     },
     {
       "name": "busyLabel",
       "kind": "string",
-      "notes": "What it says while busy. Default the label."
+      "isRequired": false,
+      "defaultValue": "the label",
+      "notes": "What it says while busy."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. It cannot be confirmed, and a hold that has started stops."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "It cannot be confirmed, and a hold that has started stops."
     },
     {
       "name": "hint",
       "kind": "string",
+      "isRequired": false,
       "notes": "How to confirm, for a screen reader. Default Press and hold Enter to confirm on the web, Double tap to confirm on a phone."
     },
     {
       "name": "words",
       "kind": "Partial<ConfirmSliderWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: pressAgain. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Style on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

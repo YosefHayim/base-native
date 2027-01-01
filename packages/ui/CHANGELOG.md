@@ -1,7 +1,19 @@
 # What changed in Touchmade
 
-## Unreleased
+## 6.0.1
 
+Repairs only. Components that you copied with 6.0.0 keep working after `npm install touchmade@latest`, and most repairs come with the package alone. These copied files changed too: `brand-icon`, `detail-list`, `file-icon`, `flag`, `gauge`, `journey-line`, `radar-chart`, `share-sheet`, `tag`, `theme-toggle`, `thinking-trail`, `video-player` and `waiting-shutter`. If you use one of them, take its new file, such as `npx touchmade add journey-line --overwrite`. That replaces the lines you changed yourself, so commit first.
+
+- On a phone, long numbers beside a chart, such as €1,500, are no longer cut to "€1,…".
+- Letters are no longer cut when the phone shows larger text: in the radar chart, the gauge, the candle timer, the page numbers of the document viewer, the share sheet, the thinking trail and the waiting shutter. The title of a navigation bar and the numbers of the radio tuner keep their size.
+- With larger text, the times of the journey line stay on one line, and the weekly hours show whole names of days.
+- A screen reader says the name of the full screen button in the video player. Translate it with `words.fullScreen`.
+- The words of a button stay while it turns off or on. Before, they were gone for a moment, in every look.
+- On the web, a screen reader passes over an icon without a label, still, moving, or one that your app puts into a `Button`. Before, it could read an image without a name for each part of the icon. An icon in an element with a label is read once, with that label.
+- Deep carousel: on an iPhone the cards no longer cut through each other.
+- Carousel: with a part of the next slide in view, such as `visibleCount={1.2}`, the name, the dots and the buttons follow every slide, also the last one. In a browser, several slides in view now come to rest in their place after a swipe.
+- On Android, a sheet or a step tray that opens while someone types no longer lies behind the keyboard when they type on in it.
+- A toast at the bottom of a page stands above an open keyboard, on iPhone and on Android. It lay behind it.
 - On Android, a heading in the text editor stays readable while you type on another line. It vanished, was cut off, or ran together with the line below. The lines in the field stand a little closer together there.
 
 ## 6.0.0

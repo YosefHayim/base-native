@@ -52,77 +52,95 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "The question, or the reason to press. Required."
+      "isRequired": true,
+      "notes": "The question, or the reason to press."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A quiet line under the title."
     },
     {
       "name": "icon",
       "kind": "IconName",
+      "isRequired": false,
       "notes": "A small sign before the words."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the prompt needs first, such as a text field. It stands under the words."
     },
     {
       "name": "actionLabel",
       "kind": "string",
-      "notes": "Words on the button. Required."
+      "isRequired": true,
+      "notes": "Words on the button."
     },
     {
       "name": "onAction",
       "kind": "() => void | Promise<void>",
+      "isRequired": false,
       "notes": "Called on the press. With a promise the button waits for it, and if it fails, the prompt says so and offers another try."
     },
     {
       "name": "doneLabel",
       "kind": "string",
-      "notes": "The one line that is left after the press. Required."
+      "isRequired": true,
+      "notes": "The one line that is left after the press."
     },
     {
       "name": "onUndo",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "With this the line has an Undo button that brings the question back."
     },
     {
       "name": "onClose",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "With this there is a Not now button. Called when the prompt has closed its room."
     },
     {
       "name": "done",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Set when the app holds the answer. Change it in onAction and onUndo."
     },
     {
       "name": "defaultDone",
       "kind": "boolean",
-      "notes": "Default false. Starts with the line, for somebody who answered before."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Starts with the line, for somebody who answered before."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. The button waits, for example until a name is typed."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The button waits, for example until a name is typed."
     },
     {
       "name": "words",
       "kind": "Partial<InlineCtaWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: failed, undo and notNow. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the prompt."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -8,31 +8,38 @@
     {
       "name": "onValueChange",
       "kind": "(emoji: string) => void",
+      "isRequired": false,
       "notes": "Called with the chosen emoji, in the chosen skin tone."
     },
     {
       "name": "recent",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "Shown first, when your app keeps them. Without it the picker remembers its own."
     },
     {
       "name": "skinTone",
       "kind": "none | light | mediumLight | medium | mediumDark | dark",
-      "notes": "The tone of hands and people, when your app keeps it. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The tone of hands and people, when your app keeps it."
     },
     {
       "name": "onSkinToneChange",
       "kind": "(skinTone: EmojiSkinTone) => void",
+      "isRequired": false,
       "notes": "Called when a tone is chosen, by the button or by holding a hand."
     },
     {
       "name": "words",
       "kind": "Partial<EmojiPickerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: recent, smileys, people, animals, food, activities, travel, objects, symbols, searchEmoji, noEmojiFound, skinTone, defaultTone, lightTone, mediumLightTone, mediumTone, mediumDarkTone and darkTone. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ],

@@ -63,46 +63,59 @@
     {
       "name": "state",
       "kind": "idle | listening | thinking | speaking",
+      "isRequired": false,
       "notes": "What the birds are doing, when your app decides."
     },
     {
       "name": "defaultState",
       "kind": "idle | listening | thinking | speaking",
-      "notes": "What they do at the start, when the flock decides. Default idle."
+      "isRequired": false,
+      "defaultValue": "idle",
+      "notes": "What they do at the start, when the flock decides."
     },
     {
       "name": "onStateChange",
       "kind": "(nextState: VoiceOrbState) => void",
+      "isRequired": false,
       "notes": "Runs on a press: listening when it was idle, otherwise idle."
     },
     {
       "name": "level",
       "kind": "number",
-      "notes": "How loud the voice is, from 0 to 1. It moves the birds while they listen or speak. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "How loud the voice is, from 0 to 1. It moves the birds while they listen or speak."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How large the drawing is: 64, 136 or 224. The smallest shows a third of the birds. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How large the drawing is: 64, 136 or 224. The smallest shows a third of the birds."
     },
     {
       "name": "showLabel",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the state is written under the birds. On by default. A screen reader hears it either way."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['voiceDrawing']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: tapToTalk, listening, thinking, speaking and stopTalking. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it can't be pressed. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

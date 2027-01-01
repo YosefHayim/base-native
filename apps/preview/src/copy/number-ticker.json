@@ -59,26 +59,33 @@
     {
       "name": "value",
       "kind": "number",
-      "notes": "The number to show. The digits roll up when it grows and down when it falls. Required."
+      "isRequired": true,
+      "notes": "The number to show. The digits roll up when it grows and down when it falls."
     },
     {
       "name": "format",
       "kind": "(value: number) => string",
+      "isRequired": false,
       "notes": "Turns the number into the text on the screen, such as a price. By default in the app's language, such as 48,250."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number moves when it changes. Default roll."
+      "isRequired": false,
+      "defaultValue": "roll",
+      "notes": "How the number moves when it changes."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

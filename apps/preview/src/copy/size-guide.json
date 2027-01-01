@@ -28,82 +28,101 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "The title above the table. Required."
+      "isRequired": true,
+      "notes": "The title above the table."
     },
     {
       "name": "measures",
       "kind": "BodyMeasure[]",
-      "notes": "What is measured, with id, label and how: where to hold the tape. With an empty list it's only a table. Required."
+      "isRequired": true,
+      "notes": "What is measured, with id, label and how: where to hold the tape. With an empty list it's only a table."
     },
     {
       "name": "sizes",
       "kind": "GuideSize[]",
-      "notes": "From the smallest to the largest, each with id, label and ranges in centimeters, such as { chest: [95, 101] }. otherName is a second name, and disabled one that can't be chosen. Required."
+      "isRequired": true,
+      "notes": "From the smallest to the largest, each with id, label and ranges in centimeters, such as { chest: [95, 101] }. otherName is a second name, and disabled one that can't be chosen."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the chosen size, when your app keeps it."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
-      "notes": "Default null. The size at the start, when the control keeps it itself."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The size at the start, when the control keeps it itself."
     },
     {
       "name": "onValueChange",
       "kind": "(sizeId: string) => void",
+      "isRequired": false,
       "notes": "Called with the id of the chosen size."
     },
     {
       "name": "measurements",
       "kind": "Measurements",
+      "isRequired": false,
       "notes": "What somebody measured, by the id of the measure and always in centimeters. For when your app keeps it."
     },
     {
       "name": "defaultMeasurements",
       "kind": "Measurements",
+      "isRequired": false,
       "notes": "The measures at the start, such as the ones of the last order."
     },
     {
       "name": "onMeasurementsChange",
       "kind": "(measurements: Measurements) => void",
+      "isRequired": false,
       "notes": "Called with all measures, in centimeters. They are never rounded, so they don't drift between the units."
     },
     {
       "name": "unit",
       "kind": "'cm' | 'in'",
+      "isRequired": false,
       "notes": "The unit that is shown, when your app keeps it."
     },
     {
       "name": "defaultUnit",
       "kind": "'cm' | 'in'",
-      "notes": "Default cm."
+      "isRequired": false,
+      "defaultValue": "cm",
+      "notes": ""
     },
     {
       "name": "onUnitChange",
       "kind": "(unit: SizeUnit) => void",
+      "isRequired": false,
       "notes": "Called when somebody changes the unit."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Such as de-DE. Default: the app's language, or else the phone's."
     },
     {
       "name": "words",
       "kind": "Partial<SizeGuideWords>",
+      "isRequired": false,
       "notes": "Other words for fits, between, choose and the rest. {size} becomes the name of the size."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

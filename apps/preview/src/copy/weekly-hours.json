@@ -53,62 +53,78 @@
     {
       "name": "value",
       "kind": "WeekHours",
+      "isRequired": false,
       "notes": "The hours of each day, when your app keeps them. An empty or missing day is closed."
     },
     {
       "name": "defaultValue",
       "kind": "WeekHours",
+      "isRequired": false,
       "notes": "The hours at the start, when the control keeps them itself."
     },
     {
       "name": "onValueChange",
       "kind": "(weekHours: WeekHours) => void",
+      "isRequired": false,
       "notes": "Called with the whole week. Ask hasHoursProblem before you save it."
     },
     {
       "name": "readOnly",
       "kind": "boolean",
-      "notes": "Default false. The week for customers, with a line such as Open until 18:00."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The week for customers, with a line such as Open until 18:00."
     },
     {
       "name": "now",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The moment on the shop's own clock. Default: the clock of the phone."
     },
     {
       "name": "weekStartsOn",
       "kind": "'sunday' | 'monday' | 'saturday'",
+      "isRequired": false,
       "notes": "Default: the app's language, or else Sunday."
     },
     {
       "name": "clock",
       "kind": "12 | 24",
+      "isRequired": false,
       "notes": "Hours on the clock. The reader's language decides by default."
     },
     {
       "name": "minuteStep",
       "kind": "number",
-      "notes": "Default 15. The minutes between two times."
+      "isRequired": false,
+      "defaultValue": "15",
+      "notes": "The minutes between two times."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Nothing can be changed."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Nothing can be changed."
     },
     {
       "name": "words",
       "kind": "Partial<WeeklyHoursWords>",
+      "isRequired": false,
       "notes": "Other words for closed, addHours, openUntil and the rest."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

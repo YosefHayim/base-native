@@ -59,57 +59,104 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": true,
       "notes": "What a screen reader calls the button and the menu."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The rows: MenuButtonItem, or anything else. MenuButtonItem takes label, note, href and onPress, and closes the menu. With href it is a real link on the web. With onPress too, your app opens the page, and a phone needs that for a page inside the app. On a phone the row runs once the menu is gone, so it can open a dialog or a sheet. Opening the menu again before that forgets the row."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Optional. Keeps the menu open or closed."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Called when the menu starts to open or to close."
     },
     {
       "name": "iconSize",
       "kind": "number",
-      "notes": "Default 24. The size of the three lines."
+      "isRequired": false,
+      "defaultValue": "24",
+      "notes": "The size of the three lines."
     },
     {
       "name": "gap",
       "kind": "number",
-      "notes": "Default 12. From the button to the edge of the menu, so the edge clears the bar."
+      "isRequired": false,
+      "defaultValue": "12",
+      "notes": "From the button to the edge of the menu, so the edge clears the bar."
     },
     {
       "name": "topInset",
       "kind": "number",
-      "notes": "Default 0. What the phone keeps free at the top."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "What the phone keeps free at the top."
     },
     {
       "name": "bottomInset",
       "kind": "number",
-      "notes": "Default 0. What the phone keeps free at the bottom."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "What the phone keeps free at the bottom."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the button."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
+    },
+    {
+      "name": "MenuButtonItem label",
+      "kind": "string",
+      "isRequired": true,
+      "notes": "The words of the row."
+    },
+    {
+      "name": "MenuButtonItem note",
+      "kind": "string",
+      "isRequired": false,
+      "notes": "A quieter line with the label."
+    },
+    {
+      "name": "MenuButtonItem href",
+      "kind": "string",
+      "isRequired": false,
+      "notes": "Where the row goes. On the web it is a real link."
+    },
+    {
+      "name": "MenuButtonItem onPress",
+      "kind": "() => void",
+      "isRequired": false,
+      "notes": "Runs when someone presses the row."
+    },
+    {
+      "name": "MenuButtonItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
+      "notes": "Extra layout on the row."
     }
   ]
 }

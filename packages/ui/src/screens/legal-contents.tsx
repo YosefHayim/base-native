@@ -173,7 +173,7 @@ function createStyles(design: Design) {
       borderColor: design.border,
     },
     contentsNumber: {
-      width: 20,
+      minWidth: 20,
       color: design.mutedForeground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],

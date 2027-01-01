@@ -56,51 +56,65 @@
     {
       "name": "cities",
       "kind": "{ name, offset, workStart?, workEnd? }[]",
-      "notes": "One ribbon each. The first city is home. offset is minutes ahead of UTC on that date: 330 is Mumbai. workStart and workEnd are minutes after midnight there, 540 and 1080 by default. Required."
+      "isRequired": true,
+      "notes": "One ribbon each. The first city is home. offset is minutes ahead of UTC on that date: 330 is Mumbai. workStart and workEnd are minutes after midnight there, 540 and 1080 by default."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "The time in the first city, in minutes after midnight, when your app decides. 870 is 14:30."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "The time at the start, when the ribbon decides. Default 720."
+      "isRequired": false,
+      "defaultValue": "720",
+      "notes": "The time at the start, when the ribbon decides."
     },
     {
       "name": "onValueChange",
       "kind": "(minutesAfterMidnight: number) => void",
+      "isRequired": false,
       "notes": "Runs at every step while a finger, a mouse or a key moves the ribbons."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "Minutes between two times. Default 30."
+      "isRequired": false,
+      "defaultValue": "30",
+      "notes": "Minutes between two times."
     },
     {
       "name": "hourCycle",
       "kind": "h23 | h12",
-      "notes": "14:30 or 2:30 PM. Default h23."
+      "isRequired": false,
+      "defaultValue": "h23",
+      "notes": "14:30 or 2:30 PM."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the ribbon. Default Time."
+      "isRequired": false,
+      "defaultValue": "Time",
+      "notes": "What a screen reader calls the ribbon."
     },
     {
       "name": "words",
       "kind": "Partial<TimeZoneRibbonWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: everyoneAtWork, dayBefore, nextDay, morning and afternoon. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows the time but does not move. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

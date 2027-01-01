@@ -29,76 +29,92 @@
     {
       "name": "value",
       "kind": "{ start: number; end: number }",
+      "isRequired": false,
       "notes": "Both ends in minutes after midnight. An end before the start is the next day."
     },
     {
       "name": "defaultValue",
       "kind": "{ start: number; end: number }",
+      "isRequired": false,
       "notes": "Where the ends start when the ring holds them itself. From 23:00 to 07:00 by default."
     },
     {
       "name": "onValueChange",
       "kind": "(value: DayRange) => void",
+      "isRequired": false,
       "notes": "Called each time an end or the whole band moves to a new time."
     },
     {
       "name": "step",
       "kind": "number",
+      "isRequired": false,
       "notes": "Minutes a moved end settles on. 5 by default."
     },
     {
       "name": "shortest",
       "kind": "number",
+      "isRequired": false,
       "notes": "The fewest minutes between the ends. 30 by default."
     },
     {
       "name": "longest",
       "kind": "number",
+      "isRequired": false,
       "notes": "The most minutes between the ends. 23 and a half hours by default."
     },
     {
       "name": "startSign",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the first end carries. A moon by default."
     },
     {
       "name": "endSign",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the second end carries. A sun by default."
     },
     {
       "name": "words",
       "kind": "Partial<DayRingWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: from and to. The others stay English."
     },
     {
       "name": "formatTime",
       "kind": "(minute: number) => string",
+      "isRequired": false,
       "notes": "How a time is written and spoken. 23:15 by default."
     },
     {
       "name": "formatLength",
       "kind": "(minutes: number) => string",
+      "isRequired": false,
       "notes": "How the length is written and spoken. 7 h 45 by default."
     },
     {
       "name": "size",
       "kind": "'sm' | 'md' | 'lg'",
+      "isRequired": false,
       "notes": "240, 280 or 328 wide. md by default."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows the times and takes no changes. Off by default."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the length in the middle moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the length in the middle moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

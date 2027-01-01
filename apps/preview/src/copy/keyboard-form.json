@@ -40,32 +40,40 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The fields, and anything between them. Every text field joins by itself, in the order it stands. Required."
+      "isRequired": true,
+      "notes": "The fields, and anything between them. Every text field joins by itself, in the order it stands."
     },
     {
       "name": "bar",
       "kind": "with-keyboard | while-typing | none",
-      "notes": "When the bar with previous, next and done shows. Default with-keyboard. while-typing also shows it for a real keyboard."
+      "isRequired": false,
+      "defaultValue": "with-keyboard",
+      "notes": "When the bar with previous, next and done shows. while-typing also shows it for a real keyboard."
     },
     {
       "name": "words",
       "kind": "Partial<KeyboardFormWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: previousField, nextField and done. The others stay English."
     },
     {
       "name": "contentStyle",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the fields, such as the gap and the padding."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. The form fills its screen, so what is around it needs a height."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

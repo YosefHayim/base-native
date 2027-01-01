@@ -70,85 +70,118 @@
     {
       "name": "groups",
       "kind": "readonly SettingsGroup[]",
-      "notes": "{ id, title, note, rows }. The note stands under the rows. Required."
+      "isRequired": true,
+      "notes": "{ id, title, note, rows }. The note stands under the rows."
     },
     {
       "name": "person",
       "kind": "SettingsPerson",
+      "isRequired": false,
       "notes": "{ name, line, picture, person, flyingPictureId, onPress }: whose settings these are. The picture can have any size and is cut round at 56. Without one, person is how their drawn face looks, as in Avatar. With flyingPictureId it flies to the profile, as the conversation screen explains."
     },
     {
       "name": "version",
       "kind": "string",
+      "isRequired": false,
       "notes": "Stands at the very end. Can be copied."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<SettingsWords>",
+      "isRequired": false,
       "notes": "Every text that is not in a row. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title, such as your logo."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "SettingsRow every row",
       "kind": "{ id, title, line?, icon?, alsoCalled? }",
+      "isRequired": false,
       "notes": "alsoCalled holds other words that the search finds."
     },
     {
       "name": "SettingsRow kind: 'switch'",
       "kind": "{ checked, onChange(checked) }",
+      "isRequired": false,
       "notes": "Return { message } to say no: the switch goes back and the row shows the message."
     },
     {
       "name": "SettingsRow kind: 'choice'",
       "kind": "{ choices, chosenId, onChoose(choiceId) }",
+      "isRequired": false,
       "notes": "A choice is { id, label, line }. onChoose can say no too."
     },
     {
       "name": "SettingsRow kind: 'link'",
       "kind": "{ value?, onPress }",
+      "isRequired": false,
       "notes": "Opens another screen, so it has an arrow."
     },
     {
       "name": "SettingsRow kind: 'action'",
       "kind": "{ onPress }",
+      "isRequired": false,
       "notes": "Does something right here, such as Sign out."
     },
     {
       "name": "SettingsRow kind: 'value'",
       "kind": "{ value }",
+      "isRequired": false,
       "notes": "Only shows something."
     },
     {
       "name": "SettingsRow kind: 'danger'",
       "kind": "{ onPress }",
+      "isRequired": false,
       "notes": "Red, for what can't be undone."
     }
   ],
   "words": {
-    "back": "Spoken for the back button. Default Back.",
-    "title": "Default Settings.",
-    "searchSettings": "Default Search settings.",
-    "clearSearch": "Spoken for the cross. Default Clear search.",
-    "nothingFound": "{searched} becomes what was typed. Default Nothing here is called “{searched}”.",
-    "failed": "Shown when your app throws. Default That didn't go through. Check your connection and try again."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "Spoken for the back button."
+    },
+    "title": {
+      "defaultValue": "Settings",
+      "notes": ""
+    },
+    "searchSettings": {
+      "defaultValue": "Search settings",
+      "notes": ""
+    },
+    "clearSearch": {
+      "defaultValue": "Clear search",
+      "notes": "Spoken for the cross."
+    },
+    "nothingFound": {
+      "defaultValue": "Nothing here is called “{searched}”",
+      "notes": "{searched} becomes what was typed."
+    },
+    "failed": {
+      "defaultValue": "That didn't go through. Check your connection and try again",
+      "notes": "Shown when your app throws."
+    }
   }
 }

@@ -31,74 +31,131 @@
     {
       "name": "onSend",
       "kind": "(feedback: { mood: number | null; message: string }) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "The mood goes from 0 to 100, and is null when nobody moved the face. Return nothing when it arrived, or { message, field }. The field is message. Required."
+      "isRequired": true,
+      "notes": "The mood goes from 0 to 100, and is null when nobody moved the face. Return nothing when it arrived, or { message, field }. The field is message."
     },
     {
       "name": "onReviewInStore",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a quiet link to your page in the store, the same for every mood. To ask for a rating, use expo-store-review: Apple allows no other prompt."
     },
     {
       "name": "defaultMessage",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is known already, such as words from the search in help."
     },
     {
       "name": "maxLength",
       "kind": "number",
-      "notes": "Default 1000. The most letters a message can have."
+      "isRequired": false,
+      "defaultValue": "1000",
+      "notes": "The most letters a message can have."
     },
     {
       "name": "onDone",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the button after sending."
     },
     {
       "name": "onClose",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the cross."
     },
     {
       "name": "words",
       "kind": "Partial<FeedbackWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "FeedbackWords moods",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The words over the face, from the worst to the best."
     },
     {
       "name": "FeedbackWords messageTooLong",
       "kind": "(maxLength: number) => string",
+      "isRequired": false,
       "notes": "Gets how many letters fit in."
     }
   ],
   "words": {
-    "title": "Default How is it going?",
-    "line": "Default Your answer goes straight to the people who make this app.",
-    "mood": "The spoken name of the face. Default How it is going.",
-    "askUnhappy": "The question for a sad face. Default What went wrong?",
-    "askSoSo": "The question in the middle. Default What would make it better?",
-    "askHappy": "The question for a happy face. Default What do you like most?",
-    "messageExample": "Default A few words are enough.",
-    "sendToTeam": "The main button. Default Send to the team.",
-    "reviewInStore": "Default Write a review in the store.",
-    "answerMissing": "Default Move the face or write a few words.",
-    "failed": "When onSend throws. Default It wasn’t sent. Check your connection and try again.",
-    "sentTitle": "Default Thank you, we got it.",
-    "sentLine": "Default Someone on our team reads every message.",
-    "done": "The button after sending. Default Done.",
-    "close": "The spoken name of the cross. Default Close."
+    "title": {
+      "defaultValue": "How is it going?",
+      "notes": ""
+    },
+    "line": {
+      "defaultValue": "Your answer goes straight to the people who make this app",
+      "notes": ""
+    },
+    "mood": {
+      "defaultValue": "How it is going",
+      "notes": "The spoken name of the face."
+    },
+    "askUnhappy": {
+      "defaultValue": "What went wrong?",
+      "notes": "The question for a sad face."
+    },
+    "askSoSo": {
+      "defaultValue": "What would make it better?",
+      "notes": "The question in the middle."
+    },
+    "askHappy": {
+      "defaultValue": "What do you like most?",
+      "notes": "The question for a happy face."
+    },
+    "messageExample": {
+      "defaultValue": "A few words are enough",
+      "notes": ""
+    },
+    "sendToTeam": {
+      "defaultValue": "Send to the team",
+      "notes": "The main button."
+    },
+    "reviewInStore": {
+      "defaultValue": "Write a review in the store",
+      "notes": ""
+    },
+    "answerMissing": {
+      "defaultValue": "Move the face or write a few words",
+      "notes": ""
+    },
+    "failed": {
+      "defaultValue": "It wasn’t sent. Check your connection and try again",
+      "notes": "When onSend throws."
+    },
+    "sentTitle": {
+      "defaultValue": "Thank you, we got it",
+      "notes": ""
+    },
+    "sentLine": {
+      "defaultValue": "Someone on our team reads every message",
+      "notes": ""
+    },
+    "done": {
+      "defaultValue": "Done",
+      "notes": "The button after sending."
+    },
+    "close": {
+      "defaultValue": "Close",
+      "notes": "The spoken name of the cross."
+    }
   }
 }

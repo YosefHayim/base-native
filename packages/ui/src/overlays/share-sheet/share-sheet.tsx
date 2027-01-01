@@ -415,7 +415,7 @@ function createStyles(design: Design) {
       fontSize: 12,
     },
     state: {
-      height: 14,
+      minHeight: 14,
       color: design.mutedForeground,
       fontSize: 11,
     },

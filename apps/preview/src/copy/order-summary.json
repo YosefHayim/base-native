@@ -80,101 +80,127 @@
     {
       "name": "lines",
       "kind": "OrderLine[]",
-      "notes": "What is ordered: id, title and price in whole cents for one, and if you like description, quantity and media, a picture before the words. Required."
+      "isRequired": true,
+      "notes": "What is ordered: id, title and price in whole cents for one, and if you like description, quantity and media, a picture before the words."
     },
     {
       "name": "currency",
       "kind": "string",
-      "notes": "The three letters of the currency, such as USD. Required."
+      "isRequired": true,
+      "notes": "The three letters of the currency, such as USD."
     },
     {
       "name": "discounts",
       "kind": "OrderDiscount[]",
+      "isRequired": false,
       "notes": "What is taken off: id, label and savings in cents above zero. Together they never take more than the lines cost. An invalid one counts nothing, for a coupon that stopped working."
     },
     {
       "name": "delivery",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "The cents for delivery. 0 shows as free. null is not known yet: it says so and isn't counted."
     },
     {
       "name": "tax",
       "kind": "number",
+      "isRequired": false,
       "notes": "The cents of tax, as your server worked them out."
     },
     {
       "name": "taxIncluded",
       "kind": "boolean",
-      "notes": "Whether the prices already hold the tax. Then it stands under the total and isn't added. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether the prices already hold the tax. Then it stands under the total and isn't added."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "How amounts are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Default Your order."
+      "isRequired": false,
+      "defaultValue": "Your order",
+      "notes": ""
     },
     {
       "name": "folding",
       "kind": "phone | always | never",
-      "notes": "Where it folds down to the total. Default phone: on screens narrower than 640."
+      "isRequired": false,
+      "defaultValue": "phone: on screens narrower than 640",
+      "notes": "Where it folds down to the total."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is unfolded, when your app holds it."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Whether it starts unfolded. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether it starts unfolded."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when somebody folds or unfolds it."
     },
     {
       "name": "variant",
       "kind": "outline | ghost",
+      "isRequired": false,
+      "defaultValue": "outline",
       "notes": "Default outline, a card of its own. ghost has no edge, for a place that is a card already."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Between the lines and the sums, such as a coupon field. Folded they keep what was typed."
     },
     {
       "name": "words",
       "kind": "Partial<OrderSummaryWords>",
+      "isRequired": false,
       "notes": "Other words for subtotal, delivery, tax, total, free, notKnownYet, taxIncluded and countPieces."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
+      "isRequired": false,
       "notes": "How amounts move to their next value. The design decides by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     },
     {
       "name": "readOrderTotal",
       "kind": "(order: OrderAmounts) => number",
+      "isRequired": false,
       "notes": "The same total in cents, for the button that pays it."
     },
     {
       "name": "writeMoney",
       "kind": "({ cents, currency, locale }) => string",
+      "isRequired": false,
       "notes": "Writes an amount the way the summary does."
     }
   ]

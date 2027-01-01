@@ -196,7 +196,7 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
   const drawing = drawToggleSign(turned)
 
   return (
-    <Svg fill="none" height={20} viewBox="0 0 20 20" width={20}>
+    <Svg aria-hidden fill="none" height={20} viewBox="0 0 20 20" width={20}>
       <Path
         d={drawing.disc}
         stroke={design.foreground}

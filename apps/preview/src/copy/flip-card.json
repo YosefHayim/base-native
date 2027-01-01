@@ -63,46 +63,57 @@
     {
       "name": "front",
       "kind": "ReactNode",
-      "notes": "The side that shows first. Required."
+      "isRequired": true,
+      "notes": "The side that shows first."
     },
     {
       "name": "back",
       "kind": "ReactNode",
-      "notes": "The other side. The card is as high as its higher side. Required."
+      "isRequired": true,
+      "notes": "The other side. The card is as high as its higher side."
     },
     {
       "name": "flipped",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the back shows, when your app decides."
     },
     {
       "name": "defaultFlipped",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the back shows at the start, when the card decides. Off by default."
     },
     {
       "name": "onFlippedChange",
       "kind": "(isFlipped: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a press turns the card."
     },
     {
       "name": "direction",
       "kind": "horizontal | vertical",
-      "notes": "Which way it turns. Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": "Which way it turns."
     },
     {
       "name": "pressable",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the whole card is a button. On by default. Turn it off when the sides hold their own buttons."
     },
     {
       "name": "words",
       "kind": "Partial<FlipCardWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: showBack and showFront. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

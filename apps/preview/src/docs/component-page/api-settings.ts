@@ -1,4 +1,3 @@
-import en from '@/en.json'
 import { type ApiRow, groupApiRows } from './api-parts'
 
 export type ApiFilter = 'everything' | 'required' | 'options' | 'events'
@@ -10,8 +9,7 @@ export interface ApiSetting {
   kinds: readonly string[]
   isRequired: boolean
   isEvent: boolean
-  // As it is written in the notes, or null when they name none.
-  defaultValue: string | null
+  defaultValue: string | undefined
   meaning: string
 }
 
@@ -21,9 +19,6 @@ export interface ApiPartSettings {
 }
 
 const CHOICE_SEPARATOR = ' | '
-const SENTENCE_END = '. '
-const DEFAULT_START = 'Default '
-const DESIGN_DEFAULT_START = 'Default: the design, or else '
 
 export function readApiParts(
   controlName: string,
@@ -74,69 +69,16 @@ export function mentionsText(setting: ApiSetting, typedText: string) {
   return allWords.toLowerCase().includes(searchedText)
 }
 
-// The notes hold everything in sentences: "Default md. Icon sizes are square."
 function readSetting(partName: string, row: ApiRow): ApiSetting {
-  const sentences = row.notes.split(SENTENCE_END)
   const isEvent = row.kind.includes('=>')
-
-  const defaultSentence = sentences.find(isDefaultSentence)
-
-  const otherSentences = sentences.filter(function tellsMeaning(sentence) {
-    return isRequiredSentence(sentence) == false && sentence != defaultSentence
-  })
-
-  if (defaultSentence?.startsWith(DESIGN_DEFAULT_START)) {
-    otherSentences.push(en.apiDesignDefault)
-  }
 
   return {
     id: `${partName}:${row.name}:${row.kind}`,
     name: row.name,
     kinds: isEvent ? [row.kind] : row.kind.split(CHOICE_SEPARATOR),
-    isRequired: sentences.some(isRequiredSentence),
+    isRequired: row.isRequired,
     isEvent,
-    defaultValue: readDefault(defaultSentence),
-    meaning: joinSentences(otherSentences),
+    defaultValue: row.defaultValue,
+    meaning: row.notes,
   }
-}
-
-function isRequiredSentence(sentence: string) {
-  return sentence == 'Required' || sentence == 'Required.'
-}
-
-// "Default 24, or the height" says more than a value, so it stays a sentence.
-function isDefaultSentence(sentence: string) {
-  if (sentence.startsWith(DESIGN_DEFAULT_START)) {
-    return true
-  }
-
-  return sentence.startsWith(DEFAULT_START) && sentence.includes(',') == false
-}
-
-function readDefault(sentence: string | undefined) {
-  if (sentence == null) {
-    return null
-  }
-
-  const writtenDefault = sentence
-    .replace(DESIGN_DEFAULT_START, '')
-    .replace(DEFAULT_START, '')
-
-  if (writtenDefault.endsWith('.')) {
-    return writtenDefault.slice(0, -1)
-  }
-
-  return writtenDefault
-}
-
-function joinSentences(sentences: readonly string[]) {
-  const finishedSentences = sentences.map(function finish(sentence) {
-    if (sentence == '' || sentence.endsWith('.')) {
-      return sentence
-    }
-
-    return `${sentence}.`
-  })
-
-  return finishedSentences.join(' ')
 }

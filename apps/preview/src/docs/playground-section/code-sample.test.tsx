@@ -39,15 +39,18 @@ const bulbs = [
   { place: 'Right', watts: 60 },
 ]
 
+const required = { isRequired: true, notes: '' }
+const optional = { isRequired: false, notes: '' }
+
 const lampPlayground = createPlayground({
   control: Lamp,
   apiRows: [
-    { name: 'name', kind: 'string', notes: 'Required.' },
-    { name: 'isLit', kind: 'boolean', notes: 'Required.' },
-    { name: 'color', kind: 'warm | cold', notes: 'Default warm.' },
-    { name: 'brightness', kind: 'number', notes: 'Default 5.' },
-    { name: 'bulbs', kind: 'readonly Bulb[]', notes: '' },
-    { name: 'onLightChange', kind: '(nextIsLit) => void', notes: 'Required.' },
+    { name: 'name', kind: 'string', ...required },
+    { name: 'isLit', kind: 'boolean', ...required },
+    { name: 'color', kind: 'warm | cold', defaultValue: 'warm', ...optional },
+    { name: 'brightness', kind: 'number', defaultValue: '5', ...optional },
+    { name: 'bulbs', kind: 'readonly Bulb[]', ...optional },
+    { name: 'onLightChange', kind: '(nextIsLit) => void', ...required },
   ],
   importsByPath: { 'touchmade/lamp': { Lamp, Knob } },
   start: (
@@ -72,8 +75,8 @@ function Door(_door: DoorProps) {
 const doorPlayground = createPlayground({
   control: Door,
   apiRows: [
-    { name: 'open', kind: 'boolean', notes: 'Default false.' },
-    { name: 'guests', kind: 'string[]', notes: '' },
+    { name: 'open', kind: 'boolean', ...optional },
+    { name: 'guests', kind: 'string[]', ...optional },
   ],
   importsByPath: { 'touchmade/door': { Door } },
   dataTypes: { guests: 'string[]' },
@@ -174,7 +177,7 @@ function typesWhatTheAppHolds() {
 function importsATypeThatCanBeNull() {
   const plannedPlayground = createPlayground({
     control: Door,
-    apiRows: [{ name: 'guests', kind: 'GuestPlan | null', notes: '' }],
+    apiRows: [{ name: 'guests', kind: 'GuestPlan | null', ...optional }],
     importsByPath: { 'touchmade/door': { Door } },
     dataTypes: { guests: 'GuestPlan | null' },
     start: (
@@ -199,7 +202,7 @@ function namesLongListsTheAppHolds() {
 
   const partyPlayground = createPlayground({
     control: Door,
-    apiRows: [{ name: 'guests', kind: 'string[]', notes: '' }],
+    apiRows: [{ name: 'guests', kind: 'string[]', ...optional }],
     importsByPath: { 'touchmade/door': { Door } },
     dataTypes: { guests: 'string[]' },
     start: (
@@ -230,7 +233,7 @@ function namesLongListsTheAppHolds() {
 function writesPartsOfAGroup() {
   const shelfPlayground = createPlayground({
     control: Shelf.Root,
-    apiRows: [{ name: 'Root wide', kind: 'boolean', notes: 'Default false.' }],
+    apiRows: [{ name: 'Root wide', kind: 'boolean', ...optional }],
     importsByPath: { 'touchmade/shelf': { Shelf } },
     start: <Shelf.Root />,
   })
@@ -286,7 +289,7 @@ function Lantern(_lantern: { shape: 'round' | typeof lanternShape }) {
 function importsAChoiceOfItsOwnFile() {
   const lanternPlayground = createPlayground({
     control: Lantern,
-    apiRows: [{ name: 'shape', kind: 'round | six-sided', notes: 'Required.' }],
+    apiRows: [{ name: 'shape', kind: 'round | six-sided', ...required }],
     importsByPath: {
       'touchmade/lantern': { Lantern },
       'touchmade/lantern-six-sided': { lanternShape },

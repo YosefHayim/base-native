@@ -87,122 +87,151 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your camera view. It should fill the picture."
     },
     {
       "name": "onCapture",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when a picture should be taken."
     },
     {
       "name": "recording",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it films, when your app decides."
     },
     {
       "name": "onRecordingChange",
       "kind": "(recording: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when filming should start or stop."
     },
     {
       "name": "holdToFilm",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether holding the shutter films in a picture mode. On by default. With expo-camera turn it off, or switch the camera to its video mode first."
     },
     {
       "name": "maxSeconds",
       "kind": "number",
+      "isRequired": false,
       "notes": "The longest film. The ring shows how much is used, then it stops by itself. No limit by default."
     },
     {
       "name": "modes",
       "kind": "CameraCaptureMode[]",
-      "notes": "The modes by id and label, and films when the shutter starts a film. Default Photo (picture) and Video (video)."
+      "isRequired": false,
+      "defaultValue": "Photo (picture) and Video (video)",
+      "notes": "The modes by id and label, and films when the shutter starts a film."
     },
     {
       "name": "mode",
       "kind": "string",
+      "isRequired": false,
       "notes": "The id of the chosen mode, when your app decides."
     },
     {
       "name": "defaultMode",
       "kind": "string",
-      "notes": "The mode at the start. Default the first."
+      "isRequired": false,
+      "defaultValue": "the first",
+      "notes": "The mode at the start."
     },
     {
       "name": "onModeChange",
       "kind": "(mode: string) => void",
+      "isRequired": false,
       "notes": "Runs when a mode is chosen."
     },
     {
       "name": "zoomSteps",
       "kind": "CameraZoomStep[]",
+      "isRequired": false,
       "notes": "What your camera takes as value, and the label beside it. Two or more show the zoom bar. None by default."
     },
     {
       "name": "zoom",
       "kind": "number",
+      "isRequired": false,
       "notes": "The zoom, when your app decides. Between two steps it stands between them."
     },
     {
       "name": "defaultZoom",
       "kind": "number",
-      "notes": "The zoom at the start. Default the first step."
+      "isRequired": false,
+      "defaultValue": "the first step",
+      "notes": "The zoom at the start."
     },
     {
       "name": "onZoomChange",
       "kind": "(zoom: number) => void",
+      "isRequired": false,
       "notes": "Runs while the bar is dragged, and while a finger that films slides up or down."
     },
     {
       "name": "grid",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the lines show, when your app decides."
     },
     {
       "name": "defaultGrid",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether they show at the start. Off by default."
     },
     {
       "name": "onGridChange",
       "kind": "(grid: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the lines are switched."
     },
     {
       "name": "onFlip",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Turns to the other camera. The button shows only with it."
     },
     {
       "name": "lastPicture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "The picture taken last, small beside the shutter."
     },
     {
       "name": "onLastPicturePress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when that picture is pressed."
     },
     {
       "name": "words",
       "kind": "Partial<CameraCaptureWords>",
+      "isRequired": false,
       "notes": "What a screen reader says: modes, takePicture, startFilming, stopFilming, zoom, grid, flip and lastPicture. English by default."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "For the moment before the camera is ready. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. The picture is 3 by 4 and gives way when you set a height."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

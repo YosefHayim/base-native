@@ -1,11 +1,23 @@
 import type { ApiRow } from './api-parts'
 
-// Every text of a screen gets its own row under the settings.
+interface WordOfAScreen {
+  notes: string
+  defaultValue?: string
+}
+
+// Every text of a screen gets its own row under the settings. An app replaces
+// only the texts it wants, so none of them is required.
 export function describeWords(
   wordsType: string,
-  notesByWord: Readonly<Record<string, string>>,
+  words: Readonly<Record<string, WordOfAScreen>>,
 ): ApiRow[] {
-  return Object.entries(notesByWord).map(function describeWord([word, notes]) {
-    return { name: `${wordsType} ${word}`, kind: 'string', notes }
+  return Object.entries(words).map(function describeWord([name, word]) {
+    return {
+      name: `${wordsType} ${name}`,
+      kind: 'string',
+      isRequired: false,
+      defaultValue: word.defaultValue,
+      notes: word.notes,
+    }
   })
 }

@@ -84,351 +84,440 @@
     {
       "name": "Pagination children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Pagination style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Pagination entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "PaginationContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "PaginationContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "PaginationItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationLink children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "PaginationLink onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the page link."
     },
     {
       "name": "PaginationLink active",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Marks the link as the current page. Off by default."
     },
     {
       "name": "PaginationLink passed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Comes before the current page, so the ink runs under it too. Off by default."
     },
     {
       "name": "PaginationLink size",
       "kind": "md | icon",
-      "notes": "Default icon."
+      "isRequired": false,
+      "defaultValue": "icon",
+      "notes": ""
     },
     {
       "name": "PaginationLink style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationPrevious children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "PaginationPrevious onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the previous button."
     },
     {
       "name": "PaginationPrevious active",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Marks the button as selected. Off by default."
     },
     {
       "name": "PaginationPrevious size",
       "kind": "md | icon",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "PaginationPrevious style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationNext children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "PaginationNext onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the next button."
     },
     {
       "name": "PaginationNext active",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Marks the button as selected. Off by default."
     },
     {
       "name": "PaginationNext size",
       "kind": "md | icon",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "PaginationNext style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationEllipsis passed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "The current page comes after the hidden ones, so the ink runs under it too. Off by default."
     },
     {
       "name": "PaginationEllipsis style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationNumbered currentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is highlighted as current. Leave out to let it manage itself."
     },
     {
       "name": "PaginationNumbered defaultCurrentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is current at first. Without it, the first one."
     },
     {
       "name": "PaginationNumbered framed",
       "kind": "boolean",
-      "notes": "Adds a top line and padding around the row. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Adds a top line and padding around the row."
     },
     {
       "name": "PaginationNumbered nextLabel",
       "kind": "string",
-      "notes": "Words on the next button. On a phone only its arrow shows. Default \"Next\"."
+      "isRequired": false,
+      "defaultValue": "\"Next\"",
+      "notes": "Words on the next button. On a phone only its arrow shows."
     },
     {
       "name": "PaginationNumbered onPageChange",
       "kind": "(pageLabel: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new page name when someone picks a page."
     },
     {
       "name": "PaginationNumbered pageLabels",
       "kind": "readonly string[]",
-      "notes": "Page names to show, in order. Required."
+      "isRequired": true,
+      "notes": "Page names to show, in order."
     },
     {
       "name": "PaginationNumbered previousLabel",
       "kind": "string",
-      "notes": "Words on the previous button. On a phone only its arrow shows. Default \"Previous\"."
+      "isRequired": false,
+      "defaultValue": "\"Previous\"",
+      "notes": "Words on the previous button. On a phone only its arrow shows."
     },
     {
       "name": "PaginationNumbered showBreak",
       "kind": "boolean",
-      "notes": "Shows three dots before the last page. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows three dots before the last page."
     },
     {
       "name": "PaginationNumbered style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationMinimal align",
       "kind": "start | center | end",
-      "notes": "Places the row at the start, middle or end. Default center."
+      "isRequired": false,
+      "defaultValue": "center",
+      "notes": "Places the row at the start, middle or end."
     },
     {
       "name": "PaginationMinimal caption",
       "kind": "string",
-      "notes": "Text shown between the two buttons. Required."
+      "isRequired": true,
+      "notes": "Text shown between the two buttons."
     },
     {
       "name": "PaginationMinimal framed",
       "kind": "boolean",
-      "notes": "Adds a top line and padding around the row. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Adds a top line and padding around the row."
     },
     {
       "name": "PaginationMinimal nextLabel",
       "kind": "string",
-      "notes": "Words on the next button. Default \"Next\"."
+      "isRequired": false,
+      "defaultValue": "\"Next\"",
+      "notes": "Words on the next button."
     },
     {
       "name": "PaginationMinimal previousLabel",
       "kind": "string",
-      "notes": "Words on the previous button. Default \"Previous\"."
+      "isRequired": false,
+      "defaultValue": "\"Previous\"",
+      "notes": "Words on the previous button."
     },
     {
       "name": "PaginationMinimal onPreviousPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when the previous button is pressed."
     },
     {
       "name": "PaginationMinimal onNextPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when the next button is pressed."
     },
     {
       "name": "PaginationMinimal style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationButtonGroup align",
       "kind": "start | center | end",
-      "notes": "Places the row at the start, middle or end. Default center."
+      "isRequired": false,
+      "defaultValue": "center",
+      "notes": "Places the row at the start, middle or end."
     },
     {
       "name": "PaginationButtonGroup currentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is highlighted as current. Leave out to let it manage itself."
     },
     {
       "name": "PaginationButtonGroup defaultCurrentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is current at first. Without it, the first one."
     },
     {
       "name": "PaginationButtonGroup nextLabel",
       "kind": "string",
-      "notes": "Words on the next button. Default \"Next\"."
+      "isRequired": false,
+      "defaultValue": "\"Next\"",
+      "notes": "Words on the next button."
     },
     {
       "name": "PaginationButtonGroup pageLabels",
       "kind": "readonly string[]",
-      "notes": "Page names to show, in order. Required."
+      "isRequired": true,
+      "notes": "Page names to show, in order."
     },
     {
       "name": "PaginationButtonGroup previousLabel",
       "kind": "string",
-      "notes": "Words on the previous button. Default \"Previous\"."
+      "isRequired": false,
+      "defaultValue": "\"Previous\"",
+      "notes": "Words on the previous button."
     },
     {
       "name": "PaginationButtonGroup onPageChange",
       "kind": "(pageLabel: string) => void",
+      "isRequired": false,
       "notes": "Receives the page picked by a number, previous or next."
     },
     {
       "name": "PaginationButtonGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationAdvanced caption",
       "kind": "string",
+      "isRequired": false,
       "notes": "Text shown beside the page buttons. Default \"Page 2 of 10\", with the current page."
     },
     {
       "name": "PaginationAdvanced currentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is highlighted as current. Leave out to let it manage itself."
     },
     {
       "name": "PaginationAdvanced defaultCurrentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is current at first. Without it, the first one."
     },
     {
       "name": "PaginationAdvanced centered",
       "kind": "boolean",
-      "notes": "Centers the content instead of spreading it apart. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Centers the content instead of spreading it apart."
     },
     {
       "name": "PaginationAdvanced nextLabel",
       "kind": "string",
-      "notes": "Words on the next button. Default \"Next\"."
+      "isRequired": false,
+      "defaultValue": "\"Next\"",
+      "notes": "Words on the next button."
     },
     {
       "name": "PaginationAdvanced pageLabels",
       "kind": "readonly string[]",
-      "notes": "Page names to show, in order. Required."
+      "isRequired": true,
+      "notes": "Page names to show, in order."
     },
     {
       "name": "PaginationAdvanced previousLabel",
       "kind": "string",
-      "notes": "Words on the previous button. Default \"Previous\"."
+      "isRequired": false,
+      "defaultValue": "\"Previous\"",
+      "notes": "Words on the previous button."
     },
     {
       "name": "PaginationAdvanced showBreak",
       "kind": "boolean",
-      "notes": "Shows three dots before the last page. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows three dots before the last page."
     },
     {
       "name": "PaginationAdvanced onPageChange",
       "kind": "(pageLabel: string) => void",
+      "isRequired": false,
       "notes": "Receives the page picked by a number, previous or next."
     },
     {
       "name": "PaginationAdvanced style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationDots currentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is highlighted as current. Leave out to let it manage itself."
     },
     {
       "name": "PaginationDots defaultCurrentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is current at first. Without it, the first one."
     },
     {
       "name": "PaginationDots onPageChange",
       "kind": "(pageLabel: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new page name when someone picks a page."
     },
     {
       "name": "PaginationDots pages",
       "kind": "readonly PaginationDotPage[]",
-      "notes": "One dot per page, with its name and caption. Required."
+      "isRequired": true,
+      "notes": "One dot per page, with its name and caption."
     },
     {
       "name": "PaginationDots style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "PaginationLine currentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is highlighted as current. Leave out to let it manage itself."
     },
     {
       "name": "PaginationLine defaultCurrentLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Page that is current at first. Without it, the first one."
     },
     {
       "name": "PaginationLine onPageChange",
       "kind": "(pageLabel: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new page name when someone picks a page."
     },
     {
       "name": "PaginationLine pageLabels",
       "kind": "readonly string[]",
-      "notes": "One line segment per page name, in order. Required."
+      "isRequired": true,
+      "notes": "One line segment per page name, in order."
     },
     {
       "name": "PaginationLine style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

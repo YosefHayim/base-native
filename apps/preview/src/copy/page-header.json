@@ -80,72 +80,88 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "What the page is about. Required."
+      "isRequired": true,
+      "notes": "What the page is about."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A line or two under the title."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A photo, a map or a drawing that fills the place it gets, 16 to 10. It shrinks into the bar."
     },
     {
       "name": "crumbs",
       "kind": "readonly Crumb[]",
+      "isRequired": false,
       "notes": "The way to this page, as in Breadcrumb. The last one is this page."
     },
     {
       "name": "onCrumbPress",
       "kind": "(id: string) => void",
+      "isRequired": false,
       "notes": "Called with the page someone wants to go back to."
     },
     {
       "name": "primaryLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Words on the main button. It stays within reach in the bar."
     },
     {
       "name": "onPrimaryPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when the main button is pressed, large or in the bar."
     },
     {
       "name": "secondaryLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Words on a second, quieter button. It scrolls away with the page."
     },
     {
       "name": "onSecondaryPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Called when the second button is pressed."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "The page. With it the header holds the scrolling and needs a height, such as the screen's. Without it the header stands still."
     },
     {
       "name": "scroll",
       "kind": "PageHeaderScroll",
+      "isRequired": false,
       "notes": "From usePageHeaderScroll, when your own list scrolls. The list takes scroll.onScroll, and PageHeaderTop as its first part."
     },
     {
       "name": "topInset",
       "kind": "number",
-      "notes": "Height of the phone's status bar over the header. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Height of the phone's status bar over the header."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -72,72 +72,89 @@
     {
       "name": "addresses",
       "kind": "SavedAddress[]",
-      "notes": "id, name, and the lines in the order of their country. Nothing is reordered and no line is expected. With a problem, such as a country you don't deliver to, it can't be chosen. Required."
+      "isRequired": true,
+      "notes": "id, name, and the lines in the order of their country. Nothing is reordered and no line is expected. With a problem, such as a country you don't deliver to, it can't be chosen."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the address for this order, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The address that is chosen at the start. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(addressId: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when an address is chosen, and with null when the chosen one is removed. A parcel never moves to another address by itself."
     },
     {
       "name": "defaultAddressId",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The address that new orders start with. When it is not among the addresses, the first one is the default."
     },
     {
       "name": "onDefaultAddressChange",
       "kind": "(addressId: string | null) => void",
+      "isRequired": false,
       "notes": "Shows Make default. Also runs when the default is removed: with the first address left, or with null after the last one."
     },
     {
       "name": "onAddPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a last row that adds an address. Open your form here."
     },
     {
       "name": "onEditPress",
       "kind": "(addressId: string) => void",
+      "isRequired": false,
       "notes": "Shows Edit for each address. Open your form with it."
     },
     {
       "name": "onRemove",
       "kind": "(addressId: string) => Promise<void> | void",
+      "isRequired": false,
       "notes": "Shows Remove. Runs once the time to undo is over, or when the screen is left before. If it fails, the address comes back."
     },
     {
       "name": "undoSeconds",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "8",
       "notes": "How long a removed address can be brought back. Default 8, and ten times as long with a screen reader."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above the addresses. Default Send to."
+      "isRequired": false,
+      "defaultValue": "Send to",
+      "notes": "The words above the addresses."
     },
     {
       "name": "words",
       "kind": "Partial<AddressBookWords>",
+      "isRequired": false,
       "notes": "Other words for add, defaultAddress, edit, makeDefault, remove, undo, empty, notRemoved, removed, nextDefault and moreFor."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

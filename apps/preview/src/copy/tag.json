@@ -21,27 +21,33 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "Words on the tag. Required."
+      "isRequired": true,
+      "notes": "Words on the tag."
     },
     {
       "name": "onRemove",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Adds a remove button that runs this when pressed."
     },
     {
       "name": "words",
       "kind": "Partial<TagWords>",
+      "isRequired": false,
       "notes": "Replace the word: removeTag."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the tag."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

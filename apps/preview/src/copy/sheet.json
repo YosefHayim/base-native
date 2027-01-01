@@ -109,186 +109,234 @@
     {
       "name": "Sheet open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "Sheet defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "Sheet onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when it should open or close: a press on the trigger, a close button or outside, a drag, Escape or the back button."
     },
     {
       "name": "Sheet children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The trigger, if there is one, and a SheetContent."
     },
     {
       "name": "Sheet style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the panel that opens. For the trigger use SheetTrigger style."
     },
     {
       "name": "Sheet entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. How the trigger appears when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How the trigger appears when it mounts. Your design can set another one."
     },
     {
       "name": "SheetTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What you press to open it."
     },
     {
       "name": "SheetTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a trigger that shows only an icon, for screen readers."
     },
     {
       "name": "SheetTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the trigger."
     },
     {
       "name": "SheetContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The parts below, or anything else."
     },
     {
       "name": "SheetContent side",
       "kind": "top | right | bottom | left",
-      "notes": "Default bottom. The edge it comes from. Left and right are as tall as the screen, and change places in a right-to-left app."
+      "isRequired": false,
+      "defaultValue": "bottom",
+      "notes": "The edge it comes from. Left and right are as tall as the screen, and change places in a right-to-left app."
     },
     {
       "name": "SheetContent size",
       "kind": "sm | md",
-      "notes": "Default md. How wide a sheet on the left or right is."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How wide a sheet on the left or right is."
     },
     {
       "name": "SheetContent stops",
       "kind": "readonly number[]",
+      "isRequired": false,
       "notes": "Only for side bottom. The heights it rests at, each a share of the screen height between 0 and 1. Without them it is as tall as its content, up to 90% of the screen."
     },
     {
       "name": "SheetContent stop",
       "kind": "number",
+      "isRequired": false,
       "notes": "The height it rests at now. Leave out to let the sheet keep it."
     },
     {
       "name": "SheetContent defaultStop",
       "kind": "number",
-      "notes": "Default the lowest stop. The height it opens at."
+      "isRequired": false,
+      "defaultValue": "the lowest stop",
+      "notes": "The height it opens at."
     },
     {
       "name": "SheetContent onStopChange",
       "kind": "(nextStop: number) => void",
+      "isRequired": false,
       "notes": "Runs with the new stop after a drag, a press on the handle or an arrow key."
     },
     {
       "name": "SheetContent words",
       "kind": "Partial<SheetWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: sheetHeight and close. The others stay English."
     },
     {
       "name": "SheetContent showCloseButton",
       "kind": "boolean",
-      "notes": "Default true. A cross in the corner. Pass false for a sheet that has its own button."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "A cross in the corner. Pass false for a sheet that has its own button."
     },
     {
       "name": "SheetContent label",
       "kind": "string",
-      "notes": "Default the words of SheetTitle. The name a screen reader says when it opens. Write it when there is no SheetTitle, or when the title is more than plain words."
+      "isRequired": false,
+      "defaultValue": "the words of SheetTitle",
+      "notes": "The name a screen reader says when it opens. Write it when there is no SheetTitle, or when the title is more than plain words."
     },
     {
       "name": "SheetContent topInset",
       "kind": "number",
-      "notes": "Default 0. Room for the status bar when it comes from the top, left or right, such as insets.top from your safe-area library."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Room for the status bar when it comes from the top, left or right, such as insets.top from your safe-area library."
     },
     {
       "name": "SheetContent bottomInset",
       "kind": "number",
-      "notes": "Default 0. Room for the home indicator, such as insets.bottom. It goes away while the keyboard is up."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "Room for the home indicator, such as insets.bottom. It goes away while the keyboard is up."
     },
     {
       "name": "SheetContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the panel."
     },
     {
       "name": "SheetHeader children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "Usually a title and a description. The sheet is dragged by it."
     },
     {
       "name": "SheetHeader style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the header."
     },
     {
       "name": "SheetTitle children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The heading, at most two lines. Plain words are also the name a screen reader says. Anything else needs a label on SheetContent."
     },
     {
       "name": "SheetTitle style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra style on the words."
     },
     {
       "name": "SheetDescription children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "A line under the title. A long text scrolls, and the footer stays on the screen."
     },
     {
       "name": "SheetDescription style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra style on the words."
     },
     {
       "name": "SheetBody children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The content between header and footer. It scrolls when it is longer than the sheet, and keeps the focused field above the keyboard."
     },
     {
       "name": "SheetBody scrollable",
       "kind": "boolean",
-      "notes": "Default true. Pass false when the children scroll by themselves, such as a FlatList. They then get the full width, with no padding."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Pass false when the children scroll by themselves, such as a FlatList. They then get the full width, with no padding."
     },
     {
       "name": "SheetBody style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the body."
     },
     {
       "name": "SheetFooter children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "Stays visible at the bottom, also when the body scrolls or the keyboard is up."
     },
     {
       "name": "SheetFooter style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the footer."
     },
     {
       "name": "SheetClose children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What you press to close it. Without children it is a cross."
     },
     {
       "name": "SheetClose label",
       "kind": "string",
-      "notes": "Default Close. What a screen reader calls the cross."
+      "isRequired": false,
+      "defaultValue": "Close",
+      "notes": "What a screen reader calls the cross."
     },
     {
       "name": "SheetClose style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style on the button."
     },
     {
       "name": "SheetOverlay style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "The dim area behind the panel. SheetContent already draws one."
     }
   ]

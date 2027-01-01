@@ -104,61 +104,76 @@
     {
       "name": "people",
       "kind": "readonly BillPerson[]",
-      "notes": "Who shares the bill: id, name and, if you like, initials. The first person stands out in the brand color. Required."
+      "isRequired": true,
+      "notes": "Who shares the bill: id, name and, if you like, initials. The first person stands out in the brand color."
     },
     {
       "name": "total",
       "kind": "number",
-      "notes": "The whole bill in cents: 18640 is 186.40. Required."
+      "isRequired": true,
+      "notes": "The whole bill in cents: 18640 is 186.40."
     },
     {
       "name": "value",
       "kind": "BillShares",
+      "isRequired": false,
       "notes": "What each person pays, in cents by the person's id, like { noa: 3600 }, when your app decides. A new person starts at 0. When somebody leaves or the total changes, the others share the difference in proportion."
     },
     {
       "name": "defaultValue",
       "kind": "BillShares",
+      "isRequired": false,
       "notes": "The same at the start, when the bar decides. Without it everybody pays the same until a border moves."
     },
     {
       "name": "onValueChange",
       "kind": "(shares: BillShares) => void",
+      "isRequired": false,
       "notes": "Runs when a border moves or Even is pressed, and once when the shares had to change because people or total did. They always add up to the total."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "How many cents a border goes at a time, by finger and by arrow key. Default 50."
+      "isRequired": false,
+      "defaultValue": "50",
+      "notes": "How many cents a border goes at a time, by finger and by arrow key."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above the total. Default Total."
+      "isRequired": false,
+      "defaultValue": "Total",
+      "notes": "The words above the total."
     },
     {
       "name": "words",
       "kind": "Partial<BillSplitterWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: even and moveMoneyBetween. The others stay English."
     },
     {
       "name": "formatAmount",
       "kind": "(cents: number) => string",
+      "isRequired": false,
       "notes": "Writes an amount, for a currency or another language. By default 18640 becomes 186.40."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the split is fixed. Off by default."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the total and the amounts on the bar move when they change. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the total and the amounts on the bar move when they change. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

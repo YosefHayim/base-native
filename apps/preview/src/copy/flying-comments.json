@@ -36,57 +36,73 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The video or picture below the comments. It keeps every press, because the comments take none."
     },
     {
       "name": "comments",
       "kind": "readonly FlyingComment[]",
+      "isRequired": true,
       "notes": "All comments, the newest at the end. Each one takes id, text, an optional name and own. Add one and it flies. A video adds each comment at its moment."
     },
     {
       "name": "paused",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Optional. Stops the comments where they are, such as together with your video."
     },
     {
       "name": "defaultPaused",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "onPausedChange",
       "kind": "(isPaused: boolean) => void",
+      "isRequired": false,
       "notes": "Called when the person presses pause or goes on."
     },
     {
       "name": "lanes",
       "kind": "number",
-      "notes": "Default 4. At most this many. A low picture has room for fewer."
+      "isRequired": false,
+      "defaultValue": "4",
+      "notes": "At most this many. A low picture has room for fewer."
     },
     {
       "name": "speed",
       "kind": "number",
-      "notes": "Default 70. In points per second."
+      "isRequired": false,
+      "defaultValue": "70",
+      "notes": "In points per second."
     },
     {
       "name": "waitingLimit",
       "kind": "number",
-      "notes": "Default 12. How many wait for a free lane when many arrive at once. Older ones are then only in the list. The person's own comment always flies."
+      "isRequired": false,
+      "defaultValue": "12",
+      "notes": "How many wait for a free lane when many arrive at once. Older ones are then only in the list. The person's own comment always flies."
     },
     {
       "name": "words",
       "kind": "Partial<FlyingCommentsWords>",
+      "isRequired": false,
       "notes": "Other words for the buttons and the empty list."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around it."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

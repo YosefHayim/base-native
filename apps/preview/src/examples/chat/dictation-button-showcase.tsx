@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   time: {
-    width: 38,
+    minWidth: 38,
     color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],

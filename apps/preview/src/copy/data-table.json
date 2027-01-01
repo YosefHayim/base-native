@@ -47,231 +47,292 @@
     {
       "name": "DataTable label",
       "kind": "string",
-      "notes": "Required. The name of the table for a screen reader."
+      "isRequired": true,
+      "notes": "The name of the table for a screen reader."
     },
     {
       "name": "DataTable columns",
       "kind": "DataTableColumn<Row>[]",
-      "notes": "Required. Each has an id, the name of the field in your row, and a heading. kind is text, number, date or choice and decides the alignment and the filter. A date is given as 2027-05-01, with or without a time behind it, and shown in the language of the app. While nobody changed a width, the columns share the room in proportion to their width. Optional: width, pinned, sortable, filterable, choices, formatValue, renderCell. Keep the list outside the component or in useMemo."
+      "isRequired": true,
+      "notes": "Each has an id, the name of the field in your row, and a heading. kind is text, number, date or choice and decides the alignment and the filter. A date is given as 2027-05-01, with or without a time behind it, and shown in the language of the app. While nobody changed a width, the columns share the room in proportion to their width. Optional: width, pinned, sortable, filterable, choices, formatValue, renderCell. Keep the list outside the component or in useMemo."
     },
     {
       "name": "DataTable rows",
       "kind": "Row[]",
-      "notes": "Required. Your own objects, each with an id. A missing value shows a dash and is sorted last."
+      "isRequired": true,
+      "notes": "Your own objects, each with an id. A missing value shows a dash and is sorted last."
     },
     {
       "name": "DataTable sort",
       "kind": "DataTableSort | null",
+      "isRequired": false,
       "notes": "The sorted column and its direction, when your app holds it."
     },
     {
       "name": "DataTable defaultSort",
       "kind": "DataTableSort | null",
+      "isRequired": false,
       "notes": "Default null, the order of your rows."
     },
     {
       "name": "DataTable onSortChange",
       "kind": "(sort) => void",
+      "isRequired": false,
       "notes": "Runs after a heading is pressed. A new column sorts ascending. The same column flips."
     },
     {
       "name": "DataTable showSearch",
       "kind": "boolean",
-      "notes": "Default true. One search over all columns. Every typed word has to be somewhere in the row."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "One search over all columns. Every typed word has to be somewhere in the row."
     },
     {
       "name": "DataTable search",
       "kind": "string",
+      "isRequired": false,
       "notes": "The typed words, when your app holds them."
     },
     {
       "name": "DataTable defaultSearch",
       "kind": "string",
-      "notes": "Default an empty search."
+      "isRequired": false,
+      "defaultValue": "an empty search",
+      "notes": ""
     },
     {
       "name": "DataTable onSearchChange",
       "kind": "(search) => void",
+      "isRequired": false,
       "notes": "Runs at every typed letter."
     },
     {
       "name": "DataTable filters",
       "kind": "DataTableFilter[]",
+      "isRequired": false,
       "notes": "One filter per column at most: text, range, dates or choices. When your app holds them."
     },
     {
       "name": "DataTable defaultFilters",
       "kind": "DataTableFilter[]",
-      "notes": "Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": ""
     },
     {
       "name": "DataTable onFiltersChange",
       "kind": "(filters) => void",
+      "isRequired": false,
       "notes": "Runs when a filter is set, changed or removed."
     },
     {
       "name": "DataTable selectable",
       "kind": "boolean",
-      "notes": "Default false. Adds a checkbox to every row. Shift and a press choose a span, and on a phone holding a row does."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Adds a checkbox to every row. Shift and a press choose a span, and on a phone holding a row does."
     },
     {
       "name": "DataTable selectedIds",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The chosen rows, when your app holds them."
     },
     {
       "name": "DataTable defaultSelectedIds",
       "kind": "string[]",
-      "notes": "Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": ""
     },
     {
       "name": "DataTable onSelectedIdsChange",
       "kind": "(selectedIds) => void",
+      "isRequired": false,
       "notes": "Runs when the choice changes."
     },
     {
       "name": "DataTable actions",
       "kind": "DataTableAction[]",
+      "isRequired": false,
       "notes": "What can be done with the chosen rows. onPress receives their ids. They take the place of the search while rows are chosen."
     },
     {
       "name": "DataTable hiddenColumnIds",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The hidden columns, when your app holds them. The last column can't be hidden."
     },
     {
       "name": "DataTable defaultHiddenColumnIds",
       "kind": "string[]",
-      "notes": "Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": ""
     },
     {
       "name": "DataTable onHiddenColumnIdsChange",
       "kind": "(hiddenColumnIds) => void",
+      "isRequired": false,
       "notes": "Runs when a column is hidden or shown."
     },
     {
       "name": "DataTable columnWidths",
       "kind": "Record<string, number>",
+      "isRequired": false,
       "notes": "Changed widths in points by column id, when your app holds them."
     },
     {
       "name": "DataTable defaultColumnWidths",
       "kind": "Record<string, number>",
-      "notes": "Default none. The columns then share the room."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The columns then share the room."
     },
     {
       "name": "DataTable onColumnWidthsChange",
       "kind": "(columnWidths) => void",
+      "isRequired": false,
       "notes": "Runs while a column edge is dragged. Save it to keep the widths for next time."
     },
     {
       "name": "DataTable pageSize",
       "kind": "number",
+      "isRequired": false,
       "notes": "Shows pages of this many rows. Without it all rows scroll, and only the ones in sight are drawn."
     },
     {
       "name": "DataTable page",
       "kind": "number",
+      "isRequired": false,
       "notes": "The page, counted from 1, when your app holds it."
     },
     {
       "name": "DataTable defaultPage",
       "kind": "number",
-      "notes": "Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": ""
     },
     {
       "name": "DataTable onPageChange",
       "kind": "(page) => void",
+      "isRequired": false,
       "notes": "Runs when a page is turned, and with 1 when a sort, search or filter changes."
     },
     {
       "name": "DataTable onAskServer",
       "kind": "(question) => void",
+      "isRequired": false,
       "notes": "For rows that your server sorts, filters and cuts into pages. The table then changes nothing about them. Runs once for every new sort, search, filter or page, always with all four: sort, search, filters and page. Set status to loading until the rows are here, and drop an answer when a newer question was asked. Pass choices for a choice column, because the table only knows the rows of one page."
     },
     {
       "name": "DataTable rowCount",
       "kind": "number",
-      "notes": "How many rows your server has. Default the rows the table knows."
+      "isRequired": false,
+      "defaultValue": "the rows the table knows",
+      "notes": "How many rows your server has."
     },
     {
       "name": "DataTable status",
       "kind": "ready | loading | error",
-      "notes": "Default ready. While loading, rows that are already there stay and turn pale. After an error they stay too, and a line above them says that the new ones did not arrive."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "While loading, rows that are already there stay and turn pale. After an error they stay too, and a line above them says that the new ones did not arrive."
     },
     {
       "name": "DataTable onRetry",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Adds a button to the error."
     },
     {
       "name": "DataTable moreStatus",
       "kind": "idle | loading | error | end",
+      "isRequired": false,
       "notes": "For endless rows, together with onLoadMore. The same words as List footer."
     },
     {
       "name": "DataTable onLoadMore",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once shortly before the last row is reached, and again after a new sort, search or filter."
     },
     {
       "name": "DataTable onRowPress",
       "kind": "(row) => void",
+      "isRequired": false,
       "notes": "Opens a row. Enter does the same."
     },
     {
       "name": "DataTable size",
       "kind": "sm | md | lg",
-      "notes": "Default md. Rows of 36, 44 or 56 points."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "Rows of 36, 44 or 56 points."
     },
     {
       "name": "DataTable height",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "462",
       "notes": "The tallest the table gets before its rows scroll. Default 462, and with pages as tall as the page."
     },
     {
       "name": "DataTable empty",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Shown in place of the words when there are no rows at all."
     },
     {
       "name": "DataTable words",
       "kind": "Partial<DataTableWords>",
-      "notes": "Every word the table brings itself. Default English."
+      "isRequired": false,
+      "defaultValue": "English",
+      "notes": "Every word the table brings itself."
     },
     {
       "name": "DataTable children",
       "kind": "ReactNode",
-      "notes": "Your own arrangement of DataTableToolbar, DataTableFilterChips, DataTableGrid and DataTableFooter. Default all four."
+      "isRequired": false,
+      "defaultValue": "all four",
+      "notes": "Your own arrangement of DataTableToolbar, DataTableFilterChips, DataTableGrid and DataTableFooter."
     },
     {
       "name": "DataTable style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the table."
     },
     {
       "name": "DataTable entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "DataTableToolbar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the search, the filters and the columns menu."
     },
     {
       "name": "DataTableFilterChips style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the filters in use."
     },
     {
       "name": "DataTableGrid style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the headings and rows."
     },
     {
       "name": "DataTableFooter style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the row count and the page buttons."
     }
   ]

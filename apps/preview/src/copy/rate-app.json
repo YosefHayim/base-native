@@ -45,42 +45,52 @@
     {
       "name": "appName",
       "kind": "string",
-      "notes": "The name of your app, for the title. Required."
+      "isRequired": true,
+      "notes": "The name of your app, for the title."
     },
     {
       "name": "onOpenStore",
       "kind": "() => void | Promise<void>",
-      "notes": "Open your page in the store. writeAppStoreReviewAddress and writeGooglePlayAddress write its address. When it throws or rejects, the person reads that the store didn't open. Required."
+      "isRequired": true,
+      "notes": "Open your page in the store. writeAppStoreReviewAddress and writeGooglePlayAddress write its address. When it throws or rejects, the person reads that the store didn't open."
     },
     {
       "name": "onWriteToUs",
       "kind": "() => void",
+      "isRequired": true,
       "notes": "Open your own screen for messages, such as the feedback screen. Required, because both ways are there for everybody."
     },
     {
       "name": "store",
       "kind": "apple-app-store | google-play | samsung-galaxy-store | huawei-appgallery",
+      "isRequired": false,
       "notes": "The store that is named. Without it, the store of the phone."
     },
     {
       "name": "layout",
       "kind": "doors | rows",
-      "notes": "Two pictures side by side, or two quiet lines between other settings. Default doors."
+      "isRequired": false,
+      "defaultValue": "doors",
+      "notes": "Two pictures side by side, or two quiet lines between other settings."
     },
     {
       "name": "words",
       "kind": "Partial<RateAppWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: title, rateInAppStore, rateOnGooglePlay, rateInGalaxyStore, rateInAppGallery, rateNote, writeToUs, writeNote and storeFailed. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default is the entrance of the design."
+      "isRequired": false,
+      "defaultValue": "the entrance of the design",
+      "notes": "How it appears."
     }
   ]
 }

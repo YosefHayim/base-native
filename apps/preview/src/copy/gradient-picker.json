@@ -57,56 +57,68 @@
     {
       "name": "GradientPicker colors",
       "kind": "readonly GradientColor[]",
-      "notes": "What a bead can be painted with: { label, value }, written like #2563eb. At least two. Required."
+      "isRequired": true,
+      "notes": "What a bead can be painted with: { label, value }, written like #2563eb. At least two."
     },
     {
       "name": "GradientPicker value",
       "kind": "Gradient",
+      "isRequired": false,
       "notes": "The gradient held by your app: { shape, angle, beads }. A bead is { id, color, place }, with a place from 0 to 1."
     },
     {
       "name": "GradientPicker defaultValue",
       "kind": "Gradient",
+      "isRequired": false,
       "notes": "Default: the first two colors from left to right. The first gradient, when the control holds it itself."
     },
     {
       "name": "GradientPicker onValueChange",
       "kind": "(gradient: Gradient) => void",
+      "isRequired": false,
       "notes": "Called with the whole gradient, also while a bead is moved."
     },
     {
       "name": "GradientPicker ratio",
       "kind": "number",
+      "isRequired": false,
       "notes": "Default: 1.6. Width divided by height of the gradient."
     },
     {
       "name": "GradientPicker disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Default: false. Shows the gradient, but nothing can be changed."
     },
     {
       "name": "GradientPicker words",
       "kind": "Partial<GradientPickerWords>",
+      "isRequired": false,
       "notes": "The words for this one. Words for the whole app go into its list of words."
     },
     {
       "name": "GradientPicker style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the picker."
     },
     {
       "name": "GradientPicker entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "GradientFill value",
       "kind": "Gradient",
-      "notes": "The gradient to draw, from edge to edge. Required."
+      "isRequired": true,
+      "notes": "The gradient to draw, from edge to edge."
     },
     {
       "name": "GradientFill style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Give it a size here."
     }
   ]

@@ -33,241 +33,298 @@
     {
       "name": "Combobox children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Combobox value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The picked choice when you control it; null means none. The field always shows this one, also when your app refuses a choice."
     },
     {
       "name": "Combobox onValueChange",
       "kind": "(picked: string | null) => void",
+      "isRequired": false,
       "notes": "Runs with the picked choice, or null when cleared."
     },
     {
       "name": "Combobox disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Blocks opening and picking. Off by default."
     },
     {
       "name": "Combobox style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the field in the page."
     },
     {
       "name": "Combobox entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ComboboxInput label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. Nothing is shown."
     },
     {
       "name": "ComboboxInput words",
       "kind": "Partial<ComboboxWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: showChoices and clearChoice. The others stay English."
     },
     {
       "name": "ComboboxInput children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxInput disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ComboboxInput showTrigger",
       "kind": "boolean",
-      "notes": "Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": ""
     },
     {
       "name": "ComboboxInput showClear",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ComboboxInput placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Grey hint shown while the field is empty."
     },
     {
       "name": "ComboboxInput style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxContent side",
       "kind": "top | bottom | left | right",
-      "notes": "Default bottom."
+      "isRequired": false,
+      "defaultValue": "bottom",
+      "notes": ""
     },
     {
       "name": "ComboboxContent sideOffset",
       "kind": "number",
-      "notes": "Default 6."
+      "isRequired": false,
+      "defaultValue": "6",
+      "notes": ""
     },
     {
       "name": "ComboboxContent align",
       "kind": "start | center | end",
-      "notes": "Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": ""
     },
     {
       "name": "ComboboxContent alignOffset",
       "kind": "number",
-      "notes": "Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": ""
     },
     {
       "name": "ComboboxContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxList children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxList style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxItem value",
       "kind": "string",
-      "notes": "The choice reported when this row is picked. Required."
+      "isRequired": true,
+      "notes": "The choice reported when this row is picked."
     },
     {
       "name": "ComboboxItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxLabel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxLabel style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxCollection children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxCollection style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxEmpty children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxEmpty style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxChips children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxChips style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxChip words",
       "kind": "Partial<ComboboxWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: removeChoice. The others stay English."
     },
     {
       "name": "ComboboxChip children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxChip showRemove",
       "kind": "boolean",
-      "notes": "Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": ""
     },
     {
       "name": "ComboboxChip style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxChipsInput label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. Nothing is shown."
     },
     {
       "name": "ComboboxChipsInput placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Grey hint shown while the field is empty."
     },
     {
       "name": "ComboboxChipsInput style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says before the choice. Nothing is shown."
     },
     {
       "name": "ComboboxTrigger children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ComboboxValue children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "ComboboxValue style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]
