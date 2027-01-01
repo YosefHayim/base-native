@@ -1,5 +1,9 @@
 # What changed in Touchmade
 
+## Unreleased
+
+- On Android, a heading in the text editor stays readable while you type on another line. It vanished, was cut off, or ran together with the line below. The lines in the field stand a little closer together there.
+
 ## 6.0.0
 
 Touchmade works on three more versions of Expo, and eleven components ask for less. 23 of the files that you copied with version 5 have to be added again.

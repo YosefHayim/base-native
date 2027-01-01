@@ -29,6 +29,10 @@ const THICK_LETTERS = {
   WebkitTextStrokeWidth: '0.045em',
 }
 
+// Android loses its place when a field whose words have line heights is drawn
+// again after a letter: a heading is gone, or the text stands at the bottom.
+const hasLineHeights = Platform.OS != 'android'
+
 // The field where the Markdown is written.
 export function EditorField({ style }: EditorFieldProps) {
   const styles = useStyles(createStyles)
@@ -68,7 +72,10 @@ export function EditorField({ style }: EditorFieldProps) {
   // A phone draws the look of each word inside the field itself.
   if (Platform.OS != 'web') {
     return (
-      <TextInput {...fieldProps} style={[styles.words, sizeLook, style]}>
+      <TextInput
+        {...fieldProps}
+        style={[styles.words, hasLineHeights && styles.lines, sizeLook, style]}
+      >
         {text != '' && <StyledPieces writing={share.writing} />}
       </TextInput>
     )
@@ -91,7 +98,13 @@ export function EditorField({ style }: EditorFieldProps) {
     <View style={[styles.stack, sizeLook]}>
       <Text
         aria-hidden={true}
-        style={[styles.words, styles.wordsBehind, lineByLineLook, style]}
+        style={[
+          styles.words,
+          styles.lines,
+          styles.wordsBehind,
+          lineByLineLook,
+          style,
+        ]}
       >
         <StyledPieces writing={share.writing} />
         {/* Without a last letter a browser gives an empty last line no height. */}
@@ -103,6 +116,7 @@ export function EditorField({ style }: EditorFieldProps) {
         value={showBullets(text)}
         style={[
           styles.words,
+          styles.lines,
           style,
           styles.overWords,
           text != '' && seeThroughLook,
@@ -153,6 +167,7 @@ function listPieceLooks(
 
   return [
     isHeading && styles.heading,
+    isHeading && hasLineHeights && styles.headingLines,
     piece.isSign && styles.sign,
     piece.isSign && styles.farSign,
     marks.includes('bold') && styles.bold,
@@ -230,8 +245,10 @@ function createStyles(design: Design) {
       color: design.foreground,
       // A smaller size makes Safari on an iPhone zoom into the field.
       fontSize: Math.max(design.bodySize, 16),
-      lineHeight: Math.round(Math.max(design.bodySize, 16) * 1.5),
       textAlignVertical: 'top',
+    },
+    lines: {
+      lineHeight: Math.round(Math.max(design.bodySize, 16) * 1.5),
     },
     wordsBehind: {
       userSelect: 'none',
@@ -244,8 +261,10 @@ function createStyles(design: Design) {
     },
     heading: {
       fontSize: Math.round(Math.max(design.bodySize, 16) * 1.25),
-      lineHeight: Math.round(Math.max(design.bodySize, 16) * 1.7),
       fontWeight: '600',
+    },
+    headingLines: {
+      lineHeight: Math.round(Math.max(design.bodySize, 16) * 1.7),
     },
     bold: {
       fontWeight: '700',
