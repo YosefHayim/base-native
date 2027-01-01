@@ -115,6 +115,7 @@ export function DrawnIcon({
   if (Platform.OS == 'web') {
     return (
       <Svg
+        aria-hidden={true}
         fill="none"
         height={iconHeight}
         style={isTurned && styles.turned}

@@ -6,6 +6,8 @@
 - Letters are no longer cut when the phone shows larger text: in the radar chart, the gauge, the candle timer, the page numbers of the document viewer, the share sheet, the radio tuner and the waiting shutter. The title of a navigation bar keeps its size, as in the bars of iOS.
 - With larger text, the times of the journey line stay on one line, and the weekly hours show whole names of days.
 - A screen reader says the name of the full screen button in the video player. Translate it with `words.fullScreen`.
+- The words of a button stay while it turns off or on. Before, they were gone for a moment, in every look.
+- On the web, a screen reader passes over an icon without a label, still, moving, or one that your app puts into a `Button`. Before, it could read an image without a name for each part of the icon. An icon in an element with a label is read once, with that label.
 
 ## 6.0.0
 

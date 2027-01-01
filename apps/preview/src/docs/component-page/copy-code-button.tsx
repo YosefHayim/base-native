@@ -115,6 +115,7 @@ function bumpCopyCount(count: number) {
 function CopyGlyph() {
   return (
     <Svg
+      aria-hidden
       fill="none"
       height={COPY_ICON_SIDE}
       viewBox="0 0 16 16"
@@ -143,6 +144,7 @@ function CopyGlyph() {
 function CheckGlyph() {
   return (
     <Svg
+      aria-hidden
       fill="none"
       height={COPY_ICON_SIDE}
       viewBox="0 0 16 16"

@@ -3,15 +3,16 @@ import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 import { useDesign } from '../../../design/design-provider'
 import { useMovingPose } from '../../../hooks/use-moving-pose'
 import { useRightToLeft } from '../../../hooks/use-right-to-left'
+import { type LiquidDent, readDent } from '../../../motion/liquid-body'
 import {
-  keepShare,
-  type LiquidDent,
-  readDent,
-} from '../../../motion/liquid-body'
-import type { ButtonPlate, PressMovementProps } from '../press-movement'
+  type ButtonPlate,
+  type PressMovementProps,
+  SharedIsPlateDrained,
+} from '../press-movement'
 import {
   createRestingPose,
   isLiquidStill,
+  isPlateDrained,
   type LiquidGoal,
   type LiquidPose,
   moveLiquid,
@@ -37,7 +38,6 @@ export function Liquid({ children, ...press }: PressMovementProps) {
   }
 
   const labelLook = {
-    opacity: keepShare(springs.label.at),
     transform: [
       { translateX: sideways },
       { translateY: (body.top + body.bottom - box.height) / 2 },
@@ -68,7 +68,11 @@ export function Liquid({ children, ...press }: PressMovementProps) {
         </View>
       )}
 
-      <View style={[styles.label, isMoving && labelLook]}>{children}</View>
+      <View style={[styles.label, isMoving && labelLook]}>
+        <SharedIsPlateDrained value={isPlateDrained(pose)}>
+          {children}
+        </SharedIsPlateDrained>
+      </View>
     </View>
   )
 }

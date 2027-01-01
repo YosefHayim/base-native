@@ -183,7 +183,7 @@ function Cross() {
   const design = useDesign()
 
   return (
-    <Svg height={12} viewBox="0 0 12 12" width={12}>
+    <Svg aria-hidden height={12} viewBox="0 0 12 12" width={12}>
       <Path
         d="M3 3 L9 9 M9 3 L3 9"
         stroke={design.mutedForeground}
