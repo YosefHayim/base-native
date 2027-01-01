@@ -108,6 +108,9 @@ export const AppState = {
 
 export const Platform = {
   OS: 'web',
+  select(choices: { [system: string]: unknown; default?: unknown }) {
+    return choices[Platform.OS] ?? choices.default
+  },
 }
 
 export const NativeModules: Record<string, unknown> = {}
