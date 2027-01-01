@@ -17,7 +17,6 @@ import {
   StyleSheet,
   View,
   type ViewInstance,
-  type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from '../../design/design/design'
@@ -28,6 +27,7 @@ import {
 } from '../../design/design-provider'
 import type { Direction } from '../../design/direction'
 import { canUseNativeDriver } from '../../device/native-driver'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { useModalSize } from '../../device/status-bar-height'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
@@ -253,7 +253,7 @@ export function SourcePeekCard({
               width: pagesWidth,
               opacity: fadeInLate(growth),
             },
-            describeNativeDirection(contentDirection),
+            pickPhoneDirection(contentDirection),
           ]}
         >
           <PeekPages
@@ -289,7 +289,7 @@ function PeekLayer({ label, closeLabel, onClose, children }: PeekLayerProps) {
       transparent
       visible
     >
-      <View style={[styles.stage, describeNativeDirection('ltr')]}>
+      <View style={[styles.stage, pickPhoneDirection('ltr')]}>
         <Pressable
           accessibilityLabel={closeLabel}
           accessibilityRole="button"
@@ -651,14 +651,6 @@ function pickDirection(isRightToLeft: boolean): Direction {
 // Places are measured from the left. A phone in a right-to-left language would
 // count them from the right, so the stage is told which way it runs. The web
 // has `dir` for this.
-function describeNativeDirection(direction: Direction): ViewStyle {
-  if (Platform.OS == 'web') {
-    return {}
-  }
-
-  return { direction }
-}
-
 function createStyles(design: Design) {
   // On the web, words inside a sentence borrow its font, and the card stands in
   // one. A headline's or a code font would not suit it.

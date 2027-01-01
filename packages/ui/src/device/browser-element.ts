@@ -1,5 +1,6 @@
-// The type list of React Native leaves out what a browser's element can do. Each
-// caller names the little that it uses, such as canListenTo<PageElement>(node).
+// The types of React Native leave out what an element of a browser can do. So each
+// caller describes the part that it uses, as in canListenTo<PageElement>(node).
+// Only the one named function is checked. The rest of that type is a promise.
 
 export function canListenTo<BrowserElement>(
   node: unknown,
@@ -14,7 +15,7 @@ export function canMatchSelectors<BrowserElement>(
   return typeof node == 'object' && node != null && 'matches' in node
 }
 
-// Older browsers, and the page before it is in one, cannot move an element.
+// An older browser cannot move an element by itself.
 export function canBrowserAnimate<BrowserElement>(
   node: unknown,
 ): node is BrowserElement {
