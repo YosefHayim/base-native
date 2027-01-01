@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { canListenTo } from '../../device/browser-element'
 import type { ScreenPlace } from './arc'
 
 interface PageTouch {
@@ -33,10 +34,6 @@ interface ClickHost {
   removeEventListener: ClickHost['addEventListener']
 }
 
-function isClickHost(host: unknown): host is ClickHost {
-  return typeof host == 'object' && host != null && 'addEventListener' in host
-}
-
 // A child's press must not run after the hold has opened the menu. React Native
 // for web passes no capture handler on, so the page is asked directly.
 export function watchHeldClicks(
@@ -51,7 +48,7 @@ export function watchHeldClicks(
     }
   }
 
-  if (isClickHost(host) == false) {
+  if (canListenTo<ClickHost>(host) == false) {
     return function stopWatchingNothing() {}
   }
 

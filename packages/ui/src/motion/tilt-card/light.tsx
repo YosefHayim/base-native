@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg'
 import { LIGHT, SHADE } from '../../design/light-and-shade'
-import { pickPhoneDirection } from '../moving-number/moving-number'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import type { CardBox } from './lean'
 
 interface CardLightProps {

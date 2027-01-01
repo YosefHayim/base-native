@@ -3,7 +3,6 @@ import {
   Animated,
   I18nManager,
   type LayoutChangeEvent,
-  Platform,
   StyleSheet,
   View,
 } from 'react-native'
@@ -14,6 +13,7 @@ import {
   useStyles,
 } from '../../design/design-provider'
 import { useDirection } from '../../design/direction'
+import { pickMeasurableOverflow } from '../../device/measurable-overflow'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { ShimmerText } from '../../motion/shimmer-text/shimmer-text'
 import { Text } from '../../words-and-labels/text/text'
@@ -261,16 +261,6 @@ function pickReadingShift(shift: number, isRightToLeft: boolean) {
   return shift
 }
 
-// A phone lays out children no taller than a hidden box, but as tall as they
-// want inside a scrolling one. Both cut what sticks out.
-function pickOverflow() {
-  if (Platform.OS == 'web') {
-    return 'hidden'
-  }
-
-  return 'scroll'
-}
-
 const MOST_STACK_PLACES = 3
 const STACK_STEP = 14
 const STACKED_SIGN_SIZE = 20
@@ -289,7 +279,7 @@ function createStyles(design: Design) {
 
   const styles = StyleSheet.create({
     window: {
-      overflow: pickOverflow(),
+      overflow: pickMeasurableOverflow(),
     },
     words: {
       paddingTop: (SIGN_SIZE - titleLineHeight) / 2,

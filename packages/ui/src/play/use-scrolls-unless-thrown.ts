@@ -1,6 +1,7 @@
 import { type RefObject, useEffect } from 'react'
 import { Platform } from 'react-native'
 
+import { canListenTo } from '../device/browser-element'
 import { goesWithThePage, type Place } from './toss-bin/flight'
 
 // The little of a browser element that a phone's type list leaves out.
@@ -28,7 +29,7 @@ export function useScrollsUnlessThrown(thingRef: RefObject<unknown>) {
     function watchFirstMove() {
       const element = thingRef.current
 
-      if (Platform.OS != 'web' || isPageElement(element) == false) {
+      if (Platform.OS != 'web' || canListenTo<PageElement>(element) == false) {
         return
       }
 
@@ -76,8 +77,4 @@ function readFinger({ touches }: FingerEvent): Place | null {
   }
 
   return { x: touch.clientX, y: touch.clientY }
-}
-
-function isPageElement(node: unknown): node is PageElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }

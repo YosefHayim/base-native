@@ -20,6 +20,7 @@ import {
 } from 'react-native'
 
 import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
+import { canListenTo } from '../../device/browser-element'
 import { KEEP_FINGER } from '../../device/keep-finger'
 import { scrollsUpAndDown } from '../../device/web-touches'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
@@ -207,7 +208,7 @@ export function LooseSticker({
   useEffect(function keepPageStill() {
     const sticker: unknown = view.current
 
-    if (isPageElement(sticker) == false) {
+    if (Platform.OS != 'web' || canListenTo<PageElement>(sticker) == false) {
       return
     }
 
@@ -539,15 +540,6 @@ function pickFirstPose(
 // with, so its drag always means the sticker.
 function isMouse(touch: object): boolean {
   return 'type' in touch && touch.type == 'mousedown'
-}
-
-function isPageElement(node: unknown): node is PageElement {
-  return (
-    Platform.OS == 'web' &&
-    typeof node == 'object' &&
-    node != null &&
-    'addEventListener' in node
-  )
 }
 
 const styles = StyleSheet.create({

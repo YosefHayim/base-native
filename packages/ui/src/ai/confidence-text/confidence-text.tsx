@@ -2,7 +2,6 @@ import { useState } from 'react'
 import {
   Animated,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -11,11 +10,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button } from '../../buttons/button/button'
-import type { Direction } from '../../design/direction'
 import type { SomeWords } from '../../design/language'
 import { SharedDirection } from '../../design/shared-direction'
 import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
 import { Announcement } from '../../device/announcement'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { useControlledOpen } from '../../hooks/use-controlled-open'
 import { useOwnValue } from '../../hooks/use-own-value'
 import { useWords } from '../../hooks/use-words'
@@ -489,15 +488,6 @@ function isMarked(part: ConfidencePart): boolean {
 
 function readText(part: ConfidencePart): string {
   return part.text
-}
-
-// A phone reads the direction from the style, and the web from `dir`.
-function pickPhoneDirection(direction: Direction): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction }
 }
 
 function writeNoteWords(part: ConfidencePart | null, levelLabel: string) {

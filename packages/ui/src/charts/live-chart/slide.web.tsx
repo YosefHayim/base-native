@@ -1,5 +1,6 @@
 import { type ComponentRef, useLayoutEffect, useRef } from 'react'
 import { View } from 'react-native'
+import { canBrowserAnimate } from '../../device/browser-element'
 import { mixNumbers } from '../../hooks/use-glide'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import type { SlideProps } from './slide'
@@ -52,7 +53,11 @@ export function LiveChartSlide({
       runningSlide.current = null
       restingPlace.current = to
 
-      if (isMotionReduced || milliseconds == 0 || canSlide(element) == false) {
+      if (
+        isMotionReduced ||
+        milliseconds == 0 ||
+        canBrowserAnimate<SlidingElement>(element) == false
+      ) {
         return
       }
 
@@ -96,13 +101,4 @@ function readPlaceNow(slide: RunningSlide | null, restingPlace: Place): Place {
 
 function writePlace({ across, down }: Place): string {
   return `translateX(${across}px) translateY(${down}px)`
-}
-
-function canSlide(element: unknown): element is SlidingElement {
-  return (
-    typeof element == 'object' &&
-    element != null &&
-    'animate' in element &&
-    typeof element.animate == 'function'
-  )
 }

@@ -10,7 +10,6 @@ import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
-  Platform,
   ScrollView,
   type ScrollViewInstance,
   type StyleProp,
@@ -19,6 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { pickImportance } from '../../device/screen-reader-reach'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import {
@@ -353,7 +353,7 @@ export function TabsPages({
         scrollEventThrottle={16}
         showsHorizontalScrollIndicator={false}
         {...(isRightToLeft && describeDirection('ltr'))}
-        style={[styles.scroller, isRightToLeft && pickDirectionLook('ltr')]}
+        style={[styles.scroller, isRightToLeft && pickPhoneDirection('ltr')]}
         onContentSizeChange={handleContentSize}
         onLayout={handleLayout}
         onScroll={handleScroll}
@@ -393,7 +393,7 @@ function PageFrame({
       style={[
         pickWidth(width),
         fillsHeight && styles.fullHeight,
-        isRightToLeft && pickDirectionLook('rtl'),
+        isRightToLeft && pickPhoneDirection('rtl'),
       ]}
     >
       <View
@@ -409,14 +409,6 @@ function PageFrame({
 // The web reads the direction from the element, a phone from the style.
 function describeDirection(dir: 'ltr' | 'rtl') {
   return { dir }
-}
-
-function pickDirectionLook(direction: 'ltr' | 'rtl'): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction }
 }
 
 // Before the first measuring the selected page stands alone and fills the width.

@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useEffectEvent } from 'react'
 import { Platform } from 'react-native'
+import { canListenTo } from '../../device/browser-element'
 
 // The little of a browser element that a phone's type list leaves out.
 interface TouchMove {
@@ -70,7 +71,7 @@ export function useStillPage(frameRef: RefObject<unknown>, isStill: boolean) {
 }
 
 export function readPageElement(node: unknown): PageElement | null {
-  if (Platform.OS == 'web' && isPageElement(node)) {
+  if (Platform.OS == 'web' && canListenTo<PageElement>(node)) {
     return node
   }
 
@@ -151,8 +152,4 @@ function findScroller(element: PageElement): PageElement {
   }
 
   return documentElement
-}
-
-function isPageElement(node: unknown): node is PageElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }

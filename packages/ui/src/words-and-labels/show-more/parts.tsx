@@ -11,7 +11,6 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   type TextStyle,
@@ -20,8 +19,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
 import type { SomeWords } from '../../design/language'
+import { pickMeasurableOverflow } from '../../device/measurable-overflow'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useControlledOpen } from '../../hooks/use-controlled-open'
 import { useTimeScale } from '../../hooks/use-reduced-motion'
@@ -207,7 +206,9 @@ export function ShowMoreWindow({
   }
 
   return (
-    <Animated.View style={[{ overflow: pickOverflow() }, pickWindowHeight()]}>
+    <Animated.View
+      style={[{ overflow: pickMeasurableOverflow() }, pickWindowHeight()]}
+    >
       <View onLayout={handleContentLayout}>{shownContent}</View>
 
       {isCut && (
@@ -345,14 +346,4 @@ function readOpenProgress(isOpen: boolean): number {
   }
 
   return 0
-}
-
-// A phone lays out children no taller than a hidden box, but as tall as they
-// want inside a scrolling one. Both cut what sticks out.
-function pickOverflow() {
-  if (Platform.OS == 'web') {
-    return 'hidden'
-  }
-
-  return 'scroll'
 }

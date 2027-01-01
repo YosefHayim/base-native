@@ -1,13 +1,8 @@
 import type { RefObject } from 'react'
-import {
-  Platform,
-  StyleSheet,
-  View,
-  type ViewInstance,
-  type ViewStyle,
-} from 'react-native'
+import { StyleSheet, View, type ViewInstance } from 'react-native'
 import type { Design } from '../../design/design/design'
 import { prepareStyles, useStyles } from '../../design/design-provider'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
 import { FloatingPanel } from '../../overlays/floating-panel/floating-panel'
 import {
   type WheelChoice,
@@ -84,7 +79,7 @@ export function TimeWheels({
       mostWidth={MOST_WHEELS_WIDTH}
       onClose={onClose}
     >
-      <View dir="ltr" style={pickPhoneDirection()}>
+      <View dir="ltr" style={keepsLeftOnLeft()}>
         <WheelPicker
           // The panel around it already has the surface.
           style={styles.wheels}
@@ -124,15 +119,6 @@ const MOST_WHEELS_WIDTH = 360
 const HOURS = 'hours'
 const MINUTES = 'minutes'
 const DAY_HALVES = 'day-halves'
-
-// A browser follows "dir" and doesn't know this style.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
-}
 
 function listColumns(
   allowedTimes: readonly number[],

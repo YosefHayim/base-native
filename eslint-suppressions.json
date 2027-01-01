@@ -2245,11 +2245,6 @@
       "count": 1
     }
   },
-  "packages/ui/src/dates-and-times/time-picker/wheels.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
   "packages/ui/src/dates-and-times/time-slots/days.tsx": {
     "max-lines": {
       "count": 1
@@ -3469,11 +3464,6 @@
     }
   },
   "packages/ui/src/navigation/menu-button/parts.tsx": {
-    "max-lines": {
-      "count": 1
-    }
-  },
-  "packages/ui/src/navigation/menu-button/rows.tsx": {
     "max-lines": {
       "count": 1
     }

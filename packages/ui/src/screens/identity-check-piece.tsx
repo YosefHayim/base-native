@@ -3,7 +3,6 @@ import {
   Animated,
   Easing,
   Image,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -13,6 +12,7 @@ import {
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 import type { Design } from '../design/design/design'
 import { prepareStyles, useDesign, useStyles } from '../design/design-provider'
+import { keepsLeftOnLeft } from '../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../device/native-driver'
 import { useAnimatedValue } from '../hooks/use-animated-value'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
@@ -26,16 +26,7 @@ import {
 
 // Pictures, and places on them, are the same in every language.
 export function Unmirrored({ style, ...viewProps }: ViewProps) {
-  return <View {...viewProps} dir="ltr" style={[pickPhoneDirection(), style]} />
-}
-
-// The browser takes the direction from dir and doesn't know the style.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
+  return <View {...viewProps} dir="ltr" style={[keepsLeftOnLeft(), style]} />
 }
 
 export interface IdentityPicture {

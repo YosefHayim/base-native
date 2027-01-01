@@ -11,6 +11,7 @@ import {
 import { useDesign, useVibration } from '../../design/design-provider'
 import { writeLabelId } from '../../design/spoken-name'
 import { FingerRoom, readFingerMargin } from '../../device/finger-room'
+import { pickSpokenChecked } from '../../device/spoken-checked'
 import { useSpokenLabel } from '../../fields/field/words'
 import { CheckSign, MinusSign } from '../../icons/signs'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
@@ -100,7 +101,7 @@ export function CheckboxBox({
       <Pressable
         accessibilityLabel={spokenLabel}
         accessibilityRole="checkbox"
-        aria-checked={readSpokenState(checked)}
+        aria-checked={pickSpokenChecked(checked)}
         aria-disabled={disabled}
         aria-labelledby={writeLabelId(id)}
         disabled={disabled}
@@ -166,12 +167,4 @@ export function CheckboxSign({ style, children }: CheckboxSignProps) {
 // A press checks everything that is not fully checked yet.
 export function pickNextChecked(checked: CheckboxChecked): boolean {
   return checked != true
-}
-
-function readSpokenState(checked: CheckboxChecked): boolean | 'mixed' {
-  if (checked == 'indeterminate') {
-    return 'mixed'
-  }
-
-  return checked
 }

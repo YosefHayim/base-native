@@ -4,7 +4,6 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -14,6 +13,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { prepareStyles, useStyles } from '../../design/design-provider'
 import type { SomeWords } from '../../design/language'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { mixAmounts, useGlide } from '../../hooks/use-glide'
@@ -303,15 +303,7 @@ function useTravel(isMoving: boolean): Animated.Value {
 
 // The whole line is mirrored once for right to left. Without this a phone would
 // also swap its left and right, and turn it back.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
-}
-
-const PHONE_DIRECTION = pickPhoneDirection()
+const PHONE_DIRECTION = keepsLeftOnLeft()
 
 // Whole pixels above and below, so the line and its round ends meet exactly.
 function readFrameHeight({ thickness, waveHeight }: WaveMeasures): number {

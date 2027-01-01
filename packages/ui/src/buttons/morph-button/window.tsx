@@ -22,6 +22,7 @@ import {
   useDesign,
   useStyles,
 } from '../../design/design-provider'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { useWindowBackButton } from '../../hooks/use-back-button'
 import { useKeyboardTop } from '../../hooks/use-keyboard-top'
 import { useMovingPose } from '../../hooks/use-moving-pose'
@@ -33,7 +34,6 @@ import {
   isGrowthStill,
   type ShapeFrame,
 } from '../../motion/growing-shape'
-import { pickPhoneDirection } from '../../motion/moving-number/moving-number'
 import {
   followPanelKeys,
   nameRole,

@@ -11,13 +11,13 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
-  Platform,
   type StyleProp,
   StyleSheet,
   View,
   type ViewStyle,
 } from 'react-native'
 import { useDesign } from '../../design/touchmade'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
@@ -193,7 +193,8 @@ export function Confetti({
       importantForAccessibility="no-hide-descendants"
       onLayout={handleStageLayout}
       pointerEvents="none"
-      style={[styles.stage, pickMeasuringLook(), style]}
+      // A flight is measured from the left edge.
+      style={[styles.stage, keepsLeftOnLeft(), style]}
     >
       {showers.map(showShower)}
     </View>
@@ -347,16 +348,6 @@ function readPlace(progress: Animated.Value, flight: ConfettiFlight) {
   })
 
   return { across, down, opacity }
-}
-
-// A flight is measured from the left edge. A phone set to a right-to-left
-// language swaps left and right. A browser does not, and refuses this style.
-function pickMeasuringLook(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
 }
 
 function pickInTurn(choices: readonly string[], place: number): string | null {

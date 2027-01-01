@@ -3,7 +3,6 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
-  Platform,
   type PointerEvent,
   Pressable,
   type StyleProp,
@@ -13,6 +12,7 @@ import {
 } from 'react-native'
 import type { SomeWords } from '../../design/language'
 import { type Design, prepareStyles, useStyles } from '../../design/touchmade'
+import { keepsLeftOnLeft } from '../../device/keeps-left-on-left'
 import { canUseNativeDriver } from '../../device/native-driver'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useOwnValue } from '../../hooks/use-own-value'
@@ -331,7 +331,9 @@ function TurnRow({
 }
 
 const NOTHING_MARKED: BodyMapValue = {}
-const PHONE_DIRECTION = pickPhoneDirection()
+
+// Left and right of a body never swap, in no language.
+const PHONE_DIRECTION = keepsLeftOnLeft()
 
 const FIGURE_HEIGHTS = { sm: 320, md: 440, lg: 580 }
 const WIDTH_PER_HEIGHT = FIGURE_BOX.width / FIGURE_BOX.height
@@ -460,16 +462,6 @@ function findAreaAt({ side, height, locationX, locationY }: TouchPlace) {
   const down = locationY / scale + FIGURE_BOX.top
 
   return findBodyArea(side, [across, down])
-}
-
-// Left and right of a body never swap, in no language. A phone reads this from
-// the style, a browser from dir.
-function pickPhoneDirection(): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction: 'ltr' }
 }
 
 function acceptTouch() {

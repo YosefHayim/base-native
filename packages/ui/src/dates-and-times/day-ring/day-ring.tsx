@@ -26,6 +26,7 @@ import {
   useVibration,
 } from '../../design/touchmade'
 import { ADJUST_ACTIONS } from '../../device/adjust-actions'
+import { canListenTo } from '../../device/browser-element'
 import { KEEP_FINGER } from '../../device/keep-finger'
 import { useOwnValue } from '../../hooks/use-own-value'
 import { useWords } from '../../hooks/use-words'
@@ -124,10 +125,6 @@ interface PageElement {
   ) => void
 }
 
-function isPageElement(node: unknown): node is PageElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
-}
-
 const SIDES = { sm: 240, md: 280, lg: 328 }
 const HANDLE_SIDE = 34
 const HANDLE_APART = 36
@@ -207,7 +204,7 @@ export function DayRing({
   useEffect(function keepPageStillWhileDragging() {
     const ring: unknown = ringRef.current
 
-    if (Platform.OS != 'web' || isPageElement(ring) == false) {
+    if (Platform.OS != 'web' || canListenTo<PageElement>(ring) == false) {
       return
     }
 

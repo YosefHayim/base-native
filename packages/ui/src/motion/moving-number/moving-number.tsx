@@ -8,7 +8,6 @@ import {
 import {
   Animated,
   Easing,
-  Platform,
   type StyleProp,
   StyleSheet,
   type TextProps,
@@ -18,6 +17,7 @@ import {
 } from 'react-native'
 import { useDesign } from '../../design/design-provider'
 import { canUseNativeDriver } from '../../device/native-driver'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { readPoints } from '../../device/read-points'
 import { useReducedMotion, useTimeScale } from '../../hooks/use-reduced-motion'
 import { useRightToLeft } from '../../hooks/use-right-to-left'
@@ -39,6 +39,8 @@ import {
   writeTextBetween,
 } from './text'
 
+// Copies of the floating bubble in people's apps take it from here.
+export { pickPhoneDirection } from '../../device/phone-direction'
 export type { NumberEffect } from './piece'
 
 // React Native's View types omit dir. React Native Web gives it to the element.
@@ -563,16 +565,6 @@ function pickRowPlace(textAlign: string, text: string, isRightToLeft: boolean) {
   }
 
   return 'flex-start'
-}
-
-// Digits stand from left to right in every language. A phone reads that from the
-// style, and the web from `dir`.
-export function pickPhoneDirection(direction: 'ltr' | 'rtl'): ViewStyle | null {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction }
 }
 
 function pickLeavingEffect(effect: PieceEffect): PieceEffect {

@@ -13,6 +13,7 @@ import {
   type View,
 } from 'react-native'
 import { useVibration } from '../../design/design-provider'
+import { canListenTo } from '../../device/browser-element'
 import { keepFinger } from '../../device/keep-finger'
 import {
   type AgendaEvent,
@@ -196,7 +197,7 @@ export function useAgendaDrag({
   useEffect(function keepPageStillWhileDragging() {
     const grid: unknown = gridRef.current
 
-    if (Platform.OS != 'web' || isPageElement(grid) == false) {
+    if (Platform.OS != 'web' || canListenTo<PageElement>(grid) == false) {
       return
     }
 
@@ -454,8 +455,4 @@ function isScreenPart(node: unknown): node is ScreenPart {
   return (
     typeof node == 'object' && node != null && 'getBoundingClientRect' in node
   )
-}
-
-function isPageElement(node: unknown): node is PageElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }

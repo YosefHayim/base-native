@@ -28,6 +28,7 @@ import {
 } from '../../design/design-provider'
 import type { Direction } from '../../design/direction'
 import { KEEP_FINGER } from '../../device/keep-finger'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { useAnimatedValue } from '../../hooks/use-animated-value'
 import { useWindowBackButton } from '../../hooks/use-back-button'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
@@ -442,7 +443,7 @@ export function ExpandingCardPage({
         ref={stageRef}
         // Places are measured from the left edge in both directions.
         dir="ltr"
-        style={[styles.stage, describePhoneDirection('ltr')]}
+        style={[styles.stage, pickPhoneDirection('ltr')]}
       >
         <Animated.View
           style={[
@@ -530,7 +531,7 @@ export function ExpandingCardPage({
                       dir={pageDirection}
                       style={[
                         styles.body,
-                        describePhoneDirection(pageDirection),
+                        pickPhoneDirection(pageDirection),
                         { paddingBottom: design.dialogPadding + bottomInset },
                       ]}
                     >
@@ -550,7 +551,7 @@ export function ExpandingCardPage({
                 <View
                   dir={pageDirection}
                   pointerEvents="box-none"
-                  style={describePhoneDirection(pageDirection)}
+                  style={pickPhoneDirection(pageDirection)}
                 >
                   <Pressable
                     accessibilityLabel={closeLabel}
@@ -654,15 +655,6 @@ function pickDirection(isRightToLeft: boolean): Direction {
   }
 
   return 'ltr'
-}
-
-// A phone reads the direction from the style, a browser from the element.
-function describePhoneDirection(direction: Direction) {
-  if (Platform.OS == 'web') {
-    return null
-  }
-
-  return { direction }
 }
 
 // A pull past the top would also reload the page in a phone's browser, or bounce

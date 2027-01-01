@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useEffectEvent } from 'react'
 import { Platform } from 'react-native'
+import { canListenTo } from '../../device/browser-element'
 
 interface ScrollTurn {
   deltaX: number
@@ -32,7 +33,7 @@ export function useScrollTurns(
     function listenToTurns() {
       const lane = laneRef.current
 
-      if (Platform.OS != 'web' || isPageElement(lane) == false) {
+      if (Platform.OS != 'web' || canListenTo<PageElement>(lane) == false) {
         return
       }
 
@@ -56,8 +57,4 @@ export function useScrollTurns(
     },
     [laneRef],
   )
-}
-
-function isPageElement(node: unknown): node is PageElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }

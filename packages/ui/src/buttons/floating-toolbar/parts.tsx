@@ -21,6 +21,7 @@ import {
 import { useVibration } from '../../design/design-provider'
 import type { SomeWords } from '../../design/language'
 import { nameWithChoice } from '../../design/spoken-name'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { useBackButton } from '../../hooks/use-back-button'
 import { useControlledOpen } from '../../hooks/use-controlled-open'
 import { useMarkerChoices } from '../../hooks/use-marker-choices'
@@ -33,7 +34,6 @@ import type { IconName } from '../../icons/icon/icon'
 import { ToolIcon } from '../../icons/single/tool-glyph'
 import { Entrance, type EntrancePreset } from '../../motion/entrance/entrance'
 import { MovingMarker } from '../../motion/moving-marker'
-import { pickPhoneDirection } from '../../motion/moving-number/moving-number'
 import {
   createRestingToolbar,
   followScroll,

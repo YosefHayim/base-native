@@ -20,6 +20,7 @@ import {
 } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
 import { useDesign } from '../../design/design-provider'
+import { pickPhoneDirection } from '../../device/phone-direction'
 import { readStatusBarHeight } from '../../device/status-bar-height'
 import { useWindowBackButton } from '../../hooks/use-back-button'
 import { useMovingPose } from '../../hooks/use-moving-pose'
@@ -39,12 +40,7 @@ import {
   readTouchSize,
   type Travel,
 } from './places'
-import {
-  addRowHeights,
-  describePhoneDirection,
-  MenuRows,
-  type RowHeights,
-} from './rows'
+import { addRowHeights, MenuRows, type RowHeights } from './rows'
 import { drawThread, readPenWidth, type ThreadPicture } from './thread'
 
 interface MenuWindowProps {
@@ -330,7 +326,7 @@ export function MenuWindow({
         dir="ltr"
         onAccessibilityEscape={close}
         onLayout={measureStage}
-        style={[styles.stage, describePhoneDirection('ltr')]}
+        style={[styles.stage, pickPhoneDirection('ltr')]}
       >
         <Pressable
           accessible={false}

@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import type { GestureResponderEvent } from 'react-native'
+import { canListenTo } from '../../device/browser-element'
 import { KEEP_FINGER } from '../../device/keep-finger'
 import { readPageElement } from '../../lists-and-tables/reorder-list/page'
 import type { DeskPoint } from './rules'
@@ -164,7 +165,10 @@ export function useKeepsPageSize(deskRef: RefObject<unknown>) {
     function stopPageZoom() {
       const desk = deskRef.current
 
-      if (readPageElement(desk) == null || isTouched(desk) == false) {
+      if (
+        readPageElement(desk) == null ||
+        canListenTo<TouchedElement>(desk) == false
+      ) {
         return
       }
 
@@ -184,8 +188,4 @@ export function useKeepsPageSize(deskRef: RefObject<unknown>) {
     },
     [deskRef],
   )
-}
-
-function isTouched(node: unknown): node is TouchedElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }

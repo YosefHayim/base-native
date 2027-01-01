@@ -23,6 +23,7 @@ import {
   useDesign,
   useStyles,
 } from '../../design/design-provider'
+import { pickSpokenChecked } from '../../device/spoken-checked'
 import { CheckMark } from '../../icons/check-mark'
 import { MinusIcon } from '../../icons/single/minus-glyph'
 import { Text } from '../../words-and-labels/text/text'
@@ -343,7 +344,7 @@ export function RowCheck({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="checkbox"
-      aria-checked={readSpokenCheck(checked)}
+      aria-checked={pickSpokenChecked(checked)}
       onFocus={onFocus}
       onPress={handlePress}
       ref={checkRef}
@@ -365,14 +366,6 @@ export function RowCheck({
       </View>
     </Pressable>
   )
-}
-
-function readSpokenCheck(checked: HeaderCheck): boolean | 'mixed' {
-  if (checked == 'indeterminate') {
-    return 'mixed'
-  }
-
-  return checked
 }
 
 // Only a browser says whether the shift key is held. A press made with the

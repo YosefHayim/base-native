@@ -8,7 +8,6 @@ import {
 } from 'react'
 import {
   type LayoutChangeEvent,
-  Platform,
   ScrollView,
   type StyleProp,
   StyleSheet,
@@ -21,6 +20,7 @@ import {
   useDesign,
   useStyles,
 } from '../../design/design-provider'
+import { pickMeasurableOverflow } from '../../device/measurable-overflow'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import { EndlessMove } from '../endless-move/endless-move'
 import type { MoveStop } from '../endless-move/stops'
@@ -227,7 +227,8 @@ function MovingRow({
         onTouchEnd={releaseWithFinger}
         onTouchStart={holdWithFinger}
         ref={frameRef}
-        style={[styles.frame, { overflow: pickFrameOverflow() }]}
+        // The row is wider than its frame.
+        style={[styles.frame, { overflow: pickMeasurableOverflow() }]}
       >
         <EndlessMove
           isPaused={isHeldByMouse || isTouched}
@@ -309,16 +310,6 @@ function createStyles() {
   })
 
   return styles
-}
-
-// On a phone, only 'scroll' lets a row be wider than its frame when it is
-// measured. On the web that would draw a scrollbar.
-function pickFrameOverflow(): 'hidden' | 'scroll' {
-  if (Platform.OS == 'web') {
-    return 'hidden'
-  }
-
-  return 'scroll'
 }
 
 // A whole number of pixels for each row, so no seam opens between two rows.

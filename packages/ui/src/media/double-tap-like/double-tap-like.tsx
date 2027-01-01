@@ -13,6 +13,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { isScreenReaderClick } from '../../buttons/confirm-slider/confirm-slider'
 import type { Design } from '../../design/design/design'
 import {
   prepareStyles,
@@ -347,14 +348,6 @@ function LikeButton({
       </Animated.View>
     </Pressable>
   )
-}
-
-function isScreenReaderClick(click: object): boolean {
-  if ('pointerType' in click == false || 'detail' in click == false) {
-    return false
-  }
-
-  return click.pointerType == '' && click.detail == 0
 }
 
 const HEART_SIDES = { sm: 64, md: 92, lg: 128 }

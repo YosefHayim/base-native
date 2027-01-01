@@ -15,6 +15,7 @@ import {
 } from 'react-native'
 
 import { useVibration } from '../design/design-provider'
+import { canListenTo } from '../device/browser-element'
 import { keepFinger } from '../device/keep-finger'
 
 // A whole bar goes along with the finger, or only its end.
@@ -164,7 +165,7 @@ export function useCarry({
   useEffect(function keepPageStillWhileCarrying() {
     const area: unknown = areaRef.current
 
-    if (Platform.OS != 'web' || isPageElement(area) == false) {
+    if (Platform.OS != 'web' || canListenTo<PageElement>(area) == false) {
       return
     }
 
@@ -484,8 +485,4 @@ function takeTouch() {
 
 function keepTouch() {
   return false
-}
-
-function isPageElement(node: unknown): node is PageElement {
-  return typeof node == 'object' && node != null && 'addEventListener' in node
 }
