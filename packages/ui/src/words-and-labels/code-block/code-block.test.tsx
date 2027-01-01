@@ -1,18 +1,19 @@
+import { View } from 'react-native'
 import { describe, expect, test } from 'vitest'
 
 import { Text } from '../text/text'
 import { CodeBlockLine } from './code-block'
 import { readCodeText } from './code-to-copy'
 
-function LineOfAnApp() {
-  return null
+function LineOfAnApp({ children }: { children: string }) {
+  return <Text>$ {children}</Text>
 }
 
 describe('the text that a code block copies', function describeCopiedText() {
   test('is the code as it was written, with an empty last line', function keepText() {
-    expect(readCodeText('pnpm install\n\npnpm dev\n')).toBe(
-      'pnpm install\n\npnpm dev\n',
-    )
+    const code = 'pnpm install\n\npnpm dev\n'
+
+    expect(readCodeText(code, CodeBlockLine)).toBe(code)
   })
 
   test('has each line of the block on a line of its own', function joinLines() {
@@ -20,12 +21,47 @@ describe('the text that a code block copies', function describeCopiedText() {
       return <CodeBlockLine key={code}>{code}</CodeBlockLine>
     })
 
-    expect(readCodeText(lines)).toBe('pnpm install\n\npnpm dev')
-    expect(readCodeText(<>{lines}</>)).toBe('pnpm install\n\npnpm dev')
+    expect(readCodeText(lines, CodeBlockLine)).toBe('pnpm install\n\npnpm dev')
+    expect(readCodeText(<>{lines}</>, CodeBlockLine)).toBe(
+      'pnpm install\n\npnpm dev',
+    )
+  })
+
+  test('has each line on a line of its own when a part of the app holds them', function joinHeldLines() {
+    const lines = ['pnpm dev', 'pnpm build'].map(function showLine(code) {
+      return <CodeBlockLine key={code}>{code}</CodeBlockLine>
+    })
+    const code = (
+      <View>
+        <View>{lines}</View>
+        {lines}
+      </View>
+    )
+
+    expect(readCodeText(code, CodeBlockLine)).toBe(
+      'pnpm dev\npnpm build\npnpm dev\npnpm build',
+    )
+  })
+
+  test('is unknown when a part of the app shows more than lines', function refuseWordsBesideLine() {
+    const code = 'pnpm install'
+    const numberedLine = (
+      <View>
+        <Text>1</Text>
+        <CodeBlockLine>{code}</CodeBlockLine>
+      </View>
+    )
+
+    expect(readCodeText(numberedLine, CodeBlockLine)).toBeNull()
   })
 
   test('is unknown when a line is drawn by a component of the app', function refuseLine() {
-    expect(readCodeText(['pnpm install', <LineOfAnApp key="own" />])).toBeNull()
+    const lines = ['pnpm install', 'pnpm dev'].map(function showLine(code) {
+      return <LineOfAnApp key={code}>{code}</LineOfAnApp>
+    })
+
+    expect(readCodeText(lines, CodeBlockLine)).toBeNull()
+    expect(readCodeText(<View>{lines}</View>, CodeBlockLine)).toBeNull()
   })
 
   test('keeps a line whole when some of its words have a color', function joinWords() {
@@ -36,6 +72,6 @@ describe('the text that a code block copies', function describeCopiedText() {
       </CodeBlockLine>
     )
 
-    expect(readCodeText(line)).toBe('pnpm dev --port 8090')
+    expect(readCodeText(line, CodeBlockLine)).toBe('pnpm dev --port 8090')
   })
 })

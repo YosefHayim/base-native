@@ -19,7 +19,7 @@ import { copyText } from '../../device/copy-text'
 import { useSharedWords } from '../../hooks/use-words'
 import type { EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../text/text'
-import { useCodeToCopy, useRememberedCode } from './code-to-copy'
+import { type CodeLine, useCodeToCopy, useRememberedCode } from './code-to-copy'
 
 export type CodeBlockVariant = 'default' | 'destructive'
 export type CodeBlockSize = 'md' | 'sm'
@@ -126,8 +126,7 @@ interface CodeLinesProps {
   children: ReactNode
   lineNumbers: boolean
   startLine: number
-  // One line of code.
-  Line: ComponentType<{ children: ReactNode }>
+  Line: CodeLine
   // A line with its number beside it.
   NumberedLine: ComponentType<{ children: ReactNode; lineNumber: number }>
 }
@@ -140,7 +139,7 @@ export function CodeLines({
   Line,
   NumberedLine,
 }: CodeLinesProps) {
-  useRememberedCode(children)
+  useRememberedCode(children, Line)
 
   const codeLines = readCodeLines(children)
 

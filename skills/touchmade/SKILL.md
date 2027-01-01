@@ -24,10 +24,10 @@ Otherwise **stop and ask the user first**. Say that Touchmade would install pack
 
 Check every step, also in an app that has Touchmade already. Only skip what you have seen in the file that the step names.
 
-1. Look at `expo` in `package.json`. Touchmade works with Expo 58 and 59. With another version, stop and tell the user.
+1. Look at `expo` in `package.json`. Touchmade works with Expo 55 to 59. With another version, stop and tell the user.
 2. `add` installs what a component needs: `touchmade`, and `react-native-svg` when the component draws with it. With `--no-install` it installs nothing, and then you run what it prints.
 3. **An app with whole folders in `components/ui/`, such as `buttons/` and `design/`, is from version 4.** It keeps working and keeps getting whole folders. To change over, ask the user first, save their changes, delete the folder and add the components again.
-4. Look at the installed version with `npm ls touchmade`, if it is there. This skill is written for version 5. An older version has other prop names, so ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md).
+4. Look at the installed version with `npm ls touchmade`, if it is there. This skill is written for version 6. An older version has other prop names, so ask the user before you update it: [references/change-a-copy.md](references/change-a-copy.md).
 5. In `app.json`, `"userInterfaceStyle"` is `"automatic"`. With `"light"` a phone never turns dark. Android also needs `expo-system-ui`.
 6. Save where the components go. In a monorepo, go into the app first:
 
@@ -142,7 +142,7 @@ The text of the component has the exact props and an example. Ask the user befor
 ## 7. Common mistakes
 
 - **An import with `@/` doesn't find a copied file:** the command ran next to `src`, without `touchmade.json`. Run `npx touchmade init --path src/components/ui`, and add them again. Then delete the misplaced files, but only the ones that the first command listed as written. The `components` folder next to `src` may hold files of the user, so never delete the folder itself.
-- **Type errors inside `components/ui/`:** the package is older than a copied file, so run `npm install touchmade@latest`. In an app with whole folders from version 4, old and new files are mixed: look at what the command lists under `Kept`. Don't repair the copied file.
+- **Type errors inside `components/ui/`:** the package is older than a copied file, so run `npm install touchmade@latest`. Or the package went from version 5 to 6, and some older copies have to be added again: [references/change-a-copy.md](references/change-a-copy.md). In an app with whole folders from version 4, old and new files are mixed: look at what the command lists under `Kept`. Don't repair the copied file.
 - **A change to a component doesn't show:** it is imported from `touchmade/…`. Import the copied file.
 - **A color isn't drawn on the web:** there, a color of the design is a CSS variable, so `${design.primary}22` is nothing. For a paler one, use a `View` with that color and `opacity`.
 - **A page stays light in the dark:** its styles use `design` imported from `touchmade/design`, or a fixed color. Use `useStyles` or `useDesign()` inside the component.

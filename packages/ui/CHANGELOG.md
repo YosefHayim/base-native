@@ -1,6 +1,21 @@
 # What changed in Touchmade
 
-## Unreleased
+## 6.0.0
+
+Touchmade works on three more versions of Expo, and eleven components ask for less. 23 of the files that you copied with version 5 have to be added again.
+
+### Coming from version 5
+
+These copied files don't fit the new package. With some of them the app doesn't start, others only fail the type check:
+
+`alert`, `app-bar`, `avatar`, `card-wallet`, `carousel`, `day-ring`, `file-upload`, `floating-toolbar`, `flying-progress`, `header-navigation`, `mini-player`, `moon-dial`, `pagination`, `photo-grid`, `progress-steps`, `rating-stars`, `reaction-picker`, `status-button`, `story-viewer`, `swipe-reply`, `tabs`, `teleprompter` and `time-zone-ribbon`
+
+1. Save your own changes to those that you have, because the next steps replace the files.
+2. Update the package: `npm install touchmade@latest`
+3. Add them again, such as `npx touchmade add alert tabs --overwrite`. Name only the ones that you have: the command adds every component that you name.
+4. Put your changes back.
+
+### What is different
 
 - Works in apps on Expo 55, 56 and 57 too, not only on 58 and 59. One thing is different in Expo 55: on Android, components don't hear the keys of a connected keyboard, because React Native sends them only since Expo 56.
 - A disabled icon button with the `Key` movement has no edge any more, as other disabled keys. On Android the edge showed through the faded button.
@@ -27,7 +42,7 @@
 - On an iPhone, VoiceOver stops at an `Avatar` with a `name` and says it, with the plan and the presence. A row that can be pressed is still read once. If the name stands right beside the avatar, put `aria-hidden` on a view around the avatar, so nobody hears it twice.
 - `DirectionProvider` turns the layout on phones too, not only on the web.
 - On Android, hidden measuring texts no longer show as black text.
-- Some files under `touchmade/parts/` have new names, such as `status-button-places` in place of `status-button-pose`, and some no longer export a value that is now shared, such as `PRESS_AREA`. If a copied component no longer finds one, add it again with `--overwrite`. That replaces your changes in that file, so save them first.
+- Some files under `touchmade/parts/` have new names, such as `status-button-places` in place of `status-button-pose`, and some no longer export a value that is now shared, such as `PRESS_AREA`. Only a file of your own that imports one of them needs a change.
 - The slides of a `Carousel` no longer touch while they move. There is a gap between them, and a slide at rest still fills its place. With more than one in view the gap is wider than before. It is `slideGap` in `carousel.tsx`. **Add it again:** `npx touchmade add carousel --overwrite`. Without that, TypeScript refuses the file you copied, because `peekTrackStyle` is gone. It still runs, with the old gap of 8.
 - When the `text` of a `QrCode` changes, its squares slide to their new places. Codes of another size fade.
 - A right code in `InputOTP` lets a green light run through its boxes and ends in a check. A wrong one shakes once and shows a cross, also when the code before it was wrong too. On the web a screen reader hears that the field is invalid. On a phone, say it with a text of your own. A file that you copied earlier needs `--overwrite` to show the light and the signs.
@@ -44,13 +59,13 @@
 - Eleven components need fewer props, because they now work out the rest by themselves. What you already pass still wins, apart from the next two lines.
   - `Pagination` keeps its own page when you pass no `currentLabel`, starts on the first page or on `defaultCurrentLabel`, and says "Previous", "Next" and "Page 2 of 10" itself. When the list gets shorter and its page is gone, it goes to the last one. Leave out `framed`, `showBreak` and `centered` when they are `false`.
   - `ProgressSteps`, `HeaderNavigation`, `FileUpload`, `SpeedDial`, `UtilityButton`, `UtilityCloseButton` and `CodeBlockCopyButton` bring their own words, and say them in the language of your app.
-  - `CodeBlockCopyButton` without `value` copies the code of the block it stands in. Pass `value` when your own component draws a line, or when the button stands outside a block: without any code it copies nothing, and the console says so.
+  - `CodeBlockCopyButton` without `value` copies the code of the block it stands in, also when a `View` stands around its lines. It reads text and `CodeBlockLine`. Pass `value` when anything else draws a line or stands beside one, or when the button stands outside a block: without `value` it then copies nothing, and the console says so.
   - `Metric`, `TreeView`, `TabBar`, `AppBar`, the steps of `ProgressSteps` and the links of `HeaderNavigation` need no `null`, `false` or empty list for what they don't have.
 - Remove `id` from the buttons of a `SpeedDial` and `name` from the commands of an `AppBar`. The label tells them apart, so each one needs its own.
 - A command of an `AppBar` without a press has no `onPress`. Write that in place of `onPress: null`.
-- If you copied `Pagination`, `ProgressSteps`, `HeaderNavigation`, `FileUpload`, `UtilityButton`, `CodeBlock`, `TreeView`, `TabBar` or `AppBar`, add it again to use this: `npx touchmade add pagination --overwrite`. Most of the older copies no longer compile. It replaces your changes in that file, so save them first.
+- An older copy of `UtilityButton`, `CodeBlock`, `TreeView` or `TabBar` keeps working. To use the shorter way there too, add it again: `npx touchmade add tree-view --overwrite`. It replaces your changes in that file, so save them first.
 - In an app with whole folders, `design/design.ts` needs `TOUCH_SIDE` for components that you add from now on. `--overwrite` brings it.
-- Inside the package, each component with several files has its own folder, such as `src/buttons/copy-button/parts.tsx`. Every import from `touchmade` stays as it is. In about a third of the copied files the import lines have another order. `npx touchmade info` lists those as changed although nobody changed them, and `--diff` shows it. Your copy keeps working as it is, and `--overwrite` brings the new order.
+- Inside the package, each component with several files has its own folder, such as `src/buttons/copy-button/parts.tsx`. Apart from those few under `touchmade/parts/`, every import from `touchmade` stays as it is. In about a third of the copied files the import lines have another order. `npx touchmade info` lists those as changed although nobody changed them, and `--diff` shows it. Your copy keeps working as it is, and `--overwrite` brings the new order.
 
 ## 5.0.0
 
