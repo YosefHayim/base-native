@@ -1,5 +1,5 @@
 import { isValidElement, type ReactNode } from 'react'
-import { Platform, StyleSheet, View, type ViewProps } from 'react-native'
+import { type ImageProps, Platform, StyleSheet, View } from 'react-native'
 import { useDesign } from '../../design/design-provider'
 import type { ButtonPlate } from '../press-movements/press-movement'
 
@@ -8,7 +8,7 @@ interface LockSignProps {
   buttonHeight: number
 }
 
-type LabelProps = Pick<ViewProps, 'aria-label' | 'accessibilityLabel'>
+type LabelProps = Pick<ImageProps, 'aria-label' | 'accessibilityLabel' | 'alt'>
 
 interface ButtonIconProps {
   icon: ReactNode
@@ -77,9 +77,9 @@ function hasLabel(icon: ReactNode): boolean {
     return false
   }
 
-  const { 'aria-label': label, accessibilityLabel } = icon.props
+  const { 'aria-label': label, accessibilityLabel, alt } = icon.props
 
-  return label != null || accessibilityLabel != null
+  return label != null || accessibilityLabel != null || alt != null
 }
 
 // Drawn from plain views, so a button needs no drawing library for it.
