@@ -158,5 +158,6 @@
   "showcaseRequest": "Could you send me the signed quote?",
   "showcaseFile": "Quote-041.pdf",
   "showcaseSize": "PDF · 184 KB",
-  "showcaseAttach": "Attach the quote"
+  "showcaseAttach": "Attach the quote",
+  "showcaseRemove": "Remove the quote"
 }

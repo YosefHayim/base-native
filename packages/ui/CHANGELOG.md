@@ -5,6 +5,7 @@
 - On a phone, long numbers beside a chart, such as €1,500, are no longer cut to "€1,…".
 - Letters are no longer cut when the phone shows larger text: in the radar chart, the gauge, the candle timer, the page numbers of the document viewer, the share sheet, the radio tuner and the waiting shutter. The title of a navigation bar keeps its size, as in the bars of iOS.
 - With larger text, the times of the journey line stay on one line, and the weekly hours show whole names of days.
+- A screen reader says the name of the full screen button in the video player. Translate it with `words.fullScreen`.
 
 ## 6.0.0
 

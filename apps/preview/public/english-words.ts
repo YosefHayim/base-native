@@ -4065,6 +4065,7 @@ export const language = createLanguage({
       unmute: 'Unmute',
       seek: 'Seek',
       volume: 'Volume',
+      fullScreen: 'Full screen',
     },
     videoTrimmer: {
       start: 'Start',

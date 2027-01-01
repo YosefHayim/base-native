@@ -72,6 +72,20 @@ export const OnePlaySignAtATime: Story = {
   play: countPlaySigns,
 }
 
+async function findFullScreenByName(step: PlayStep) {
+  await pressPlay(step)
+
+  const fullScreenButton = step.canvas.getByRole('button', {
+    name: 'Full screen',
+  })
+
+  await expect(fullScreenButton).toBeVisible()
+}
+
+export const AScreenReaderSaysFullScreen: Story = {
+  play: findFullScreenByName,
+}
+
 async function pressSeekLine(step: PlayStep) {
   await pressPlay(step)
 

@@ -117,6 +117,7 @@ export function VideoPlayer(settings: VideoPlayerProps) {
       )}
 
       <VideoButton
+        label={player.words.fullScreen}
         style={styles.barButton}
         onPress={player.handleFullscreenPress}
       >
