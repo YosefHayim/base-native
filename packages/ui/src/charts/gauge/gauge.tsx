@@ -189,7 +189,7 @@ function createStyles(design: Design) {
     number: {
       position: 'absolute',
       width: NUMBER_BOX.width,
-      height: NUMBER_BOX.height,
+      minHeight: NUMBER_BOX.height,
       marginLeft: -NUMBER_BOX.width / 2,
       marginTop: -NUMBER_BOX.height / 2,
       color: design.mutedForeground,

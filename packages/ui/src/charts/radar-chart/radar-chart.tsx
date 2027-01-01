@@ -75,7 +75,6 @@ function createStyles(design: Design) {
     label: {
       color: design.foreground,
       fontSize: design.labelSize,
-      height: LABEL_LINE_HEIGHT,
       lineHeight: LABEL_LINE_HEIGHT,
       position: 'absolute',
       textAlign: 'center',

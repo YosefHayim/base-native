@@ -62,6 +62,7 @@ export const SIDE_COLUMN_WIDTH = 48
 export const LABEL_LINE_HEIGHT = 16
 
 const NARROWEST_CATEGORY = 46
+const LONG_TICK_ROOM = 12
 
 export function ChartLegendRow({ series, isLine }: ChartLegendRowProps) {
   const styles = useStyles(createStyles)
@@ -115,9 +116,11 @@ function TickBesidePlot({ tick, size, writeAmount }: TickBesidePlotProps) {
   }
 
   return (
-    <Text numberOfLines={1} style={[styles.tick, styles.tickBesidePlot, place]}>
-      {writeAmount(tick.amount)}
-    </Text>
+    <View style={[styles.tickBesidePlot, place]}>
+      <Text adjustsFontSizeToFit={true} numberOfLines={1} style={styles.tick}>
+        {writeAmount(tick.amount)}
+      </Text>
+    </View>
   )
 }
 
@@ -301,16 +304,21 @@ function createStyles(design: Design) {
       width: SIDE_COLUMN_WIDTH,
     },
     tick: {
-      position: 'absolute',
       color: design.mutedForeground,
       fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       lineHeight: LABEL_LINE_HEIGHT,
     },
+    // A phone gives a number only the room between start and end, and a price
+    // such as €1,500 needs more than the column.
     tickBesidePlot: {
+      position: 'absolute',
+      start: -LONG_TICK_ROOM,
       end: design.captionGap,
+      alignItems: 'flex-end',
     },
     tickBelowPlot: {
+      position: 'absolute',
       top: 0,
     },
     tickRow: {

@@ -1,5 +1,10 @@
 # What changed in Touchmade
 
+## Unreleased
+
+- On a phone, long numbers beside a chart, such as €1,500, are no longer cut to "€1,…".
+- Letters are no longer cut when the phone shows larger text: in the radar chart, the gauge, the candle timer, the page numbers of the document viewer, the share sheet, the radio tuner and the waiting shutter. The title of a navigation bar keeps its size, as in the bars of iOS.
+
 ## 6.0.0
 
 Touchmade works on three more versions of Expo, and eleven components ask for less. 23 of the files that you copied with version 5 have to be added again.
