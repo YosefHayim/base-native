@@ -49,7 +49,7 @@
     },
     {
       "question": "Can I show several slides at once?",
-      "answer": "Yes, with `visibleCount` on `Carousel`, for example 2 to show two slides.",
+      "answer": "Yes, with `visibleCount` on `Carousel`, for example 2 to show two slides. With 1.2, a bit of the next slide peeks in.",
       "code": "<Carousel visibleCount={2}>{slidesAndButtons}</Carousel>",
       "source": "https://github.com/meliorence/react-native-snap-carousel/issues/102"
     }
@@ -58,91 +58,112 @@
     {
       "name": "Carousel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Carousel orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": ""
     },
     {
       "name": "Carousel style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Carousel visibleCount",
       "kind": "number",
-      "notes": "Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "With 1.2, a bit of the next slide peeks in."
     },
     {
       "name": "Carousel entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "CarouselContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CarouselContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CarouselItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "CarouselItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CarouselDots currentLabel",
       "kind": "string",
-      "notes": "Words a screen reader says for the dots. Required."
+      "isRequired": true,
+      "notes": "Words a screen reader says for the dots."
     },
     {
       "name": "CarouselDots labels",
       "kind": "readonly string[]",
-      "notes": "One name per slide; the open one is shown. Two slides may have the same name. Required."
+      "isRequired": true,
+      "notes": "One name per slide; the open one is shown. Two slides may have the same name."
     },
     {
       "name": "CarouselDots style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CarouselPrevious children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "CarouselPrevious label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Words a screen reader says for this button."
     },
     {
       "name": "CarouselPrevious style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "CarouselNext children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "CarouselNext label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Words a screen reader says for this button."
     },
     {
       "name": "CarouselNext style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ],

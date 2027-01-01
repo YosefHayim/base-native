@@ -1,5 +1,5 @@
 {
-  "kitVersion": "6.0.0",
+  "kitVersion": "6.0.1",
   "byInstallCommand": {
     "npx touchmade add accordion": {
       "files": 1,
@@ -933,7 +933,7 @@
     },
     "npx touchmade add journey-line": {
       "files": 1,
-      "kilobytes": 18,
+      "kilobytes": 19,
       "needsSvg": false,
       "sourceFile": "maps-and-places/journey-line/journey-line.tsx"
     },
@@ -2151,7 +2151,7 @@
     },
     "npx touchmade add video-player": {
       "files": 1,
-      "kilobytes": 8,
+      "kilobytes": 9,
       "needsSvg": true,
       "sourceFile": "media/video-player/video-player.tsx"
     },

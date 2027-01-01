@@ -45,61 +45,77 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The card. While it is frozen, nothing on it can be pressed. Required."
+      "isRequired": true,
+      "notes": "The card. While it is frozen, nothing on it can be pressed."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says for the card. Required."
+      "isRequired": true,
+      "notes": "What a screen reader says for the card."
     },
     {
       "name": "frozen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the card is blocked, when your app keeps it."
     },
     {
       "name": "defaultFrozen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it starts blocked, when the card keeps it. Off by default."
     },
     {
       "name": "onFrozenChange",
       "kind": "(frozen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a person freezes the card or thaws it."
     },
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a finger starts to rub and when it is gone. On an iPhone, set scrollEnabled of the ScrollView around the card to false while it is true. Android and the web need nothing."
     },
     {
       "name": "thawAt",
       "kind": "number",
-      "notes": "The share of the frost to rub away before the card thaws. Default 0.5."
+      "isRequired": false,
+      "defaultValue": "0.5",
+      "notes": "The share of the frost to rub away before the card thaws."
     },
     {
       "name": "freezeLabel",
       "kind": "string",
-      "notes": "The button on a clear card. Default Freeze card."
+      "isRequired": false,
+      "defaultValue": "Freeze card",
+      "notes": "The button on a clear card."
     },
     {
       "name": "thawLabel",
       "kind": "string",
-      "notes": "The button on a frozen card. Default Unfreeze card."
+      "isRequired": false,
+      "defaultValue": "Unfreeze card",
+      "notes": "The button on a frozen card."
     },
     {
       "name": "cornerRadius",
       "kind": "number",
-      "notes": "How round the corners of your card are. Default is the corner of the kit's cards."
+      "isRequired": false,
+      "defaultValue": "the corner of the kit's cards",
+      "notes": "How round the corners of your card are."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps the card as it is. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

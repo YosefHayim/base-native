@@ -128,81 +128,102 @@
     {
       "name": "type",
       "kind": "'single' | 'multiple'",
-      "notes": "One chip or several. Required."
+      "isRequired": true,
+      "notes": "One chip or several."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The title of the group. Required."
+      "isRequired": true,
+      "notes": "The title of the group."
     },
     {
       "name": "chips",
       "kind": "ChipGroupChip[]",
-      "notes": "Each has value and label, and optionally icon, count and disabled. Required."
+      "isRequired": true,
+      "notes": "Each has value and label, and optionally icon, count and disabled."
     },
     {
       "name": "value",
       "kind": "string | string[]",
+      "isRequired": false,
       "notes": "What is chosen, held by your app. A list when the type is 'multiple'."
     },
     {
       "name": "defaultValue",
       "kind": "string | string[]",
+      "isRequired": false,
       "notes": "What is chosen at first when the group holds it itself."
     },
     {
       "name": "onValueChange",
       "kind": "(value: string | string[]) => void",
+      "isRequired": false,
       "notes": "Someone chose or let go. A list when the type is 'multiple'."
     },
     {
       "name": "limit",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many can be chosen at most. Shows the count beside the title. Only for 'multiple'."
     },
     {
       "name": "layout",
       "kind": "'wrap' | 'scroll'",
-      "notes": "On as many lines as it needs, or on one line that scrolls. Default 'wrap'."
+      "isRequired": false,
+      "defaultValue": "'wrap'",
+      "notes": "On as many lines as it needs, or on one line that scrolls."
     },
     {
       "name": "visibleCount",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many chips show before \"3 more\". A chosen chip is never hidden. Only for 'wrap'."
     },
     {
       "name": "size",
       "kind": "'sm' | 'md' | 'lg'",
-      "notes": "How high the chips are. The place to touch stays 44 high. Default 'md'."
+      "isRequired": false,
+      "defaultValue": "'md'",
+      "notes": "How high the chips are. The place to touch stays 44 high."
     },
     {
       "name": "showLabel",
       "kind": "boolean",
-      "notes": "Off, the title is only heard with a screen reader. Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Off, the title is only heard with a screen reader."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Dims all chips and keeps them as they are. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Dims all chips and keeps them as they are."
     },
     {
       "name": "fadeColor",
       "kind": "string",
-      "notes": "The color behind a line that scrolls, for the soft ends on a phone. Default the page."
+      "isRequired": false,
+      "defaultValue": "the page",
+      "notes": "The color behind a line that scrolls, for the soft ends on a phone."
     },
     {
       "name": "words",
       "kind": "Partial<ChipGroupWords>",
+      "isRequired": false,
       "notes": "Other words for more, fewer, chosenCount and limitReached."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it appears. Without it, the entrance of your design."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

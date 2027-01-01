@@ -69,72 +69,91 @@
     {
       "name": "models",
       "kind": "AiModel[]",
-      "notes": "Id, name, what it is good at, and speed and cost from 1 to 4. With thinking, the levels it can take and a note for each. With unavailable, why it can't be chosen now. Required."
+      "isRequired": true,
+      "notes": "Id, name, what it is good at, and speed and cost from 1 to 4. With thinking, the levels it can take and a note for each. With unavailable, why it can't be chosen now."
     },
     {
       "name": "value",
       "kind": "ModelChoice",
+      "isRequired": false,
       "notes": "The model and how long it thinks, when your app holds them: { modelId: 'heron', thinking: 'deep' }. Thinking is null for a model that has none."
     },
     {
       "name": "defaultValue",
       "kind": "ModelChoice",
+      "isRequired": false,
       "notes": "What is chosen at the start. Default: the first model."
     },
     {
       "name": "onValueChange",
       "kind": "(choice: ModelChoice) => void",
+      "isRequired": false,
       "notes": "Runs when somebody chooses another model or another thinking time."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the list is open, when your app holds it."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Whether the list is open at the start. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether the list is open at the start."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the list opens or closes. It stays open after a choice, so one can set the thinking too."
     },
     {
       "name": "compact",
       "kind": "boolean",
-      "notes": "Draws the thinking time as four small bars instead of a word, for a narrow chat field. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Draws the thinking time as four small bars instead of a word, for a narrow chat field."
     },
     {
       "name": "side",
       "kind": "'top' | 'right' | 'bottom' | 'left'",
+      "isRequired": false,
       "notes": "Where the list opens. Default top, as over a chat field. Without room there it takes the other side."
     },
     {
       "name": "align",
       "kind": "'start' | 'center' | 'end'",
-      "notes": "Which edge of the button the list follows. Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": "Which edge of the button the list follows."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Keeps the list closed, such as while an answer is written. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Keeps the list closed, such as while an answer is written."
     },
     {
       "name": "words",
       "kind": "Partial<ModelSelectorWords>",
+      "isRequired": false,
       "notes": "Other words, such as thinking, quick and takeInstead. The app's list of words by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the button."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How the button appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How the button appears. Your design can set another one."
     }
   ]
 }

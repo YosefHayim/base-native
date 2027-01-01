@@ -68,171 +68,213 @@
     {
       "name": "Select value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The picked choice. Leave out to let it manage itself."
     },
     {
       "name": "Select defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Choice picked at first. Nothing is picked by default."
     },
     {
       "name": "Select onValueChange",
       "kind": "(selected: string) => void",
+      "isRequired": false,
       "notes": "Runs with the choice's value when someone picks it."
     },
     {
       "name": "Select open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "Select defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "Select onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when it should open or close."
     },
     {
       "name": "Select disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "Select children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Select style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the field as it sits in the page."
     },
     {
       "name": "Select entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "SelectGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SelectGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SelectValue placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Hint shown while nothing is picked."
     },
     {
       "name": "SelectValue style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SelectTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says before the choice, as in Category, Travel. Nothing is shown."
     },
     {
       "name": "SelectTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SelectTrigger size",
       "kind": "sm | md",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "SelectTrigger disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "SelectTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SelectContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SelectContent position",
       "kind": "item-aligned | popper",
-      "notes": "popper opens beside the field, item-aligned lays the chosen row over it. Default popper."
+      "isRequired": false,
+      "defaultValue": "popper",
+      "notes": "popper opens beside the field, item-aligned lays the chosen row over it."
     },
     {
       "name": "SelectContent align",
       "kind": "start | center | end",
-      "notes": "Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": ""
     },
     {
       "name": "SelectContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SelectLabel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SelectLabel style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SelectItem value",
       "kind": "string",
-      "notes": "Name that identifies this choice. Required."
+      "isRequired": true,
+      "notes": "Name that identifies this choice."
     },
     {
       "name": "SelectItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws. The field shows its words, also when they are several, such as Pack of {size}, or stand beside an icon."
     },
     {
       "name": "SelectItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "SelectItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SelectSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SelectScrollUpButton children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "SelectScrollUpButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SelectScrollDownButton children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "SelectScrollDownButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

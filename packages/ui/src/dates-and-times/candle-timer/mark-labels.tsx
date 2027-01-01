@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, useWindowDimensions, View } from 'react-native'
 import type { Design } from '../../design/design/design'
 import { prepareStyles, useStyles } from '../../design/design-provider'
 import { Text } from '../../words-and-labels/text/text'
@@ -24,6 +24,8 @@ export function CandleMarkLabels({
   counterweight: isCounterweight = false,
 }: CandleMarkLabelsProps) {
   const styles = useStyles(createStyles)
+  const { fontScale } = useWindowDimensions()
+  const rowHeight = LABEL_HEIGHT * fontScale
 
   const namedMarks = marks.filter(function hasLabel(mark) {
     return mark.label != null && mark.label != ''
@@ -43,7 +45,7 @@ export function CandleMarkLabels({
     return findWaxTop(markShare) * scale
   })
 
-  const labelHeights = spreadLabels(lineHeights, LABEL_HEIGHT)
+  const labelHeights = spreadLabels(lineHeights, rowHeight)
 
   // The stage is wider than the wax, so the words move in beside it.
   const roomBesideWax = (STAGE_WIDTH / 2 - WAX_RADIUS) * scale - GAP_TO_WAX
@@ -68,7 +70,10 @@ export function CandleMarkLabels({
         const labelHeight = labelHeights[index] ?? 0
 
         // The rows above already push this one down by their own height.
-        const place = { top: labelHeight - LABEL_HEIGHT * (index + 0.5) }
+        const place = {
+          top: labelHeight - rowHeight * (index + 0.5),
+          height: rowHeight,
+        }
 
         return (
           <View
@@ -102,7 +107,6 @@ function createStyles(design: Design) {
       opacity: 0,
     },
     row: {
-      height: LABEL_HEIGHT,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,

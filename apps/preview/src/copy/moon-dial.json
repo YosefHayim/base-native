@@ -33,46 +33,58 @@
     {
       "name": "value",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The date on the dial, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The first date, when the control holds it. Today by default."
     },
     {
       "name": "onValueChange",
       "kind": "(date: Date) => void",
+      "isRequired": false,
       "notes": "Runs with every new day, also while the ring turns. The time of the day stays the same."
     },
     {
       "name": "hemisphere",
       "kind": "north | south",
-      "notes": "The half of the earth that the moon is seen from. In the south it is upside down. Default north."
+      "isRequired": false,
+      "defaultValue": "north",
+      "notes": "The half of the earth that the moon is seen from. In the south it is upside down."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "200, 260 or 320 points across. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "200, 260 or 320 points across."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "The language of the dates, such as de-DE. By default the app's, or else the phone's."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The name a screen reader says. Default Moon."
+      "isRequired": false,
+      "defaultValue": "Moon",
+      "notes": "The name a screen reader says."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Fades it and lets nobody turn it. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

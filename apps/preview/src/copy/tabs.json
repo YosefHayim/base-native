@@ -124,111 +124,145 @@
     {
       "name": "Tabs children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Tabs style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Tabs value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The open tab. Leave out to let it manage itself."
     },
     {
       "name": "Tabs defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Tab that is open at first."
     },
     {
       "name": "Tabs onValueChange",
       "kind": "(selected: string) => void",
+      "isRequired": false,
       "notes": "Runs with the tab's value when someone presses it or swipes to its page."
     },
     {
       "name": "Tabs orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": ""
     },
     {
       "name": "Tabs swipeable",
       "kind": "boolean",
-      "notes": "Default false. The pages follow the finger and the marker follows the pages. Put each TabsContent directly in Tabs. With a height or flex on Tabs every page fills it, so a list in it scrolls. Without one the height follows the page."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The pages follow the finger and the marker follows the pages. Put each TabsContent directly in Tabs. With a height or flex on Tabs every page fills it, so a list in it scrolls. Without one the height follows the page."
     },
     {
       "name": "Tabs entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "TabsList children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "TabsList style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root. Tabs in a row stay on one line and scroll when they need more room."
     },
     {
       "name": "TabsList variant",
       "kind": "default | line | brand | gray | border | minimal | underline",
+      "isRequired": false,
+      "defaultValue": "default",
       "notes": "Default default, a tray that opens at the chosen tab. border is one line that climbs over it. brand and gray fill it. line and underline draw a line under it, and minimal shows only words."
+    },
+    {
+      "name": "TabsList drop",
+      "kind": "TabDrop",
+      "isRequired": false,
+      "notes": "A clear drop in front of the tabs, such as GlassDrop from touchmade/glass-drop. It glides sideways, so tabs in a column keep their usual mark."
     },
     {
       "name": "TabsTrigger value",
       "kind": "string",
-      "notes": "Name of the tab this button opens. Required."
+      "isRequired": true,
+      "notes": "Name of the tab this button opens."
     },
     {
       "name": "TabsTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The words of the tab. For an icon, give a label too."
     },
     {
       "name": "TabsTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. Required when the tab shows more than words."
     },
     {
       "name": "TabsTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "TabsTrigger disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Stops the tab from being pressed, and swiping passes over its page. Off by default."
     },
     {
       "name": "TabsTrigger count",
       "kind": "number | null",
-      "notes": "Default null. Unread things behind the tab. Above 99 it shows 99+, and 0 shows nothing."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "Unread things behind the tab. Above 99 it shows 99+, and 0 shows nothing."
     },
     {
       "name": "TabsTrigger hasDot",
       "kind": "boolean",
-      "notes": "Default false. A plain dot for something new, when there is no count."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "A plain dot for something new, when there is no count."
     },
     {
       "name": "TabsTrigger words",
       "kind": "Partial<UnreadCountWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: unread. The others stay English."
     },
     {
       "name": "TabsContent value",
       "kind": "string",
-      "notes": "Name of the tab that shows this content. Required."
+      "isRequired": true,
+      "notes": "Name of the tab that shows this content."
     },
     {
       "name": "TabsContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "TabsContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

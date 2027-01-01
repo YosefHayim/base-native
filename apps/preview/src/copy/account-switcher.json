@@ -77,72 +77,90 @@
     {
       "name": "accounts",
       "kind": "SwitcherAccount[]",
-      "notes": "id and name, and if you like a line, a kind, a photo, a person, an unreadCount and signedOut. They keep your order. Required."
+      "isRequired": true,
+      "notes": "id and name, and if you like a line, a kind, a photo, a person, an unreadCount and signedOut. They keep your order."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the open account, when your app holds it. With null, or an id that is gone, nobody is guessed and the button asks to choose."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The account that is open at the start. None by default."
     },
     {
       "name": "onSwitch",
       "kind": "(accountId: string) => Promise<void> | void",
+      "isRequired": false,
       "notes": "Opens another account. Until it is done the old one stays, and no other can be pressed. If it throws, the old one stays open and the row says so."
     },
     {
       "name": "onSignInPress",
       "kind": "(accountId: string) => void",
+      "isRequired": false,
       "notes": "Runs for an account with signedOut. Without it, that account can't be pressed."
     },
     {
       "name": "onAddPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a last row that adds an account. Without any account, the button does it at once."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the list is open, when your app holds that."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Default false. Open at the start."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Open at the start."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the list opens and closes."
     },
     {
       "name": "side",
       "kind": "'top' | 'right' | 'bottom' | 'left'",
-      "notes": "Default bottom. Where the list opens, unless there is no room."
+      "isRequired": false,
+      "defaultValue": "bottom",
+      "notes": "Where the list opens, unless there is no room."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. The button can't be pressed."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The button can't be pressed."
     },
     {
       "name": "words",
       "kind": "Partial<AccountSwitcherWords>",
+      "isRequired": false,
       "notes": "Other words for add, signIn, signedOut, choose, empty, switchingTo, notSwitched, switchedTo, switchAccount and unreadElsewhere."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

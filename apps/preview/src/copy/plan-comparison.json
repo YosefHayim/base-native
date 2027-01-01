@@ -71,47 +71,63 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the table. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the table."
     },
     {
       "name": "plans",
       "kind": "readonly ComparedPlan[]",
-      "notes": "A name, a price as text and a short note for each plan. Required."
+      "isRequired": true,
+      "notes": "A name, a price as text and a short note for each plan."
     },
     {
       "name": "features",
       "kind": "readonly PlanFeature[]",
-      "notes": "A name and one value for each plan. True and false show a mark, words are shown. Required."
+      "isRequired": true,
+      "notes": "A name and one value for each plan. True and false show a mark, words are shown."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the chosen plan, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the plan that is chosen at the start. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(planName: string) => void",
+      "isRequired": false,
       "notes": "Runs with the name of the plan somebody chooses."
     },
     {
       "name": "defaultDifferencesOnly",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether rows that are the same start hidden. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<PlanComparisonWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: onlyDifferences, included and notIncluded. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

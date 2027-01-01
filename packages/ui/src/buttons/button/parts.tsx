@@ -11,12 +11,13 @@ import {
 
 import type { EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../../words-and-labels/text/text'
-import type {
-  ButtonPlate,
-  PressMovement,
+import {
+  type ButtonPlate,
+  type PressMovement,
+  SharedIsPlateDrained,
 } from '../press-movements/press-movement'
 import type { ButtonSize, ButtonVariant } from './button'
-import { ButtonIcon } from './icon'
+import { ButtonIcon, UnreadIcon } from './icon'
 import {
   PressableBox,
   SharedButton,
@@ -186,22 +187,32 @@ export function ButtonRow({
   return <View style={style}>{children}</View>
 }
 
+// The words and the icon turn pale together with the plate under them.
+function useHasLostItsColor(): boolean {
+  const { losesItsColor } = useButtonState()
+  const isPlateDrained = useContext(SharedIsPlateDrained)
+
+  return isPlateDrained ?? losesItsColor
+}
+
 export function ButtonFaceIcon() {
-  const { icon, variant, plate, isIconOnly, losesItsColor, saysWhyDisabled } =
-    useButtonState()
+  const { icon, variant, plate, isIconOnly, saysWhyDisabled } = useButtonState()
+  const hasLostItsColor = useHasLostItsColor()
 
   if (icon == null) {
     return null
   }
 
+  const unreadIcon = <UnreadIcon>{icon}</UnreadIcon>
+
   if (isIconOnly) {
-    return icon
+    return unreadIcon
   }
 
   return (
     <ButtonIcon
-      icon={icon}
-      isDrained={losesItsColor}
+      icon={unreadIcon}
+      isDrained={hasLostItsColor}
       isOnColoredPlate={variant == 'primary' || variant == 'destructive'}
       plate={plate}
       saysWhyDisabled={saysWhyDisabled}
@@ -210,8 +221,8 @@ export function ButtonFaceIcon() {
 }
 
 export function ButtonLabel({ style }: { style: StyleProp<TextStyle> }) {
-  const { label, variant, plate, looks, isIconOnly, losesItsColor } =
-    useButtonState()
+  const { label, variant, plate, looks, isIconOnly } = useButtonState()
+  const hasLostItsColor = useHasLostItsColor()
   const isPressed = useContext(SharedIsPressed)
 
   if (isIconOnly) {
@@ -224,7 +235,7 @@ export function ButtonLabel({ style }: { style: StyleProp<TextStyle> }) {
       style={[
         style,
         { color: plate.labelColor },
-        losesItsColor && looks.drainedLabel,
+        hasLostItsColor && looks.drainedLabel,
         isPressed && variant == 'link' && looks.linkLabelPressed,
       ]}
     >

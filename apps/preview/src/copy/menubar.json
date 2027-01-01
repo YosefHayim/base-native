@@ -34,216 +34,307 @@
     {
       "name": "Menubar children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "Menubar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Menubar entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "MenubarMenu children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarMenu style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarContent align",
       "kind": "start | center | end",
-      "notes": "Default start."
+      "isRequired": false,
+      "defaultValue": "start",
+      "notes": ""
     },
     {
       "name": "MenubarContent alignOffset",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "-3",
       "notes": "Default -3, in line with the bar."
     },
     {
       "name": "MenubarContent sideOffset",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "9",
       "notes": "Default 9, which is 6 under the bar."
     },
     {
       "name": "MenubarContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarLabel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarLabel inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "MenubarLabel style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarItem inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "MenubarItem variant",
       "kind": "default | destructive",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "MenubarItem onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone picks the item; the menu then closes."
     },
     {
       "name": "MenubarItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarItem disabled",
+      "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "MenubarShortcut children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarShortcut style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarCheckboxItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarCheckboxItem checked",
       "kind": "MenuChecked",
-      "notes": "Whether the item is ticked: yes, no, or partly. Required."
+      "isRequired": false,
+      "notes": "Whether the item is ticked: yes, no, or partly."
     },
     {
       "name": "MenubarCheckboxItem onCheckedChange",
       "kind": "(next: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with the new tick state when someone presses the item."
     },
     {
       "name": "MenubarCheckboxItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarCheckboxItem disabled",
+      "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "MenubarRadioGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarRadioGroup value",
       "kind": "string",
-      "notes": "Value of the choice that is marked. Required."
+      "isRequired": false,
+      "notes": "Value of the choice that is marked."
     },
     {
       "name": "MenubarRadioGroup onValueChange",
       "kind": "(picked: string) => void",
+      "isRequired": false,
       "notes": "Runs with the chosen value when someone picks a choice."
     },
     {
       "name": "MenubarRadioGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarRadioItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarRadioItem value",
       "kind": "string",
-      "notes": "Value this choice stands for. Required."
+      "isRequired": true,
+      "notes": "Value this choice stands for."
     },
     {
       "name": "MenubarRadioItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarRadioItem disabled",
+      "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "MenubarSub children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarSub style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "MenubarSub open",
+      "kind": "boolean",
+      "isRequired": false,
+      "notes": "Shows or hides the submenu when you control it yourself."
+    },
+    {
+      "name": "MenubarSub defaultOpen",
+      "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
+    },
+    {
+      "name": "MenubarSub onOpenChange",
+      "kind": "(open: boolean) => void",
+      "isRequired": false,
+      "notes": "Runs with true or false when the submenu opens or closes."
     },
     {
       "name": "MenubarSubTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarSubTrigger inset",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "MenubarSubTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "MenubarSubContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "MenubarSubContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

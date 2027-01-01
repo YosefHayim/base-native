@@ -48,26 +48,33 @@
     {
       "name": "people",
       "kind": "TypingPerson[]",
-      "notes": "Who is writing: a name, and a photo or person, which is how their drawn face looks, as in Avatar. An empty list folds it away. Required."
+      "isRequired": true,
+      "notes": "Who is writing: a name, and a photo or person, which is how their drawn face looks, as in Avatar. An empty list folds it away."
     },
     {
       "name": "layout",
       "kind": "bubble | line",
-      "notes": "A bubble among the messages, or a line of words for a header or a list. Default bubble."
+      "isRequired": false,
+      "defaultValue": "bubble",
+      "notes": "A bubble among the messages, or a line of words for a header or a list."
     },
     {
       "name": "avatars",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the faces show, three at most. On by default."
     },
     {
       "name": "words",
       "kind": "Partial<TypingDotsWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: oneIsWriting, twoAreWriting, twoAndOneOtherAreWriting and twoAndOthersAreWriting. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a margin."
     }
   ]

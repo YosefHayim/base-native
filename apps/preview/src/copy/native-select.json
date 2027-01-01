@@ -57,87 +57,109 @@
     {
       "name": "NativeSelectOption value",
       "kind": "string",
-      "notes": "Value this choice stands for. Required."
+      "isRequired": true,
+      "notes": "Value this choice stands for."
     },
     {
       "name": "NativeSelectOption children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "NativeSelectOption disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "NativeSelectOption style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "NativeSelectOptGroup label",
       "kind": "string",
-      "notes": "Heading over this group of choices. Required."
+      "isRequired": true,
+      "notes": "Heading over this group of choices."
     },
     {
       "name": "NativeSelectOptGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "NativeSelectOptGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "NativeSelect label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says before the choice. Nothing is shown."
     },
     {
       "name": "NativeSelect value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The chosen value when your code controls it."
     },
     {
       "name": "NativeSelect defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Value chosen at the start."
     },
     {
       "name": "NativeSelect onValueChange",
       "kind": "(selected: string) => void",
+      "isRequired": false,
       "notes": "Runs with the chosen value when someone picks a choice."
     },
     {
       "name": "NativeSelect size",
       "kind": "sm | md",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "NativeSelect disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "NativeSelect invalid",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "NativeSelect children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "NativeSelect style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "NativeSelect entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

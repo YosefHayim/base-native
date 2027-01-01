@@ -43,66 +43,84 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "Required. Read by a screen reader, with signed or not signed after it."
+      "isRequired": true,
+      "notes": "Read by a screen reader, with signed or not signed after it."
     },
     {
       "name": "value",
       "kind": "readonly SignatureStroke[]",
+      "isRequired": false,
       "notes": "The strokes, when the app holds them. A stroke is a list of points in a box of 600 by 240, so it fits a pad of any width."
     },
     {
       "name": "defaultValue",
       "kind": "readonly SignatureStroke[]",
-      "notes": "The strokes to start with, when the pad holds them itself. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The strokes to start with, when the pad holds them itself."
     },
     {
       "name": "onValueChange",
       "kind": "(strokes: readonly SignatureStroke[]) => void",
+      "isRequired": false,
       "notes": "Runs after each finished stroke, and after undo and clear."
     },
     {
       "name": "onStrokeStart",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when a stroke begins. This is the place to set scrollEnabled={false} on a ScrollView around the pad."
     },
     {
       "name": "onStrokeEnd",
       "kind": "(strokes: readonly SignatureStroke[]) => void",
+      "isRequired": false,
       "notes": "Runs when a stroke ends, also when the phone interrupts it, but not after undo or clear."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Shows the signature, but nobody can sign, undo or clear."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows the signature, but nobody can sign, undo or clear."
     },
     {
       "name": "invalid",
       "kind": "boolean",
-      "notes": "Default false. A red border, for a signature that is missing."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "A red border, for a signature that is missing."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Default Sign here. Stands on the line until the first stroke."
+      "isRequired": false,
+      "defaultValue": "Sign here",
+      "notes": "Stands on the line until the first stroke."
     },
     {
       "name": "words",
       "kind": "Partial<SignaturePadWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: undo, clear, signed and notSigned. The others stay English."
     },
     {
       "name": "style",
       "kind": "ViewStyle",
+      "isRequired": false,
       "notes": "Goes on the outside. Set a width to make the pad smaller."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "writeSignatureSvg",
       "kind": "(strokes, inkColor?: string) => string",
+      "isRequired": false,
       "notes": "A function, not a prop. Turns the strokes into the text of an SVG picture. The ink is black by default."
     }
   ]

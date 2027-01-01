@@ -19,85 +19,132 @@
     {
       "name": "email",
       "kind": "string",
-      "notes": "Where the code was sent. Required."
+      "isRequired": true,
+      "notes": "Where the code was sent."
     },
     {
       "name": "codeLength",
       "kind": "number",
-      "notes": "Default 6."
+      "isRequired": false,
+      "defaultValue": "6",
+      "notes": ""
     },
     {
       "name": "onCheck",
       "kind": "(code: string) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Return nothing when the code is right, or { message }. Required."
+      "isRequired": true,
+      "notes": "Return nothing when the code is right, or { message }."
     },
     {
       "name": "onResend",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Sends a new code. Required."
+      "isRequired": true,
+      "notes": "Sends a new code."
     },
     {
       "name": "resendSeconds",
       "kind": "number",
-      "notes": "Default 30. How long to wait before a new code can be sent."
+      "isRequired": false,
+      "defaultValue": "30",
+      "notes": "How long to wait before a new code can be sent."
     },
     {
       "name": "onChangeEmail",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the way to use another email."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "autoFocus",
       "kind": "boolean",
-      "notes": "Default true. Off when the screen stands inside another page."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Off when the screen stands inside another page."
     },
     {
       "name": "words",
       "kind": "Partial<EmailCodeWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title, such as your logo."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "EmailCodeWords line",
       "kind": "(email: string) => string",
+      "isRequired": false,
       "notes": "Says where the code was sent. We sent it to, and the email."
     },
     {
       "name": "EmailCodeWords sendAgainIn",
       "kind": "(timeLeft: string) => string",
+      "isRequired": false,
       "notes": "Gets the time that is left, such as 0:24."
     }
   ],
   "words": {
-    "title": "Default Enter the code.",
-    "back": "The spoken name of the back button. Default Back.",
-    "code": "The spoken name of the code. Default Code from the email.",
-    "check": "The main button. Default Continue.",
-    "right": "Default That’s right.",
-    "sendAgain": "Default Send a new code.",
-    "sentAgain": "Default A new code is on its way.",
-    "otherEmail": "Default Use another email.",
-    "codeIncomplete": "Default The code isn’t complete yet.",
-    "failed": "When onCheck or onResend throws. Default That didn’t go through. Check your connection and try again."
+    "title": {
+      "defaultValue": "Enter the code",
+      "notes": ""
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    },
+    "code": {
+      "defaultValue": "Code from the email",
+      "notes": "The spoken name of the code."
+    },
+    "check": {
+      "defaultValue": "Continue",
+      "notes": "The main button."
+    },
+    "right": {
+      "defaultValue": "That’s right",
+      "notes": ""
+    },
+    "sendAgain": {
+      "defaultValue": "Send a new code",
+      "notes": ""
+    },
+    "sentAgain": {
+      "defaultValue": "A new code is on its way",
+      "notes": ""
+    },
+    "otherEmail": {
+      "defaultValue": "Use another email",
+      "notes": ""
+    },
+    "codeIncomplete": {
+      "defaultValue": "The code isn’t complete yet",
+      "notes": ""
+    },
+    "failed": {
+      "defaultValue": "That didn’t go through. Check your connection and try again",
+      "notes": "When onCheck or onResend throws."
+    }
   },
   "email": "anna@lindholm.example",
   "rightCode": "482913",

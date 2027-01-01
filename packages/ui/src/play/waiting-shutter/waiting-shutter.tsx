@@ -463,7 +463,7 @@ function createStyles(design: Design) {
       marginTop: 14,
     },
     hint: {
-      height: 18,
+      minHeight: 18,
       marginTop: 8,
       color: design.mutedForeground,
       fontSize: design.labelSize - 2,

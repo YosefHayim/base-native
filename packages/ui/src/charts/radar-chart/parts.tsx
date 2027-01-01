@@ -4,6 +4,7 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   type TextStyle,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -106,6 +107,12 @@ export function RadarChartRoot({
   labelStyle,
 }: RadarChartRootProps) {
   const [side, setSide] = useState(0)
+  const { fontScale } = useWindowDimensions()
+  // The letters grow with the text size of the phone, so their line does too.
+  const grownLook = {
+    ...look,
+    labelLineHeight: look.labelLineHeight * fontScale,
+  }
 
   function measureSide(event: LayoutChangeEvent) {
     setSide(event.nativeEvent.layout.width)
@@ -128,7 +135,7 @@ export function RadarChartRoot({
   const { height } = readRadarCrop({
     side: widestSide,
     count: scores.length,
-    look,
+    look: grownLook,
   })
   const room = { maxWidth: widestSide, aspectRatio: widestSide / height }
 
@@ -147,7 +154,7 @@ export function RadarChartRoot({
             >
               <RadarDrawing
                 labelStyle={labelStyle}
-                look={look}
+                look={grownLook}
                 scores={scores}
                 side={side}
               />
@@ -249,6 +256,7 @@ function RadarDrawing({ scores, side, look, labelStyle }: RadarDrawingProps) {
           left: point.x - shape.labelBoxWidth / 2,
           top: point.y - look.labelLineHeight / 2 - cropTop,
           width: shape.labelBoxWidth,
+          height: look.labelLineHeight,
         }
         const labelName = `label-${index}`
 

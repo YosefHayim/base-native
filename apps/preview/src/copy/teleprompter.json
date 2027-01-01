@@ -32,76 +32,97 @@
     {
       "name": "text",
       "kind": "string",
-      "notes": "What is read aloud. Every line break starts a new paragraph. Required."
+      "isRequired": true,
+      "notes": "What is read aloud. Every line break starts a new paragraph."
     },
     {
       "name": "wordsPerMinute",
       "kind": "number",
+      "isRequired": false,
       "notes": "The pace, when your app holds it."
     },
     {
       "name": "defaultWordsPerMinute",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "130",
       "notes": "The first pace, when the control holds it. Default 130, a calm speaking voice."
     },
     {
       "name": "onWordsPerMinuteChange",
       "kind": "(wordsPerMinute: number) => void",
+      "isRequired": false,
       "notes": "Runs with every step of the wheel."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "The slowest pace. Default 60."
+      "isRequired": false,
+      "defaultValue": "60",
+      "notes": "The slowest pace."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "The fastest pace. Default 240."
+      "isRequired": false,
+      "defaultValue": "240",
+      "notes": "The fastest pace."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "How much one rib of the wheel changes. Default 5."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "How much one rib of the wheel changes."
     },
     {
       "name": "playing",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the text rolls, when your app holds it."
     },
     {
       "name": "defaultPlaying",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Starts by itself. Off by default."
     },
     {
       "name": "onPlayingChange",
       "kind": "(isPlaying: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when somebody starts or stops the text, and when it stops at its end."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs once when the last word is spoken, such as to stop the recording."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How large the letters are. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How large the letters are."
     },
     {
       "name": "mirrored",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Turns the text around, for a phone under a sheet of glass. Off by default."
     },
     {
       "name": "emptyLabel",
       "kind": "string",
-      "notes": "The words when there is no text. Default No text yet."
+      "isRequired": false,
+      "defaultValue": "No text yet",
+      "notes": "The words when there is no text."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a height. It is 340 high by default."
     }
   ]

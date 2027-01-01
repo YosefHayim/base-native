@@ -71,46 +71,57 @@
     {
       "name": "choices",
       "kind": "Choice[]",
-      "notes": "Each has id and title, and if wanted description, detail, detailNote, media, disabled and disabledReason. Required."
+      "isRequired": true,
+      "notes": "Each has id and title, and if wanted description, detail, detailNote, media, disabled and disabledReason."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the group. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the group."
     },
     {
       "name": "type",
       "kind": "single | multiple",
-      "notes": "One choice or several. Default single."
+      "isRequired": false,
+      "defaultValue": "single",
+      "notes": "One choice or several."
     },
     {
       "name": "value",
       "kind": "string | string[]",
+      "isRequired": false,
       "notes": "The chosen id, or ids with multiple, when your app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "string | string[]",
+      "isRequired": false,
       "notes": "What is chosen at the start. Nothing by default."
     },
     {
       "name": "onValueChange",
       "kind": "(chosen) => void",
+      "isRequired": false,
       "notes": "Runs with the id, or with all ids with multiple."
     },
     {
       "name": "layout",
       "kind": "rows | grid",
-      "notes": "Under each other or side by side. Default rows."
+      "isRequired": false,
+      "defaultValue": "rows",
+      "notes": "Under each other or side by side."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Stops every card. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

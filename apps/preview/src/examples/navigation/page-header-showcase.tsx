@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     borderTopColor: design.border,
   },
   time: {
-    width: 44,
+    minWidth: 44,
     color: design.mutedForeground,
     fontSize: 15,
     fontVariant: ['tabular-nums'],

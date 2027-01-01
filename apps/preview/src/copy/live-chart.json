@@ -46,82 +46,102 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the chart shows, for screen readers. Required."
+      "isRequired": true,
+      "notes": "What the chart shows, for screen readers."
     },
     {
       "name": "points",
       "kind": "readonly LivePoint[]",
-      "notes": "From the oldest to the newest, each with time (milliseconds, such as Date.now()) and value. Null as a value is a moment without one. Add new points at the end, drop old ones at the start, and don't change one that was already shown. Required."
+      "isRequired": true,
+      "notes": "From the oldest to the newest, each with time (milliseconds, such as Date.now()) and value. Null as a value is a moment without one. Add new points at the end, drop old ones at the start, and don't change one that was already shown."
     },
     {
       "name": "seconds",
       "kind": "number",
-      "notes": "How much time the chart shows. Default 60."
+      "isRequired": false,
+      "defaultValue": "60",
+      "notes": "How much time the chart shows."
     },
     {
       "name": "paused",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Holds the chart from outside. New values wait and are counted."
     },
     {
       "name": "defaultPaused",
       "kind": "boolean",
-      "notes": "How it starts when it holds this itself. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "How it starts when it holds this itself."
     },
     {
       "name": "onPausedChange",
       "kind": "(nextPaused: boolean) => void",
+      "isRequired": false,
       "notes": "Called when somebody presses the pause button."
     },
     {
       "name": "connected",
       "kind": "boolean",
-      "notes": "False says that the connection is lost and empties the dot at the end of the line. Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "False says that the connection is lost and empties the dot at the end of the line."
     },
     {
       "name": "gapAfter",
       "kind": "number",
+      "isRequired": false,
       "notes": "After so many seconds without a value the line has a gap. Default: a twentieth of seconds, or longer when the values come slower than that."
     },
     {
       "name": "min",
       "kind": "number",
+      "isRequired": false,
       "notes": "The scale always reaches down to here. Default: it follows the values."
     },
     {
       "name": "max",
       "kind": "number",
+      "isRequired": false,
       "notes": "The scale always reaches up to here. Default: it follows the values."
     },
     {
       "name": "color",
       "kind": "string",
+      "isRequired": false,
       "notes": "Color of the line. Default: the accent of the design."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the large value and what a screen reader says. Default: the plain number."
     },
     {
       "name": "formatTick",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the numbers beside the plot. Default: short, such as 12K."
     },
     {
       "name": "words",
       "kind": "Partial<LiveChartWords>",
+      "isRequired": false,
       "notes": "Replaces the English words: live, paused, connectionLost, noData, now, pause, goOn, empty, and the functions timeAgo and newValues."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Moves the chart when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Moves the chart when it mounts. Your design can set another one."
     }
   ]
 }

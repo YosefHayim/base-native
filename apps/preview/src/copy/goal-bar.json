@@ -50,32 +50,47 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the chart. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the chart."
     },
     {
       "name": "goals",
       "kind": "readonly Goal[]",
-      "notes": "One row each, with a name, an amount, a goal and the earlier amount if you have it. Required."
+      "isRequired": true,
+      "notes": "One row each, with a name, an amount, a goal and the earlier amount if you have it."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number, goalName: string) => string",
-      "notes": "Writes an amount. It gets the name of the row too, for rows with different units. Default is the plain number."
+      "isRequired": false,
+      "defaultValue": "the plain number",
+      "notes": "Writes an amount. It gets the name of the row too, for rows with different units."
     },
     {
       "name": "color",
       "kind": "string",
-      "notes": "Color of the bars. Default is your main color."
+      "isRequired": false,
+      "defaultValue": "your main color",
+      "notes": "Color of the bars."
     },
     {
       "name": "words",
       "kind": "Partial<GoalBarWords>",
+      "isRequired": false,
       "notes": "Other words, such as left and over for a budget."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

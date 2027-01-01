@@ -100,82 +100,107 @@
     {
       "name": "list",
       "kind": "ReactNode",
-      "notes": "The list. It keeps its place while the detail covers it. Required."
+      "isRequired": true,
+      "notes": "The list. It keeps its place while the detail covers it."
     },
     {
       "name": "detail",
       "kind": "ReactNode",
-      "notes": "What belongs to the chosen row. Required."
+      "isRequired": true,
+      "notes": "What belongs to the chosen row."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether something is chosen, when the app holds it."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
-      "notes": "Default false. Whether it starts with something chosen."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether it starts with something chosen."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Called with false when someone goes back to the list on a phone."
     },
     {
       "name": "empty",
       "kind": "ReactNode",
-      "notes": "Default a short line. Stands beside the list while nothing is chosen."
+      "isRequired": false,
+      "defaultValue": "a short line",
+      "notes": "Stands beside the list while nothing is chosen."
     },
     {
       "name": "listTitle",
       "kind": "string",
-      "notes": "Default Back. The words of the back button on a phone."
+      "isRequired": false,
+      "defaultValue": "Back",
+      "notes": "The words of the back button on a phone."
     },
     {
       "name": "backButton",
       "kind": "boolean",
-      "notes": "Default true. Without it the detail draws its own: useSplitView gives isSplit and goBack."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Without it the detail draws its own: useSplitView gives isSplit and goBack."
     },
     {
       "name": "listWidth",
       "kind": "number",
+      "isRequired": false,
       "notes": "The width of the list, when the app holds it."
     },
     {
       "name": "defaultListWidth",
       "kind": "number",
-      "notes": "Default 320. The first width of the list. Two taps on the grip bring it back."
+      "isRequired": false,
+      "defaultValue": "320",
+      "notes": "The first width of the list. Two taps on the grip bring it back."
     },
     {
       "name": "onListWidthChange",
       "kind": "(listWidth: number) => void",
+      "isRequired": false,
       "notes": "Called when the divider is let go, so the app can keep the width."
     },
     {
       "name": "leastListWidth",
       "kind": "number",
-      "notes": "Default 240. The list never gets narrower."
+      "isRequired": false,
+      "defaultValue": "240",
+      "notes": "The list never gets narrower."
     },
     {
       "name": "leastDetailWidth",
       "kind": "number",
-      "notes": "Default 320. The detail never gets narrower. Where both don't fit, they stand one after the other."
+      "isRequired": false,
+      "defaultValue": "320",
+      "notes": "The detail never gets narrower. Where both don't fit, they stand one after the other."
     },
     {
       "name": "words",
       "kind": "Partial<SplitViewWords>",
+      "isRequired": false,
       "notes": "Other words for the empty place, the back button and the divider."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Default flex 1. Styles the outside."
+      "isRequired": false,
+      "defaultValue": "flex 1",
+      "notes": "Styles the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -37,52 +37,66 @@
     {
       "name": "match",
       "kind": "Match",
-      "notes": "The two teams, the status and the score. Add startsAt, clock, parts for sets or quarters, shootout, ending or winner where you have them. A team that nobody knows yet is null. Required."
+      "isRequired": true,
+      "notes": "The two teams, the status and the score. Add startsAt, clock, parts for sets or quarters, shootout, ending or winner where you have them. A team that nobody knows yet is null."
     },
     {
       "name": "title",
       "kind": "string",
+      "isRequired": false,
       "notes": "One line above the teams, such as Semi-final."
     },
     {
       "name": "layout",
       "kind": "'card' | 'row'",
-      "notes": "A card with a large score, or a row for a list. Default card."
+      "isRequired": false,
+      "defaultValue": "card",
+      "notes": "A card with a large score, or a row for a list."
     },
     {
       "name": "connected",
       "kind": "boolean",
-      "notes": "Default true. With false a live match says that this is the last known score."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "With false a live match says that this is the last known score."
     },
     {
       "name": "announcesScore",
       "kind": "boolean",
-      "notes": "Default true. A screen reader hears every new score. Turn it off for sports that score every few seconds."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "A screen reader hears every new score. Turn it off for sports that score every few seconds."
     },
     {
       "name": "onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Makes the whole score a button."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Such as de-DE. Default: the app's language, or else the phone's."
     },
     {
       "name": "words",
       "kind": "Partial<MatchScoreWords>",
+      "isRequired": false,
       "notes": "Other words for live, finished, postponed and the rest."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

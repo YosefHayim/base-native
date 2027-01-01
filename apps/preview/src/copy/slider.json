@@ -68,62 +68,80 @@
     {
       "name": "label",
       "kind": "string | readonly string[]",
+      "isRequired": false,
       "notes": "What a screen reader says for the slider. With more than one handle, a name for each."
     },
     {
       "name": "describeValue",
       "kind": "(value: number) => string",
+      "isRequired": false,
       "notes": "Says a value in your own words, such as € 40."
     },
     {
       "name": "value",
       "kind": "readonly number[]",
+      "isRequired": false,
       "notes": "One number per handle. Leave out to let it manage itself."
     },
     {
       "name": "defaultValue",
       "kind": "readonly number[]",
+      "isRequired": false,
       "notes": "Where the handles start."
     },
     {
       "name": "onValueChange",
       "kind": "(nextThumbs: readonly number[]) => void",
+      "isRequired": false,
       "notes": "Runs with all handle values when one moves."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": ""
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "Default 100."
+      "isRequired": false,
+      "defaultValue": "100",
+      "notes": ""
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": ""
     },
     {
       "name": "orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": ""
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

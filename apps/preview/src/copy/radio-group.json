@@ -38,66 +38,83 @@
     {
       "name": "RadioGroup label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says for the whole group. Nothing is shown."
     },
     {
       "name": "RadioGroup value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The picked choice. Leave out to let it manage itself."
     },
     {
       "name": "RadioGroup defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Choice picked at first. Nothing is picked by default."
     },
     {
       "name": "RadioGroup onValueChange",
       "kind": "(selected: string) => void",
+      "isRequired": false,
       "notes": "Runs with the choice's value when someone picks it. With a value and without this, the group only shows it, and a press goes to the row around it."
     },
     {
       "name": "RadioGroup disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "RadioGroup orientation",
       "kind": "vertical | horizontal",
-      "notes": "Default vertical."
+      "isRequired": false,
+      "defaultValue": "vertical",
+      "notes": ""
     },
     {
       "name": "RadioGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "RadioGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "RadioGroup entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "RadioGroupItem value",
       "kind": "string",
-      "notes": "Name that identifies this choice. Required."
+      "isRequired": true,
+      "notes": "Name that identifies this choice."
     },
     {
       "name": "RadioGroupItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "RadioGroupItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "RadioGroupItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

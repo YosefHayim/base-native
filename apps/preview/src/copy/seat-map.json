@@ -54,56 +54,71 @@
     {
       "name": "rows",
       "kind": "readonly SeatRow[]",
-      "notes": "Rows from the stage back. Each seat has id, label, state free or taken, and may have kind legroom or wheelchair, price and aisleBefore. Required."
+      "isRequired": true,
+      "notes": "Rows from the stage back. Each seat has id, label, state free or taken, and may have kind legroom or wheelchair, price and aisleBefore."
     },
     {
       "name": "value",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Ids of the chosen seats, when your app holds them."
     },
     {
       "name": "defaultValue",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Chosen at the start, when the map holds them. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(seatIds: string[]) => void",
+      "isRequired": false,
       "notes": "Runs when the chosen seats change, also when your app takes one of them away."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "Most seats chosen one by one. Default 6."
+      "isRequired": false,
+      "defaultValue": "6",
+      "notes": "Most seats chosen one by one."
     },
     {
       "name": "together",
       "kind": "number",
-      "notes": "Above 1, one press takes that many free neighbours in place of the earlier choice. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "Above 1, one press takes that many free neighbours in place of the earlier choice."
     },
     {
       "name": "layout",
       "kind": "curved | straight",
-      "notes": "Rows bend toward the stage or stand straight. Default curved."
+      "isRequired": false,
+      "defaultValue": "curved",
+      "notes": "Rows bend toward the stage or stand straight."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Nothing can be chosen. Off by default."
     },
     {
       "name": "formatPrice",
       "kind": "(price: number) => string",
-      "notes": "How a screen reader says a price. Default two decimals."
+      "isRequired": false,
+      "defaultValue": "two decimals",
+      "notes": "How a screen reader says a price."
     },
     {
       "name": "words",
       "kind": "Partial<SeatMapWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: stage, rowName, seatName, free, taken, chosen, extraLegroom, wheelchairPlace, closer, wholeRoom, noMoreSeats and noRoomTogether. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

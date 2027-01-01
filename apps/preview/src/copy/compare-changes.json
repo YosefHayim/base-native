@@ -35,42 +35,53 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": true,
       "notes": "What a screen reader calls the comparison."
     },
     {
       "name": "before",
       "kind": "string",
+      "isRequired": true,
       "notes": "The version from before. Every line break starts a new line."
     },
     {
       "name": "after",
       "kind": "string",
+      "isRequired": true,
       "notes": "The version from now."
     },
     {
       "name": "layout",
       "kind": "'auto' | 'column' | 'beside'",
-      "notes": "Default auto. Beside each other from 620 points on, one column below that."
+      "isRequired": false,
+      "defaultValue": "auto",
+      "notes": "Beside each other from 620 points on, one column below that."
     },
     {
       "name": "linesAround",
       "kind": "number",
-      "notes": "Default 2. How many lines without a change stay in sight on both sides of a change."
+      "isRequired": false,
+      "defaultValue": "2",
+      "notes": "How many lines without a change stay in sight on both sides of a change."
     },
     {
       "name": "words",
       "kind": "Partial<CompareChangesWords>",
+      "isRequired": false,
       "notes": "Other words, such as Draft and Final for the two versions."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the frame."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -26,92 +26,118 @@
     {
       "name": "work",
       "kind": "number",
-      "notes": "Seconds of work in each round. Default 40."
+      "isRequired": false,
+      "defaultValue": "40",
+      "notes": "Seconds of work in each round."
     },
     {
       "name": "rest",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "20",
       "notes": "Seconds of rest between two rounds. Default 20, and 0 leaves it out."
     },
     {
       "name": "prepare",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "10",
       "notes": "Seconds before the first round. Default 10, and 0 leaves it out."
     },
     {
       "name": "rounds",
       "kind": "number",
-      "notes": "How many rounds. Default 8."
+      "isRequired": false,
+      "defaultValue": "8",
+      "notes": "How many rounds."
     },
     {
       "name": "steps",
       "kind": "IntervalStep[]",
+      "isRequired": false,
       "notes": "Your own list in place of the four numbers, each with a kind, seconds and if wanted a name."
     },
     {
       "name": "value",
       "kind": "IntervalRun",
+      "isRequired": false,
       "notes": "Seconds passed and the time of the last start, when your app holds them. Saved, the timer is right even after the app was closed."
     },
     {
       "name": "defaultValue",
       "kind": "IntervalRun",
+      "isRequired": false,
       "notes": "Where it begins. Default at the start, not running."
     },
     {
       "name": "onValueChange",
       "kind": "(run: IntervalRun) => void",
+      "isRequired": false,
       "notes": "Runs when it starts, stops or skips, not every second."
     },
     {
       "name": "onStepChange",
       "kind": "(step: IntervalStep, index: number) => void",
+      "isRequired": false,
       "notes": "Runs when another step begins."
     },
     {
       "name": "onCountdown",
       "kind": "(secondsLeft: number) => void",
+      "isRequired": false,
       "notes": "Runs at 3, 2 and 1 before the end of a step, for a beep."
     },
     {
       "name": "onFinish",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs after the last step."
     },
     {
       "name": "clock",
       "kind": "() => number",
-      "notes": "The time now, in milliseconds. Default the clock of the phone."
+      "isRequired": false,
+      "defaultValue": "the clock of the phone",
+      "notes": "The time now, in milliseconds."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "How large the disc is. Default md. It never gets wider than its place."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "How large the disc is. It never gets wider than its place."
     },
     {
       "name": "words",
       "kind": "Partial<IntervalTimerWords>",
+      "isRequired": false,
       "notes": "Other words for the steps, the rounds and the buttons."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the seconds move when they change. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the seconds move when they change. Your design can set another one."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Stops every button. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

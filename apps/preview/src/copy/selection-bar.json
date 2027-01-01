@@ -61,26 +61,31 @@
     {
       "name": "count",
       "kind": "number",
+      "isRequired": true,
       "notes": "How many things are selected. The bar is there while it is above 0."
     },
     {
       "name": "actions",
       "kind": "SelectionBarAction[]",
+      "isRequired": false,
       "notes": "Up to 4, each with id, label, icon and optionally variant 'destructive', disabled and onPress. None by default."
     },
     {
       "name": "onClear",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The person pressed the cross, or Escape on the web. Set your selection to nothing."
     },
     {
       "name": "words",
       "kind": "Partial<SelectionBarWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: selected and clearSelection. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

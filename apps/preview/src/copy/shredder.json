@@ -47,61 +47,76 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The document. It is drawn again for every strip, so keep it to words and small pictures. Required."
+      "isRequired": true,
+      "notes": "The document. It is drawn again for every strip, so keep it to words and small pictures."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader says for the document. Required."
+      "isRequired": true,
+      "notes": "What a screen reader says for the document."
     },
     {
       "name": "shredded",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the document is gone, when your app keeps it."
     },
     {
       "name": "defaultShredded",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it starts gone, when the shredder keeps it. Off by default."
     },
     {
       "name": "onShreddedChange",
       "kind": "(shredded: boolean) => void",
+      "isRequired": false,
       "notes": "Runs once the last strip has fallen. Delete the document here. If your app keeps shredded false, the paper comes back."
     },
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the paper is held and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the shredder to false while it is true. Android and the web need nothing."
     },
     {
       "name": "hint",
       "kind": "string",
+      "isRequired": false,
       "notes": "The words under a resting shredder. Default Hold it, then pull it into the slot."
     },
     {
       "name": "shredLabel",
       "kind": "string",
-      "notes": "The button that shreds. Default Shred."
+      "isRequired": false,
+      "defaultValue": "Shred",
+      "notes": "The button that shreds."
     },
     {
       "name": "takeOutLabel",
       "kind": "string",
-      "notes": "The button that gives the paper back. Default Take it out."
+      "isRequired": false,
+      "defaultValue": "Take it out",
+      "notes": "The button that gives the paper back."
     },
     {
       "name": "shreddedLabel",
       "kind": "string",
-      "notes": "The words when it is done. Default Shredded."
+      "isRequired": false,
+      "defaultValue": "Shredded",
+      "notes": "The words when it is done."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Keeps the paper where it is. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

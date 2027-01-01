@@ -19,51 +19,77 @@
     {
       "name": "version",
       "kind": "string",
-      "notes": "Stands under the title. Required."
+      "isRequired": true,
+      "notes": "Stands under the title."
     },
     {
       "name": "changes",
       "kind": "readonly WhatsNewChange[]",
-      "notes": "{ title, line, sign, picture, onTry }. The sign is the name of an icon. The picture can be the new part itself, working. onTry goes to the place where the change lives. Required."
+      "isRequired": true,
+      "notes": "{ title, line, sign, picture, onTry }. The sign is the name of an icon. The picture can be the new part itself, working. onTry goes to the place where the change lives."
     },
     {
       "name": "onDone",
       "kind": "() => void",
-      "notes": "The main button. Remember the version here, so the screen shows only once. Required."
+      "isRequired": true,
+      "notes": "The main button. Remember the version here, so the screen shows only once."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a cross, for a screen that came up over another one."
     },
     {
       "name": "words",
       "kind": "Partial<WhatsNewWords>",
+      "isRequired": false,
       "notes": "Every other text on the screen. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "close": "The spoken name of the cross. Default Close.",
-    "title": "Default What's new.",
-    "version": "Stands under the title. Default Version {version}.",
-    "open": "Opens the place of a change. Default Show me.",
-    "opened": "The same after someone was there. Default Seen.",
-    "goOn": "The main button. Default Continue."
+    "close": {
+      "defaultValue": "Close",
+      "notes": "The spoken name of the cross."
+    },
+    "title": {
+      "defaultValue": "What's new",
+      "notes": ""
+    },
+    "version": {
+      "defaultValue": "Version {version}",
+      "notes": "Stands under the title."
+    },
+    "open": {
+      "defaultValue": "Show me",
+      "notes": "Opens the place of a change."
+    },
+    "opened": {
+      "defaultValue": "Seen",
+      "notes": "The same after someone was there."
+    },
+    "goOn": {
+      "defaultValue": "Continue",
+      "notes": "The main button."
+    }
   },
   "german": {
     "close": "Schließen",

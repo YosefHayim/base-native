@@ -50,101 +50,127 @@
     {
       "name": "ToggleGroup label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says for the whole group. Nothing is shown."
     },
     {
       "name": "ToggleGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ToggleGroup disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Stops every button from being pressed. Off by default."
     },
     {
       "name": "ToggleGroup orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": ""
     },
     {
       "name": "ToggleGroup size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "ToggleGroup spacing",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "0",
       "notes": "Space between the toggles. Default 0, which joins them into one bar."
     },
     {
       "name": "ToggleGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ToggleGroup variant",
       "kind": "default | outline",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "ToggleGroup entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ToggleGroup defaultValue",
       "kind": "string | string[]",
+      "isRequired": false,
       "notes": "Buttons that are on at first. None by default."
     },
     {
       "name": "ToggleGroup onValueChange",
       "kind": "(selected: string) => void | (selected: string[]) => void",
+      "isRequired": false,
       "notes": "Runs with what is on after someone presses a button."
     },
     {
       "name": "ToggleGroup type",
       "kind": "single | multiple",
-      "notes": "Lets one button or several be on. Required."
+      "isRequired": true,
+      "notes": "Lets one button or several be on."
     },
     {
       "name": "ToggleGroup value",
       "kind": "string | string[]",
+      "isRequired": false,
       "notes": "Buttons that are on. Leave out to self-manage."
     },
     {
       "name": "ToggleGroupItem label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. Required when the choice shows an icon instead of words."
     },
     {
       "name": "ToggleGroupItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ToggleGroupItem disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "ToggleGroupItem size",
       "kind": "sm | md | lg",
+      "isRequired": false,
       "notes": "Button size. Uses the group's size by default."
     },
     {
       "name": "ToggleGroupItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ToggleGroupItem value",
       "kind": "string",
-      "notes": "Name that identifies this button. Required."
+      "isRequired": true,
+      "notes": "Name that identifies this button."
     },
     {
       "name": "ToggleGroupItem variant",
       "kind": "default | outline",
+      "isRequired": false,
       "notes": "Plain or outlined. Uses the group's choice by default."
     }
   ]

@@ -31,178 +31,267 @@
     {
       "name": "person",
       "kind": "CallPerson",
-      "notes": "{ name, photo?, person? }: who is on the other end. person is how their drawn face looks, as in Avatar. Required."
+      "isRequired": true,
+      "notes": "{ name, photo?, person? }: who is on the other end. person is how their drawn face looks, as in Avatar."
     },
     {
       "name": "onEnd",
       "kind": "() => void",
-      "notes": "Someone pressed End. Change the status to ended. Required."
+      "isRequired": true,
+      "notes": "Someone pressed End. Change the status to ended."
     },
     {
       "name": "status",
       "kind": "'calling' | 'connected' | 'ended'",
-      "notes": "Default connected."
+      "isRequired": false,
+      "defaultValue": "connected",
+      "notes": ""
     },
     {
       "name": "startedAt",
       "kind": "number",
+      "isRequired": false,
       "notes": "Date.now() of the moment they answered. The screen counts from there, also after the phone slept."
     },
     {
       "name": "endedAt",
       "kind": "number",
+      "isRequired": false,
       "notes": "Date.now() of the moment the call ended. Without it the screen takes the moment it hears of the end."
     },
     {
       "name": "connection",
       "kind": "'good' | 'weak' | 'theirsWeak' | 'lost'",
-      "notes": "Default good. The screen says whose side is weak."
+      "isRequired": false,
+      "defaultValue": "good",
+      "notes": "The screen says whose side is weak."
     },
     {
       "name": "yourLevel",
       "kind": "number",
-      "notes": "How loud your own voice is, from 0 to 1. Talking while muted brings up Unmute. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "How loud your own voice is, from 0 to 1. Talking while muted brings up Unmute."
     },
     {
       "name": "theirLevel",
       "kind": "number",
-      "notes": "How loud their voice is, from 0 to 1. The ring around their face follows it. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "How loud their voice is, from 0 to 1. The ring around their face follows it."
     },
     {
       "name": "yourVideo",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your camera, from your video package. Stands in a corner and can be dragged."
     },
     {
       "name": "theirVideo",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Their camera. It fills the whole screen, so set the StatusBar to light-content while the call is large. Without it their face stands there."
     },
     {
       "name": "muted",
       "kind": "boolean",
-      "notes": "Whether your microphone is really off. The screen shows only what you say here, and never what was pressed. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether your microphone is really off. The screen shows only what you say here, and never what was pressed."
     },
     {
       "name": "onMutedChange",
       "kind": "(muted: boolean) => void",
+      "isRequired": false,
       "notes": "Shows Mute. Turn the microphone off, then change muted."
     },
     {
       "name": "speaker",
       "kind": "boolean",
-      "notes": "Whether the sound comes out of the speaker. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Whether the sound comes out of the speaker."
     },
     {
       "name": "onSpeakerChange",
       "kind": "(speaker: boolean) => void",
+      "isRequired": false,
       "notes": "Shows Speaker. Move the sound, then change speaker."
     },
     {
       "name": "video",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether your camera is on. Without it, it counts as on while there is yourVideo."
     },
     {
       "name": "onVideoChange",
       "kind": "(video: boolean) => void",
+      "isRequired": false,
       "notes": "Shows Video. Turn the camera on or off, then change video."
     },
     {
       "name": "onFlipCamera",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Flip in place of Speaker while your camera is on."
     },
     {
       "name": "onOpenPerson",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Makes the name a button. Make the call small and open the person's page."
     },
     {
       "name": "flyingPictureId",
       "kind": "string",
+      "isRequired": false,
       "notes": "Their picture flies here from the conversation, and back. Off by default. The conversation screen says how to set it up."
     },
     {
       "name": "small",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "A small window in a corner. Everything behind it can be used. Without it the screen remembers it."
     },
     {
       "name": "onSmallChange",
       "kind": "(small: boolean) => void",
+      "isRequired": false,
       "notes": "The call became small or large."
     },
     {
       "name": "onCallAgain",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Call again once it ended."
     },
     {
       "name": "onClose",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Close once it ended."
     },
     {
       "name": "words",
       "kind": "Partial<CallWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "CallWords makeLarge",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "The spoken name of the small call."
     },
     {
       "name": "CallWords lasted",
       "kind": "(time: string) => string",
-      "notes": "Once it ended. Default You talked for 12:04."
+      "isRequired": false,
+      "defaultValue": "You talked for 12:04",
+      "notes": "Once it ended."
     },
     {
       "name": "CallWords theirsWeak",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "When the other side has a bad connection."
     },
     {
       "name": "CallWords talkingWhileMuted",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "When you talk and nobody can hear you."
     },
     {
       "name": "CallWords theirVideoOff",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "Under their face while only your camera is on."
     }
   ],
   "words": {
-    "makeSmall": "The spoken name of the arrow at the top. Default Make the call small.",
-    "calling": "Until they answer. Default Calling.",
-    "ended": "Default Call ended.",
-    "mute": "Default Mute.",
-    "muted": "While your microphone is off. Default Muted.",
-    "speaker": "Default Speaker.",
-    "video": "Default Video.",
-    "flip": "Default Flip.",
-    "end": "Default End.",
-    "yourPicture": "The spoken name of your own picture.",
-    "moveToCorner": "What a screen reader calls moving the small window.",
-    "lost": "Default Connecting again.",
-    "lostLine": "Under it.",
-    "weak": "Default Your connection is weak.",
-    "unmute": "Default Unmute.",
-    "turnOffVideo": "Beside a weak connection. Default Turn off video.",
-    "callAgain": "Default Call again.",
-    "close": "Default Close."
+    "makeSmall": {
+      "defaultValue": "Make the call small",
+      "notes": "The spoken name of the arrow at the top."
+    },
+    "calling": {
+      "defaultValue": "Calling",
+      "notes": "Until they answer."
+    },
+    "ended": {
+      "defaultValue": "Call ended",
+      "notes": ""
+    },
+    "mute": {
+      "defaultValue": "Mute",
+      "notes": ""
+    },
+    "muted": {
+      "defaultValue": "Muted",
+      "notes": "While your microphone is off."
+    },
+    "speaker": {
+      "defaultValue": "Speaker",
+      "notes": ""
+    },
+    "video": {
+      "defaultValue": "Video",
+      "notes": ""
+    },
+    "flip": {
+      "defaultValue": "Flip",
+      "notes": ""
+    },
+    "end": {
+      "defaultValue": "End",
+      "notes": ""
+    },
+    "yourPicture": {
+      "notes": "The spoken name of your own picture."
+    },
+    "moveToCorner": {
+      "notes": "What a screen reader calls moving the small window."
+    },
+    "lost": {
+      "defaultValue": "Connecting again",
+      "notes": ""
+    },
+    "lostLine": {
+      "notes": "Under it."
+    },
+    "weak": {
+      "defaultValue": "Your connection is weak",
+      "notes": ""
+    },
+    "unmute": {
+      "defaultValue": "Unmute",
+      "notes": ""
+    },
+    "turnOffVideo": {
+      "defaultValue": "Turn off video",
+      "notes": "Beside a weak connection."
+    },
+    "callAgain": {
+      "defaultValue": "Call again",
+      "notes": ""
+    },
+    "close": {
+      "defaultValue": "Close",
+      "notes": ""
+    }
   },
   "german": {
     "calling": "Es klingelt",

@@ -56,84 +56,157 @@
     {
       "name": "onSave",
       "kind": "(profile: EditedProfile) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Return nothing when it is saved, or { message, field }. The field is name, userName or about. Required."
+      "isRequired": true,
+      "notes": "Return nothing when it is saved, or { message, field }. The field is name, userName or about."
     },
     {
       "name": "defaultProfile",
       "kind": "EditedProfile",
+      "isRequired": false,
       "notes": "{ name, userName, about } at the start. Empty for someone who just signed up."
     },
     {
       "name": "onCheckUserName",
       "kind": "(userName: string) => Promise<UserNameCheck>",
+      "isRequired": false,
       "notes": "Return { isFree, ideas }. It is asked after a short pause in typing, and never about the user name this person already has."
     },
     {
       "name": "onChoosePicture",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Change photo. Open the photos of the phone, then give the screen a new picture."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "A photo of any size, cut round at 80. Without it, the name gets its own drawing."
     },
     {
       "name": "person",
       "kind": "Partial<DrawnPerson>",
+      "isRequired": false,
       "notes": "How that drawing looks, as in Avatar."
     },
     {
       "name": "flyingPictureId",
       "kind": "string",
+      "isRequired": false,
       "notes": "The picture flies here from the screen before, and back. Off by default. The conversation screen says how to set it up."
     },
     {
       "name": "aboutLength",
       "kind": "number",
-      "notes": "How many letters the text about the person may have. Default 160."
+      "isRequired": false,
+      "defaultValue": "160",
+      "notes": "How many letters the text about the person may have."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button. With changes, the first press asks and the second one leaves."
     },
     {
       "name": "words",
       "kind": "Partial<EditProfileWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     }
   ],
   "words": {
-    "back": "Spoken for the back button. Default Back.",
-    "title": "Default Edit profile.",
-    "line": "Default This is what others see.",
-    "choosePicture": "Default Change photo.",
-    "name": "Default Name.",
-    "userName": "Default User name.",
-    "userNameFree": "{userName} becomes the typed one. Default {userName} is yours if you want it.",
-    "userNameTaken": "Default {userName} is taken.",
-    "freeIdeas": "Stands before the free ones. Default Still free.",
-    "about": "Default About you.",
-    "aboutExample": "Default What would you tell someone you just met?",
-    "lettersLeft": "{count} becomes the number. Default {count} left.",
-    "lettersTooMany": "Default {count} too many.",
-    "save": "Default Save.",
-    "unsaved": "Default You haven't saved your changes.",
-    "leave": "Default Leave without saving.",
-    "nameMissing": "Default Type your name.",
-    "userNameShort": "Default Use at least 3 letters or numbers.",
-    "aboutTooLong": "Default Make this a little shorter.",
-    "failed": "Shown when your app throws. Default We couldn't save that. Check your connection and try again."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "Spoken for the back button."
+    },
+    "title": {
+      "defaultValue": "Edit profile",
+      "notes": ""
+    },
+    "line": {
+      "defaultValue": "This is what others see",
+      "notes": ""
+    },
+    "choosePicture": {
+      "defaultValue": "Change photo",
+      "notes": ""
+    },
+    "name": {
+      "defaultValue": "Name",
+      "notes": ""
+    },
+    "userName": {
+      "defaultValue": "User name",
+      "notes": ""
+    },
+    "userNameFree": {
+      "defaultValue": "{userName} is yours if you want it",
+      "notes": "{userName} becomes the typed one."
+    },
+    "userNameTaken": {
+      "defaultValue": "{userName} is taken",
+      "notes": ""
+    },
+    "freeIdeas": {
+      "defaultValue": "Still free",
+      "notes": "Stands before the free ones."
+    },
+    "about": {
+      "defaultValue": "About you",
+      "notes": ""
+    },
+    "aboutExample": {
+      "defaultValue": "What would you tell someone you just met?",
+      "notes": ""
+    },
+    "lettersLeft": {
+      "defaultValue": "{count} left",
+      "notes": "{count} becomes the number."
+    },
+    "lettersTooMany": {
+      "defaultValue": "{count} too many",
+      "notes": ""
+    },
+    "save": {
+      "defaultValue": "Save",
+      "notes": ""
+    },
+    "unsaved": {
+      "defaultValue": "You haven't saved your changes",
+      "notes": ""
+    },
+    "leave": {
+      "defaultValue": "Leave without saving",
+      "notes": ""
+    },
+    "nameMissing": {
+      "defaultValue": "Type your name",
+      "notes": ""
+    },
+    "userNameShort": {
+      "defaultValue": "Use at least 3 letters or numbers",
+      "notes": ""
+    },
+    "aboutTooLong": {
+      "defaultValue": "Make this a little shorter",
+      "notes": ""
+    },
+    "failed": {
+      "defaultValue": "We couldn't save that. Check your connection and try again",
+      "notes": "Shown when your app throws."
+    }
   }
 }

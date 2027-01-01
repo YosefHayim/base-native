@@ -43,31 +43,38 @@
     {
       "name": "text",
       "kind": "string",
-      "notes": "The whole text. Required."
+      "isRequired": true,
+      "notes": "The whole text."
     },
     {
       "name": "search",
       "kind": "string | string[]",
-      "notes": "The searched words. A string is split at its spaces; a list keeps each phrase whole. Required."
+      "isRequired": true,
+      "notes": "The searched words. A string is split at its spaces; a list keeps each phrase whole."
     },
     {
       "name": "variant",
       "kind": "marker | quiet",
+      "isRequired": false,
+      "defaultValue": "marker",
       "notes": "Default marker, yellow. quiet is grey, for lists."
     },
     {
       "name": "numberOfLines",
       "kind": "number",
+      "isRequired": false,
       "notes": "Cuts the text after so many lines. All by default."
     },
     {
       "name": "markStyle",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Your own look for the marked words."
     },
     {
       "name": "style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Size, weight and color of the whole text."
     }
   ]

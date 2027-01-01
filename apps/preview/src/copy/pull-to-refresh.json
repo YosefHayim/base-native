@@ -45,32 +45,39 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What sits under the cue. It moves down with the pull."
     },
     {
       "name": "status",
       "kind": "idle | pulling | ready | refreshing | done",
+      "isRequired": false,
       "notes": "Omit it for a live pull. Set it to hold one status still."
     },
     {
       "name": "cues",
       "kind": "PullCues",
+      "isRequired": true,
       "notes": "The four cue lines: pulling, ready, refreshing, and done."
     },
     {
       "name": "onRefresh",
       "kind": "() => void | Promise<void>",
+      "isRequired": false,
       "notes": "Runs after a release at ready. A promise keeps the spinner until it settles."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the frame."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

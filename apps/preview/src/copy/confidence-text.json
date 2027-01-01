@@ -86,61 +86,75 @@
     {
       "name": "parts",
       "kind": "ConfidencePart[]",
-      "notes": "The answer, cut where the confidence changes. Each part has a text, and if you like a confidence (sure, likely, unsure or guess), a reason and howToCheck. Without a confidence it is sure. Required."
+      "isRequired": true,
+      "notes": "The answer, cut where the confidence changes. Each part has a text, and if you like a confidence (sure, likely, unsure or guess), a reason and howToCheck. Without a confidence it is sure."
     },
     {
       "name": "openPart",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "The part whose reason shows, when your app decides: its place in the list, counted from 0. null shows none."
     },
     {
       "name": "defaultOpenPart",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "The part whose reason shows at the start, when the text decides. None by default."
     },
     {
       "name": "onOpenPartChange",
       "kind": "(partIndex: number | null) => void",
+      "isRequired": false,
       "notes": "Runs when a press opens a part, or closes it with null."
     },
     {
       "name": "onCheck",
       "kind": "(partIndex: number) => void",
+      "isRequired": false,
       "notes": "Runs when the button beside howToCheck is pressed. Without it there is no button. Give the part a new confidence once you know more."
     },
     {
       "name": "dimmed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the sure words are dimmed, when your app decides."
     },
     {
       "name": "defaultDimmed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the sure words are dimmed at the start. Off by default."
     },
     {
       "name": "onDimmedChange",
       "kind": "(isDimmed: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the switch under the text is pressed."
     },
     {
       "name": "filter",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether the switch that dims the sure words shows under the text. On by default."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "The size of the words. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The size of the words."
     },
     {
       "name": "words",
       "kind": "Partial<ConfidenceTextWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: fairlySure, lessSure, aGuess, check and dimWhatIsSure. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

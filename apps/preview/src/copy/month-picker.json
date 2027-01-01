@@ -39,81 +39,97 @@
     {
       "name": "mode",
       "kind": "'month' | 'range' | 'year'",
+      "isRequired": false,
       "notes": "One month, a span of months or a year. 'month' by default."
     },
     {
       "name": "value",
       "kind": "Date | { from: Date | null; to: Date | null } | null",
+      "isRequired": false,
       "notes": "What is chosen, when the app holds it. With mode range it is a span."
     },
     {
       "name": "defaultValue",
       "kind": "Date | { from: Date | null; to: Date | null } | null",
+      "isRequired": false,
       "notes": "What is chosen at first. Nothing by default."
     },
     {
       "name": "onValueChange",
       "kind": "(month: Date) => void",
+      "isRequired": false,
       "notes": "Told the first day of the month or year. With mode range it is a span from the first day of one month to the last day of another, and to is null until the second press."
     },
     {
       "name": "layout",
       "kind": "'inline' | 'field'",
+      "isRequired": false,
       "notes": "Open on the page, or behind a field. 'inline' by default."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "The words above the field."
     },
     {
       "name": "placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "What an empty field says. 'Choose a month' by default."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Closes the field. false by default."
     },
     {
       "name": "invalid",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Marks the field as wrong. false by default."
     },
     {
       "name": "defaultMonth",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The year that is open while nothing is chosen. This year by default."
     },
     {
       "name": "minDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The first day that counts. Its whole month can be chosen. No limit by default."
     },
     {
       "name": "maxDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The last day that counts. No limit by default."
     },
     {
       "name": "mostMonths",
       "kind": "number",
+      "isRequired": false,
       "notes": "The longest span, with mode range. No limit by default."
     },
     {
       "name": "words",
       "kind": "Partial<MonthPickerWords>",
+      "isRequired": false,
       "notes": "Other words, such as chooseLastMonth. The app's words by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it arrives. The one of the app by default."
     }
   ]

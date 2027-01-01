@@ -81,91 +81,109 @@
     {
       "name": "slots",
       "kind": "{ start: Date; left?: number; taken?: boolean }[]",
-      "notes": "Every time, free or taken. start is the moment itself. With left, three or fewer places are written on the time, and 0 counts as taken. Required."
+      "isRequired": true,
+      "notes": "Every time, free or taken. start is the moment itself. With left, three or fewer places are written on the time, and 0 counts as taken."
     },
     {
       "name": "value",
       "kind": "Date | null",
+      "isRequired": false,
       "notes": "The start of the chosen time, when the app holds it."
     },
     {
       "name": "defaultValue",
       "kind": "Date | null",
+      "isRequired": false,
       "notes": "The time chosen at first. None by default."
     },
     {
       "name": "onValueChange",
       "kind": "(start: Date) => void",
+      "isRequired": false,
       "notes": "Told when another time is chosen."
     },
     {
       "name": "defaultDay",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The day that is open at first. By default the one of the chosen time, or else the first with a free time."
     },
     {
       "name": "onDayChange",
       "kind": "(day: Date) => void",
+      "isRequired": false,
       "notes": "Told when another day is opened, for an app that loads its times day by day."
     },
     {
       "name": "minDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The first day in the row. By default the day of the first time."
     },
     {
       "name": "maxDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The last day in the row. By default the day of the last time."
     },
     {
       "name": "timeZones",
       "kind": "{ id: string; name: string }[]",
+      "isRequired": false,
       "notes": "Places whose time can be shown, such as Europe/Lisbon with the name Lisbon. One is only named, more can be chosen from. None by default."
     },
     {
       "name": "timeZone",
       "kind": "string",
+      "isRequired": false,
       "notes": "The id of the shown time zone, when the app holds it. By default the first of timeZones, or else the one of the phone."
     },
     {
       "name": "onTimeZoneChange",
       "kind": "(id: string) => void",
+      "isRequired": false,
       "notes": "Told when another place is chosen."
     },
     {
       "name": "clock",
       "kind": "12 | 24",
+      "isRequired": false,
       "notes": "By default the usual clock of the language."
     },
     {
       "name": "busy",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows grey times instead of real ones. false by default."
     },
     {
       "name": "failed",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Says that the times didn't load. false by default."
     },
     {
       "name": "onTryAgain",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Adds a button to load the times again."
     },
     {
       "name": "words",
       "kind": "Partial<TimeSlotsWords>",
+      "isRequired": false,
       "notes": "Other words, such as morning or nextFree. The app's words by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it arrives. The one of the app by default."
     }
   ]

@@ -62,71 +62,85 @@
     {
       "name": "kind",
       "kind": "'location' | 'camera' | 'contacts' | 'notifications'",
-      "notes": "Which permission is explained, and which picture is drawn. Required."
+      "isRequired": true,
+      "notes": "Which permission is explained, and which picture is drawn."
     },
     {
       "name": "title",
       "kind": "string",
+      "isRequired": false,
       "notes": "Heading above the picture. Without it there is no heading."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "One line under the title saying why the app asks."
     },
     {
       "name": "sees",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "What the app gets. Empty by default."
     },
     {
       "name": "neverSees",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "What the app never gets. Empty by default."
     },
     {
       "name": "precision",
       "kind": "'approximate' | 'exact'",
+      "isRequired": false,
       "notes": "Location only: the choice, when the app holds it."
     },
     {
       "name": "defaultPrecision",
       "kind": "'approximate' | 'exact'",
+      "isRequired": false,
       "notes": "Location only: the first choice. 'approximate' by default."
     },
     {
       "name": "onPrecisionChange",
       "kind": "(precision: LocationPrecision) => void",
+      "isRequired": false,
       "notes": "Called when the person picks the other precision."
     },
     {
       "name": "contacts",
       "kind": "PreviewContact[]",
+      "isRequired": false,
       "notes": "Contacts only: id, name and use. A name without a use is never shown. Empty by default."
     },
     {
       "name": "messages",
       "kind": "PreviewMessage[]",
+      "isRequired": false,
       "notes": "Notifications only: the messages of one day, with id, time, title and text. Empty by default."
     },
     {
       "name": "onContinue",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The person wants to continue. Ask the system now."
     },
     {
       "name": "onDecline",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The person said not now."
     },
     {
       "name": "words",
       "kind": "Partial<PermissionPreviewWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: sees, neverSees, precision, approximate, exact, approximateCaption, exactCaption, inFrame, outsideFrame, othersHidden, notificationsInADay, continue and notNow. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

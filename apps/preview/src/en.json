@@ -83,7 +83,6 @@
   "apiName": "Name",
   "apiMeaning": "What it does",
   "apiDefault": "Default",
-  "apiDesignDefault": "Your design can set another one.",
   "apiTry": "Try",
   "apiTryLabel": "Try {name} on the stage",
   "apiNothing": "No setting matches",

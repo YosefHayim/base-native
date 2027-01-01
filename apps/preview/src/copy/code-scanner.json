@@ -49,57 +49,71 @@
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your camera view. It should fill the scanner."
     },
     {
       "name": "code",
       "kind": "ScannedCode | null",
+      "isRequired": false,
       "notes": "The code in sight: cornerPoints and bounds, as onBarcodeScanned of expo-camera gives them. The order of the corners doesn't matter. Without news for a moment, the frame searches again."
     },
     {
       "name": "status",
       "kind": "searching | found | invalid",
-      "notes": "What your app knows about the code. Default searching."
+      "isRequired": false,
+      "defaultValue": "searching",
+      "notes": "What your app knows about the code."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls it. Default Code scanner."
+      "isRequired": false,
+      "defaultValue": "Code scanner",
+      "notes": "What a screen reader calls it."
     },
     {
       "name": "words",
       "kind": "Partial<CodeScannerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: searching, found, invalid, light and typeCode. The others stay English."
     },
     {
       "name": "torch",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the light is on, when your app decides."
     },
     {
       "name": "defaultTorch",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is on at the start. Off by default."
     },
     {
       "name": "onTorchChange",
       "kind": "(torch: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the light button is pressed. The button shows only with it."
     },
     {
       "name": "onTypePress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Opens your way to type the code. The button shows only with it."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside. It is 3 by 4 on its own. For the whole screen: aspectRatio 'auto', flex 1 and borderRadius 0."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

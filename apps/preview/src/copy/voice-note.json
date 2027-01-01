@@ -22,101 +22,124 @@
     {
       "name": "levels",
       "kind": "number[]",
-      "notes": "Loudness from 0 to 1: what was heard so far while recording, then the whole note. Required."
+      "isRequired": true,
+      "notes": "Loudness from 0 to 1: what was heard so far while recording, then the whole note."
     },
     {
       "name": "seconds",
       "kind": "number",
-      "notes": "How long the recording or the note is. Required."
+      "isRequired": true,
+      "notes": "How long the recording or the note is."
     },
     {
       "name": "layout",
       "kind": "recorder | note",
-      "notes": "A recorder, or a note that only plays. Default recorder."
+      "isRequired": false,
+      "defaultValue": "recorder",
+      "notes": "A recorder, or a note that only plays."
     },
     {
       "name": "defaultState",
       "kind": "idle | recording | review",
-      "notes": "Where the recorder starts. Use recording when your app has already started the microphone. Default idle."
+      "isRequired": false,
+      "defaultValue": "idle",
+      "notes": "Where the recorder starts. Use recording when your app has already started the microphone."
     },
     {
       "name": "maxSeconds",
       "kind": "number",
+      "isRequired": false,
       "notes": "The longest note. Recording then stops by itself, and the note is kept."
     },
     {
       "name": "playing",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the note plays, when your app decides."
     },
     {
       "name": "onPlayingChange",
       "kind": "(isPlaying: boolean) => void",
+      "isRequired": false,
       "notes": "Runs on play and pause. Start or stop your player here."
     },
     {
       "name": "position",
       "kind": "number",
+      "isRequired": false,
       "notes": "Where playing has got to, in seconds."
     },
     {
       "name": "onSeek",
       "kind": "(seconds: number) => void",
+      "isRequired": false,
       "notes": "Runs when the person moves to another place."
     },
     {
       "name": "trim",
       "kind": "{ start, end }",
+      "isRequired": false,
       "notes": "The part to keep, in seconds. The whole note by default."
     },
     {
       "name": "onTrimChange",
       "kind": "(trim) => void",
+      "isRequired": false,
       "notes": "Runs when an end is moved."
     },
     {
       "name": "onStart",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Recording begins. Start your recorder."
     },
     {
       "name": "onStop",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Recording ends and the note is kept."
     },
     {
       "name": "onCancel",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The recording is thrown away."
     },
     {
       "name": "onSend",
       "kind": "(trim) => void",
+      "isRequired": false,
       "notes": "Runs once on send, with the part to keep."
     },
     {
       "name": "onDelete",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "A finished note is deleted instead of sent."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Turns recording, playing and sending off. Off by default."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the time moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the time moves when it changes. Your design can set another one."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "words",
       "kind": "Partial<VoiceNoteWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: record, stopRecording, cancelRecording, send, deleteNote, play, pause, positionInNote, trimStart, trimEnd, holdHint, slideHint, releaseHint, tooShortHint, recording, recordingCancelled and noteSent. The others stay English."
     }
   ]

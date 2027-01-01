@@ -16,52 +16,66 @@
     {
       "name": "videoUrl",
       "kind": "string",
-      "notes": "Required. The address of the video file."
+      "isRequired": true,
+      "notes": "The address of the video file."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md. sm has no time or seek bar, lg adds volume and speed."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "sm has no time or seek bar, lg adds volume and speed."
     },
     {
       "name": "thumbnailUrl",
       "kind": "string",
+      "isRequired": false,
       "notes": "Optional. A picture shown before play and after the end."
     },
     {
       "name": "showThumbnailOverlay",
       "kind": "boolean",
-      "notes": "Default false. Darkens that picture."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Darkens that picture."
     },
     {
       "name": "seconds",
       "kind": "number",
+      "isRequired": false,
       "notes": "How long the film is. Shown before the file tells it, such as with preload none."
     },
     {
       "name": "preload",
       "kind": "none | metadata | auto",
+      "isRequired": false,
+      "defaultValue": "metadata",
       "notes": "How much loads before the first press, on the web. none loads nothing. Default metadata, which is enough for the length."
     },
     {
       "name": "renderVideo",
       "kind": "(surface: VideoSurfaceProps) => ReactNode",
+      "isRequired": false,
       "notes": "Your own player below these controls, such as expo-video on a phone. It gets the address, what is wanted, and what to report back. The web has one of its own."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['videoPlayer']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: play, mute, unmute, seek and volume. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the player."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ],
   "showcaseLesson": "A marble goes for a walk",

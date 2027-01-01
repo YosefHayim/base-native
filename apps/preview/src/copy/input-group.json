@@ -49,146 +49,184 @@
     {
       "name": "InputGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "InputGroup disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputGroup invalid",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "InputGroup entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "InputGroupAddon children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "InputGroupAddon align",
       "kind": "inline-start | inline-end | block-start | block-end",
-      "notes": "Default inline-start."
+      "isRequired": false,
+      "defaultValue": "inline-start",
+      "notes": ""
     },
     {
       "name": "InputGroupAddon style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "InputGroupButton label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a button that shows only an icon, for screen readers."
     },
     {
       "name": "InputGroupButton children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "InputGroupButton variant",
       "kind": "primary | destructive | outline | secondary | ghost | link",
-      "notes": "Default ghost."
+      "isRequired": false,
+      "defaultValue": "ghost",
+      "notes": ""
     },
     {
       "name": "InputGroupButton size",
       "kind": "xs | sm | icon-xs | icon-sm",
-      "notes": "Default xs."
+      "isRequired": false,
+      "defaultValue": "xs",
+      "notes": ""
     },
     {
       "name": "InputGroupButton onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the button, unless it is disabled."
     },
     {
       "name": "InputGroupButton disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputGroupButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "InputGroupText children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "InputGroupText style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "InputGroupInput label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. Nothing is shown."
     },
     {
       "name": "InputGroupInput value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Text in the field when your code controls it."
     },
     {
       "name": "InputGroupInput onChangeText",
       "kind": "(typed: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new text each time someone types."
     },
     {
       "name": "InputGroupInput placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Faint hint shown while the field is empty."
     },
     {
       "name": "InputGroupInput disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputGroupInput style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "InputGroupTextarea label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. Nothing is shown."
     },
     {
       "name": "InputGroupTextarea value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Text in the field when your code controls it."
     },
     {
       "name": "InputGroupTextarea onChangeText",
       "kind": "(typed: string) => void",
+      "isRequired": false,
       "notes": "Runs with the new text each time someone types."
     },
     {
       "name": "InputGroupTextarea placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Faint hint shown while the field is empty."
     },
     {
       "name": "InputGroupTextarea disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "InputGroupTextarea style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

@@ -11,6 +11,7 @@ export interface VideoPlayerWords {
   unmute: string
   seek: string
   volume: string
+  fullScreen: string
 }
 
 export const englishVideoPlayerWords = {
@@ -20,4 +21,5 @@ export const englishVideoPlayerWords = {
   unmute: 'Unmute',
   seek: 'Seek',
   volume: 'Volume',
+  fullScreen: 'Full screen',
 }

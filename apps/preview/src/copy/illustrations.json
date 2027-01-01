@@ -211,52 +211,87 @@
     {
       "name": "subject",
       "kind": "bell | box | calendar | chat | cloud | credit-card | documents | done | inbox | lock | map | search",
-      "notes": "Required. Which scene to show."
+      "isRequired": true,
+      "notes": "Which scene to show."
     },
     {
       "name": "subject",
       "kind": "IllustrationScene",
+      "isRequired": true,
       "notes": "Or one of the 28 scenes with a file of its own, such as cartScene from touchmade/illustration-cart. Your app only carries the ones it imports."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "Default md. 96, 176 or 280 wide."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "96, 176 or 280 wide."
     },
     {
       "name": "status",
       "kind": "empty | error",
-      "notes": "Default empty. Error turns the colored part red, and the reader refuses the card."
+      "isRequired": false,
+      "defaultValue": "empty",
+      "notes": "Error turns the colored part red, and the reader refuses the card."
     },
     {
       "name": "animated",
       "kind": "boolean",
-      "notes": "Default true. Turn it off for a still picture. People who asked for less motion always get the still one."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Turn it off for a still picture. People who asked for less motion always get the still one."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Optional. Your own picture, on a plate, instead of the scene."
     },
     {
       "name": "label",
       "kind": "string | null",
-      "notes": "Default null. The name a screen reader says. Without it the scene is skipped, which is right when a title below says the same."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The name a screen reader says. Without it the scene is skipped, which is right when a title below says the same."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. How it appears."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     },
     {
       "name": "IllustrationIcon",
       "kind": "subject, size, status",
+      "isRequired": false,
       "notes": "The same scene, tiny and still, to put in a place of your own."
+    },
+    {
+      "name": "IllustrationIcon subject",
+      "kind": "IllustrationSubject | IllustrationScene",
+      "isRequired": true,
+      "notes": "Which scene to show, as in Illustration."
+    },
+    {
+      "name": "IllustrationIcon size",
+      "kind": "sm | md | lg",
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
+    },
+    {
+      "name": "IllustrationIcon status",
+      "kind": "empty | error",
+      "isRequired": false,
+      "defaultValue": "empty",
+      "notes": ""
     }
   ],
   "showcaseEmptyTitle": "No receipts yet",

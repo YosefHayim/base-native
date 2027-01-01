@@ -27,126 +27,154 @@
     {
       "name": "MessageScrollerProvider children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The scroller and anything that scrolls it."
     },
     {
       "name": "MessageScroller children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The viewport and the buttons."
     },
     {
       "name": "MessageScroller style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the frame. Give it a height."
     },
     {
       "name": "MessageScroller entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "MessageScrollerViewport children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The content that scrolls."
     },
     {
       "name": "MessageScrollerViewport style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the scroll view."
     },
     {
       "name": "MessageScrollerContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The items."
     },
     {
       "name": "MessageScrollerContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the column of items."
     },
     {
       "name": "MessageScrollerItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "One line of the conversation."
     },
     {
       "name": "MessageScrollerItem scrollAnchor",
       "kind": "boolean",
-      "notes": "Default false. The list scrolls to this item once, when it first appears."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "The list scrolls to this item once, when it first appears."
     },
     {
       "name": "MessageScrollerItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the item."
     },
     {
       "name": "MessageScrollerList messages",
       "kind": "{ id, mine }[]",
-      "notes": "Required. The oldest first, with anything else your messages hold. One that is mine comes into sight when it is added."
+      "isRequired": true,
+      "notes": "The oldest first, with anything else your messages hold. One that is mine comes into sight when it is added."
     },
     {
       "name": "MessageScrollerList renderMessage",
       "kind": "(message) => ReactNode",
-      "notes": "Required. Draws one message. Write it outside your component, or keep it with useCallback, and only messages that changed are drawn again. A message that scrolls far away is forgotten, so keep what must stay in your data."
+      "isRequired": true,
+      "notes": "Draws one message. Write it outside your component, or keep it with useCallback, and only messages that changed are drawn again. A message that scrolls far away is forgotten, so keep what must stay in your data."
     },
     {
       "name": "MessageScrollerList header",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Optional. Over the oldest message, such as a button that loads more."
     },
     {
       "name": "MessageScrollerList footer",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Optional. Under the newest message, such as TypingDots."
     },
     {
       "name": "MessageScrollerList onReachOldest",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Optional. Called when the oldest message is near. Put older ones before it, and nothing jumps."
     },
     {
       "name": "MessageScrollerList itemStyle",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for every message."
     },
     {
       "name": "MessageScrollerList style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout around the list, such as space over and under it."
     },
     {
       "name": "useMessageScroller scrollToMessage",
       "kind": "(messageId: string) => void",
+      "isRequired": false,
       "notes": "Goes to one message of MessageScrollerList, however far away it is. scrollToStart and scrollToEnd work everywhere."
     },
     {
       "name": "MessageScrollerButton label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says. The arrow alone says Go to the latest message."
     },
     {
       "name": "MessageScrollerButton children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Optional. Replaces the arrow."
     },
     {
       "name": "MessageScrollerButton direction",
       "kind": "start | end",
-      "notes": "Default end. Which end it jumps to. Hidden while that end is in view."
+      "isRequired": false,
+      "defaultValue": "end",
+      "notes": "Which end it jumps to. Hidden while that end is in view."
     },
     {
       "name": "MessageScrollerButton onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Optional. Called after the list starts to scroll."
     },
     {
       "name": "MessageScrollerButton words",
       "kind": "Partial<MessageScrollerWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: goToFirstMessage and goToLatestMessage. The others stay English."
     },
     {
       "name": "MessageScrollerButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Optional. Extra layout for the round button."
     }
   ],

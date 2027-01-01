@@ -161,57 +161,70 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the chart shows, for screen readers. Required."
+      "isRequired": true,
+      "notes": "What the chart shows, for screen readers."
     },
     {
       "name": "groups",
       "kind": "readonly ScatterGroup[]",
-      "notes": "Each with name, points and, if you like, color. A point has x, y and, if you like, name and size, which makes it a bubble. Required."
+      "isRequired": true,
+      "notes": "Each with name, points and, if you like, color. A point has x, y and, if you like, name and size, which makes it a bubble."
     },
     {
       "name": "acrossLabel",
       "kind": "string",
-      "notes": "What the numbers below the plot mean, with their unit. Required."
+      "isRequired": true,
+      "notes": "What the numbers below the plot mean, with their unit."
     },
     {
       "name": "upLabel",
       "kind": "string",
-      "notes": "What the numbers beside the plot mean, with their unit. Required."
+      "isRequired": true,
+      "notes": "What the numbers beside the plot mean, with their unit."
     },
     {
       "name": "trend",
       "kind": "boolean",
-      "notes": "Draws the straight line that fits all points best, or those of the group somebody pressed. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Draws the straight line that fits all points best, or those of the group somebody pressed."
     },
     {
       "name": "formatAcross",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the numbers below the plot. Keep it short. Default: the plain number."
     },
     {
       "name": "formatUp",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the numbers beside the plot. Keep it short. Default: the plain number."
     },
     {
       "name": "formatSize",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes what the size of a bubble means. Default: the plain number."
     },
     {
       "name": "words",
       "kind": "Partial<ScatterChartWords>",
+      "isRequired": false,
       "notes": "Replaces the English words: trend and empty."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. The points grow in either way."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "The points grow in either way. Your design can set another one."
     }
   ]
 }

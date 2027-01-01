@@ -70,67 +70,84 @@
     {
       "name": "cards",
       "kind": "Flashcard[]",
-      "notes": "Each with an id, front and back in words, and if wanted a note under the answer. frontContent and backContent show something else in their place. Required."
+      "isRequired": true,
+      "notes": "Each with an id, front and back in words, and if wanted a note under the answer. frontContent and backContent show something else in their place."
     },
     {
       "name": "value",
       "kind": "FlashcardAnswer[]",
+      "isRequired": false,
       "notes": "Every answer so far, in order, when your app holds them. The deck follows from it."
     },
     {
       "name": "defaultValue",
       "kind": "FlashcardAnswer[]",
-      "notes": "The answers at the start. Default none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The answers at the start."
     },
     {
       "name": "onValueChange",
       "kind": "(answers: FlashcardAnswer[]) => void",
+      "isRequired": false,
       "notes": "Runs after an answer, an undo and a new start."
     },
     {
       "name": "onAnswer",
       "kind": "(id: string, knew: boolean) => void",
+      "isRequired": false,
       "notes": "Runs once for each answer."
     },
     {
       "name": "onFinish",
       "kind": "(progress: FlashcardProgress) => void",
+      "isRequired": false,
       "notes": "Runs when every card is known, with the ids of the hard ones."
     },
     {
       "name": "finish",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Shown at the end in place of the usual summary."
     },
     {
       "name": "cardHeight",
       "kind": "number",
-      "notes": "Height of a card. Default 280."
+      "isRequired": false,
+      "defaultValue": "280",
+      "notes": "Height of a card."
     },
     {
       "name": "words",
       "kind": "Partial<FlashcardsWords>",
+      "isRequired": false,
       "notes": "Other words for the buttons and the summary."
     },
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number of known cards moves when it changes. Default: the design, or else none."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "How the number of known cards moves when it changes. Your design can set another one."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Stops turning and answering. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

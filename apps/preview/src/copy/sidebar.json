@@ -42,351 +42,435 @@
     {
       "name": "SidebarProvider children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarProvider defaultOpen",
       "kind": "boolean",
-      "notes": "Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": ""
     },
     {
       "name": "SidebarProvider open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it is open. Leave out to let it manage itself."
     },
     {
       "name": "SidebarProvider onOpenChange",
       "kind": "(nextOpen: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when it should open or close."
     },
     {
       "name": "SidebarProvider style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Sidebar children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "Sidebar side",
       "kind": "left | right",
-      "notes": "Default left."
+      "isRequired": false,
+      "defaultValue": "left",
+      "notes": ""
     },
     {
       "name": "Sidebar variant",
       "kind": "sidebar | floating | inset",
-      "notes": "Default sidebar."
+      "isRequired": false,
+      "defaultValue": "sidebar",
+      "notes": ""
     },
     {
       "name": "Sidebar collapsible",
       "kind": "offcanvas | icon | none",
-      "notes": "Default offcanvas."
+      "isRequired": false,
+      "defaultValue": "offcanvas",
+      "notes": ""
     },
     {
       "name": "Sidebar layout",
       "kind": "simple | dualTier | slim",
-      "notes": "Default simple."
+      "isRequired": false,
+      "defaultValue": "simple",
+      "notes": ""
     },
     {
       "name": "Sidebar railMarks",
       "kind": "readonly SidebarRailMark[]",
-      "notes": "Default noRailMarks."
+      "isRequired": false,
+      "defaultValue": "noRailMarks",
+      "notes": ""
     },
     {
       "name": "Sidebar selectedRailName",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "Empty when left out."
     },
     {
       "name": "Sidebar onRailPress",
       "kind": "SidebarRailPress",
+      "isRequired": false,
       "notes": "Runs with the icon's name when someone presses it."
     },
     {
       "name": "Sidebar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Sidebar entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "SidebarTrigger children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarRail style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarInset children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarInset style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarInput value",
       "kind": "string",
+      "isRequired": false,
       "notes": "Text in the field. Leave out to let it manage itself."
     },
     {
       "name": "SidebarInput defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "Text in the field at first."
     },
     {
       "name": "SidebarInput onChangeText",
       "kind": "(typed: string) => void",
+      "isRequired": false,
       "notes": "Runs with the typed text after each change."
     },
     {
       "name": "SidebarInput placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Hint shown while the field is empty."
     },
     {
       "name": "SidebarInput accessibilityLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name of the field, for a screen reader."
     },
     {
       "name": "SidebarInput style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarHeader children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarHeader style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarFooter children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarFooter style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarGroup children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarGroup style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarGroupLabel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarGroupLabel style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarGroupAction children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarGroupAction onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the group's button."
     },
     {
       "name": "SidebarGroupAction style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarGroupContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarGroupContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenu children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarMenu style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenuItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarMenuItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenuButton children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarMenuButton variant",
       "kind": "default | outline",
-      "notes": "Default default."
+      "isRequired": false,
+      "defaultValue": "default",
+      "notes": ""
     },
     {
       "name": "SidebarMenuButton size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "SidebarMenuButton active",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "SidebarMenuButton tooltip",
       "kind": "string",
+      "isRequired": false,
       "notes": "Name read aloud by screen readers. Not shown."
     },
     {
       "name": "SidebarMenuButton onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the menu row."
     },
     {
       "name": "SidebarMenuButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenuAction children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarMenuAction inRow",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
       "notes": "Takes its own place in the row. Default false: it lies over the end of the row."
     },
     {
       "name": "SidebarMenuAction onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the row's extra button."
     },
     {
       "name": "SidebarMenuAction style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenuBadge children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarMenuBadge style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenuSkeleton showIcon",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "SidebarMenuSkeleton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenuSub children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarMenuSub style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenuSubItem children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarMenuSubItem style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "SidebarMenuSubButton children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "SidebarMenuSubButton size",
       "kind": "sm | md",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "SidebarMenuSubButton active",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "SidebarMenuSubButton onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when someone presses the nested row."
     },
     {
       "name": "SidebarMenuSubButton style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

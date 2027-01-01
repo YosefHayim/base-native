@@ -66,92 +66,116 @@
     {
       "name": "onSend",
       "kind": "(text: string) => void",
-      "notes": "Runs with the message, without spaces around it. The field empties by itself. The files are yours, so clear them here. Required."
+      "isRequired": true,
+      "notes": "Runs with the message, without spaces around it. The field empties by itself. The files are yours, so clear them here."
     },
     {
       "name": "ref",
       "kind": "Ref<ChatInputInstance>",
+      "isRequired": false,
       "notes": "focus() puts the cursor in the field, such as when somebody chooses to answer a message."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The typed text, when your app holds it. Leave it out and the field remembers its own."
     },
     {
       "name": "defaultValue",
       "kind": "string",
+      "isRequired": false,
       "notes": "The text it starts with, when the field remembers its own."
     },
     {
       "name": "onChangeText",
       "kind": "(text: string) => void",
+      "isRequired": false,
       "notes": "Runs with the text on every change, and with an empty text after sending."
     },
     {
       "name": "files",
       "kind": "ChatFile[]",
+      "isRequired": false,
       "notes": "Shown above the text. Each has id, name, kind (such as pdf), description, and status: uploading, complete or failed. Nothing can be sent until all are complete. A picture, the address of a small one, takes the place of the sign."
     },
     {
       "name": "onAttach",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the attach button. Open your own file picker here."
     },
     {
       "name": "onRemove",
       "kind": "(fileId: string) => void",
+      "isRequired": false,
       "notes": "Shows a remove button on every file, and runs with the id of the one to remove."
     },
     {
       "name": "busy",
       "kind": "boolean",
-      "notes": "Default false. An answer is coming: typing goes on, sending waits."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "An answer is coming: typing goes on, sending waits."
     },
     {
       "name": "onStop",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Turns Send into Stop while busy, and runs when someone presses it."
     },
     {
       "name": "actions",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your own buttons, after the attach button."
     },
     {
       "name": "maxLines",
       "kind": "number",
-      "notes": "Default 6. The field grows to this many lines, then scrolls."
+      "isRequired": false,
+      "defaultValue": "6",
+      "notes": "The field grows to this many lines, then scrolls."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Nothing can be typed, attached or sent."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Nothing can be typed, attached or sent."
     },
     {
       "name": "placeholder",
       "kind": "string",
-      "notes": "Default Write a message. Shown while the field is empty."
+      "isRequired": false,
+      "defaultValue": "Write a message",
+      "notes": "Shown while the field is empty."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "Default Message. Name of the field for screen readers."
+      "isRequired": false,
+      "defaultValue": "Message",
+      "notes": "Name of the field for screen readers."
     },
     {
       "name": "words",
       "kind": "Partial<ChatInputWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: attachFile, removeFile, send and stop. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outer box."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -26,96 +26,115 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What is trimmed, for a screen reader. Required."
+      "isRequired": true,
+      "notes": "What is trimmed, for a screen reader."
     },
     {
       "name": "duration",
       "kind": "number",
-      "notes": "Length of the whole video in seconds. 0 while the player doesn't know it yet. Required."
+      "isRequired": true,
+      "notes": "Length of the whole video in seconds. 0 while the player doesn't know it yet."
     },
     {
       "name": "frames",
       "kind": "ImageSourcePropType[]",
+      "isRequired": false,
       "notes": "Pictures of the video at even steps, from its start to its end. Any number: the film shows as many as fit."
     },
     {
       "name": "renderFrame",
       "kind": "(seconds: number) => ReactNode",
+      "isRequired": false,
       "notes": "Draws the picture of a moment yourself, instead of frames. Declare it outside your component, so the film is drawn once."
     },
     {
       "name": "value",
       "kind": "{ start: number; end: number }",
+      "isRequired": false,
       "notes": "The part to keep, in seconds, when your app decides. A part that breaks the limits is shown as the nearest one that fits."
     },
     {
       "name": "defaultValue",
       "kind": "{ start: number; end: number }",
+      "isRequired": false,
       "notes": "The part at the start, when the trimmer decides. The whole video by default, or as much of it as maxLength allows."
     },
     {
       "name": "onValueChange",
       "kind": "(range: TrimRange) => void",
+      "isRequired": false,
       "notes": "Runs with the new part, always on whole frames."
     },
     {
       "name": "minLength",
       "kind": "number",
+      "isRequired": false,
       "notes": "Shortest length in seconds. 1 by default."
     },
     {
       "name": "maxLength",
       "kind": "number",
+      "isRequired": false,
       "notes": "Longest length in seconds. No limit by default."
     },
     {
       "name": "frameRate",
       "kind": "number",
+      "isRequired": false,
       "notes": "Frames in a second of the video. The handles move from frame to frame. 30 by default."
     },
     {
       "name": "position",
       "kind": "number",
+      "isRequired": false,
       "notes": "Where your player is, in seconds. Tell it a few times a second: the playhead glides in between."
     },
     {
       "name": "onPositionChange",
       "kind": "(seconds: number) => void",
+      "isRequired": false,
       "notes": "Runs when your player should go somewhere: under a moved handle, at a pressed place on the film, and back to the start of the part."
     },
     {
       "name": "playing",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "If your player plays."
     },
     {
       "name": "onPlayingChange",
       "kind": "(playing: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when it should play or pause. A touched handle pauses it."
     },
     {
       "name": "loop",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Plays the part again and again. true by default. With false it stops at the start of the part."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Fades it and ignores every touch."
     },
     {
       "name": "words",
       "kind": "Partial<VideoTrimmerWords>",
+      "isRequired": false,
       "notes": "Your own words: start, end, length, atLeast, atMost, fine, playhead, frameEarlier, frameLater, chooseHandle."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it appears. The entrance of your design by default."
     }
   ]

@@ -212,102 +212,129 @@
     {
       "name": "events",
       "kind": "CalendarEvent[]",
+      "isRequired": false,
       "notes": "The events. Each has an id, a title, from and to, and if you like allDay, description, a variant (primary or outline) and a calendar with a name and a color. The calendars are listed above the days, and a press hides one. The last day of an all-day event is its to. Without onEventChange they can't be moved."
     },
     {
       "name": "defaultEvents",
       "kind": "CalendarEvent[]",
-      "notes": "Default none. The first events, when the calendar keeps the changes itself."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "The first events, when the calendar keeps the changes itself."
     },
     {
       "name": "onEventChange",
       "kind": "(event: CalendarEvent, before: CalendarEvent) => void",
+      "isRequired": false,
       "notes": "Called when an event was moved, made longer or shorter, or taken back."
     },
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when an event is picked up and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the calendar to false while it is true. Android and the web need nothing."
     },
     {
       "name": "onEventPress",
       "kind": "(event: CalendarEvent) => void",
+      "isRequired": false,
       "notes": "Called when an event is pressed, to open it."
     },
     {
       "name": "onAdd",
       "kind": "(from: Date) => void",
+      "isRequired": false,
       "notes": "Called for a press on free time, with that time. It also shows a plus button."
     },
     {
       "name": "view",
       "kind": "month | week | day",
+      "isRequired": false,
       "notes": "The shown view, when the app holds it."
     },
     {
       "name": "defaultView",
       "kind": "month | week | day",
-      "notes": "Default week. The first view."
+      "isRequired": false,
+      "defaultValue": "week",
+      "notes": "The first view."
     },
     {
       "name": "onViewChange",
       "kind": "(view: EventCalendarView) => void",
+      "isRequired": false,
       "notes": "Called when another view is chosen."
     },
     {
       "name": "date",
       "kind": "Date",
+      "isRequired": false,
       "notes": "The chosen day, when the app holds it. The view shows its month, week or hours."
     },
     {
       "name": "defaultDate",
       "kind": "Date",
+      "isRequired": false,
       "notes": "Default now, then the first event. The day it opens on."
     },
     {
       "name": "onDateChange",
       "kind": "(date: Date) => void",
+      "isRequired": false,
       "notes": "Called when another day is chosen or the page is turned."
     },
     {
       "name": "now",
       "kind": "Date",
-      "notes": "Default none. Marks today and draws the line for now. The app moves it on, for example every minute."
+      "isRequired": false,
+      "defaultValue": "none",
+      "notes": "Marks today and draws the line for now. The app moves it on, for example every minute."
     },
     {
       "name": "startHour",
       "kind": "number",
-      "notes": "Default 8. The hour at the top when a day or a week opens."
+      "isRequired": false,
+      "defaultValue": "8",
+      "notes": "The hour at the top when a day or a week opens."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "Default 15. Events move and grow in steps of this many minutes."
+      "isRequired": false,
+      "defaultValue": "15",
+      "notes": "Events move and grow in steps of this many minutes."
     },
     {
       "name": "weekStartsOn",
       "kind": "sunday | monday | saturday",
+      "isRequired": false,
       "notes": "Default the first weekday of the country in the app's language, else Sunday."
     },
     {
       "name": "words",
       "kind": "Partial<EventCalendarWords>",
+      "isRequired": false,
       "notes": "Other words for the buttons, the all-day row, the number of further events and a screen reader."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false. Shows the events, but none can be moved or opened."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows the events, but none can be moved or opened."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the outside. Give it a height: the hours scroll inside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

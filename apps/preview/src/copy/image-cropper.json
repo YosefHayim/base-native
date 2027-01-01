@@ -64,101 +64,126 @@
     {
       "name": "source",
       "kind": "ImageSourcePropType",
+      "isRequired": false,
       "notes": "The photo. Without a width and height of its own, it shows once it has loaded."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your own picture instead of source, such as an SVG or another image library. It has to fill its place. Needs photoRatio."
     },
     {
       "name": "photoRatio",
       "kind": "number",
+      "isRequired": false,
       "notes": "Width of the whole photo divided by its height. Read from source when left out."
     },
     {
       "name": "value",
       "kind": "ImageCrop",
+      "isRequired": false,
       "notes": "The crop, when your app holds it: x, y, width, height and turn. Turn the photo by turn degrees clockwise first, then cut the other four as shares from 0 to 1 of the turned photo."
     },
     {
       "name": "defaultValue",
       "kind": "ImageCrop",
+      "isRequired": false,
       "notes": "The crop at the start, when the control holds it. Without one, as much of the middle as fits."
     },
     {
       "name": "onValueChange",
       "kind": "(crop: ImageCrop) => void",
+      "isRequired": false,
       "notes": "Runs while the photo moves. It also runs once at the start without a crop, and when a new photo or ratio changes the crop. The control never cuts the photo itself."
     },
     {
       "name": "ratio",
       "kind": "number",
-      "notes": "Width of the frame divided by its height. A circle is always 1. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "Width of the frame divided by its height. A circle is always 1."
     },
     {
       "name": "shape",
       "kind": "rectangle | circle",
-      "notes": "The frame people see. A circle still gives a square crop. Default rectangle."
+      "isRequired": false,
+      "defaultValue": "rectangle",
+      "notes": "The frame people see. A circle still gives a square crop."
     },
     {
       "name": "maxZoom",
       "kind": "number",
-      "notes": "How many times closer the photo can come. Default 4."
+      "isRequired": false,
+      "defaultValue": "4",
+      "notes": "How many times closer the photo can come."
     },
     {
       "name": "tools",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether turning, coming closer and starting over show under the photo. On by default."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows the crop but lets nobody change it. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<ImageCropperWords>",
+      "isRequired": false,
       "notes": "What a screen reader says: photo, hint, zoom, turn, quarterTurn, reset, moveLeft, moveRight, moveUp and moveDown. English by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "CroppedImage source",
       "kind": "ImageSourcePropType",
+      "isRequired": false,
       "notes": "The same photo as in the cropper."
     },
     {
       "name": "CroppedImage picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Your own picture instead of source. Needs photoRatio."
     },
     {
       "name": "CroppedImage photoRatio",
       "kind": "number",
+      "isRequired": false,
       "notes": "Width of the whole photo divided by its height. Read from source when left out."
     },
     {
       "name": "CroppedImage value",
       "kind": "ImageCrop",
+      "isRequired": false,
       "notes": "The crop to show. Without one, the whole photo."
     },
     {
       "name": "CroppedImage shape",
       "kind": "rectangle | circle",
-      "notes": "Cuts the corners round. Default rectangle."
+      "isRequired": false,
+      "defaultValue": "rectangle",
+      "notes": "Cuts the corners round."
     },
     {
       "name": "CroppedImage label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader says for the picture. Without one it is skipped."
     },
     {
       "name": "CroppedImage style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout, such as a width. The height follows the crop."
     }
   ]

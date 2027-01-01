@@ -30,77 +30,95 @@
     {
       "name": "text",
       "kind": "string",
-      "notes": "What the copy button copies. Required."
+      "isRequired": true,
+      "notes": "What the copy button copies."
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "The answer itself. With it, pointing anywhere at the answer wakes a quiet row."
     },
     {
       "name": "quiet",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Lighter until it is needed: for every answer but the newest. Off by default."
     },
     {
       "name": "onCopy",
       "kind": "(text: string) => void | Promise<void>",
+      "isRequired": false,
       "notes": "Copies on a phone, for example with expo-clipboard. The web needs nothing."
     },
     {
       "name": "onRetry",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when the person wants another answer. Without it there is no such button."
     },
     {
       "name": "onShare",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when the person wants to share. Without it there is no such button."
     },
     {
       "name": "vote",
       "kind": "good | bad | null",
+      "isRequired": false,
       "notes": "The rating, when your app holds it."
     },
     {
       "name": "defaultVote",
       "kind": "good | bad | null",
-      "notes": "The rating at the start, when the control holds it. Default null."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The rating at the start, when the control holds it."
     },
     {
       "name": "onVoteChange",
       "kind": "(vote: ReplyVote | null) => void",
+      "isRequired": false,
       "notes": "Runs when a thumb is pressed. The same thumb again gives null. Without it there are no thumbs."
     },
     {
       "name": "reasons",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "What to choose from after a bad rating. Four reasons by default. An empty list asks nothing."
     },
     {
       "name": "onReasonPress",
       "kind": "(reason: string) => void",
+      "isRequired": false,
       "notes": "Runs once with the chosen reason."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the row. Default About this answer."
+      "isRequired": false,
+      "defaultValue": "About this answer",
+      "notes": "What a screen reader calls the row."
     },
     {
       "name": "words",
       "kind": "Partial<ReplyActionsWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: copy, copied, tryAgain, share, goodAnswer, badAnswer, whatWasWrong, thanks and close. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

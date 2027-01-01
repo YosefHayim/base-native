@@ -73,51 +73,64 @@
     {
       "name": "cards",
       "kind": "readonly CardWalletCard[]",
-      "notes": "The cards, from the back to the front. Each has an id, a label for the screen reader and its content. Required."
+      "isRequired": true,
+      "notes": "The cards, from the back to the front. Each has an id, a label for the screen reader and its content."
     },
     {
       "name": "CardWalletCard content",
       "kind": "ReactNode",
-      "notes": "What is printed on the card. Its top 42 points show in the closed wallet, so put the name there. It fills the card and takes no presses of its own. Required."
+      "isRequired": true,
+      "notes": "What is printed on the card. Its top 42 points show in the closed wallet, so put the name there. It fills the card and takes no presses of its own."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "The name of the wallet, on the pocket and for the screen reader. Required."
+      "isRequired": true,
+      "notes": "The name of the wallet, on the pocket and for the screen reader."
     },
     {
       "name": "value",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The id of the card that is out, when your app decides. null is a closed wallet."
     },
     {
       "name": "defaultValue",
       "kind": "string | null",
-      "notes": "The card that is out at the start, when the wallet decides. Default null."
+      "isRequired": false,
+      "defaultValue": "null",
+      "notes": "The card that is out at the start, when the wallet decides."
     },
     {
       "name": "onValueChange",
       "kind": "(openCardId: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when a card is taken out, and with null when it is put back."
     },
     {
       "name": "cardHeight",
       "kind": "number",
-      "notes": "How high one card is. Default 176."
+      "isRequired": false,
+      "defaultValue": "176",
+      "notes": "How high one card is."
     },
     {
       "name": "variant",
       "kind": "secondary | primary",
-      "notes": "The color of the pocket. Default secondary."
+      "isRequired": false,
+      "defaultValue": "secondary",
+      "notes": "The color of the pocket."
     },
     {
       "name": "words",
       "kind": "Partial<CardWalletWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: putBack. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width. The wallet is at most 360 wide."
     }
   ]

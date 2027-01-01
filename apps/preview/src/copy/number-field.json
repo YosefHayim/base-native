@@ -48,87 +48,107 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "The words above the field. Required."
+      "isRequired": true,
+      "notes": "The words above the field."
     },
     {
       "name": "value",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "The number, when your app holds it. null is an empty field."
     },
     {
       "name": "defaultValue",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "The number at the start, when the field holds it. Empty by default."
     },
     {
       "name": "onValueChange",
       "kind": "(value: number | null) => void",
+      "isRequired": false,
       "notes": "Runs with every change. The number is always between min and max."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "The lowest number. Default 0. Go below zero to allow a minus."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The lowest number. Go below zero to allow a minus."
     },
     {
       "name": "max",
       "kind": "number",
+      "isRequired": false,
       "notes": "The highest number. No limit by default."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "How much minus and plus change, counted from min. Default 1. A typed number can stand between two steps."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "How much minus and plus change, counted from min. A typed number can stand between two steps."
     },
     {
       "name": "decimals",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many digits can follow the decimal sign. As many as step has by default."
     },
     {
       "name": "unit",
       "kind": "string",
+      "isRequired": false,
       "notes": "A quiet word after the number, such as kg."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Whose signs to use, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shows while the field is empty."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A quiet line under the field."
     },
     {
       "name": "error",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is wrong. Shows in red instead of the description."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it can't be changed. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<NumberFieldWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: decrease, increase, lowest and highest. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

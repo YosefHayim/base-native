@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { isValidElement, type ReactNode } from 'react'
+import { Platform, StyleSheet, View, type ViewProps } from 'react-native'
 import { useDesign } from '../../design/design-provider'
 import type { ButtonPlate } from '../press-movements/press-movement'
 
@@ -7,6 +7,8 @@ interface LockSignProps {
   color: string
   buttonHeight: number
 }
+
+type LabelProps = Pick<ViewProps, 'aria-label' | 'accessibilityLabel'>
 
 interface ButtonIconProps {
   icon: ReactNode
@@ -55,6 +57,31 @@ export function ButtonIcon({
   return icon
 }
 
+// A browser reads the drawing of an app aloud as an image without a name. The
+// words of the button say it all, so there the icon is passed over, unless the
+// app gave it a label. A phone reads only the words anyway.
+export function UnreadIcon({ children }: { children: ReactNode }) {
+  if (Platform.OS != 'web' || hasLabel(children)) {
+    return children
+  }
+
+  return (
+    <View aria-hidden={true} style={styles.withoutBox}>
+      {children}
+    </View>
+  )
+}
+
+function hasLabel(icon: ReactNode): boolean {
+  if (isValidElement<LabelProps>(icon) == false) {
+    return false
+  }
+
+  const { 'aria-label': label, accessibilityLabel } = icon.props
+
+  return label != null || accessibilityLabel != null
+}
+
 // Drawn from plain views, so a button needs no drawing library for it.
 function LockSign({ color, buttonHeight }: LockSignProps) {
   const side = Math.max(Math.round(buttonHeight * 0.41), 14)
@@ -97,6 +124,10 @@ function LockSign({ color, buttonHeight }: LockSignProps) {
 }
 
 const styles = StyleSheet.create({
+  // The icon stands as if this view weren't there.
+  withoutBox: {
+    display: 'contents',
+  },
   hiddenIcon: {
     opacity: 0,
   },

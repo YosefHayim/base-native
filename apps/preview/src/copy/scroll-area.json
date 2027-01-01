@@ -22,31 +22,39 @@
     {
       "name": "ScrollArea children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "ScrollArea keyboardShouldPersistTaps",
       "kind": "never | always | handled",
+      "isRequired": false,
       "notes": "Default never: while the keyboard is open, the first press only closes it. Set handled when there are buttons near a text field."
     },
     {
       "name": "ScrollArea style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "ScrollArea entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "ScrollBar orientation",
       "kind": "vertical | horizontal",
-      "notes": "Default vertical."
+      "isRequired": false,
+      "defaultValue": "vertical",
+      "notes": ""
     },
     {
       "name": "ScrollBar style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ],

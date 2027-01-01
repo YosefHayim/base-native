@@ -26,152 +26,310 @@
     {
       "name": "items",
       "kind": "readonly CartItem[]",
+      "isRequired": false,
       "notes": "What is in the cart. Use it with onItemsChange, or start with defaultItems."
     },
     {
       "name": "defaultItems",
       "kind": "readonly CartItem[]",
+      "isRequired": false,
       "notes": "What is in it at the start, when the screen keeps the cart itself."
     },
     {
       "name": "onItemsChange",
       "kind": "(items: CartItem[]) => void",
+      "isRequired": false,
       "notes": "After every change. A removed thing is already gone from it."
     },
     {
       "name": "currency",
       "kind": "string",
-      "notes": "Such as EUR. Required."
+      "isRequired": true,
+      "notes": "Such as EUR."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "How amounts are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "status",
       "kind": "'ready' | 'loading' | 'offline' | 'failed'",
-      "notes": "Default 'ready'. An empty cart needs no status."
+      "isRequired": false,
+      "defaultValue": "'ready'",
+      "notes": "An empty cart needs no status."
     },
     {
       "name": "delivery",
       "kind": "number | null",
+      "isRequired": false,
       "notes": "In cents. Without it, the screen says that the next step knows it."
     },
     {
       "name": "freeDeliveryFrom",
       "kind": "number",
+      "isRequired": false,
       "notes": "From this many cents on, delivery is free. The screen says how much is missing."
     },
     {
       "name": "defaultCoupon",
       "kind": "Coupon | null",
+      "isRequired": false,
       "notes": "{ code, savings, description? }: a coupon that is already on it. onCheckCoupon is asked about it first. Without onCheckCoupon, its savings stay as you give them."
     },
     {
       "name": "onCheckCoupon",
       "kind": "(code: string, lines: readonly OrderLine[]) => CouponAnswer | Promise<CouponAnswer>",
+      "isRequired": false,
       "notes": "Shows the coupon field. Asked for a new code, for defaultCoupon, and again after every change of the cart. When it throws, the coupon stays, but it takes nothing off until it could be checked."
     },
     {
       "name": "onCouponChange",
       "kind": "(coupon: Coupon | null) => void",
+      "isRequired": false,
       "notes": "After a coupon was added, taken out or counted again. Keep it, and give it back as defaultCoupon when the cart opens the next time."
     },
     {
       "name": "onCheckout",
       "kind": "(cart: CheckedOutCart) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Gets { items, coupon, total } without what is sold out or saved. Return { message } when it can't go on. Required."
+      "isRequired": true,
+      "notes": "Gets { items, coupon, total } without what is sold out or saved. Return { message } when it can't go on."
     },
     {
       "name": "onOpenItem",
       "kind": "(itemId: string) => void",
+      "isRequired": false,
       "notes": "Makes the pictures buttons."
     },
     {
       "name": "onShop",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "The way out of an empty cart."
     },
     {
       "name": "onRetry",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Try again when status is 'failed'."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "words",
       "kind": "Partial<CartWords>",
+      "isRequired": false,
       "notes": "Every text on the screen. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "CartItem",
       "kind": "{ id, title, description?, price, priceBefore?, quantity, inStock?, savedForLater?, picture? }",
+      "isRequired": false,
       "notes": "price is for one, in cents. priceBefore is what it cost when it was put in. inStock 0 is sold out."
     }
   ],
   "words": {
-    "title": "Default Cart.",
-    "back": "The spoken name of the back button. Default Back.",
-    "loading": "Spoken while status is 'loading'.",
-    "less": "Spoken, with {title}. Default One less: {title}.",
-    "more": "Spoken, with {title}. Default One more: {title}.",
-    "remove": "Default Remove.",
-    "removeNamed": "Spoken, with {title}. Default Remove {title}.",
-    "saveForLater": "Default Save for later.",
-    "saveNamed": "Spoken, with {title}.",
-    "moveToCart": "Default Move to cart.",
-    "moveNamed": "Spoken, with {title}.",
-    "removed": "Stands where the thing was. Default {title} removed.",
-    "undo": "Default Undo.",
-    "undoNamed": "Spoken, with {title}. Default Put {title} back.",
-    "soldOut": "Instead of the price. Default Sold out.",
-    "soldOutLine": "Default Sold out meanwhile. It isn't in the total.",
-    "fewerLeft": "With {count} and {wanted}. Default Only {count} left. You had {wanted}.",
-    "allThereAre": "When every one of them is in the cart. Default That's all there are.",
-    "cheaperNow": "With {amount}. Default {amount} less than when you added it.",
-    "dearerNow": "With {amount}. Default {amount} more than when you added it.",
-    "savedTitle": "Default Saved for later.",
-    "untilFree": "With {amount}. Default {amount} more and delivery is free.",
-    "freeNow": "Default Delivery is free.",
-    "subtotal": "Default Subtotal.",
-    "delivery": "Default Delivery.",
-    "free": "Default Free.",
-    "deliveryUnknown": "Default Next step.",
-    "total": "Default Total.",
-    "addCoupon": "Default Add a coupon.",
-    "coupon": "Default Coupon code.",
-    "applyCoupon": "Default Apply.",
-    "removeCoupon": "Spoken, with {code}. Default Remove {code}.",
-    "couponRefused": "When a change of the cart lost the coupon, and the answer had no message.",
-    "couponUnchecked": "On a coupon that couldn't be checked. Default Not checked yet.",
-    "totalUnchecked": "Under the total, while the coupon isn't checked.",
-    "checkCoupon": "Instead of Check out, while the coupon isn't checked. Default Check the coupon again.",
-    "checkOut": "The main button. Default Check out.",
-    "nothingToBuy": "When everything is sold out or saved.",
-    "failed": "When your app throws.",
-    "offline": "Under the title when status is 'offline'.",
-    "offlineCheckout": "After pressing Check out without a connection.",
-    "emptyTitle": "Default Nothing in here yet.",
-    "emptyLine": "Default What you add waits here for you.",
-    "shop": "Default Look around.",
-    "failedTitle": "Default Your cart didn't load.",
-    "failedLine": "Default Nothing in it is lost.",
-    "tryAgain": "Default Try again."
+    "title": {
+      "defaultValue": "Cart",
+      "notes": ""
+    },
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    },
+    "cartLoading": {
+      "defaultValue": "Your cart is loading",
+      "notes": "Spoken while status is 'loading'."
+    },
+    "cartLoaded": {
+      "defaultValue": "Your cart is here",
+      "notes": "Spoken once the cart has loaded."
+    },
+    "less": {
+      "defaultValue": "One less: {title}",
+      "notes": "Spoken, with {title}."
+    },
+    "more": {
+      "defaultValue": "One more: {title}",
+      "notes": "Spoken, with {title}."
+    },
+    "remove": {
+      "defaultValue": "Remove",
+      "notes": ""
+    },
+    "removeNamed": {
+      "defaultValue": "Remove {title}",
+      "notes": "Spoken, with {title}."
+    },
+    "saveForLater": {
+      "defaultValue": "Save for later",
+      "notes": ""
+    },
+    "saveNamed": {
+      "notes": "Spoken, with {title}."
+    },
+    "moveToCart": {
+      "defaultValue": "Move to cart",
+      "notes": ""
+    },
+    "moveNamed": {
+      "notes": "Spoken, with {title}."
+    },
+    "removed": {
+      "defaultValue": "{title} removed",
+      "notes": "Stands where the thing was."
+    },
+    "undo": {
+      "defaultValue": "Undo",
+      "notes": ""
+    },
+    "undoNamed": {
+      "defaultValue": "Put {title} back",
+      "notes": "Spoken, with {title}."
+    },
+    "soldOut": {
+      "defaultValue": "Sold out",
+      "notes": "Instead of the price."
+    },
+    "soldOutLine": {
+      "defaultValue": "Sold out meanwhile. It isn't in the total",
+      "notes": ""
+    },
+    "fewerLeft": {
+      "defaultValue": "Only {count} left. You had {wanted}",
+      "notes": "With {count} and {wanted}."
+    },
+    "allThereAre": {
+      "defaultValue": "That's all there are",
+      "notes": "When every one of them is in the cart."
+    },
+    "cheaperNow": {
+      "defaultValue": "{amount} less than when you added it",
+      "notes": "With {amount}."
+    },
+    "dearerNow": {
+      "defaultValue": "{amount} more than when you added it",
+      "notes": "With {amount}."
+    },
+    "savedTitle": {
+      "defaultValue": "Saved for later",
+      "notes": ""
+    },
+    "untilFree": {
+      "defaultValue": "{amount} more and delivery is free",
+      "notes": "With {amount}."
+    },
+    "freeNow": {
+      "defaultValue": "Delivery is free",
+      "notes": ""
+    },
+    "subtotal": {
+      "defaultValue": "Subtotal",
+      "notes": ""
+    },
+    "delivery": {
+      "defaultValue": "Delivery",
+      "notes": ""
+    },
+    "free": {
+      "defaultValue": "Free",
+      "notes": ""
+    },
+    "deliveryUnknown": {
+      "defaultValue": "Next step",
+      "notes": ""
+    },
+    "total": {
+      "defaultValue": "Total",
+      "notes": ""
+    },
+    "addCoupon": {
+      "defaultValue": "Add a coupon",
+      "notes": ""
+    },
+    "coupon": {
+      "defaultValue": "Coupon code",
+      "notes": ""
+    },
+    "applyCoupon": {
+      "defaultValue": "Apply",
+      "notes": ""
+    },
+    "removeCoupon": {
+      "defaultValue": "Remove {code}",
+      "notes": "Spoken, with {code}."
+    },
+    "couponRefused": {
+      "notes": "When a change of the cart lost the coupon, and the answer had no message."
+    },
+    "couponUnchecked": {
+      "defaultValue": "Not checked yet",
+      "notes": "On a coupon that couldn't be checked."
+    },
+    "totalUnchecked": {
+      "notes": "Under the total, while the coupon isn't checked."
+    },
+    "checkCoupon": {
+      "defaultValue": "Check the coupon again",
+      "notes": "Instead of Check out, while the coupon isn't checked."
+    },
+    "checkOut": {
+      "defaultValue": "Check out",
+      "notes": "The main button."
+    },
+    "nothingToBuy": {
+      "notes": "When everything is sold out or saved."
+    },
+    "failed": {
+      "notes": "When your app throws."
+    },
+    "offline": {
+      "notes": "Under the title when status is 'offline'."
+    },
+    "offlineCheckout": {
+      "notes": "After pressing Check out without a connection."
+    },
+    "emptyTitle": {
+      "defaultValue": "Nothing in here yet",
+      "notes": ""
+    },
+    "emptyLine": {
+      "defaultValue": "What you add waits here for you",
+      "notes": ""
+    },
+    "shop": {
+      "defaultValue": "Look around",
+      "notes": ""
+    },
+    "failedTitle": {
+      "defaultValue": "Your cart didn't load",
+      "notes": ""
+    },
+    "failedLine": {
+      "defaultValue": "Nothing in it is lost",
+      "notes": ""
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    }
   },
   "exampleCoupon": {
     "code": "KILN10",

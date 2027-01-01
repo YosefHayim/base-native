@@ -76,57 +76,74 @@
     {
       "name": "ScrollFade children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What scrolls. With a track, your own list."
     },
     {
       "name": "ScrollFade orientation",
       "kind": "vertical | horizontal",
-      "notes": "Default vertical. Down, it needs a height or a maxHeight in style."
+      "isRequired": false,
+      "defaultValue": "vertical",
+      "notes": "Down, it needs a height or a maxHeight in style."
     },
     {
       "name": "ScrollFade edges",
       "kind": "both | start | end",
-      "notes": "Default both. The edges that may fade. Start is the top, or the side where a row begins."
+      "isRequired": false,
+      "defaultValue": "both",
+      "notes": "The edges that may fade. Start is the top, or the side where a row begins."
     },
     {
       "name": "ScrollFade fadeSize",
       "kind": "number",
-      "notes": "Default 40. How far the fade reaches, in points. Never more than a third of the window."
+      "isRequired": false,
+      "defaultValue": "40",
+      "notes": "How far the fade reaches, in points. Never more than a third of the window."
     },
     {
       "name": "ScrollFade fadeColor",
       "kind": "string | ScrollFadeColors",
-      "notes": "Default the background of the design. The color behind the content, or one for the start and one for the end. Only phones need it: React Native has no mask, so there the color is laid over the edges."
+      "isRequired": false,
+      "defaultValue": "the background of the design",
+      "notes": "The color behind the content, or one for the start and one for the end. Only phones need it: React Native has no mask, so there the color is laid over the edges."
     },
     {
       "name": "ScrollFade track",
       "kind": "ScrollFadeTrack",
+      "isRequired": false,
       "notes": "From useScrollFade, for a list that scrolls by itself. The orientation then comes from the hook."
     },
     {
       "name": "ScrollFade label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Its name for a screen reader. The keyboard can then scroll it too. Give one when nothing inside can be pressed."
     },
     {
       "name": "ScrollFade contentStyle",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles what scrolls, such as a gap or padding."
     },
     {
       "name": "ScrollFade style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the outside."
     },
     {
       "name": "ScrollFade entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "useScrollFade orientation",
       "kind": "vertical | horizontal",
-      "notes": "Default vertical. Returns the track. Spread its listProps on your list."
+      "isRequired": false,
+      "defaultValue": "vertical",
+      "notes": "Returns the track. Spread its listProps on your list."
     }
   ]
 }

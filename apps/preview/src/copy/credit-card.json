@@ -31,37 +31,46 @@
     {
       "name": "company",
       "kind": "string",
-      "notes": "Company name at the top of the card. Required."
+      "isRequired": true,
+      "notes": "Company name at the top of the card."
     },
     {
       "name": "holder",
       "kind": "string",
-      "notes": "Card owner's name. Required."
+      "isRequired": true,
+      "notes": "Card owner's name."
     },
     {
       "name": "lastDigits",
       "kind": "string",
-      "notes": "Card number text, usually only the last digits. Required."
+      "isRequired": true,
+      "notes": "Card number text, usually only the last digits."
     },
     {
       "name": "expiry",
       "kind": "string",
-      "notes": "Expiry date shown on the card. Required."
+      "isRequired": true,
+      "notes": "Expiry date shown on the card."
     },
     {
       "name": "width",
       "kind": "number",
-      "notes": "Card width; height follows it. Default 280."
+      "isRequired": false,
+      "defaultValue": "280",
+      "notes": "Card width; height follows it."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout around the card."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

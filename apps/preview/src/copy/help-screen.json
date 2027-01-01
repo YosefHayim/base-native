@@ -18,86 +18,131 @@
     {
       "name": "questions",
       "kind": "readonly HelpQuestion[]",
-      "notes": "Each has { id, question, answer, topic?, otherWords? }. otherWords are what people type instead, such as refund. Required."
+      "isRequired": true,
+      "notes": "Each has { id, question, answer, topic?, otherWords? }. otherWords are what people type instead, such as refund."
     },
     {
       "name": "onContact",
       "kind": "(tried: HelpTried) => void",
+      "isRequired": false,
       "notes": "Shows the button to write to you. tried has { search, readIds, unhelpfulIds }."
     },
     {
       "name": "onRate",
       "kind": "(questionId: string, didHelp: boolean) => void",
-      "notes": "Someone answered Did this help?"
+      "isRequired": false,
+      "notes": "Someone answered Did this help?."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows the back button."
     },
     {
       "name": "defaultSearch",
       "kind": "string",
+      "isRequired": false,
       "notes": "What is already typed when it opens."
     },
     {
       "name": "words",
       "kind": "Partial<HelpWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands above the title."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "HelpWords answers",
       "kind": "(count: number) => string",
+      "isRequired": false,
       "notes": "Over the found questions, such as 3 answers."
     },
     {
       "name": "HelpWords noAnswers",
       "kind": "(search: string) => string",
+      "isRequired": false,
       "notes": "When nothing is found, with the typed words in it."
     },
     {
       "name": "HelpWords passOnSearch",
       "kind": "(search: string) => string",
+      "isRequired": false,
       "notes": "Over the contact button after a search."
     },
     {
       "name": "HelpWords passOnAnswers",
       "kind": "(count: number) => string",
+      "isRequired": false,
       "notes": "Over the contact button after reading."
     },
     {
       "name": "HelpWords passOnBoth",
       "kind": "(search: string, count: number) => string",
+      "isRequired": false,
       "notes": "Over the contact button after a search and reading."
     }
   ],
   "words": {
-    "back": "The spoken name of the arrow. Default Back.",
-    "title": "Default How can we help?",
-    "search": "Default Search.",
-    "clearSearch": "The spoken name of the cross. Default Clear search.",
-    "noAnswersLine": "What to do when nothing is found.",
-    "didItHelp": "Default Did this help?",
-    "yes": "Default Yes.",
-    "no": "Default No.",
-    "helped": "After Yes. Default Good to hear.",
-    "didNotHelp": "After No. Leads to the contact button.",
-    "contact": "Default Write to us."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the arrow."
+    },
+    "title": {
+      "defaultValue": "How can we help?",
+      "notes": ""
+    },
+    "search": {
+      "defaultValue": "Search",
+      "notes": ""
+    },
+    "clearSearch": {
+      "defaultValue": "Clear search",
+      "notes": "The spoken name of the cross."
+    },
+    "noAnswersLine": {
+      "notes": "What to do when nothing is found."
+    },
+    "didItHelp": {
+      "defaultValue": "Did this help?",
+      "notes": ""
+    },
+    "yes": {
+      "defaultValue": "Yes",
+      "notes": ""
+    },
+    "no": {
+      "defaultValue": "No",
+      "notes": ""
+    },
+    "helped": {
+      "defaultValue": "Good to hear",
+      "notes": "After Yes."
+    },
+    "didNotHelp": {
+      "notes": "After No. Leads to the contact button."
+    },
+    "contact": {
+      "defaultValue": "Write to us",
+      "notes": ""
+    }
   },
   "search": "cancel",
   "searchInAnswer": "refund",

@@ -111,56 +111,68 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the board. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the board."
     },
     {
       "name": "columns",
       "kind": "KanbanColumn[]",
-      "notes": "The columns with id, label and, if you like, limit: the most cards it takes. Required."
+      "isRequired": true,
+      "notes": "The columns with id, label and, if you like, limit: the most cards it takes."
     },
     {
       "name": "cards",
       "kind": "KanbanCard[]",
+      "isRequired": false,
       "notes": "The cards with id, columnId, label and description, when your app holds them. Their order in the list is their order in the column. Your own fields stay on them."
     },
     {
       "name": "defaultCards",
       "kind": "KanbanCard[]",
+      "isRequired": false,
       "notes": "The cards at the start, when the board holds them."
     },
     {
       "name": "onCardsChange",
       "kind": "(cards: KanbanCard[]) => void",
+      "isRequired": false,
       "notes": "Runs with all cards in their new order and columns after one was put down."
     },
     {
       "name": "onCardPress",
       "kind": "(id: string) => void",
+      "isRequired": false,
       "notes": "Runs after a short tap or Enter, for example to open the card."
     },
     {
       "name": "renderCard",
       "kind": "(card: KanbanCard) => ReactNode",
+      "isRequired": false,
       "notes": "Draws the inside of a card, beside the button that moves it. Cards may have any height. Without it the label and the description show."
     },
     {
       "name": "columnWidth",
       "kind": "number",
-      "notes": "The narrowest a column gets. If all fit, they share the whole width. Otherwise the board scrolls sideways. Default 248."
+      "isRequired": false,
+      "defaultValue": "248",
+      "notes": "The narrowest a column gets. If all fit, they share the whole width. Otherwise the board scrolls sideways."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Dims the board and keeps every card in place. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<KanbanBoardWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: keyboardHint, touchHint, fullColumn, emptyColumn, moveUp, moveDown, moveToColumn, moveCard, cancel, cardPlace, cardPickedUp, cardMoved, cardPutDown and cardReturned. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

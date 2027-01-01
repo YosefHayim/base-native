@@ -22,139 +22,211 @@
     {
       "name": "questions",
       "kind": "readonly Question[]",
-      "notes": "In the order to ask them. The kinds are one, many, text, number and scale. Required."
+      "isRequired": true,
+      "notes": "In the order to ask them. The kinds are one, many, text, number and scale."
     },
     {
       "name": "onDone",
       "kind": "(answers: QuestionAnswers) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Gets every answer by question id. Return nothing when it worked, or { message }. Required."
+      "isRequired": true,
+      "notes": "Gets every answer by question id. Return nothing when it worked, or { message }."
     },
     {
       "name": "preview",
       "kind": "(answers: QuestionAnswers) => ReactNode",
+      "isRequired": false,
       "notes": "Draws the app from the answers so far. With it, a last page shows the finished one."
     },
     {
       "name": "onAnswer",
       "kind": "(answers: QuestionAnswers) => void",
+      "isRequired": false,
       "notes": "Runs after each question. Save the answers here, so nothing is lost when the app closes."
     },
     {
       "name": "defaultAnswers",
       "kind": "QuestionAnswers",
+      "isRequired": false,
       "notes": "Answers you already have. The screen opens at the first question without one."
     },
     {
       "name": "onBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Leaves the first question. Without it, that question has no back button."
     },
     {
       "name": "autoFocus",
       "kind": "boolean",
-      "notes": "Opens the keyboard when a text question comes. Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Opens the keyboard when a text question comes."
     },
     {
       "name": "words",
       "kind": "Partial<QuestionsWords>",
+      "isRequired": false,
       "notes": "Every text that isn't in a question. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "Question id",
       "kind": "string",
-      "notes": "The name of its answer. Required."
+      "isRequired": true,
+      "notes": "The name of its answer."
     },
     {
       "name": "Question kind",
       "kind": "'one' | 'many' | 'text' | 'number' | 'scale'",
-      "notes": "one and scale go on by themselves after a press. Required."
+      "isRequired": true,
+      "notes": "one and scale go on by themselves after a press."
     },
     {
       "name": "Question title",
       "kind": "string",
-      "notes": "The question. Required."
+      "isRequired": true,
+      "notes": "The question."
     },
     {
       "name": "Question line",
       "kind": "string",
+      "isRequired": false,
       "notes": "One sentence under it that helps to answer."
     },
     {
       "name": "Question optional",
       "kind": "boolean",
-      "notes": "Shows Skip. A skipped question has null as its answer. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Shows Skip. A skipped question has null as its answer."
     },
     {
       "name": "Question showWhen",
       "kind": "(answers: QuestionAnswers) => boolean",
+      "isRequired": false,
       "notes": "Adds or drops the question by the answers before it."
     },
     {
       "name": "Question choices",
       "kind": "readonly QuestionChoice[]",
+      "isRequired": false,
       "notes": "For one and many: { id, label, line?, sign? }. The answer is the id, or a list of them."
     },
     {
       "name": "Question example",
       "kind": "string",
+      "isRequired": false,
       "notes": "For text: shown while nothing is typed."
     },
     {
       "name": "Question autoComplete",
       "kind": "'name' | 'given-name' | 'organization' | 'off'",
-      "notes": "For text: what the keyboard may offer. Default off."
+      "isRequired": false,
+      "defaultValue": "off",
+      "notes": "For text: what the keyboard may offer."
     },
     {
       "name": "Question smallest",
       "kind": "number",
-      "notes": "For number: where it starts and stops. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "For number: where it starts and stops."
     },
     {
       "name": "Question largest",
       "kind": "number",
-      "notes": "For number. Default 9999."
+      "isRequired": false,
+      "defaultValue": "9999",
+      "notes": "For number."
     },
     {
       "name": "Question steps",
       "kind": "number",
-      "notes": "For scale: how many numbers to choose from. Default 5."
+      "isRequired": false,
+      "defaultValue": "5",
+      "notes": "For scale: how many numbers to choose from."
     },
     {
       "name": "Question lowLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "For scale: what the first number means."
     },
     {
       "name": "Question highLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "For scale: what the last number means."
     }
   ],
   "words": {
-    "back": "The spoken name of the back button. Default Back.",
-    "skip": "For a question with optional. Default Skip.",
-    "next": "The main button. Default Continue.",
-    "done": "The main button of the last question, when there is no preview. Default Done.",
-    "less": "The spoken name of the minus. Default One less.",
-    "more": "The spoken name of the plus. Default One more.",
-    "progress": "Only a screen reader says it. Default Question {now} of {all}.",
-    "choiceMissing": "Default Choose at least one.",
-    "textMissing": "Default Type an answer first.",
-    "numberMissing": "Default Type a number first.",
-    "ready": "The title of the last page. Default Ready for you.",
-    "readyLine": "Default You can change all of this later.",
-    "start": "The button of the last page. Default Get started.",
-    "failed": "When onDone throws. Default We couldn't save your answers. Check your connection and try again."
+    "back": {
+      "defaultValue": "Back",
+      "notes": "The spoken name of the back button."
+    },
+    "skip": {
+      "defaultValue": "Skip",
+      "notes": "For a question with optional."
+    },
+    "next": {
+      "defaultValue": "Continue",
+      "notes": "The main button."
+    },
+    "done": {
+      "defaultValue": "Done",
+      "notes": "The main button of the last question, when there is no preview."
+    },
+    "less": {
+      "defaultValue": "One less",
+      "notes": "The spoken name of the minus."
+    },
+    "more": {
+      "defaultValue": "One more",
+      "notes": "The spoken name of the plus."
+    },
+    "progress": {
+      "defaultValue": "Question {now} of {all}",
+      "notes": "Only a screen reader says it."
+    },
+    "choiceMissing": {
+      "defaultValue": "Choose at least one",
+      "notes": ""
+    },
+    "textMissing": {
+      "defaultValue": "Type an answer first",
+      "notes": ""
+    },
+    "numberMissing": {
+      "defaultValue": "Type a number first",
+      "notes": ""
+    },
+    "ready": {
+      "defaultValue": "Ready for you",
+      "notes": "The title of the last page."
+    },
+    "readyLine": {
+      "defaultValue": "You can change all of this later",
+      "notes": ""
+    },
+    "start": {
+      "defaultValue": "Get started",
+      "notes": "The button of the last page."
+    },
+    "failed": {
+      "defaultValue": "We couldn't save your answers. Check your connection and try again",
+      "notes": "When onDone throws."
+    }
   },
   "boardWords": {
     "ready": "Your board is ready",

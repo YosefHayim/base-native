@@ -66,7 +66,12 @@ export function Flag({
   return (
     <Entrance preset={entrance} style={style}>
       <View style={[styles.cloth, clothSize]}>
-        <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
+        <SvgXml
+          aria-hidden={true}
+          height={drawnHeight}
+          width={drawnWidth}
+          xml={artwork}
+        />
         <View pointerEvents="none" style={[styles.edge, edge, clothSize]} />
       </View>
     </Entrance>

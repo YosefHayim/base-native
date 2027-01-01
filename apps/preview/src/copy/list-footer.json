@@ -45,46 +45,58 @@
     {
       "name": "status",
       "kind": "idle | loading | error | end",
+      "isRequired": true,
       "notes": "What the list is doing now."
     },
     {
       "name": "onLoadMore",
       "kind": "() => void",
+      "isRequired": true,
       "notes": "Load the next page. The button calls it."
     },
     {
       "name": "automatic",
       "kind": "boolean",
-      "notes": "Default false. Leaves out the button, for a list that loads by itself with useNextPage."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Leaves out the button, for a list that loads by itself with useNextPage."
     },
     {
       "name": "onRetry",
       "kind": "() => void",
-      "notes": "Optional. Try again after an error. Default onLoadMore."
+      "isRequired": false,
+      "defaultValue": "onLoadMore",
+      "notes": "Optional. Try again after an error."
     },
     {
       "name": "words",
       "kind": "Partial<ListFooterWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: loadMore, loadingMore, loadingFailed, tryAgain and endReached. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "Helper useNextPage",
       "kind": "({ status, onLoadMore, distance }) => props",
+      "isRequired": false,
       "notes": "Spread what it returns on any ScrollView or list. It asks for the next page 300 points before the end, or your distance, once at a time, and at once when the first page doesn't fill the screen. After an error it waits for the retry button."
     },
     {
       "name": "Helper createEndReached",
       "kind": "({ status, onLoadMore }) => () => void",
+      "isRequired": false,
       "notes": "Makes the onEndReached of a FlatList, so the list loads by itself. It waits while a page is loading, after an error and at the end."
     }
   ]

@@ -37,91 +37,109 @@
     {
       "name": "items",
       "kind": "SortableGridItem[]",
+      "isRequired": false,
       "notes": "The tiles in their order, when your app decides. Each has an id, a label, and if you like the address of a photo. One with disabled: true keeps its place."
     },
     {
       "name": "defaultItems",
       "kind": "SortableGridItem[]",
+      "isRequired": false,
       "notes": "The tiles at the start, when the grid decides."
     },
     {
       "name": "onItemsChange",
       "kind": "(items: Item[]) => void",
+      "isRequired": false,
       "notes": "Runs with the whole new list after a tile was moved or removed."
     },
     {
       "name": "renderItem",
       "kind": "(item: Item, place: GridPlace) => ReactNode",
+      "isRequired": false,
       "notes": "Draws what is on a tile. The place tells its position, and if it is the cover or is being carried. Without it a tile shows the photo at its address, or its label."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the tiles are, for a screen reader. Required."
+      "isRequired": true,
+      "notes": "What the tiles are, for a screen reader."
     },
     {
       "name": "columns",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many tiles stand next to each other. 3 by default."
     },
     {
       "name": "cover",
       "kind": "'large' | 'badge' | 'none'",
+      "isRequired": false,
       "notes": "What the first place is: twice as wide and high with a sign, only a sign, or a place like the others. large by default."
     },
     {
       "name": "ratio",
       "kind": "number",
+      "isRequired": false,
       "notes": "Width of a tile divided by its height. 1 by default."
     },
     {
       "name": "gap",
       "kind": "number",
+      "isRequired": false,
       "notes": "Space between the tiles. 8 by default."
     },
     {
       "name": "removable",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows a button on each tile that takes it away. The Delete key does the same."
     },
     {
       "name": "onAdd",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when the last place is pressed. Without it there is no place to add one."
     },
     {
       "name": "maxItems",
       "kind": "number",
+      "isRequired": false,
       "notes": "The most tiles there may be. The last place counts them and leaves when it is full."
     },
     {
       "name": "onItemPress",
       "kind": "(item: Item) => void",
+      "isRequired": false,
       "notes": "Runs when a tile is pressed and not carried."
     },
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a tile is picked up and put down. On a phone, stop the list around the grid from scrolling meanwhile."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Fades the grid, and nothing can be moved."
     },
     {
       "name": "words",
       "kind": "Partial<SortableGridWords>",
+      "isRequired": false,
       "notes": "Your own words: cover, add, countOfMost, moveEarlier, moveLater, makeCover, remove, removed, keyboardHint, removeHint, touchHint, describeMove."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How it appears. The entrance of your design by default."
     }
   ]

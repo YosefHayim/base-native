@@ -67,166 +67,207 @@
     {
       "name": "AlertDialog open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows or hides the dialog when you control it yourself."
     },
     {
       "name": "AlertDialog defaultOpen",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "AlertDialog onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs with true or false when the dialog opens or closes."
     },
     {
       "name": "AlertDialog children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialog entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "AlertDialogTrigger label",
       "kind": "string",
+      "isRequired": false,
       "notes": "Names a trigger that shows only an icon, for screen readers."
     },
     {
       "name": "AlertDialogTrigger children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialogTrigger style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogOverlay style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogContent children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialogContent size",
       "kind": "sm | md",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "AlertDialogContent layout",
       "kind": "stacked | horizontal",
-      "notes": "Default stacked."
+      "isRequired": false,
+      "defaultValue": "stacked",
+      "notes": ""
     },
     {
       "name": "AlertDialogContent style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogHeader children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "The title, the description and what belongs to them. Long words scroll, and the buttons stay on the screen."
     },
     {
       "name": "AlertDialogHeader style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogFooter children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialogFooter style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogTitle children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialogTitle style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogDescription children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialogDescription style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogMedia children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialogMedia style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogAction children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialogAction onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when pressed, just before the dialog closes."
     },
     {
       "name": "AlertDialogAction variant",
       "kind": "primary | destructive | outline | secondary | ghost | link",
-      "notes": "Default primary."
+      "isRequired": false,
+      "defaultValue": "primary",
+      "notes": ""
     },
     {
       "name": "AlertDialogAction size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "AlertDialogAction style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "AlertDialogCancel children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "AlertDialogCancel onPress",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when pressed, just before the dialog closes."
     },
     {
       "name": "AlertDialogCancel variant",
       "kind": "primary | destructive | outline | secondary | ghost | link",
-      "notes": "Default outline."
+      "isRequired": false,
+      "defaultValue": "outline",
+      "notes": ""
     },
     {
       "name": "AlertDialogCancel size",
       "kind": "sm | md | lg",
-      "notes": "Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": ""
     },
     {
       "name": "AlertDialogCancel style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     }
   ]

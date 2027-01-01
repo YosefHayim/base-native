@@ -37,96 +37,118 @@
     {
       "name": "entries",
       "kind": "BrowserEntry[]",
-      "notes": "All folders and files in one list. Each has an id, a name and a kind (folder, or the ending of a file), and says with folderId where it lies. Optional: byteCount, changedAt, changedLabel, picture, status and progress. Required."
+      "isRequired": true,
+      "notes": "All folders and files in one list. Each has an id, a name and a kind (folder, or the ending of a file), and says with folderId where it lies. Optional: byteCount, changedAt, changedLabel, picture, status and progress."
     },
     {
       "name": "onOpenFile",
       "kind": "(file: BrowserEntry) => void",
+      "isRequired": false,
       "notes": "Runs when a file is pressed. Folders open by themselves."
     },
     {
       "name": "actions",
       "kind": "FileAction[]",
+      "isRequired": false,
       "notes": "What can be done with chosen files, up to 4. Each has an id, label, icon and onPress, which gets the chosen ids. Without them nothing can be chosen."
     },
     {
       "name": "onUpload",
       "kind": "(folderId: string | null) => void",
+      "isRequired": false,
       "notes": "Shows the plus button. Open your file picker here, and add the files to entries."
     },
     {
       "name": "onUploadRetry",
       "kind": "(entryId: string) => void",
+      "isRequired": false,
       "notes": "Uploads a failed file again. Without it the button is left out."
     },
     {
       "name": "onUploadCancel",
       "kind": "(entryId: string) => void",
+      "isRequired": false,
       "notes": "Stops an upload, or takes a failed one away. Without it the button is left out."
     },
     {
       "name": "folderId",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The open folder, when your app decides. Null is the top."
     },
     {
       "name": "defaultFolderId",
       "kind": "string | null",
+      "isRequired": false,
       "notes": "The folder that is open at the start. Default null, the top."
     },
     {
       "name": "onFolderChange",
       "kind": "(folderId: string | null) => void",
+      "isRequired": false,
       "notes": "Runs when another folder is opened, a good moment to load it."
     },
     {
       "name": "layout",
       "kind": "list | grid",
+      "isRequired": false,
       "notes": "Rows or pictures, when your app decides."
     },
     {
       "name": "defaultLayout",
       "kind": "list | grid",
-      "notes": "Rows or pictures at the start. Default list."
+      "isRequired": false,
+      "defaultValue": "list",
+      "notes": "Rows or pictures at the start."
     },
     {
       "name": "onLayoutChange",
       "kind": "(layout: FileLayout) => void",
+      "isRequired": false,
       "notes": "Runs when somebody changes between the two."
     },
     {
       "name": "order",
       "kind": "name | name-reversed | newest | oldest | largest | smallest",
+      "isRequired": false,
       "notes": "The order, when your app decides. Folders always stand before files."
     },
     {
       "name": "defaultOrder",
       "kind": "name | name-reversed | newest | oldest | largest | smallest",
-      "notes": "The order at the start. Default name."
+      "isRequired": false,
+      "defaultValue": "name",
+      "notes": "The order at the start."
     },
     {
       "name": "onOrderChange",
       "kind": "(order: FileOrder) => void",
+      "isRequired": false,
       "notes": "Runs when somebody changes the order."
     },
     {
       "name": "status",
       "kind": "ready | loading | failed",
-      "notes": "How the open folder itself is doing. Default ready."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "How the open folder itself is doing."
     },
     {
       "name": "onRetry",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Opens a failed folder again."
     },
     {
       "name": "words",
       "kind": "Partial<FileBrowserWords>",
+      "isRequired": false,
       "notes": "The browser's own words, for another language."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

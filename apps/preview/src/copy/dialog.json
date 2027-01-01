@@ -41,52 +41,65 @@
     {
       "name": "open",
       "kind": "boolean",
-      "notes": "Whether the dialog is showing. Required."
+      "isRequired": true,
+      "notes": "Whether the dialog is showing."
     },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Main heading text. Required."
+      "isRequired": true,
+      "notes": "Main heading text."
     },
     {
       "name": "description",
       "kind": "string",
-      "notes": "Text under the title. A long one scrolls, and the buttons stay on the screen. Required."
+      "isRequired": true,
+      "notes": "Text under the title. A long one scrolls, and the buttons stay on the screen."
     },
     {
       "name": "closeLabel",
       "kind": "string",
-      "notes": "Words on the close button. Required."
+      "isRequired": true,
+      "notes": "Words on the close button."
     },
     {
       "name": "onOpenChange",
       "kind": "(nextIsOpen: boolean) => void",
-      "notes": "Runs with false when someone closes the dialog. Required."
+      "isRequired": true,
+      "notes": "Runs with false when someone closes the dialog."
     },
     {
       "name": "showCloseButton",
       "kind": "boolean",
-      "notes": "Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": ""
     },
     {
       "name": "layout",
       "kind": "stacked | horizontal",
-      "notes": "Default stacked."
+      "isRequired": false,
+      "defaultValue": "stacked",
+      "notes": ""
     },
     {
       "name": "children",
       "kind": "ReactNode",
+      "isRequired": true,
       "notes": "What the control draws."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Styles the panel."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

@@ -85,41 +85,52 @@
     {
       "name": "Separator orientation",
       "kind": "horizontal | vertical",
-      "notes": "Default horizontal."
+      "isRequired": false,
+      "defaultValue": "horizontal",
+      "notes": ""
     },
     {
       "name": "Separator decorative",
       "kind": "boolean",
-      "notes": "Default true."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": ""
     },
     {
       "name": "Separator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "Separator entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     },
     {
       "name": "JumpSeparator places",
       "kind": "readonly JumpPlace[]",
-      "notes": "Every part of the list: an id, a label, and a detail at the end of the line if you like. Required."
+      "isRequired": true,
+      "notes": "Every part of the list: an id, a label, and a detail at the end of the line if you like."
     },
     {
       "name": "JumpSeparator value",
       "kind": "string",
-      "notes": "The id of the part that starts under this line. Required."
+      "isRequired": true,
+      "notes": "The id of the part that starts under this line."
     },
     {
       "name": "JumpSeparator onValueChange",
       "kind": "(id: string) => void",
-      "notes": "Called with the part someone wants to go to. Scroll your list there. Required."
+      "isRequired": true,
+      "notes": "Called with the part someone wants to go to. Scroll your list there."
     },
     {
       "name": "JumpSeparator style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the line."
     }
   ]

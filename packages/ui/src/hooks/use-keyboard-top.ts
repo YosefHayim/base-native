@@ -4,7 +4,7 @@ import { Keyboard, type KeyboardEvent, Platform } from 'react-native'
 // How far down the screen the keyboard starts, or null while it is away. A
 // browser makes room for its own keyboard.
 export function useKeyboardTop(): number | null {
-  const [keyboardTop, setKeyboardTop] = useState<number | null>(null)
+  const [keyboardTop, setKeyboardTop] = useState(readOpenKeyboardTop)
 
   useEffect(function followKeyboard() {
     if (Platform.OS == 'web') {
@@ -19,24 +19,37 @@ export function useKeyboardTop(): number | null {
       setKeyboardTop(null)
     }
 
-    const { shown, hidden } = pickKeyboardEvents()
-    const shownListener = Keyboard.addListener(shown, rememberKeyboard)
-    const hiddenListener = Keyboard.addListener(hidden, forgetKeyboard)
+    // Android only tells once the keyboard has finished moving.
+    const listeners = [
+      Keyboard.addListener('keyboardDidShow', rememberKeyboard),
+      Keyboard.addListener('keyboardDidHide', forgetKeyboard),
+    ]
+
+    // An iPhone also tells before it moves. What opens in between has missed
+    // that, so it needs the two above as well.
+    if (Platform.OS == 'ios') {
+      listeners.push(
+        Keyboard.addListener('keyboardWillShow', rememberKeyboard),
+        Keyboard.addListener('keyboardWillHide', forgetKeyboard),
+      )
+    }
 
     return function stopFollowing() {
-      shownListener.remove()
-      hiddenListener.remove()
+      for (const listener of listeners) {
+        listener.remove()
+      }
     }
   }, [])
 
   return keyboardTop
 }
 
-// Android only tells once the keyboard has finished moving.
-function pickKeyboardEvents() {
-  if (Platform.OS == 'ios') {
-    return { shown: 'keyboardWillShow', hidden: 'keyboardWillHide' } as const
+// A sheet often opens while someone types, and nobody tells it of a keyboard
+// that was there before.
+function readOpenKeyboardTop(): number | null {
+  if (Platform.OS == 'web' || Keyboard.isVisible() == false) {
+    return null
   }
 
-  return { shown: 'keyboardDidShow', hidden: 'keyboardDidHide' } as const
+  return Keyboard.metrics()?.screenY ?? null
 }

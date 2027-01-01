@@ -111,71 +111,89 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What is chosen here, for a screen reader. Required."
+      "isRequired": true,
+      "notes": "What is chosen here, for a screen reader."
     },
     {
       "name": "options",
       "kind": "RadioTunerOption[]",
+      "isRequired": false,
       "notes": "The stations: id, label, position on the scale and, if you like, a description. Without options it is a plain number scale."
     },
     {
       "name": "value",
       "kind": "string | number",
+      "isRequired": false,
       "notes": "The id of the station, when your app holds it. Without options, the number."
     },
     {
       "name": "defaultValue",
       "kind": "string | number",
+      "isRequired": false,
       "notes": "Where it starts, when the tuner holds it. Default is the first option, or min."
     },
     {
       "name": "onValueChange",
       "kind": "(value: string | number) => void",
+      "isRequired": false,
       "notes": "Runs when another station is tuned in, with its id. Without options, with each new number."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "The start of the scale. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The start of the scale."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "The end of the scale. Default 100."
+      "isRequired": false,
+      "defaultValue": "100",
+      "notes": "The end of the scale."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "What one fine line is worth. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "What one fine line is worth."
     },
     {
       "name": "majorEvery",
       "kind": "number",
-      "notes": "Every how many lines a long one with a number stands. Default 10."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "Every how many lines a long one with a number stands."
     },
     {
       "name": "unitLabel",
       "kind": "string",
+      "isRequired": false,
       "notes": "The unit beside the shown place, such as MHz. Empty by default."
     },
     {
       "name": "formatMark",
       "kind": "(position: number) => string",
+      "isRequired": false,
       "notes": "Writes a place on the scale. By default the plain number."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['radioTuner']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: betweenStations. The others stay English."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it stands still. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

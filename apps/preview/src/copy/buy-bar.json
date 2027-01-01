@@ -49,82 +49,102 @@
     {
       "name": "price",
       "kind": "number",
-      "notes": "The price of one, in cents. The bar shows it times the amount. Required."
+      "isRequired": true,
+      "notes": "The price of one, in cents. The bar shows it times the amount."
     },
     {
       "name": "currency",
       "kind": "string",
-      "notes": "The three letters of the currency, such as USD. Required."
+      "isRequired": true,
+      "notes": "The three letters of the currency, such as USD."
     },
     {
       "name": "onBuy",
       "kind": "(amount: number) => Promise<void> | void",
-      "notes": "Puts this many into the cart. The button waits for it, and the bar says so when it fails. Required."
+      "isRequired": true,
+      "notes": "Puts this many into the cart. The button waits for it, and the bar says so when it fails."
     },
     {
       "name": "onTellMe",
       "kind": "() => Promise<void> | void",
+      "isRequired": false,
       "notes": "When it is sold out, the button offers to tell the customer when it is back. Without it the button is closed."
     },
     {
       "name": "priceBefore",
       "kind": "number",
+      "isRequired": false,
       "notes": "The old price of one, in cents. Only shown when it was higher."
     },
     {
       "name": "amount",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many, when your app holds it."
     },
     {
       "name": "defaultAmount",
       "kind": "number",
-      "notes": "How many at the start. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "How many at the start."
     },
     {
       "name": "onAmountChange",
       "kind": "(amount: number) => void",
+      "isRequired": false,
       "notes": "Runs when somebody changes the amount."
     },
     {
       "name": "inStock",
       "kind": "number",
+      "isRequired": false,
       "notes": "How many your shop has. At 0 it is sold out, and from 5 down the bar says how many are left."
     },
     {
       "name": "limitPerCustomer",
       "kind": "number",
+      "isRequired": false,
       "notes": "The most that one customer may have, together with the ones in the cart."
     },
     {
       "name": "amountInCart",
       "kind": "number",
-      "notes": "How many are in the cart already. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "How many are in the cart already."
     },
     {
       "name": "bottomInset",
       "kind": "number",
-      "notes": "The room at the lower edge of the phone, from your safe area. It is left out while the keyboard is open. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "The room at the lower edge of the phone, from your safe area. It is left out while the keyboard is open."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "The language of the price, such as de-DE. The app or the phone decides by default."
     },
     {
       "name": "words",
       "kind": "Partial<BuyBarWords>",
+      "isRequired": false,
       "notes": "Other words for buy, added, soldOut, tellMe, willTell, failed, cartHasAll, onlyLeft, limit, each and priceBefore."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

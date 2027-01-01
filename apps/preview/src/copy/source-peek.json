@@ -84,41 +84,49 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the number says, such as 1 or 1–3. Required."
+      "isRequired": true,
+      "notes": "What the number says, such as 1 or 1–3."
     },
     {
       "name": "sources",
       "kind": "PeekSource[]",
-      "notes": "Each has an id, site, title, quote and date. markedWords are the words of the quote to mark, url is where Open leads. With more than one, arrows turn the page. Required."
+      "isRequired": true,
+      "notes": "Each has an id, site, title, quote and date. markedWords are the words of the quote to mark, url is where Open leads. With more than one, arrows turn the page."
     },
     {
       "name": "open",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the card is open, when your app decides."
     },
     {
       "name": "defaultOpen",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it starts open, when it decides for itself. Off by default."
     },
     {
       "name": "onOpenChange",
       "kind": "(open: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when the card opens or closes."
     },
     {
       "name": "onSourcePress",
       "kind": "(source: PeekSource) => void",
+      "isRequired": false,
       "notes": "Runs when Open is pressed. Without it, the source's url opens in the browser."
     },
     {
       "name": "words",
       "kind": "Partial<SourcePeekWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: sourceNumber, open, close, previousSource and nextSource. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<TextStyle>",
+      "isRequired": false,
       "notes": "Extra look for the piece of text that holds the number."
     }
   ]

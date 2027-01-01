@@ -33,124 +33,187 @@
     {
       "name": "greeting",
       "kind": "string",
-      "notes": "Such as Good morning, Noa. Your app knows the time and the name. Required."
+      "isRequired": true,
+      "notes": "Such as Good morning, Noa. Your app knows the time and the name."
     },
     {
       "name": "parts",
       "kind": "readonly DashboardPart[]",
-      "notes": "What the screen shows, in this order. The first one leads. A part without anything in it is left out. Required."
+      "isRequired": true,
+      "notes": "What the screen shows, in this order. The first one leads. A part without anything in it is left out."
     },
     {
       "name": "line",
       "kind": "string",
+      "isRequired": false,
       "notes": "Under the greeting. Without it, the screen says how many tasks are left."
     },
     {
       "name": "onTaskDone",
       "kind": "(taskId: string, isDone: boolean) => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Lets people tick tasks and take it back. Return { message } or throw, and the tick goes back too. Once it's saved, the next change of done in your parts wins."
     },
     {
       "name": "onRefresh",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Pulling the page down on a phone."
     },
     {
       "name": "updatedAt",
       "kind": "string",
+      "isRequired": false,
       "notes": "When the numbers came in, already written, such as 8:40."
     },
     {
       "name": "offline",
       "kind": "boolean",
-      "notes": "Says at the top that the numbers are old. Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Says at the top that the numbers are old."
     },
     {
       "name": "action",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Stands beside the greeting, such as an avatar that opens the profile."
     },
     {
       "name": "onStart",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows a button while there are no parts at all."
     },
     {
       "name": "words",
       "kind": "Partial<DashboardWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "DashboardPart tasks",
       "kind": "{ kind: 'tasks', id, title, tasks }",
+      "isRequired": false,
       "notes": "Each task has { id, title, line?, late?, done?, onPress? }. When it leads, one task is large with its button."
     },
     {
       "name": "DashboardPart numbers",
       "kind": "{ kind: 'numbers', id, title?, numbers }",
+      "isRequired": false,
       "notes": "Each number has { id, label, amount, change?, history?, onPress? }. A change has { line, trend?, bad? }. Your app writes the line and it's read out without the arrow, so let it say more or less. From zero or below, write the difference instead of a percent."
     },
     {
       "name": "DashboardPart chart",
       "kind": "{ kind: 'chart', id, title, periods, type?, formatValue?, formatTick? }",
+      "isRequired": false,
       "notes": "Each period has { id, label, title?, amount, change?, series }. formatTick writes the axis, such as €11k. When it doesn't lead, it is one line that opens in place."
     },
     {
       "name": "DashboardPart own",
       "kind": "{ kind: 'own', id, title?, children }",
+      "isRequired": false,
       "notes": "Anything else, such as today's calendar."
     },
     {
       "name": "DashboardPart state",
       "kind": "'ready' | 'loading' | 'failed'",
-      "notes": "Every part waits and fails by itself. onRetry shows Try again on that part. Default 'ready'."
+      "isRequired": false,
+      "defaultValue": "'ready'",
+      "notes": "Every part waits and fails by itself. onRetry shows Try again on that part."
     },
     {
       "name": "DashboardWords toDo",
       "kind": "(count: number) => string",
+      "isRequired": false,
       "notes": "Under the greeting while tasks are left."
     },
     {
       "name": "DashboardWords doneTasks",
       "kind": "(count: number) => string",
+      "isRequired": false,
       "notes": "The line that finished tasks fold into, such as 4 done."
     },
     {
       "name": "DashboardWords updated",
       "kind": "(time: string) => string",
+      "isRequired": false,
       "notes": "Such as Updated at 8:40."
     },
     {
       "name": "DashboardWords partFailed",
       "kind": "(title: string | undefined) => string",
+      "isRequired": false,
       "notes": "When a part has the state failed."
     }
   ],
   "words": {
-    "nothingToDo": "Without tasks. Default Nothing needs you today.",
-    "nothingElse": "After the last task. Default Nothing else needs you today.",
-    "allDone": "Large, after the last task of a leading list. Default That's everything for today.",
-    "finishTask": "The button of the next task. Default Done.",
-    "open": "Its second button, for a task with onPress. Default Open.",
-    "late": "Before the line of a late task. Default Late.",
-    "periods": "The spoken name of the choice of time spans. Default Time span.",
-    "offline": "Default You're offline.",
-    "refreshFailed": "When onRefresh throws. Default This didn't refresh.",
-    "taskFailed": "When onTaskDone throws.",
-    "tryAgain": "Default Try again.",
-    "emptyTitle": "Without parts. Default Nothing here yet.",
-    "emptyLine": "Under emptyTitle.",
-    "start": "Default Start."
+    "nothingToDo": {
+      "defaultValue": "Nothing needs you today",
+      "notes": "Without tasks."
+    },
+    "nothingElse": {
+      "defaultValue": "Nothing else needs you today",
+      "notes": "After the last task."
+    },
+    "allDone": {
+      "defaultValue": "That's everything for today",
+      "notes": "Large, after the last task of a leading list."
+    },
+    "finishTask": {
+      "defaultValue": "Done",
+      "notes": "The button of the next task."
+    },
+    "open": {
+      "defaultValue": "Open",
+      "notes": "Its second button, for a task with onPress."
+    },
+    "late": {
+      "defaultValue": "Late",
+      "notes": "Before the line of a late task."
+    },
+    "periods": {
+      "defaultValue": "Time span",
+      "notes": "The spoken name of the choice of time spans."
+    },
+    "offline": {
+      "defaultValue": "You're offline",
+      "notes": ""
+    },
+    "refreshFailed": {
+      "defaultValue": "This didn't refresh",
+      "notes": "When onRefresh throws."
+    },
+    "taskFailed": {
+      "notes": "When onTaskDone throws."
+    },
+    "tryAgain": {
+      "defaultValue": "Try again",
+      "notes": ""
+    },
+    "emptyTitle": {
+      "defaultValue": "Nothing here yet",
+      "notes": "Without parts."
+    },
+    "emptyLine": {
+      "notes": "Under emptyTitle."
+    },
+    "start": {
+      "defaultValue": "Start",
+      "notes": ""
+    }
   },
   "greeting": "Good morning, Noa",
   "person": "Noa Levi",

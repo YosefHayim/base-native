@@ -59,96 +59,123 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the wheel sets, for a screen reader. Required."
+      "isRequired": true,
+      "notes": "What the wheel sets, for a screen reader."
     },
     {
       "name": "value",
       "kind": "number",
+      "isRequired": false,
       "notes": "The chosen value, when your app keeps it."
     },
     {
       "name": "defaultValue",
       "kind": "number",
-      "notes": "The value at the start, when the wheel keeps it. Default min."
+      "isRequired": false,
+      "defaultValue": "min",
+      "notes": "The value at the start, when the wheel keeps it."
     },
     {
       "name": "onValueChange",
       "kind": "(value: number) => void",
+      "isRequired": false,
       "notes": "Runs for each value that is turned to. After a push it runs once more, with the value where the wheel stops."
     },
     {
       "name": "min",
       "kind": "number",
-      "notes": "The smallest value. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "The smallest value."
     },
     {
       "name": "max",
       "kind": "number",
-      "notes": "The largest value. Default 60."
+      "isRequired": false,
+      "defaultValue": "60",
+      "notes": "The largest value."
     },
     {
       "name": "step",
       "kind": "number",
-      "notes": "From one value to the next. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "From one value to the next."
     },
     {
       "name": "unit",
       "kind": "string",
+      "isRequired": false,
       "notes": "A short word below the number on the button."
     },
     {
       "name": "format",
       "kind": "(value: number) => string",
+      "isRequired": false,
       "notes": "Writes each value your way, such as 90 as 1:30. On the wheel and on the button."
     },
     {
       "name": "running",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it runs, when your app decides. The wheel is locked meanwhile."
     },
     {
       "name": "defaultRunning",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether it runs at the start, when the button decides. Off by default."
     },
     {
       "name": "onRunningChange",
       "kind": "(isRunning: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when somebody presses the button, with true for start and false for stop."
     },
     {
       "name": "runningText",
       "kind": "string",
-      "notes": "What the button says while it runs, such as the time left. Default the chosen value."
+      "isRequired": false,
+      "defaultValue": "the chosen value",
+      "notes": "What the button says while it runs, such as the time left."
     },
     {
       "name": "progress",
       "kind": "number",
+      "isRequired": false,
       "notes": "How much is done, from 0 to 1. It fills the ring around the button while it runs."
     },
     {
       "name": "startLabel",
       "kind": "string",
-      "notes": "What a screen reader says for the button before the start. The chosen value follows. Default Start."
+      "isRequired": false,
+      "defaultValue": "Start",
+      "notes": "What a screen reader says for the button before the start. The chosen value follows."
     },
     {
       "name": "stopLabel",
       "kind": "string",
-      "notes": "What a screen reader says for the button while it runs. Default Stop."
+      "isRequired": false,
+      "defaultValue": "Stop",
+      "notes": "What a screen reader says for the button while it runs."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "200, 248 or 296 wide. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "200, 248 or 296 wide."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Locks the wheel and the button. Off by default."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     }
   ]

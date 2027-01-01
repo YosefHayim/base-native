@@ -30,37 +30,45 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": true,
       "notes": "Name shown above the field."
     },
     {
       "name": "placeholder",
       "kind": "string",
+      "isRequired": true,
       "notes": "Hint shown when the field is empty."
     },
     {
       "name": "kind",
       "kind": "phone | date | card",
+      "isRequired": true,
       "notes": "Phone, date, or card marks."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": true,
       "notes": "Digits typed so far. Marks are added for display."
     },
     {
       "name": "onChangeText",
       "kind": "(digits: string) => void",
+      "isRequired": true,
       "notes": "Called with the next digits."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the field."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

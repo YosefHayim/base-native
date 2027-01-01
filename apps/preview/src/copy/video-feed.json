@@ -37,97 +37,121 @@
     {
       "name": "clips",
       "kind": "FeedClip[]",
-      "notes": "Each clip has an id and a title, and if you like a description, its seconds, actions and a picture: a still that shows until the video covers it. An action has an id, an icon, a label, a count and pressed. Required."
+      "isRequired": true,
+      "notes": "Each clip has an id and a title, and if you like a description, its seconds, actions and a picture: a still that shows until the video covers it. An action has an id, an icon, a label, a count and pressed."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the feed is, for a screen reader. Required."
+      "isRequired": true,
+      "notes": "What the feed is, for a screen reader."
     },
     {
       "name": "renderClip",
       "kind": "(clip: Clip, state: { playing: boolean }) => ReactNode",
+      "isRequired": false,
       "notes": "Your video. playing is true only for the clip in sight, while nobody paused it and the feed is on the screen. Only that clip and its neighbours are drawn. Without it a clip shows its picture."
     },
     {
       "name": "value",
       "kind": "string",
+      "isRequired": false,
       "notes": "The id of the clip in sight, when your app decides."
     },
     {
       "name": "defaultValue",
       "kind": "string",
-      "notes": "The clip it starts with, when the feed decides. Default the first."
+      "isRequired": false,
+      "defaultValue": "the first",
+      "notes": "The clip it starts with, when the feed decides."
     },
     {
       "name": "onValueChange",
       "kind": "(clipId: string) => void",
+      "isRequired": false,
       "notes": "Runs as soon as more than half of another clip is in sight."
     },
     {
       "name": "playing",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Whether the clip in sight plays, when your app decides."
     },
     {
       "name": "defaultPlaying",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether it plays at the start. On by default."
     },
     {
       "name": "onPlayingChange",
       "kind": "(isPlaying: boolean) => void",
+      "isRequired": false,
       "notes": "Runs when a tap pauses or plays. The next clip always plays."
     },
     {
       "name": "progress",
       "kind": "number",
-      "notes": "How much of the clip in sight has played, from 0 to 1. Default 0."
+      "isRequired": false,
+      "defaultValue": "0",
+      "notes": "How much of the clip in sight has played, from 0 to 1."
     },
     {
       "name": "onSeek",
       "kind": "(share: number, clip: Clip) => void",
+      "isRequired": false,
       "notes": "Runs while the line is moved. Without it the line only shows the place."
     },
     {
       "name": "onLike",
       "kind": "(clip: Clip) => void",
+      "isRequired": false,
       "notes": "Runs on a double tap. The heart flies into the action with the heart icon. Without it a tap pauses at once."
     },
     {
       "name": "onActionPress",
       "kind": "(actionId: string, clip: Clip) => void",
+      "isRequired": false,
       "notes": "Runs when an action at the side is pressed."
     },
     {
       "name": "height",
       "kind": "number",
+      "isRequired": false,
       "notes": "The height of a clip. Without it the feed fills its parent."
     },
     {
       "name": "arrows",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Two buttons for the clip before and the next one. On by default on the web, off on a phone."
     },
     {
       "name": "locale",
       "kind": "string",
+      "isRequired": false,
       "notes": "Language of the counts, such as 1,284 or 12.4K. The app's language by default, or else the device's."
     },
     {
       "name": "words",
       "kind": "Partial<WordsOfControls['videoFeed']>",
+      "isRequired": false,
       "notes": "Replace only the words you want: play, pause, positionInClip, clipBefore and nextClip. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the design, or else rise."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "How it appears. Your design can set another one."
     }
   ]
 }

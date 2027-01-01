@@ -27,115 +27,181 @@
     {
       "name": "callId",
       "kind": "string",
-      "notes": "Another id starts the screen over, so an answer for one caller never reaches the next. Required."
+      "isRequired": true,
+      "notes": "Another id starts the screen over, so an answer for one caller never reaches the next."
     },
     {
       "name": "person",
       "kind": "CallPerson",
-      "notes": "{ name, photo?, person?, portrait? }: who calls. person is how their drawn face looks, as in Avatar. portrait is a picture of your own. Required."
+      "isRequired": true,
+      "notes": "{ name, photo?, person?, portrait? }: who calls. person is how their drawn face looks, as in Avatar. portrait is a picture of your own."
     },
     {
       "name": "onAccept",
       "kind": "(answered: CallKind) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "answered is 'voice' when a video call was accepted without video. Return nothing when the call began, or { message }. Required."
+      "isRequired": true,
+      "notes": "answered is 'voice' when a video call was accepted without video. Return nothing when the call began, or { message }."
     },
     {
       "name": "onDecline",
       "kind": "() => void",
-      "notes": "Required."
+      "isRequired": true,
+      "notes": ""
     },
     {
       "name": "kind",
       "kind": "'voice' | 'video'",
-      "notes": "Default voice. A video call can also be accepted without video."
+      "isRequired": false,
+      "defaultValue": "voice",
+      "notes": "A video call can also be accepted without video."
     },
     {
       "name": "status",
       "kind": "'ringing' | 'missed'",
-      "notes": "Default ringing. Missed once the other one gave up."
+      "isRequired": false,
+      "defaultValue": "ringing",
+      "notes": "Missed once the other one gave up."
     },
     {
       "name": "note",
       "kind": "string",
+      "isRequired": false,
       "notes": "Under the name: why they may be calling, such as Second call today."
     },
     {
       "name": "onReply",
       "kind": "(text: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "isRequired": false,
       "notes": "Shows Message. Declines and sends the words. Return nothing when they went out, or { message }."
     },
     {
       "name": "onSilence",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Silence. Stop your sound here. The call goes on."
     },
     {
       "name": "onCallBack",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Call back after a missed call and after a message."
     },
     {
       "name": "onClose",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Shows Close after a missed call and after a message."
     },
     {
       "name": "picture",
       "kind": "ReactNode",
+      "isRequired": false,
       "notes": "Lies behind everything, such as your own camera before a video call."
     },
     {
       "name": "words",
       "kind": "Partial<IncomingCallWords>",
+      "isRequired": false,
       "notes": "Every text on the screen that isn't yours. English by default."
     },
     {
       "name": "insets",
       "kind": "ScreenInsets",
+      "isRequired": false,
       "notes": "{ top, bottom }: what the camera and the home line cover."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside of the screen."
     },
     {
       "name": "IncomingCallWords silenced",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "Under the name once it is quiet."
     },
     {
       "name": "IncomingCallWords replyTitle",
       "kind": "(name: string) => string",
+      "isRequired": false,
       "notes": "Over the messages to choose from."
     },
     {
       "name": "IncomingCallWords replies",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The messages to choose from."
     },
     {
       "name": "IncomingCallWords replySent",
       "kind": "(name: string) => string",
-      "notes": "After a message went out. Default Sent to Noa."
+      "isRequired": false,
+      "defaultValue": "Sent to Noa",
+      "notes": "After a message went out."
     }
   ],
   "words": {
-    "voiceCall": "Default Incoming call.",
-    "videoCall": "Default Incoming video call.",
-    "accept": "Default Accept.",
-    "decline": "Default Decline.",
-    "withoutVideo": "Accepts a video call without your camera. Default Without video.",
-    "answerWithMessage": "Default Message.",
-    "silence": "Default Silence.",
-    "ownReply": "In the empty field. Default Your own words.",
-    "send": "The spoken name of the arrow up. Default Send.",
-    "backToCall": "Leaves the messages. Default Back to the call.",
-    "connecting": "After Accept. Default Connecting.",
-    "missed": "Default Missed call.",
-    "callBack": "Default Call back.",
-    "close": "Default Close.",
-    "failed": "When onAccept throws."
+    "voiceCall": {
+      "defaultValue": "Incoming call",
+      "notes": ""
+    },
+    "videoCall": {
+      "defaultValue": "Incoming video call",
+      "notes": ""
+    },
+    "accept": {
+      "defaultValue": "Accept",
+      "notes": ""
+    },
+    "decline": {
+      "defaultValue": "Decline",
+      "notes": ""
+    },
+    "withoutVideo": {
+      "defaultValue": "Without video",
+      "notes": "Accepts a video call without your camera."
+    },
+    "answerWithMessage": {
+      "defaultValue": "Message",
+      "notes": ""
+    },
+    "silence": {
+      "defaultValue": "Silence",
+      "notes": ""
+    },
+    "ownReply": {
+      "defaultValue": "Your own words",
+      "notes": "In the empty field."
+    },
+    "send": {
+      "defaultValue": "Send",
+      "notes": "The spoken name of the arrow up."
+    },
+    "backToCall": {
+      "defaultValue": "Back to the call",
+      "notes": "Leaves the messages."
+    },
+    "connecting": {
+      "defaultValue": "Connecting",
+      "notes": "After Accept."
+    },
+    "missed": {
+      "defaultValue": "Missed call",
+      "notes": ""
+    },
+    "callBack": {
+      "defaultValue": "Call back",
+      "notes": ""
+    },
+    "close": {
+      "defaultValue": "Close",
+      "notes": ""
+    },
+    "failed": {
+      "notes": "When onAccept throws."
+    }
   },
   "german": {
     "voiceCall": "Eingehender Anruf",

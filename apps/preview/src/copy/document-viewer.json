@@ -39,106 +39,131 @@
     {
       "name": "title",
       "kind": "string",
-      "notes": "The name of the document. Required."
+      "isRequired": true,
+      "notes": "The name of the document."
     },
     {
       "name": "description",
       "kind": "string",
+      "isRequired": false,
       "notes": "A quiet line under the title, such as a date."
     },
     {
       "name": "pages",
       "kind": "DocumentPage[]",
-      "notes": "Every page with its id, width and height, in any unit. Required."
+      "isRequired": true,
+      "notes": "Every page with its id, width and height, in any unit."
     },
     {
       "name": "renderPage",
       "kind": "(drawnPage: DrawnPage) => ReactNode",
+      "isRequired": false,
       "notes": "Draws one page at the width and height it gets. Small pages come with small: true, for a simpler drawing. Without it, the paper shows quiet lines."
     },
     {
       "name": "page",
       "kind": "number",
+      "isRequired": false,
       "notes": "The page to go to, when your app decides. The first is 1."
     },
     {
       "name": "defaultPage",
       "kind": "number",
-      "notes": "The page it opens at, such as where somebody stopped. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "The page it opens at, such as where somebody stopped."
     },
     {
       "name": "onPageChange",
       "kind": "(pageNumber: number) => void",
+      "isRequired": false,
       "notes": "Runs when another page is the one being read."
     },
     {
       "name": "zoom",
       "kind": "number",
+      "isRequired": false,
       "notes": "The size, when your app decides. At 1 the page fills the width."
     },
     {
       "name": "defaultZoom",
       "kind": "number",
-      "notes": "The size at the start. Default 1."
+      "isRequired": false,
+      "defaultValue": "1",
+      "notes": "The size at the start."
     },
     {
       "name": "onZoomChange",
       "kind": "(zoom: number) => void",
+      "isRequired": false,
       "notes": "Runs once after a pinch, a double tap, a button or a key."
     },
     {
       "name": "maxZoom",
       "kind": "number",
-      "notes": "The largest size. Default 4. The smallest is 0.5."
+      "isRequired": false,
+      "defaultValue": "4",
+      "notes": "The largest size. The smallest is 0.5."
     },
     {
       "name": "defaultSmallPages",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Opens with the small pages, beside the document or under it on a phone."
     },
     {
       "name": "search",
       "kind": "string",
+      "isRequired": false,
       "notes": "The words in the search field, when your app decides."
     },
     {
       "name": "defaultSearch",
       "kind": "string",
+      "isRequired": false,
       "notes": "Opens with a search already in the field."
     },
     {
       "name": "onSearchChange",
       "kind": "(search: string) => void",
+      "isRequired": false,
       "notes": "Runs while somebody types, and with nothing when the search closes. Without it there is no search."
     },
     {
       "name": "hits",
       "kind": "DocumentHit[]",
+      "isRequired": false,
       "notes": "What your app found: a page number, and the place on it in shares from 0 to 1."
     },
     {
       "name": "searching",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Shows that the app is still looking."
     },
     {
       "name": "status",
       "kind": "ready | loading | failed",
-      "notes": "How the document itself is doing. Default ready."
+      "isRequired": false,
+      "defaultValue": "ready",
+      "notes": "How the document itself is doing."
     },
     {
       "name": "onRetry",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Opens a failed document again."
     },
     {
       "name": "words",
       "kind": "Partial<DocumentViewerWords>",
+      "isRequired": false,
       "notes": "The viewer's own words, for another language."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a height. It is 520 high by itself."
     }
   ]

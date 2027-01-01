@@ -47,46 +47,56 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What a screen reader calls the board. Required."
+      "isRequired": true,
+      "notes": "What a screen reader calls the board."
     },
     {
       "name": "players",
       "kind": "LeaderboardPlayer[]",
-      "notes": "Everybody with id, name, points and moved: how many places up, or down below zero. person is how their drawn face looks, as in Avatar. In any order, the board ranks them. Equal points share a rank. Required."
+      "isRequired": true,
+      "notes": "Everybody with id, name, points and moved: how many places up, or down below zero. person is how their drawn face looks, as in Avatar. In any order, the board ranks them. Equal points share a rank."
     },
     {
       "name": "ownId",
       "kind": "string",
+      "isRequired": false,
       "notes": "The id of the person who holds the phone. Their row always stays in sight."
     },
     {
       "name": "layout",
       "kind": "podium | list",
-      "notes": "The first three on a podium, or everybody in one list. Default podium."
+      "isRequired": false,
+      "defaultValue": "podium",
+      "notes": "The first three on a podium, or everybody in one list."
     },
     {
       "name": "maxHeight",
       "kind": "number",
+      "isRequired": false,
       "notes": "The highest the list below the podium may be. A longer one scrolls inside. Without it, the list is as long as it needs."
     },
     {
       "name": "onPlayerPress",
       "kind": "(id: string) => void",
+      "isRequired": false,
       "notes": "Makes everybody a button. Runs with the id of the pressed one."
     },
     {
       "name": "words",
       "kind": "Partial<LeaderboardWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: you, player, playerWhoWentUp and playerWhoWentDown. The others stay English."
     },
     {
       "name": "formatPoints",
       "kind": "(points: number) => string",
+      "isRequired": false,
       "notes": "Writes the points. By default in the app's language, such as 9,200."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

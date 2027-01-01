@@ -48,57 +48,71 @@
     {
       "name": "label",
       "kind": "string",
+      "isRequired": true,
       "notes": "Words above the field. A screen reader says them too."
     },
     {
       "name": "value",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "Optional. The tags, when your app holds them."
     },
     {
       "name": "defaultValue",
       "kind": "readonly string[]",
+      "isRequired": false,
       "notes": "The tags to start with, when the field holds them itself."
     },
     {
       "name": "onValueChange",
       "kind": "(tags: readonly string[]) => void",
+      "isRequired": false,
       "notes": "Called with the whole new list after a tag is added or removed."
     },
     {
       "name": "placeholder",
       "kind": "string",
+      "isRequired": false,
       "notes": "Shown while there are no tags."
     },
     {
       "name": "maxTags",
       "kind": "number",
+      "isRequired": false,
       "notes": "Optional. Words that do not fit stay in the field."
     },
     {
       "name": "disabled",
       "kind": "boolean",
-      "notes": "Default false."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": ""
     },
     {
       "name": "invalid",
       "kind": "boolean",
-      "notes": "Default false. Draws the red border."
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Draws the red border."
     },
     {
       "name": "words",
       "kind": "Partial<TagsInputWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: alreadyOnList, listIsFull and removeTag. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

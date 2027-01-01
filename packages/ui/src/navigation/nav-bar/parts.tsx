@@ -161,8 +161,14 @@ export function NavBarTitle({
     )
   }
 
+  // The bar can't grow, so its title keeps its size, as in the bars of iOS.
   return (
-    <Text accessibilityRole="header" numberOfLines={1} style={titleLook}>
+    <Text
+      accessibilityRole="header"
+      maxFontSizeMultiplier={1}
+      numberOfLines={1}
+      style={titleLook}
+    >
       {title}
     </Text>
   )
@@ -194,6 +200,7 @@ function ShrinkingTitle({
         accessibilityRole="header"
         aria-hidden={isHidden}
         importantForAccessibility={pickImportance(isHidden)}
+        maxFontSizeMultiplier={1}
         numberOfLines={1}
         style={[style, motion]}
       >

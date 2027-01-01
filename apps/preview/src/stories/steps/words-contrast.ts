@@ -8,24 +8,66 @@ interface PictureOfPage {
 
 // The lowest contrast between words and any spot behind them, as drawn now.
 export function measureWordsContrast(
-  { picture, corner }: PictureOfPage,
+  page: PictureOfPage,
   words: HTMLElement,
 ): number {
-  const place = words.getBoundingClientRect()
-  const wordsColor = readPaintColor(picture, getComputedStyle(words).color)
+  const colors = measureColorsBehindWords(page, words)
 
-  const spots = picture.getImageData(
+  const contrasts = colors.map(function readColorContrast({ contrast }) {
+    return contrast
+  })
+
+  return Math.min(...contrasts)
+}
+
+function readSpotsBehind(
+  { picture, corner }: PictureOfPage,
+  words: HTMLElement,
+): ImageData {
+  const place = words.getBoundingClientRect()
+
+  return picture.getImageData(
     Math.round(place.left - corner.left),
     Math.round(place.top - corner.top),
     Math.round(place.width),
     Math.round(place.height),
   )
+}
 
-  const contrasts = listColors(spots).map(function compare(spotColor) {
-    return readContrast(wordsColor, spotColor)
+export interface ColorBehindWords {
+  contrast: number
+  // How much of the place behind the words has this color, from 0 to 1.
+  share: number
+}
+
+export function measureColorsBehindWords(
+  page: PictureOfPage,
+  words: HTMLElement,
+): ColorBehindWords[] {
+  const wordsColor = readPaintColor(page.picture, getComputedStyle(words).color)
+  const spots = readSpotsBehind(page, words)
+  const spotCount = spots.width * spots.height
+  const colors = [...countColors(spots)]
+
+  return colors.map(function measureColor([color, count]) {
+    return {
+      contrast: readContrast(wordsColor, color),
+      share: count / spotCount,
+    }
   })
+}
 
-  return Math.min(...contrasts)
+// 1 is solid, 0 can't be seen. Whatever the words lie in can fade them too.
+export function readOpacity(words: HTMLElement): number {
+  let opacity = 1
+  let element: HTMLElement | null = words
+
+  while (element != null) {
+    opacity *= Number(getComputedStyle(element).opacity)
+    element = element.parentElement
+  }
+
+  return opacity
 }
 
 // Draws a copy of the page into a picture. The browser has no call for it, but
@@ -98,8 +140,8 @@ function readPaintColor(
 
 const NUMBERS_OF_ONE_SPOT = 4
 
-function listColors(spots: ImageData): string[] {
-  const colors = new Set<string>()
+function countColors(spots: ImageData): Map<string, number> {
+  const counts = new Map<string, number>()
   const spotCount = spots.data.length / NUMBERS_OF_ONE_SPOT
 
   for (const spotNumber of Array(spotCount).keys()) {
@@ -111,10 +153,13 @@ function listColors(spots: ImageData): string[] {
       throw new Error('Nothing is drawn behind these words')
     }
 
-    colors.add(`#${writeHex(red)}${writeHex(green)}${writeHex(blue)}`)
+    const color = `#${writeHex(red)}${writeHex(green)}${writeHex(blue)}`
+    const countBefore = counts.get(color) ?? 0
+
+    counts.set(color, countBefore + 1)
   }
 
-  return [...colors]
+  return counts
 }
 
 function writeHex(strength: number): string {

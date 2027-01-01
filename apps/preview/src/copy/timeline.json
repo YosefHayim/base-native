@@ -39,17 +39,21 @@
     {
       "name": "moments",
       "kind": "readonly TimelineMoment[]",
+      "isRequired": true,
       "notes": "Each event has a title, a detail, a when label, and a status of done, current, or upcoming."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the root."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when it mounts. Your design can set another one."
     }
   ]
 }

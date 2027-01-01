@@ -121,57 +121,71 @@
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the chart shows, for screen readers. Required."
+      "isRequired": true,
+      "notes": "What the chart shows, for screen readers."
     },
     {
       "name": "series",
       "kind": "readonly ChartSeries[]",
-      "notes": "Named sets of labelled amounts, the same as for Chart. All of them share the labels of the first. Each may have its own color. New amounts move softly. Required."
+      "isRequired": true,
+      "notes": "Named sets of labelled amounts, the same as for Chart. All of them share the labels of the first. Each may have its own color. New amounts move softly."
     },
     {
       "name": "layout",
       "kind": "grouped | stacked",
-      "notes": "Default grouped. The bars travel from beside each other to on top of each other. Stacked, gains stand on the line of zero and losses hang below it, each side with its own sum. +100 and -80 never become one 20, because no bar is that high."
+      "isRequired": false,
+      "defaultValue": "grouped",
+      "notes": "The bars travel from beside each other to on top of each other. Stacked, gains stand on the line of zero and losses hang below it, each side with its own sum. +100 and -80 never become one 20, because no bar is that high."
     },
     {
       "name": "zoomable",
       "kind": "boolean",
-      "notes": "Default true. Shows the small row that picks the part to look at."
+      "isRequired": false,
+      "defaultValue": "true",
+      "notes": "Shows the small row that picks the part to look at."
     },
     {
       "name": "span",
       "kind": "BarsSpan",
+      "isRequired": false,
       "notes": "The first and the last place that is shown, counted from 0, when the app holds it."
     },
     {
       "name": "defaultSpan",
       "kind": "BarsSpan",
+      "isRequired": false,
       "notes": "The part shown at the start. Default: everything."
     },
     {
       "name": "onSpanChange",
       "kind": "(span: BarsSpan) => void",
+      "isRequired": false,
       "notes": "Called with the new part while it is pulled or moved."
     },
     {
       "name": "formatValue",
       "kind": "(amount: number) => string",
+      "isRequired": false,
       "notes": "Writes the amounts on the bars, in the label and for screen readers. Default: the plain number."
     },
     {
       "name": "words",
       "kind": "Partial<GroupedBarsWords>",
+      "isRequired": false,
       "notes": "Replaces the English words: span, spanStart, spanEnd and empty."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Moves the frame when it mounts. The bars grow in either way."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Moves the frame when it mounts. The bars grow in either way. Your design can set another one."
     }
   ]
 }

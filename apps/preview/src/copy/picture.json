@@ -44,71 +44,85 @@
     {
       "name": "source",
       "kind": "ImageSourcePropType | ((pixels: PictureSize) => ImageSourcePropType)",
-      "notes": "The picture. A function gets the pixels that this box needs on this screen, in a few fixed widths, and returns the address of that size. Required."
+      "isRequired": true,
+      "notes": "The picture. A function gets the pixels that this box needs on this screen, in a few fixed widths, and returns the address of that size."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the picture shows, for a screen reader, and in its place when it fails. An empty text for a picture that only decorates. Required."
+      "isRequired": true,
+      "notes": "What the picture shows, for a screen reader, and in its place when it fails. An empty text for a picture that only decorates."
     },
     {
       "name": "ratio",
       "kind": "number",
+      "isRequired": false,
       "notes": "Width divided by height, so nothing jumps when the picture comes. The one of the source by default, or 1.5."
     },
     {
       "name": "fit",
       "kind": "'cover' | 'contain'",
+      "isRequired": false,
       "notes": "Fills the box, or shows the whole picture inside it. cover by default."
     },
     {
       "name": "focus",
       "kind": "{ x: number; y: number }",
+      "isRequired": false,
       "notes": "The point that has to stay in sight, from 0 to 1 across and down. The middle by default."
     },
     {
       "name": "zoom",
       "kind": "number",
+      "isRequired": false,
       "notes": "How close the picture is, around the point in focus. 1 by default."
     },
     {
       "name": "preview",
       "kind": "ImageSourcePropType",
+      "isRequired": false,
       "notes": "A tiny version of the picture, shown blurred until the picture is there."
     },
     {
       "name": "previewColor",
       "kind": "string",
+      "isRequired": false,
       "notes": "A color for the box until then. Without a preview and a color it pulses quietly."
     },
     {
       "name": "renderImage",
       "kind": "(image: PictureImage) => ReactNode",
+      "isRequired": false,
       "notes": "Draws the picture with your own image component. Give onLoad the size of the file, or the focus can't be kept."
     },
     {
       "name": "onLoad",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs when the picture is loaded."
     },
     {
       "name": "onError",
       "kind": "() => void",
+      "isRequired": false,
       "notes": "Runs each time it fails, also after another try."
     },
     {
       "name": "words",
       "kind": "Partial<PictureWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: broken and tryAgain. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra style for the outside, such as a width, a height or other corners."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
+      "isRequired": false,
       "notes": "How the box appears. The entrance of your design by default."
     }
   ]

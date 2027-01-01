@@ -47,61 +47,77 @@
     {
       "name": "doses",
       "kind": "PillDose[]",
-      "notes": "Each blister in order: id, label, and if you like spokenLabel, state (waiting, due or missed, default waiting), shape (round, capsule, softgel or pair, default round) and color. Required."
+      "isRequired": true,
+      "notes": "Each blister in order: id, label, and if you like spokenLabel, state (waiting, due or missed, default waiting), shape (round, capsule, softgel or pair, default round) and color."
     },
     {
       "name": "label",
       "kind": "string",
-      "notes": "What the pack holds, printed on its lower edge and spoken as its name. Required."
+      "isRequired": true,
+      "notes": "What the pack holds, printed on its lower edge and spoken as its name."
     },
     {
       "name": "value",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The ids of the doses that were taken, when your app holds them."
     },
     {
       "name": "defaultValue",
       "kind": "string[]",
+      "isRequired": false,
       "notes": "The taken doses at the start, when the pack holds them. Empty by default."
     },
     {
       "name": "onValueChange",
       "kind": "(takenIds: string[]) => void",
+      "isRequired": false,
       "notes": "Runs when a pill is pressed out or put back."
     },
     {
       "name": "columns",
       "kind": "number",
+      "isRequired": false,
+      "defaultValue": "7",
       "notes": "Blisters in a row. Default 7, a week."
     },
     {
       "name": "size",
       "kind": "sm | md | lg",
-      "notes": "The largest a blister may grow. It shrinks to fit a narrow place. Default md."
+      "isRequired": false,
+      "defaultValue": "md",
+      "notes": "The largest a blister may grow. It shrinks to fit a narrow place."
     },
     {
       "name": "lockWaiting",
       "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "true",
       "notes": "Whether doses that are not due yet stay closed. On by default."
     },
     {
       "name": "undoSeconds",
       "kind": "number",
-      "notes": "How long a pressed pill can be put back. Default 8. With 0 there is no way back."
+      "isRequired": false,
+      "defaultValue": "8",
+      "notes": "How long a pressed pill can be put back. With 0 there is no way back."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Only shows the pack. Off by default."
     },
     {
       "name": "words",
       "kind": "Partial<PillPackWords>",
+      "isRequired": false,
       "notes": "Replace only the words you want: dueNow, missed, notYetDue, taken and putBack. The others stay English."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]

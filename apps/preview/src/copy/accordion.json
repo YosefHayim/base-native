@@ -21,37 +21,106 @@
     {
       "name": "type",
       "kind": "single | multiple",
-      "notes": "Required. Single keeps one section open."
+      "isRequired": true,
+      "notes": "Single keeps one section open."
     },
     {
       "name": "collapsible",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "On a single accordion, the open section can close."
     },
     {
       "name": "defaultValue",
       "kind": "string | string[]",
+      "isRequired": false,
       "notes": "Sections open on the first render."
     },
     {
       "name": "value",
       "kind": "string | string[]",
+      "isRequired": false,
       "notes": "Controls which sections are open."
     },
     {
       "name": "onValueChange",
       "kind": "(selected) => void",
+      "isRequired": false,
       "notes": "Called with the next open sections."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "isRequired": true,
+      "notes": "One AccordionItem for each section."
     },
     {
       "name": "disabled",
       "kind": "boolean",
+      "isRequired": false,
       "notes": "Blocks every section."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when the accordion mounts."
+      "isRequired": false,
+      "defaultValue": "rise",
+      "notes": "Plays when the accordion mounts. Your design can set another one."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AccordionItem value",
+      "kind": "string",
+      "isRequired": true,
+      "notes": "Name of the section, as in value and defaultValue."
+    },
+    {
+      "name": "AccordionItem children",
+      "kind": "ReactNode",
+      "isRequired": true,
+      "notes": "One AccordionTrigger and one AccordionContent."
+    },
+    {
+      "name": "AccordionItem disabled",
+      "kind": "boolean",
+      "isRequired": false,
+      "defaultValue": "false",
+      "notes": "Blocks this section."
+    },
+    {
+      "name": "AccordionItem style",
+      "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AccordionTrigger children",
+      "kind": "ReactNode",
+      "isRequired": true,
+      "notes": "The title of the section. A press on it opens the section."
+    },
+    {
+      "name": "AccordionTrigger style",
+      "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "AccordionContent children",
+      "kind": "ReactNode",
+      "isRequired": true,
+      "notes": "What the open section shows."
+    },
+    {
+      "name": "AccordionContent style",
+      "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
+      "notes": "Extra layout on the root."
     }
   ],
   "showcaseTitle": "Monstera care",

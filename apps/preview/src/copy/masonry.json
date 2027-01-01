@@ -112,41 +112,52 @@
     {
       "name": "items",
       "kind": "Item[]",
-      "notes": "Each has an id and, if known, ratio: width divided by height. Without a ratio it is measured. Required."
+      "isRequired": true,
+      "notes": "Each has an id and, if known, ratio: width divided by height. Without a ratio it is measured."
     },
     {
       "name": "renderItem",
       "kind": "(item: Item) => ReactNode",
+      "isRequired": false,
       "notes": "Draws one thing. With a ratio it gets a box of that shape to fill. Without it each thing is a plain card with its title."
     },
     {
       "name": "columns",
       "kind": "number | { minWidth: number }",
-      "notes": "A number of columns, or the least width of one. Default { minWidth: 140 }."
+      "isRequired": false,
+      "defaultValue": "{ minWidth: 140 }",
+      "notes": "A number of columns, or the least width of one."
     },
     {
       "name": "gap",
       "kind": "number",
-      "notes": "Space between things. Default 10."
+      "isRequired": false,
+      "defaultValue": "10",
+      "notes": "Space between things."
     },
     {
       "name": "scrollHeight",
       "kind": "number",
+      "isRequired": false,
       "notes": "Makes the list scroll by itself at this height and draw only what is near."
     },
     {
       "name": "defaultWidth",
       "kind": "number",
-      "notes": "Your best guess of its width. It keeps about the right height free until the real width is known and the list shows. Default 320."
+      "isRequired": false,
+      "defaultValue": "320",
+      "notes": "Your best guess of its width. It keeps about the right height free until the real width is known and the list shows."
     },
     {
       "name": "label",
       "kind": "string",
+      "isRequired": false,
       "notes": "What a screen reader calls the list."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
+      "isRequired": false,
       "notes": "Extra layout on the outside, such as a width."
     }
   ]
