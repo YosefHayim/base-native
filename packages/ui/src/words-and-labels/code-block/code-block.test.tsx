@@ -5,8 +5,8 @@ import { Text } from '../text/text'
 import { CodeBlockLine } from './code-block'
 import { readCodeText } from './code-to-copy'
 
-function LineOfAnApp() {
-  return null
+function LineOfAnApp({ children }: { children: string }) {
+  return <Text>$ {children}</Text>
 }
 
 describe('the text that a code block copies', function describeCopiedText() {
@@ -56,9 +56,12 @@ describe('the text that a code block copies', function describeCopiedText() {
   })
 
   test('is unknown when a line is drawn by a component of the app', function refuseLine() {
-    const lines = ['pnpm install', <LineOfAnApp key="own" />]
+    const lines = ['pnpm install', 'pnpm dev'].map(function showLine(code) {
+      return <LineOfAnApp key={code}>{code}</LineOfAnApp>
+    })
 
     expect(readCodeText(lines, CodeBlockLine)).toBeNull()
+    expect(readCodeText(<View>{lines}</View>, CodeBlockLine)).toBeNull()
   })
 
   test('keeps a line whole when some of its words have a color', function joinWords() {

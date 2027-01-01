@@ -117,54 +117,38 @@ export function useRememberedCode(lines: ReactNode, Line: CodeLine) {
 // Each child is a line of its own. A single text has its lines in it already.
 export function readCodeText(lines: ReactNode, Line: CodeLine): string | null {
   const lineTexts = Children.toArray(lines).map(function readLine(line) {
+    if (typeof line == 'string' || typeof line == 'number') {
+      return String(line)
+    }
+
     if (isValidElement<WithChildren>(line) && line.type == Fragment) {
       return readCodeText(line.props.children, Line)
     }
 
-    if (holdsLines(line, Line)) {
-      return readHeldLines(line, Line)
-    }
-
-    return readWords(line)
+    return readHeldLines(line, Line)
   })
 
   return joinLines(lineTexts)
 }
 
-// A part of the app, such as a View, can stand around several lines.
-function holdsLines(part: ReactNode, Line: CodeLine): boolean {
-  if (isValidElement<WithChildren>(part) == false || part.type == Line) {
-    return false
+// A part of the app, such as a View, can stand around several lines. Null when
+// it shows anything else, such as a line number or a line of its own, because
+// nobody can tell what of it is code.
+function readHeldLines(part: ReactNode, Line: CodeLine): string | null {
+  if (isValidElement<WithChildren>(part) == false) {
+    return null
+  }
+
+  if (part.type == Line) {
+    return readWords(part.props.children)
   }
 
   const heldParts = Children.toArray(part.props.children)
-
-  return heldParts.some(function isOrHoldsLine(heldPart) {
-    return isLine(heldPart, Line) || holdsLines(heldPart, Line)
+  const lineTexts = heldParts.map(function readHeldPart(heldPart) {
+    return readHeldLines(heldPart, Line)
   })
-}
 
-// Null when something stands beside the lines, such as a line number, because
-// nobody can tell whether it belongs to the code.
-function readHeldLines(part: ReactNode, Line: CodeLine): string | null {
-  if (isLine(part, Line)) {
-    return readWords(part)
-  }
-
-  if (isValidElement<WithChildren>(part) && holdsLines(part, Line)) {
-    const heldParts = Children.toArray(part.props.children)
-    const lineTexts = heldParts.map(function readHeldPart(heldPart) {
-      return readHeldLines(heldPart, Line)
-    })
-
-    return joinLines(lineTexts)
-  }
-
-  return null
-}
-
-function isLine(part: ReactNode, Line: CodeLine) {
-  return isValidElement(part) && part.type == Line
+  return joinLines(lineTexts)
 }
 
 // Code with a line missing would be wrong, so one unreadable line means no code.
@@ -180,22 +164,24 @@ interface WithChildren {
   children?: ReactNode
 }
 
-// The words of one line, also when some of them have a color of their own.
-// Null when the app's own component draws them, because only that knows its words.
-function readWords(line: ReactNode): string | null {
-  if (typeof line == 'string' || typeof line == 'number') {
-    return String(line)
-  }
-
-  if (isValidElement<WithChildren>(line) && 'children' in line.props) {
-    const pieces = Children.toArray(line.props.children).map(readWords)
-
-    if (pieces.includes(null)) {
-      return null
+// The words in one line, also when some of them have a color of their own.
+// Null when a component without any words in it draws them.
+function readWords(words: ReactNode): string | null {
+  const pieces = Children.toArray(words).map(function readPiece(piece) {
+    if (typeof piece == 'string' || typeof piece == 'number') {
+      return String(piece)
     }
 
-    return pieces.join('')
+    if (isValidElement<WithChildren>(piece) && 'children' in piece.props) {
+      return readWords(piece.props.children)
+    }
+
+    return null
+  })
+
+  if (pieces.includes(null)) {
+    return null
   }
 
-  return null
+  return pieces.join('')
 }
