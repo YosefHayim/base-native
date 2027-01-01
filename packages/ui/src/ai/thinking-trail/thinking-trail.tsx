@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, useWindowDimensions, View } from 'react-native'
 
 import {
   type Design,
@@ -62,6 +62,7 @@ interface TrailHeadingProps {
 
 function TrailHeading({ trail }: TrailHeadingProps) {
   const styles = useStyles(createStyles)
+  const { fontScale } = useWindowDimensions()
   const { steps, progress, isOpen, words } = trail
   const runningStep = steps.find(function isRunning(step) {
     return step.state == 'running'
@@ -92,8 +93,10 @@ function TrailHeading({ trail }: TrailHeadingProps) {
     )
   }
 
+  const oneLine = { height: styles.headingWords.lineHeight * fontScale }
+
   return (
-    <View style={styles.headingLight}>
+    <View style={[styles.headingLight, oneLine]}>
       <ShimmerText size="sm">{runningStep.title}</ShimmerText>
     </View>
   )
@@ -136,7 +139,6 @@ function createStyles(design: Design) {
     // The light cannot shorten its words, so a second line is cut off.
     headingLight: {
       flexShrink: 1,
-      height: design.labelSize * 1.5,
       marginEnd: 4,
       overflow: 'hidden',
     },
