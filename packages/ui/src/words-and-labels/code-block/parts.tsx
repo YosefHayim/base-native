@@ -16,6 +16,7 @@ import {
 } from 'react-native'
 
 import { copyText } from '../../device/copy-text'
+import { keepLeftOnTheLeft } from '../../device/left-stays-left'
 import { useSharedWords } from '../../hooks/use-words'
 import type { EntrancePreset } from '../../motion/entrance/entrance'
 import { Text } from '../text/text'
@@ -115,7 +116,7 @@ export function CodeScroller({
       contentContainerStyle={columnStyle}
       dir="ltr"
       horizontal={wrap == false}
-      style={style}
+      style={[keepLeftOnTheLeft(), style]}
     >
       {children}
     </ScrollView>

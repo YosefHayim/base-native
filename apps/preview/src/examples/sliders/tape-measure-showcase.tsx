@@ -28,6 +28,13 @@ export function TapeMeasureShowcase() {
     setCentimetres(Math.round(inches * CENTIMETRES_PER_INCH))
   }
 
+  // A press on the chosen unit chooses none, and the tape would be gone.
+  function changeUnit(pressedUnit: string) {
+    if (pressedUnit != '') {
+      setUnit(pressedUnit)
+    }
+  }
+
   return (
     <ShowcaseSheet>
       <View style={styles.heading}>
@@ -63,7 +70,7 @@ export function TapeMeasureShowcase() {
 
       <ToggleGroup
         entrance="none"
-        onValueChange={setUnit}
+        onValueChange={changeUnit}
         style={styles.units}
         type="single"
         value={unit}

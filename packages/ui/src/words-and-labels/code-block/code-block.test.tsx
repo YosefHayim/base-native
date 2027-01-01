@@ -1,13 +1,34 @@
-import { View } from 'react-native'
-import { describe, expect, test } from 'vitest'
+import type { ReactElement } from 'react'
+import { Platform, type ScrollViewProps, StyleSheet, View } from 'react-native'
+import { afterEach, describe, expect, test } from 'vitest'
 
 import { Text } from '../text/text'
 import { CodeBlockLine } from './code-block'
 import { readCodeText } from './code-to-copy'
+import { CodeScroller } from './parts'
 
 function LineOfAnApp({ children }: { children: string }) {
   return <Text>$ {children}</Text>
 }
+
+const testPlatform = Platform.OS
+
+afterEach(function restorePlatform() {
+  Platform.OS = testPlatform
+})
+
+test('code is read from the left on a phone that reads from right to left', function readsFromTheLeft() {
+  Platform.OS = 'ios'
+
+  const scroller: ReactElement<ScrollViewProps> = CodeScroller({
+    children: null,
+    columnStyle: null,
+    wrap: false,
+  })
+  const look = StyleSheet.flatten(scroller.props.style)
+
+  expect(look).toMatchObject({ direction: 'ltr' })
+})
 
 describe('the text that a code block copies', function describeCopiedText() {
   test('is the code as it was written, with an empty last line', function keepText() {
