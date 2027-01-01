@@ -8,9 +8,9 @@ ios
 android
 
 # Storybook writes it while it runs.
-apps/preview/.storybook/storybook.lock
+apps/website/.storybook/storybook.lock
 
-# Written by `pnpm --filter preview facts`, before every build of the website.
-apps/preview/public/assistant-facts.json
+# Written by `pnpm --filter website facts`, before every build of the website.
+apps/website/public/assistant-facts.json
 
 .worktrees

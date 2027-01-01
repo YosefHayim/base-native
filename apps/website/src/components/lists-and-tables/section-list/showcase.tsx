@@ -1,0 +1,81 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import {
+  type ListRow,
+  type ListSection,
+  SectionList,
+} from 'touchmade/section-list'
+import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
+import { docsColors } from '@/docs/theme/docs-colors'
+import copy from './words.json'
+
+const ALPHABET = Array.from(copy.alphabet)
+
+export function SectionListShowcase() {
+  const [chosenSinger, setChosenSinger] = useState<ListRow | null>(null)
+
+  return (
+    <View style={styles.sheet}>
+      <View style={styles.heading}>
+        <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
+        <Text accessibilityLiveRegion="polite" style={styles.line}>
+          {writeChosenSinger(chosenSinger)}
+        </Text>
+      </View>
+
+      <SectionList
+        entrance="none"
+        indexLetters={ALPHABET}
+        sections={singersByLetter}
+        style={styles.list}
+        onRowPress={setChosenSinger}
+      />
+    </View>
+  )
+}
+
+function writeChosenSinger(singer: ListRow | null): string {
+  if (singer == null) {
+    return copy.showcaseNobody
+  }
+
+  return `${singer.title}, ${singer.description}`
+}
+
+function describeLetterSection(letter: string): ListSection {
+  const singers = copy.singers.filter(function beginsWithLetter(singer) {
+    return singer.title.startsWith(letter)
+  })
+
+  return { id: letter, title: letter, rows: singers }
+}
+
+export const singersByLetter = ALPHABET.map(describeLetterSection)
+
+const styles = StyleSheet.create({
+  sheet: {
+    width: '100%',
+    maxWidth: 340,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 24,
+    borderCurve: 'continuous',
+    backgroundColor: design.background,
+    boxShadow: docsColors.sheetShadow,
+  },
+  heading: {
+    gap: 2,
+    paddingHorizontal: 16,
+    paddingTop: 20,
+    paddingBottom: 16,
+  },
+  line: {
+    color: design.mutedForeground,
+    fontSize: 13,
+  },
+  list: {
+    height: 400,
+  },
+})

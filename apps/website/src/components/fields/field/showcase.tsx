@@ -1,0 +1,97 @@
+import { useState } from 'react'
+import { Button } from 'touchmade/button'
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  FieldSeparator,
+} from 'touchmade/field'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from 'touchmade/input-group'
+import { Switch } from 'touchmade/switch'
+import { ShowcaseSheet } from '@/docs/component-page/showcase-sheet'
+import { ShowcaseTitle } from '@/docs/component-page/showcase-title'
+import copy from './words.json'
+
+const HIGHEST_MEAL_LIMIT = 75
+
+export function FieldShowcase() {
+  const [meals, setMeals] = useState(copy.showcaseMeals)
+  const [needsReceipts, setNeedsReceipts] = useState(true)
+  const [isSaved, setIsSaved] = useState(false)
+  const mealLimit = Number(meals)
+  const isWithinLimit = mealLimit > 0 && mealLimit <= HIGHEST_MEAL_LIMIT
+  const isTooHigh = isWithinLimit == false
+
+  function handleMeals(typed: string) {
+    setMeals(typed)
+    setIsSaved(false)
+  }
+
+  function handleReceipts(isOn: boolean) {
+    setNeedsReceipts(isOn)
+    setIsSaved(false)
+  }
+
+  function handleSave() {
+    setIsSaved(true)
+  }
+
+  function readSaveLabel() {
+    if (isSaved) {
+      return copy.showcaseSaved
+    }
+
+    return copy.showcaseSave
+  }
+
+  const saveLabel = readSaveLabel()
+
+  return (
+    <ShowcaseSheet>
+      <ShowcaseTitle>{copy.showcaseTitle}</ShowcaseTitle>
+
+      <Field entrance="none" invalid={isTooHigh}>
+        <FieldLabel>{copy.showcaseMealsLabel}</FieldLabel>
+        <InputGroup entrance="none" invalid={isTooHigh}>
+          <InputGroupAddon>
+            <InputGroupText>{copy.showcaseCurrency}</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput value={meals} onChangeText={handleMeals} />
+        </InputGroup>
+        {isTooHigh && <FieldError>{copy.showcaseMealsError}</FieldError>}
+        {isWithinLimit && (
+          <FieldDescription>{copy.showcaseMealsNote}</FieldDescription>
+        )}
+      </Field>
+
+      <FieldSeparator />
+
+      <Field entrance="none" orientation="horizontal">
+        <FieldContent>
+          <FieldLabel>{copy.showcaseReceiptLabel}</FieldLabel>
+          <FieldDescription>{copy.showcaseReceiptNote}</FieldDescription>
+        </FieldContent>
+        <Switch
+          entrance="none"
+          label={copy.showcaseReceiptLabel}
+          checked={needsReceipts}
+          onCheckedChange={handleReceipts}
+        />
+      </Field>
+
+      <Button
+        entrance="none"
+        disabled={isTooHigh || isSaved}
+        label={saveLabel}
+        onPress={handleSave}
+      />
+    </ShowcaseSheet>
+  )
+}

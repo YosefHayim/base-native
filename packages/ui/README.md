@@ -164,16 +164,16 @@ Some parts come from other open projects, and [their licenses](https://github.co
 
 Something doesn't work, or a component is missing? [Open an issue](https://github.com/touchmade/touchmade/issues) and add the message from your terminal.
 
-To change Touchmade itself you need [Node.js](https://nodejs.org/) 24 and [pnpm](https://pnpm.io/) 10. The components are in `packages/ui` and the website is in `apps/preview`.
+To change Touchmade itself you need [Node.js](https://nodejs.org/) 24 and [pnpm](https://pnpm.io/) 10. The components are in `packages/ui` and the website is in `apps/website`.
 
 ```bash
 git clone https://github.com/touchmade/touchmade.git
 cd touchmade
 pnpm install
-pnpm --filter preview dev:web
+pnpm --filter website dev:web
 ```
 
-The website then runs on http://localhost:8090. Run `pnpm lint`, `pnpm lint:eslint`, `pnpm typecheck` and `pnpm test` before you open a pull request. The text of this page is in `apps/preview/build-steps/readme-text.md`, and `pnpm --filter preview facts` fills in its numbers.
+The website then runs on http://localhost:8090. Run `pnpm lint`, `pnpm lint:eslint`, `pnpm typecheck` and `pnpm test` before you open a pull request. The text of this page is in `apps/website/build-steps/readme-text.md`, and `pnpm --filter website facts` fills in its numbers.
 
 The components lie in `packages/ui/src`, in one folder for each kind, such as `buttons` or `charts`. A component with one file is only that file. A component with more files has its own folder:
 

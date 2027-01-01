@@ -1,6 +1,6 @@
 // The land of the world, for drawings and not for finding the way: a corner can
 // be 20 kilometers off. Made with Natural Earth 5.1.2, which is in the public
-// domain. apps/preview/media-workshop/make-land.ts packs it.
+// domain. apps/website/media-workshop/make-land.ts packs it.
 interface PackedOutline {
   // Where the outline starts, in steps from the west and from the north pole.
   x: number

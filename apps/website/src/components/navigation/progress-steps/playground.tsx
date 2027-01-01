@@ -1,0 +1,19 @@
+import { ProgressSteps } from 'touchmade/progress-steps'
+import { createPlayground } from '@/docs/playground-section/playground'
+import copy from './words.json'
+
+const steps = copy.steps.slice(0, 3)
+
+const stepIds = steps.map(function readStepId(step) {
+  return step.id
+})
+
+export const progressStepsPlayground = createPlayground({
+  control: ProgressSteps,
+  apiRows: copy.api,
+  importsByPath: { 'touchmade/progress-steps': { ProgressSteps } },
+  start: <ProgressSteps defaultValue={copy.startingId} steps={steps} />,
+  leavesOut: ['value'],
+  kinds: { defaultValue: { type: 'choice', choices: stepIds } },
+  isWide: true,
+})

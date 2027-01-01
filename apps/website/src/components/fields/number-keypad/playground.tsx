@@ -1,0 +1,27 @@
+import { NumberKeypad } from 'touchmade/number-keypad'
+import {
+  changesSetting,
+  createPlayground,
+} from '@/docs/playground-section/playground'
+import copy from './words.json'
+
+const keypadWidth = { width: 300, maxWidth: '100%' } as const
+
+export const numberKeypadPlayground = createPlayground({
+  control: NumberKeypad,
+  apiRows: copy.api,
+  importsByPath: { 'touchmade/number-keypad': { NumberKeypad } },
+  start: (
+    <NumberKeypad
+      value=""
+      onValueChange={changesSetting('value')}
+      maxLength={6}
+      style={keypadWidth}
+    />
+  ),
+  kinds: {
+    maxLength: { type: 'number', least: 3, most: 8, step: 1 },
+    decimalSign: { type: 'choice', choices: ['.', ','] },
+  },
+  leavesOut: ['value', 'defaultValue'],
+})

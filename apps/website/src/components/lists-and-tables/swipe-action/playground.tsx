@@ -1,0 +1,41 @@
+import { SwipeAction, type SwipeButton } from 'touchmade/swipe-action'
+import {
+  changesSetting,
+  changesSettingTo,
+  createPlayground,
+} from '@/docs/playground-section/playground'
+import copy from './words.json'
+
+const leadingButtons: readonly SwipeButton[] = [
+  { name: 'pin', label: copy.pin, variant: 'default' },
+]
+
+const trailingButtons: readonly SwipeButton[] = [
+  { name: 'delete', label: copy.delete, variant: 'destructive' },
+]
+
+const stageWidth = { width: 300, maxWidth: '100%' } as const
+
+export const swipeActionPlayground = createPlayground({
+  control: SwipeAction,
+  apiRows: copy.api,
+  importsByPath: { 'touchmade/swipe-action': { SwipeAction } },
+  start: (
+    <SwipeAction
+      title={copy.playgroundTitle}
+      description={copy.playgroundDetail}
+      leadingButtons={leadingButtons}
+      trailingButtons={trailingButtons}
+      rest="shut"
+      onRestChange={changesSetting('rest')}
+      onButtonPress={changesSettingTo('rest', 'shut', 'handleButtonPress')}
+      style={stageWidth}
+    />
+  ),
+  leavesOut: ['defaultRest'],
+  dataTypes: {
+    leadingButtons: 'SwipeButton[]',
+    trailingButtons: 'SwipeButton[]',
+    rest: 'SwipeRest',
+  },
+})

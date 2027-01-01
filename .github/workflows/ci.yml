@@ -36,9 +36,10 @@ jobs:
           while read -r changed_file; do
             case "$changed_file" in
               # Tests of the kit and of a new app read these texts.
-              apps/preview/src/copy/checkout-screen.json) only_texts=false ;;
-              apps/preview/src/copy/getting-started.json) only_texts=false ;;
-              apps/preview/src/copy/*) ;;
+              apps/website/src/components/screens/checkout-screen/words.json) only_texts=false ;;
+              apps/website/src/copy/getting-started.json) only_texts=false ;;
+              apps/website/src/copy/*) ;;
+              apps/website/src/components/*/words.json) ;;
               *) only_texts=false ;;
             esac
           done <<< "$changed_files"
@@ -56,7 +57,7 @@ jobs:
           - part: Lint
             command: pnpm lint && pnpm lint:eslint
           - part: Types and website unit tests
-            command: pnpm typecheck && pnpm --filter preview exec vitest run --project=unit
+            command: pnpm typecheck && pnpm --filter website exec vitest run --project=unit
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -117,11 +118,11 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright Chromium
-        working-directory: apps/preview
+        working-directory: apps/website
         run: pnpm exec playwright install --only-shell chromium
 
       - name: Every component does what its stories say
-        run: pnpm --filter preview exec vitest run --project=storybook --shard=${{ matrix.part }}/3
+        run: pnpm --filter website exec vitest run --project=storybook --shard=${{ matrix.part }}/3
 
   website:
     name: Website build
@@ -151,12 +152,12 @@ jobs:
         uses: actions/cache/restore@v6.1.0
         with:
           path: .metro-cache
-          key: metro-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'apps/preview/app.json', 'apps/preview/*.config.js') }}-${{ github.sha }}
+          key: metro-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'apps/website/app.json', 'apps/website/*.config.js') }}-${{ github.sha }}
           restore-keys: |
-            metro-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'apps/preview/app.json', 'apps/preview/*.config.js') }}-
+            metro-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'apps/website/app.json', 'apps/website/*.config.js') }}-
 
       - name: Build the pages
-        run: pnpm --filter preview build:pages
+        run: pnpm --filter website build:pages
 
       # New packages or settings have no last build yet, so the next push gets this one.
       - name: Keep the first build with new packages or settings
@@ -168,7 +169,7 @@ jobs:
 
       # One packed file goes to the other jobs much faster than thousands.
       - name: Pack the site
-        run: tar --zstd -cf website.tar.zst -C apps/preview dist
+        run: tar --zstd -cf website.tar.zst -C apps/website dist
 
       - uses: actions/upload-artifact@v7.0.2
         with:
@@ -200,7 +201,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright Chromium
-        working-directory: apps/preview
+        working-directory: apps/website
         run: pnpm exec playwright install --only-shell chromium
 
       - uses: actions/download-artifact@v8.0.2
@@ -208,10 +209,10 @@ jobs:
           name: website.tar.zst
 
       - name: Unpack the site
-        run: tar --zstd -xf website.tar.zst -C apps/preview
+        run: tar --zstd -xf website.tar.zst -C apps/website
 
       - name: The built site follows its rules
-        run: pnpm --filter preview exec vitest run --config built-site-tests/vitest.config.mts --project rules --shard=${{ matrix.part }}/8
+        run: pnpm --filter website exec vitest run --config built-site-tests/vitest.config.mts --project rules --shard=${{ matrix.part }}/8
 
   # The pictures of shared links and the texts for assistants are taken from the
   # finished pages. No other test needs them, so nothing waits for them.
@@ -234,7 +235,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright Chromium
-        working-directory: apps/preview
+        working-directory: apps/website
         run: pnpm exec playwright install --only-shell chromium
 
       - uses: actions/download-artifact@v8.0.2
@@ -242,13 +243,13 @@ jobs:
           name: website.tar.zst
 
       - name: Unpack the site
-        run: tar --zstd -xf website.tar.zst -C apps/preview
+        run: tar --zstd -xf website.tar.zst -C apps/website
 
       - name: Add the pictures and the texts
-        run: pnpm --filter preview exec node build-steps/add-pictures-and-texts.ts
+        run: pnpm --filter website exec node build-steps/add-pictures-and-texts.ts
 
       - name: The pictures and the texts follow their rules
-        run: pnpm --filter preview exec vitest run --config built-site-tests/vitest.config.mts --project pictures-and-texts
+        run: pnpm --filter website exec vitest run --config built-site-tests/vitest.config.mts --project pictures-and-texts
 
   # One new app for each Expo version that "peerDependencies" of the kit allows. The
   # website and the README name only what the kit on npm allows already.
@@ -306,7 +307,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright Chromium
-        working-directory: apps/preview
+        working-directory: apps/website
         run: pnpm exec playwright install --only-shell chromium
 
       - name: Make a new app with every component
@@ -331,7 +332,7 @@ jobs:
           cp -r --link "$RUNNER_TEMP/expo-app/node_modules" "$RUNNER_TEMP/browser-app"
           cd "$RUNNER_TEMP/expo-app"
           cp -r app.json assets components index.ts package.json ../browser-app
-          node "$GITHUB_WORKSPACE/apps/preview/new-app/fill-new-app.ts" ../browser-app
+          node "$GITHUB_WORKSPACE/apps/website/new-app/fill-new-app.ts" ../browser-app
 
           # The three don't need each other, so they run at the same time.
           npx --no-install tsc --noEmit &
@@ -357,13 +358,13 @@ jobs:
           ! grep "older-react-native.d.ts" strict-types.log | grep -v "TS2300"
 
       - name: The browser shows every component
-        working-directory: apps/preview
+        working-directory: apps/website
         env:
           NEW_APP: ${{ runner.temp }}/browser-app
         run: pnpm exec vitest run --config new-app/vitest.config.mts new-app.test
 
       - name: The npx command works from the packed kit
-        working-directory: apps/preview
+        working-directory: apps/website
         run: |
           export TOUCHMADE_PACKAGE=$(ls "$RUNNER_TEMP"/touchmade-*.tgz)
           pnpm exec vitest run --config new-app/vitest.config.mts packed-command.test
@@ -371,7 +372,7 @@ jobs:
       # Its commands always make an app on the newest Expo, so once is enough.
       - name: The commands and code of "Getting started" make an app that runs
         if: matrix.expo == 58
-        working-directory: apps/preview
+        working-directory: apps/website
         run: |
           export TOUCHMADE_PACKAGE=$(ls "$RUNNER_TEMP"/touchmade-*.tgz)
           pnpm exec vitest run --config new-app/vitest.config.mts guide.test

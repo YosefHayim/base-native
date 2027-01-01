@@ -10,11 +10,11 @@ const CODE_FILES = '**/*.{js,jsx,mjs,cjs,ts,tsx}'
 
 // A command writes these, so nobody can make them shorter.
 const WRITTEN_LONG_FILES = [
-  'apps/preview/public/english-words.ts',
-  'apps/preview/src/docs/catalogue/card-picture-loaders.ts',
-  'apps/preview/src/docs/catalogue/catalogue-card-pictures.ts',
-  'apps/preview/src/docs/catalogue/catalogue-playgrounds.ts',
-  'apps/preview/src/front-page/wall-loaders.ts',
+  'apps/website/public/english-words.ts',
+  'apps/website/src/docs/catalogue/card-picture-loaders.ts',
+  'apps/website/src/docs/catalogue/catalogue-card-pictures.ts',
+  'apps/website/src/docs/catalogue/catalogue-playgrounds.ts',
+  'apps/website/src/front-page/wall-loaders.ts',
 ]
 
 module.exports = defineConfig([
@@ -46,7 +46,7 @@ module.exports = defineConfig([
     settings: {
       'import/resolver': {
         typescript: {
-          project: ['apps/preview/tsconfig.json', 'packages/ui/tsconfig.json'],
+          project: ['apps/website/tsconfig.json', 'packages/ui/tsconfig.json'],
         },
       },
     },
@@ -63,7 +63,7 @@ module.exports = defineConfig([
   },
   {
     // This code also runs on phones. Tests and stories run in Node and a browser.
-    files: ['packages/ui/src/**/*.{ts,tsx}', 'apps/preview/src/**/*.{ts,tsx}'],
+    files: ['packages/ui/src/**/*.{ts,tsx}', 'apps/website/src/**/*.{ts,tsx}'],
     ignores: ['**/*.test.{ts,tsx}', '**/*.stories.tsx'],
     rules: {
       'no-restricted-properties': [

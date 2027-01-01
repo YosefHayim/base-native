@@ -38,7 +38,7 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
-  apps/preview:
+  apps/website:
     dependencies:
       '@polar-sh/checkout':
         specifier: 0.6.2

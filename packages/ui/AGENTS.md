@@ -19,7 +19,7 @@
 2. Add its line to `exports` in `package.json`. The lines under `./parts/` are written by a command.
 3. Add its name at the end of `command/kit-choices.ts`. Never move a line there: codes that people saved count the places.
 4. Name it in `CHANGELOG.md`. Below the lines of `## Unreleased`, the tests want a line that starts with `1 new components, `, then `### New components`, then `- For choosing: temperature slider`. Raise the number in `description` of `package.json` too.
-5. Make its page: the steps are in `apps/preview/AGENTS.md`. Then run the two commands under "Written files" in the `AGENTS.md` at the root.
+5. Make its page: the steps are in `apps/website/AGENTS.md`. Then run the two commands under "Written files" in the `AGENTS.md` at the root.
 
 A change that people notice, without a new component, is a line under `## Unreleased` too.
 
@@ -29,7 +29,7 @@ A change that people notice, without a new component, is a line under `## Unrele
 - Colors, corners and text sizes come from the design: `createStyles(design)`, then `useStyles(createStyles)`, then `prepareStyles(createStyles)` at the end. Without the last line, pages that are built ahead have no colors.
 - Asks only for what the app decides. What it can work out, it does itself: ids of elements (`useId`, not the ids of the app's data), positions, totals, first and last, sizes it can measure, state the app doesn't pass. A prop for one of these is optional, has a real reason, and isn't in the samples. Never leave out what only a person knows, such as the words for a screen reader when nothing visible says them.
 - The value of the app always wins. `useOwnValue` keeps a value only when the app passes none, and `null` is a value.
-- Every word it shows or says by itself is in a file such as `tape-measure/words.ts`, so an app can translate it. After a new or changed word: `pnpm --filter preview test english-words -u`.
+- Every word it shows or says by itself is in a file such as `tape-measure/words.ts`, so an app can translate it. After a new or changed word: `pnpm --filter website test english-words -u`.
 - Works with a finger, a mouse, the keyboard and a screen reader, right to left, with large text, in the dark, and with less motion. Buttons stay reachable when a text is very long.
 - A drag also has another way, such as arrow keys, and scrolling the page over a control never changes its value.
 

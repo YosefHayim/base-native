@@ -1,0 +1,33 @@
+import { Button } from 'touchmade/button'
+import { ImageViewer } from 'touchmade/image-viewer'
+import {
+  changesSetting,
+  changesSettingTo,
+  createPlayground,
+} from '@/docs/playground-section/playground'
+import copy from './words.json'
+
+const openViewer = changesSettingTo('open', true, 'handleOpenPress')
+
+export const imageViewerPlayground = createPlayground({
+  control: ImageViewer,
+  apiRows: copy.api,
+  importsByPath: {
+    'touchmade/button': { Button },
+    'touchmade/image-viewer': { ImageViewer },
+  },
+  start: (
+    <>
+      <Button label={copy.showcase.title} onPress={openViewer} />
+      <ImageViewer
+        pictures={copy.pictures}
+        open={false}
+        onOpenChange={changesSetting('open')}
+        index={0}
+        onIndexChange={changesSetting('index')}
+      />
+    </>
+  ),
+  leavesOut: ['defaultOpen', 'defaultIndex'],
+  kinds: { index: { type: 'number', least: 0, most: 2, step: 1 } },
+})
