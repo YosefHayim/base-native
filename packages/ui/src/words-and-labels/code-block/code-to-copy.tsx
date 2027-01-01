@@ -1,6 +1,7 @@
 // The lines of a code block tell it their text, so its copy button knows it.
 import {
   Children,
+  type ComponentType,
   createContext,
   Fragment,
   isValidElement,
@@ -18,6 +19,9 @@ interface CodePart {
   id: string
   code: string | null
 }
+
+// The component that draws one line, such as CodeBlockLine.
+export type CodeLine = ComponentType<{ children: ReactNode }>
 
 interface CodeOfBlock {
   code: string | null
@@ -88,10 +92,10 @@ export function useCodeToCopy(): string | null {
 }
 
 // The copy button stands beside the lines, so it can't read them itself.
-export function useRememberedCode(lines: ReactNode) {
+export function useRememberedCode(lines: ReactNode, Line: CodeLine) {
   const { rememberPart, forgetPart } = useContext(SharedCode)
   const id = useId()
-  const code = readCodeText(lines)
+  const code = readCodeText(lines, Line)
 
   useEffect(
     function rememberCodeForCopyButton() {
@@ -111,16 +115,56 @@ export function useRememberedCode(lines: ReactNode) {
 }
 
 // Each child is a line of its own. A single text has its lines in it already.
-export function readCodeText(lines: ReactNode): string | null {
+export function readCodeText(lines: ReactNode, Line: CodeLine): string | null {
   const lineTexts = Children.toArray(lines).map(function readLine(line) {
     if (isValidElement<WithChildren>(line) && line.type == Fragment) {
-      return readCodeText(line.props.children)
+      return readCodeText(line.props.children, Line)
+    }
+
+    if (holdsLines(line, Line)) {
+      return readHeldLines(line, Line)
     }
 
     return readWords(line)
   })
 
   return joinLines(lineTexts)
+}
+
+// A part of the app, such as a View, can stand around several lines.
+function holdsLines(part: ReactNode, Line: CodeLine): boolean {
+  if (isValidElement<WithChildren>(part) == false || part.type == Line) {
+    return false
+  }
+
+  const heldParts = Children.toArray(part.props.children)
+
+  return heldParts.some(function isOrHoldsLine(heldPart) {
+    return isLine(heldPart, Line) || holdsLines(heldPart, Line)
+  })
+}
+
+// Null when something stands beside the lines, such as a line number, because
+// nobody can tell whether it belongs to the code.
+function readHeldLines(part: ReactNode, Line: CodeLine): string | null {
+  if (isLine(part, Line)) {
+    return readWords(part)
+  }
+
+  if (isValidElement<WithChildren>(part) && holdsLines(part, Line)) {
+    const heldParts = Children.toArray(part.props.children)
+    const lineTexts = heldParts.map(function readHeldPart(heldPart) {
+      return readHeldLines(heldPart, Line)
+    })
+
+    return joinLines(lineTexts)
+  }
+
+  return null
+}
+
+function isLine(part: ReactNode, Line: CodeLine) {
+  return isValidElement(part) && part.type == Line
 }
 
 // Code with a line missing would be wrong, so one unreadable line means no code.
