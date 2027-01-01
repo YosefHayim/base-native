@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     borderTopColor: design.border,
   },
   time: {
-    width: 44,
+    minWidth: 44,
     color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
