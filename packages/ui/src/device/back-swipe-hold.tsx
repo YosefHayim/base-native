@@ -52,7 +52,7 @@ export function BackSwipeHold({
       scrollEnabled={disabled == false}
       scrollEventThrottle={1}
       showsHorizontalScrollIndicator={false}
-      style={[styles.holder, style]}
+      style={[styles.holder, style == null && styles.ownRoom, style]}
       onScroll={followRow}
     >
       <Animated.View
@@ -71,9 +71,13 @@ export function BackSwipeHold({
 
 const styles = StyleSheet.create({
   holder: {
+    overflow: 'visible',
+  },
+  // Only for a control without a style: "flexGrow: 0" would win over the
+  // "flex: 1" of one that fills its line.
+  ownRoom: {
     flexGrow: 0,
     flexShrink: 0,
-    overflow: 'visible',
   },
   sharedLine: {
     flexDirection: 'row',

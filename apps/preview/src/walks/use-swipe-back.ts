@@ -5,7 +5,6 @@ import {
   type GestureResponderEvent,
   type ViewInstance,
 } from 'react-native'
-import { canUseNativeDriver } from 'touchmade/parts/native-driver'
 
 import type { MovesLike, ScreenMotion } from './screen-movements'
 
@@ -69,12 +68,12 @@ export function useSwipeBack({
       Animated.spring(motion.presence, {
         toValue: 1,
         bounciness: 0,
-        useNativeDriver: canUseNativeDriver(),
+        useNativeDriver: false,
       }),
       Animated.spring(motion.pulled, {
         toValue: 0,
         bounciness: 0,
-        useNativeDriver: canUseNativeDriver(),
+        useNativeDriver: false,
       }),
     ]).start()
   }

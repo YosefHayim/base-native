@@ -82,6 +82,21 @@ test('the row takes no more and no less room than its control', function keepsLa
   expect(holder['flexGrow']).toBe(0)
 })
 
+test('a control between two buttons fills the width that is left', function fillsItsLine() {
+  Platform.OS = 'ios'
+
+  const row = BackSwipeHold({
+    children: control,
+    style: { flex: 1 },
+  }) as ReactElement<Record<string, unknown>>
+  const holder = readStyle(row, 'style')
+
+  // On a phone "flexGrow: 0" wins over "flex: 1", and the control is gone.
+  expect(holder['flex']).toBe(1)
+  expect(holder['flexGrow']).toBeUndefined()
+  expect(holder['flexShrink']).toBeUndefined()
+})
+
 test('a disabled control lets an iPhone go back', function letsGo() {
   Platform.OS = 'ios'
 
