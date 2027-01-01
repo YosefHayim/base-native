@@ -1,5 +1,9 @@
 # What changed in Touchmade
 
+## Unreleased
+
+- The sign-in and sign-up forms refuse an email address with two dots in a row after the @, such as `noa@example..com`.
+
 ## 6.0.1
 
 Repairs only. Components that you copied with 6.0.0 keep working after `npm install touchmade@latest`, and most repairs come with the package alone. These copied files changed too: `brand-icon`, `detail-list`, `file-icon`, `flag`, `gauge`, `journey-line`, `radar-chart`, `seat-map`, `share-sheet`, `sticker-peel`, `tag`, `theme-toggle`, `thinking-trail`, `video-player` and `waiting-shutter`. If you use one of them, take its new file, such as `npx touchmade add journey-line --overwrite`. That replaces the lines you changed yourself, so commit first.
